@@ -1,0 +1,312 @@
+{
+  "pairs": [
+    {
+      "accept": "RESP-04",
+      "reject": "RESP-03",
+      "field": "multiple",
+      "acceptObserved": "ACCEPT",
+      "rejectObserved": "REJECT",
+      "status": "discriminates"
+    },
+    {
+      "accept": "RESP-05",
+      "reject": "RESP-07",
+      "field": "claim_sets",
+      "acceptObserved": "ACCEPT",
+      "rejectObserved": "REJECT",
+      "status": "discriminates"
+    },
+    {
+      "accept": "RESP-11",
+      "reject": "RESP-10",
+      "field": "require_cryptographic_holder_binding",
+      "acceptObserved": "ACCEPT",
+      "rejectObserved": "REJECT",
+      "status": "discriminates"
+    },
+    {
+      "accept": "RESP-14",
+      "reject": "RESP-13",
+      "field": "credential_sets required",
+      "acceptObserved": "ACCEPT",
+      "rejectObserved": "REJECT",
+      "status": "discriminates"
+    },
+    {
+      "accept": "RESP-15",
+      "reject": "RESP-08",
+      "field": "per-Presentation discard vs required-query failure",
+      "acceptObserved": "REJECT",
+      "rejectObserved": "REJECT",
+      "status": "does not discriminate"
+    }
+  ],
+  "pairRule": "the ACCEPT member of a pair counts only if the pair discriminates; if either member is ineligible, inconclusive or not graded, neither counts (LF3 A3, LF2 results amendment 4 R4-1)",
+  "presentation": "graded comparator",
+  "scopeNotes": [
+    "A RESPONSE ACCEPT means: the profiled response checks pass, on the assumption that the supplied presentation-verification results are authentic and bound to the raw vp_token (OID4VP corpus amendment A1). It is NOT end-to-end acceptance.",
+    "No cryptography, Holder Binding replay checks or issuer trust are tested by this corpus.",
+    "STATE_MATCH tests equality only, not state freshness or entropy.",
+    "a matching REJECT is not shown to be for the registered reason",
+    "corpus written by Black Box; no third-party corpus has been run",
+    "TEST signing key, not the Owner's results key"
+  ],
+  "provenance": {
+    "preregSha256": "3ee8767a36af1dcfb76a0b15464e1c428beffe0ee8beeaabf08c766adb61b62e",
+    "caseChecksSha256": "66d90ab181984bb92d93bcf4776e809655da512567619c89bf049f94147e3653",
+    "adapterFiles": [
+      {
+        "artifact": "dcql/oid4vp-dcql-adapter.mjs",
+        "sha256": "acfdf4b676b7ee3517f5a43aa9e45bba9ff8496731a17cd724e565f3568036a1"
+      },
+      {
+        "artifact": "dcql/package-lock.json",
+        "sha256": "aa903ce06a32f3c9a2cef63cb94678334ddf1cb19379af4277586a52fd1240e2"
+      }
+    ]
+  },
+  "installIdentityBefore": "npmIntegrity=sha512-Q2NNzl2TcnhrxOUM3a1TQ6X2oDhVe8z8CADc5jWvOgx8tlvvXhIzfqFthVY9PUqLlz1lO7V/OE2eMTqRibCaCQ==;lockSha256=aa903ce06a32f3c9a2cef63cb94678334ddf1cb19379af4277586a52fd1240e2;libDistSha256=47426c6b997f676ea8522006d4050de287ca9afcf1deb48912005d9e5e35de4f;node=v22.23.5",
+  "installIdentityAfter": "npmIntegrity=sha512-Q2NNzl2TcnhrxOUM3a1TQ6X2oDhVe8z8CADc5jWvOgx8tlvvXhIzfqFthVY9PUqLlz1lO7V/OE2eMTqRibCaCQ==;lockSha256=aa903ce06a32f3c9a2cef63cb94678334ddf1cb19379af4277586a52fd1240e2;libDistSha256=47426c6b997f676ea8522006d4050de287ca9afcf1deb48912005d9e5e35de4f;node=v22.23.5",
+  "nativeOperation": "QUERY: DcqlQuery.parse + DcqlQuery.validate; RESPONSE: DcqlPresentationResult.fromDcqlPresentation + DcqlPresentationResult.validate",
+  "operations": [
+    "QUERY",
+    "RESPONSE"
+  ],
+  "runStatus": "COMPLETE",
+  "inconclusiveCount": 0,
+  "inconclusive": [],
+  "notSupportedCount": 1,
+  "notSupported": [
+    "RESP-17"
+  ],
+  "gradedCount": 30,
+  "gradedMatchingExpectation": 26,
+  "adapterId": "oid4vp-dcql",
+  "library": "dcql@5.0.1",
+  "corpusId": "BBP-OID4VP-DCQL-CORPUS-v1",
+  "planId": "TEST-LF3-oid4vp-dcql-BBP-OID4VP-DCQL-CORPUS-v1",
+  "pin": "31a2bb3f57239425add373c6fc3477b34c963413f88491062a44215998b20acf",
+  "receiptSha256": "f142e8aafecc61a3626fe1d74e959ee89b80206997df5d6cf2bfe9daa0cdaa23",
+  "testSignerPublicKey": "8c3dcfed376dc910409454a94a46278c5296c61d211c9f1de01be5f07b080e70",
+  "recheckValid": true,
+  "recheckReasons": [],
+  "cases": [
+    {
+      "caseId": "Q-C01",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT",
+      "native": "ACCEPT",
+      "rule": "NORM-PROC-3.4"
+    },
+    {
+      "caseId": "Q-01",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "native": "REJECT",
+      "rule": "NORM-PROC-3.5"
+    },
+    {
+      "caseId": "Q-02",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "native": "REJECT",
+      "rule": "NORM-PROC-3.5"
+    },
+    {
+      "caseId": "Q-03",
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "native": "ACCEPT",
+      "rule": "NORM-PROC-3.4"
+    },
+    {
+      "caseId": "Q-04",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "native": "REJECT",
+      "rule": "NORM-PROC-3.5"
+    },
+    {
+      "caseId": "Q-05",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "native": "REJECT",
+      "rule": "NORM-PROC-3.5"
+    },
+    {
+      "caseId": "Q-06",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "native": "REJECT",
+      "rule": "NORM-PROC-3.5"
+    },
+    {
+      "caseId": "Q-07",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "native": "REJECT",
+      "rule": "NORM-PROC-3.5"
+    },
+    {
+      "caseId": "Q-08",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "native": "REJECT",
+      "rule": "NORM-PROC-3.5"
+    },
+    {
+      "caseId": "Q-09",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "native": "REJECT",
+      "rule": "NORM-PROC-3.5"
+    },
+    {
+      "caseId": "Q-10",
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "native": "ACCEPT",
+      "rule": "NORM-PROC-3.4"
+    },
+    {
+      "caseId": "Q-11",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "native": "REJECT",
+      "rule": "NORM-PROC-3.5"
+    },
+    {
+      "caseId": "Q-12",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT",
+      "native": "ACCEPT",
+      "rule": "NORM-PROC-3.4"
+    },
+    {
+      "caseId": "RESP-C01",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT",
+      "native": "ACCEPT",
+      "rule": "NORM-PROC-3.4"
+    },
+    {
+      "caseId": "RESP-01",
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "native": "ACCEPT",
+      "rule": "NORM-PROC-3.4"
+    },
+    {
+      "caseId": "RESP-02",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "native": "REJECT",
+      "rule": "NORM-PROC-3.5"
+    },
+    {
+      "caseId": "RESP-03",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "native": "REJECT",
+      "rule": "NORM-PROC-3.5"
+    },
+    {
+      "caseId": "RESP-04",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT",
+      "native": "ACCEPT",
+      "rule": "NORM-PROC-3.4"
+    },
+    {
+      "caseId": "RESP-05",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT",
+      "native": "ACCEPT",
+      "rule": "NORM-PROC-3.4"
+    },
+    {
+      "caseId": "RESP-06",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "native": "REJECT",
+      "rule": "NORM-PROC-3.5"
+    },
+    {
+      "caseId": "RESP-07",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "native": "REJECT",
+      "rule": "NORM-PROC-3.5"
+    },
+    {
+      "caseId": "RESP-08",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "native": "REJECT",
+      "rule": "NORM-PROC-3.5"
+    },
+    {
+      "caseId": "RESP-09",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "native": "REJECT",
+      "rule": "NORM-PROC-3.5"
+    },
+    {
+      "caseId": "RESP-10",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "native": "REJECT",
+      "rule": "NORM-PROC-3.5"
+    },
+    {
+      "caseId": "RESP-11",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT",
+      "native": "ACCEPT",
+      "rule": "NORM-PROC-3.4"
+    },
+    {
+      "caseId": "RESP-12",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "native": "REJECT",
+      "rule": "NORM-PROC-3.5"
+    },
+    {
+      "caseId": "RESP-13",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "native": "REJECT",
+      "rule": "NORM-PROC-3.5"
+    },
+    {
+      "caseId": "RESP-14",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT",
+      "native": "ACCEPT",
+      "rule": "NORM-PROC-3.4"
+    },
+    {
+      "caseId": "RESP-15",
+      "expected": "ACCEPT",
+      "observed": "REJECT",
+      "native": "REJECT",
+      "rule": "NORM-PROC-3.5"
+    },
+    {
+      "caseId": "RESP-16",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "native": "REJECT",
+      "rule": "NORM-PROC-3.5"
+    },
+    {
+      "caseId": "RESP-17",
+      "expected": "REJECT",
+      "observed": "NOT_SUPPORTED",
+      "native": "ACCEPT",
+      "rule": "NORM-PROC-3.4a"
+    }
+  ]
+}

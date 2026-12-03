@@ -1,0 +1,894 @@
+{
+ "schema": "bbp-sdjwt-corpus-2",
+ "corpusId": "BBP-OID4VP-DCQL-CORPUS-v1",
+ "protocol": "OpenID4VP 1.0 final: DCQL query validity and Authorization Response checks against the query (no cryptography)",
+ "composition": {
+  "cases": 31,
+  "query": 13,
+  "response": 18
+ },
+ "readOnly": "Read through loadFrozenCorpus() only. Any byte change fails closed.",
+ "signing": "None: no case contains a signature or a key.",
+ "context": "context.json",
+ "profile": "PROFILE-CF5-OID4VP-P1.json",
+ "cases": [
+  {
+   "caseId": "Q-C01",
+   "applicabilityClass": "OID4VP-QUERY",
+   "profileFamily": "OpenID4VP 1.0 final plus TEST-PROFILE (CF5-OID4VP-P1)",
+   "profile": {
+    "id": "CF5-OID4VP-P1",
+    "file": "PROFILE-CF5-OID4VP-P1.json",
+    "sha256": "0f92f86c269317cbbcbfcded9c66b5c157cff588658558e68adb9b86631f46d7"
+   },
+   "operation": "QUERY",
+   "specEdition": "OpenID4VP 1.0 final (tag 1.0-final, e819ed3)",
+   "specSection": "DCQL; Credential Query; Claims Query; SD-JWT VC meta",
+   "specLines": "716-800, 898-915, 3160-3168",
+   "attribution": "Expected result derived by the Operator from the pinned specification text before any input exists; reviewed by 45 and the Chair before clearance.",
+   "requiredCapabilities": [
+    "DCQL-QUERY"
+   ],
+   "requiredChecks": [
+    "DCQL_QUERY_SYNTAX"
+   ],
+   "description": "valid query: one dc+sd-jwt Credential Query (pid) with meta.vct_values and claims given_name, family_name",
+   "constructionNotes": [
+    "deterministic JSON, no keys",
+    "vp_token strings are opaque placeholders; credential content is in verifiedPresentations"
+   ],
+   "input": "inputs/Q-C01.json",
+   "inputSha256": "7dbf421c4883e98f486e4e974a59ae31e2e47ca3458f4ae5d76c0e86f633d90e"
+  },
+  {
+   "caseId": "Q-01",
+   "applicabilityClass": "OID4VP-QUERY",
+   "profileFamily": "OpenID4VP 1.0 final plus TEST-PROFILE (CF5-OID4VP-P1)",
+   "profile": {
+    "id": "CF5-OID4VP-P1",
+    "file": "PROFILE-CF5-OID4VP-P1.json",
+    "sha256": "0f92f86c269317cbbcbfcded9c66b5c157cff588658558e68adb9b86631f46d7"
+   },
+   "operation": "QUERY",
+   "specEdition": "OpenID4VP 1.0 final (tag 1.0-final, e819ed3)",
+   "specSection": "Credential Query: id",
+   "specLines": "739-746",
+   "attribution": "Expected result derived by the Operator from the pinned specification text before any input exists; reviewed by 45 and the Chair before clearance.",
+   "requiredCapabilities": [
+    "DCQL-QUERY"
+   ],
+   "requiredChecks": [
+    "DCQL_QUERY_SYNTAX"
+   ],
+   "description": "Credential Query id 'my cred' (contains a space)",
+   "constructionNotes": [
+    "deterministic JSON, no keys",
+    "vp_token strings are opaque placeholders; credential content is in verifiedPresentations"
+   ],
+   "input": "inputs/Q-01.json",
+   "inputSha256": "043e25831646dffef6fccf458edfde553fa6d92b277ff2a0b0ac50da5d43d335"
+  },
+  {
+   "caseId": "Q-02",
+   "applicabilityClass": "OID4VP-QUERY",
+   "profileFamily": "OpenID4VP 1.0 final plus TEST-PROFILE (CF5-OID4VP-P1)",
+   "profile": {
+    "id": "CF5-OID4VP-P1",
+    "file": "PROFILE-CF5-OID4VP-P1.json",
+    "sha256": "0f92f86c269317cbbcbfcded9c66b5c157cff588658558e68adb9b86631f46d7"
+   },
+   "operation": "QUERY",
+   "specEdition": "OpenID4VP 1.0 final (tag 1.0-final, e819ed3)",
+   "specSection": "Credential Query: id",
+   "specLines": "745-746",
+   "attribution": "Expected result derived by the Operator from the pinned specification text before any input exists; reviewed by 45 and the Chair before clearance.",
+   "requiredCapabilities": [
+    "DCQL-QUERY"
+   ],
+   "requiredChecks": [
+    "DCQL_QUERY_SYNTAX"
+   ],
+   "description": "two Credential Queries with id 'pid'",
+   "constructionNotes": [
+    "deterministic JSON, no keys",
+    "vp_token strings are opaque placeholders; credential content is in verifiedPresentations"
+   ],
+   "input": "inputs/Q-02.json",
+   "inputSha256": "3de911ed4574b97d7dbb71c08b37cce5d7a2e40f8958e12bf7153d6e0630aa49"
+  },
+  {
+   "caseId": "Q-03",
+   "applicabilityClass": "OID4VP-QUERY",
+   "profileFamily": "OpenID4VP 1.0 final plus TEST-PROFILE (CF5-OID4VP-P1)",
+   "profile": {
+    "id": "CF5-OID4VP-P1",
+    "file": "PROFILE-CF5-OID4VP-P1.json",
+    "sha256": "0f92f86c269317cbbcbfcded9c66b5c157cff588658558e68adb9b86631f46d7"
+   },
+   "operation": "QUERY",
+   "specEdition": "OpenID4VP 1.0 final (tag 1.0-final, e819ed3)",
+   "specSection": "Credential Query: meta",
+   "specLines": "756-757",
+   "attribution": "Expected result derived by the Operator from the pinned specification text before any input exists; reviewed by 45 and the Chair before clearance.",
+   "requiredCapabilities": [
+    "DCQL-QUERY"
+   ],
+   "requiredChecks": [
+    "DCQL_QUERY_SYNTAX"
+   ],
+   "description": "Credential Query without meta",
+   "constructionNotes": [
+    "deterministic JSON, no keys",
+    "vp_token strings are opaque placeholders; credential content is in verifiedPresentations"
+   ],
+   "input": "inputs/Q-03.json",
+   "inputSha256": "b041f8a63d4d4091aedd15429507c4afb01c3e68b4e2cfdff5630bbb4ffbbb79"
+  },
+  {
+   "caseId": "Q-04",
+   "applicabilityClass": "OID4VP-QUERY",
+   "profileFamily": "OpenID4VP 1.0 final plus TEST-PROFILE (CF5-OID4VP-P1)",
+   "profile": {
+    "id": "CF5-OID4VP-P1",
+    "file": "PROFILE-CF5-OID4VP-P1.json",
+    "sha256": "0f92f86c269317cbbcbfcded9c66b5c157cff588658558e68adb9b86631f46d7"
+   },
+   "operation": "QUERY",
+   "specEdition": "OpenID4VP 1.0 final (tag 1.0-final, e819ed3)",
+   "specSection": "DCQL top level: credentials",
+   "specLines": "722-724",
+   "attribution": "Expected result derived by the Operator from the pinned specification text before any input exists; reviewed by 45 and the Chair before clearance.",
+   "requiredCapabilities": [
+    "DCQL-QUERY"
+   ],
+   "requiredChecks": [
+    "DCQL_QUERY_SYNTAX"
+   ],
+   "description": "credentials is []",
+   "constructionNotes": [
+    "deterministic JSON, no keys",
+    "vp_token strings are opaque placeholders; credential content is in verifiedPresentations"
+   ],
+   "input": "inputs/Q-04.json",
+   "inputSha256": "df70d838e0602a9403e18adf453ca7db859a27515cc7ebebe5a8b9cd1394830b"
+  },
+  {
+   "caseId": "Q-05",
+   "applicabilityClass": "OID4VP-QUERY",
+   "profileFamily": "OpenID4VP 1.0 final plus TEST-PROFILE (CF5-OID4VP-P1)",
+   "profile": {
+    "id": "CF5-OID4VP-P1",
+    "file": "PROFILE-CF5-OID4VP-P1.json",
+    "sha256": "0f92f86c269317cbbcbfcded9c66b5c157cff588658558e68adb9b86631f46d7"
+   },
+   "operation": "QUERY",
+   "specEdition": "OpenID4VP 1.0 final (tag 1.0-final, e819ed3)",
+   "specSection": "Selecting Claims",
+   "specLines": "952",
+   "attribution": "Expected result derived by the Operator from the pinned specification text before any input exists; reviewed by 45 and the Chair before clearance.",
+   "requiredCapabilities": [
+    "DCQL-QUERY"
+   ],
+   "requiredChecks": [
+    "DCQL_QUERY_SYNTAX"
+   ],
+   "description": "claim_sets [[a]] without claims",
+   "constructionNotes": [
+    "deterministic JSON, no keys",
+    "vp_token strings are opaque placeholders; credential content is in verifiedPresentations"
+   ],
+   "input": "inputs/Q-05.json",
+   "inputSha256": "03fd8cbf64c957c3088b33c6354799396f91c7ecc595866232784d5e8eb4fd5c"
+  },
+  {
+   "caseId": "Q-06",
+   "applicabilityClass": "OID4VP-QUERY",
+   "profileFamily": "OpenID4VP 1.0 final plus TEST-PROFILE (CF5-OID4VP-P1)",
+   "profile": {
+    "id": "CF5-OID4VP-P1",
+    "file": "PROFILE-CF5-OID4VP-P1.json",
+    "sha256": "0f92f86c269317cbbcbfcded9c66b5c157cff588658558e68adb9b86631f46d7"
+   },
+   "operation": "QUERY",
+   "specEdition": "OpenID4VP 1.0 final (tag 1.0-final, e819ed3)",
+   "specSection": "Claims Query: id",
+   "specLines": "903-904",
+   "attribution": "Expected result derived by the Operator from the pinned specification text before any input exists; reviewed by 45 and the Chair before clearance.",
+   "requiredCapabilities": [
+    "DCQL-QUERY"
+   ],
+   "requiredChecks": [
+    "DCQL_QUERY_SYNTAX"
+   ],
+   "description": "claim_sets present; second claims entry has no id",
+   "constructionNotes": [
+    "deterministic JSON, no keys",
+    "vp_token strings are opaque placeholders; credential content is in verifiedPresentations"
+   ],
+   "input": "inputs/Q-06.json",
+   "inputSha256": "9707ef113ad49e1abb04ffb0069c99bfd53f90b17ba6f6fb7086996ff59f2c71"
+  },
+  {
+   "caseId": "Q-07",
+   "applicabilityClass": "OID4VP-QUERY",
+   "profileFamily": "OpenID4VP 1.0 final plus TEST-PROFILE (CF5-OID4VP-P1)",
+   "profile": {
+    "id": "CF5-OID4VP-P1",
+    "file": "PROFILE-CF5-OID4VP-P1.json",
+    "sha256": "0f92f86c269317cbbcbfcded9c66b5c157cff588658558e68adb9b86631f46d7"
+   },
+   "operation": "QUERY",
+   "specEdition": "OpenID4VP 1.0 final (tag 1.0-final, e819ed3)",
+   "specSection": "Claims Query: id",
+   "specLines": "906-907",
+   "attribution": "Expected result derived by the Operator from the pinned specification text before any input exists; reviewed by 45 and the Chair before clearance.",
+   "requiredCapabilities": [
+    "DCQL-QUERY"
+   ],
+   "requiredChecks": [
+    "DCQL_QUERY_SYNTAX"
+   ],
+   "description": "two claims entries with id 'a'",
+   "constructionNotes": [
+    "deterministic JSON, no keys",
+    "vp_token strings are opaque placeholders; credential content is in verifiedPresentations"
+   ],
+   "input": "inputs/Q-07.json",
+   "inputSha256": "97bbda1e3c4fb9f08a39272dbc49de5f772ba4f2584a8142b9918652ee0801f2"
+  },
+  {
+   "caseId": "Q-08",
+   "applicabilityClass": "OID4VP-QUERY",
+   "profileFamily": "OpenID4VP 1.0 final plus TEST-PROFILE (CF5-OID4VP-P1)",
+   "profile": {
+    "id": "CF5-OID4VP-P1",
+    "file": "PROFILE-CF5-OID4VP-P1.json",
+    "sha256": "0f92f86c269317cbbcbfcded9c66b5c157cff588658558e68adb9b86631f46d7"
+   },
+   "operation": "QUERY",
+   "specEdition": "OpenID4VP 1.0 final (tag 1.0-final, e819ed3)",
+   "specSection": "Claims Query: path",
+   "specLines": "909-911",
+   "attribution": "Expected result derived by the Operator from the pinned specification text before any input exists; reviewed by 45 and the Chair before clearance.",
+   "requiredCapabilities": [
+    "DCQL-QUERY"
+   ],
+   "requiredChecks": [
+    "DCQL_QUERY_SYNTAX"
+   ],
+   "description": "claims path []",
+   "constructionNotes": [
+    "deterministic JSON, no keys",
+    "vp_token strings are opaque placeholders; credential content is in verifiedPresentations"
+   ],
+   "input": "inputs/Q-08.json",
+   "inputSha256": "f1c4a0bb723460b0a7f615c51baa563f8f63dd2a64f15c40e6e2a5fa5887e1fd"
+  },
+  {
+   "caseId": "Q-09",
+   "applicabilityClass": "OID4VP-QUERY",
+   "profileFamily": "OpenID4VP 1.0 final plus TEST-PROFILE (CF5-OID4VP-P1)",
+   "profile": {
+    "id": "CF5-OID4VP-P1",
+    "file": "PROFILE-CF5-OID4VP-P1.json",
+    "sha256": "0f92f86c269317cbbcbfcded9c66b5c157cff588658558e68adb9b86631f46d7"
+   },
+   "operation": "QUERY",
+   "specEdition": "OpenID4VP 1.0 final (tag 1.0-final, e819ed3)",
+   "specSection": "Claims Path Pointer: Processing",
+   "specLines": "1062-1063",
+   "attribution": "Expected result derived by the Operator from the pinned specification text before any input exists; reviewed by 45 and the Chair before clearance.",
+   "requiredCapabilities": [
+    "DCQL-QUERY"
+   ],
+   "requiredChecks": [
+    "DCQL_CLAIMS_PATH"
+   ],
+   "description": "claims path ['nationalities', -1]",
+   "constructionNotes": [
+    "deterministic JSON, no keys",
+    "vp_token strings are opaque placeholders; credential content is in verifiedPresentations"
+   ],
+   "input": "inputs/Q-09.json",
+   "inputSha256": "a07f85a30a955b03c04889213f5aef5fa1fd4fa54d957a52349a266cfebbdfb1"
+  },
+  {
+   "caseId": "Q-10",
+   "applicabilityClass": "OID4VP-QUERY",
+   "profileFamily": "OpenID4VP 1.0 final plus TEST-PROFILE (CF5-OID4VP-P1)",
+   "profile": {
+    "id": "CF5-OID4VP-P1",
+    "file": "PROFILE-CF5-OID4VP-P1.json",
+    "sha256": "0f92f86c269317cbbcbfcded9c66b5c157cff588658558e68adb9b86631f46d7"
+   },
+   "operation": "QUERY",
+   "specEdition": "OpenID4VP 1.0 final (tag 1.0-final, e819ed3)",
+   "specSection": "SD-JWT VC: Parameter in the meta parameter",
+   "specLines": "3160-3163",
+   "attribution": "Expected result derived by the Operator from the pinned specification text before any input exists; reviewed by 45 and the Chair before clearance.",
+   "requiredCapabilities": [
+    "DCQL-QUERY"
+   ],
+   "requiredChecks": [
+    "DCQL_QUERY_SYNTAX"
+   ],
+   "description": "dc+sd-jwt Credential Query with meta {} (no vct_values)",
+   "constructionNotes": [
+    "deterministic JSON, no keys",
+    "vp_token strings are opaque placeholders; credential content is in verifiedPresentations"
+   ],
+   "input": "inputs/Q-10.json",
+   "inputSha256": "a060e0048ddae396cb3fd0ab42660de87de874979d719f7b5801170f6ca01672"
+  },
+  {
+   "caseId": "Q-11",
+   "applicabilityClass": "OID4VP-QUERY",
+   "profileFamily": "OpenID4VP 1.0 final plus TEST-PROFILE (CF5-OID4VP-P1)",
+   "profile": {
+    "id": "CF5-OID4VP-P1",
+    "file": "PROFILE-CF5-OID4VP-P1.json",
+    "sha256": "0f92f86c269317cbbcbfcded9c66b5c157cff588658558e68adb9b86631f46d7"
+   },
+   "operation": "QUERY",
+   "specEdition": "OpenID4VP 1.0 final (tag 1.0-final, e819ed3)",
+   "specSection": "Credential Set Query: options",
+   "specLines": "887-892",
+   "attribution": "Expected result derived by the Operator from the pinned specification text before any input exists; reviewed by 45 and the Chair before clearance.",
+   "requiredCapabilities": [
+    "DCQL-QUERY"
+   ],
+   "requiredChecks": [
+    "DCQL_QUERY_SYNTAX"
+   ],
+   "description": "credential_sets option references 'loyalty', which is not in credentials",
+   "constructionNotes": [
+    "deterministic JSON, no keys",
+    "vp_token strings are opaque placeholders; credential content is in verifiedPresentations"
+   ],
+   "input": "inputs/Q-11.json",
+   "inputSha256": "ea16453da015aec30bb4273801d49e0a1f4a3c1c557f2f9c7d2aefdf55e590f1"
+  },
+  {
+   "caseId": "Q-12",
+   "applicabilityClass": "OID4VP-QUERY",
+   "profileFamily": "OpenID4VP 1.0 final plus TEST-PROFILE (CF5-OID4VP-P1)",
+   "profile": {
+    "id": "CF5-OID4VP-P1",
+    "file": "PROFILE-CF5-OID4VP-P1.json",
+    "sha256": "0f92f86c269317cbbcbfcded9c66b5c157cff588658558e68adb9b86631f46d7"
+   },
+   "operation": "QUERY",
+   "specEdition": "OpenID4VP 1.0 final (tag 1.0-final, e819ed3)",
+   "specSection": "DCQL top level (Note)",
+   "specLines": "730-732",
+   "attribution": "Expected result derived by the Operator from the pinned specification text before any input exists; reviewed by 45 and the Chair before clearance.",
+   "requiredCapabilities": [
+    "DCQL-QUERY"
+   ],
+   "requiredChecks": [
+    "DCQL_QUERY_SYNTAX"
+   ],
+   "description": "valid query plus an unknown top-level property",
+   "constructionNotes": [
+    "deterministic JSON, no keys",
+    "vp_token strings are opaque placeholders; credential content is in verifiedPresentations"
+   ],
+   "input": "inputs/Q-12.json",
+   "inputSha256": "8cd996e1c3f8aa7cb0ecfefbfd6aec98629a06554af0b9368f92dba29213f313"
+  },
+  {
+   "caseId": "RESP-C01",
+   "applicabilityClass": "OID4VP-RESPONSE",
+   "profileFamily": "OpenID4VP 1.0 final plus TEST-PROFILE (CF5-OID4VP-P1)",
+   "profile": {
+    "id": "CF5-OID4VP-P1",
+    "file": "PROFILE-CF5-OID4VP-P1.json",
+    "sha256": "0f92f86c269317cbbcbfcded9c66b5c157cff588658558e68adb9b86631f46d7"
+   },
+   "operation": "RESPONSE",
+   "specEdition": "OpenID4VP 1.0 final (tag 1.0-final, e819ed3)",
+   "specSection": "Response Parameters; VP Token Validation",
+   "specLines": "1161-1170, 1512-1525",
+   "attribution": "Expected result derived by the Operator from the pinned specification text before any input exists; reviewed by 45 and the Chair before clearance.",
+   "requiredCapabilities": [
+    "DCQL-RESPONSE"
+   ],
+   "requiredChecks": [
+    "VP_TOKEN_SHAPE",
+    "DCQL_RESULT_MATCH",
+    "HOLDER_BINDING_REQUIRED"
+   ],
+   "description": "pid query; one Presentation, right vct, both claims, Holder Binding verified",
+   "constructionNotes": [
+    "deterministic JSON, no keys",
+    "vp_token strings are opaque placeholders; credential content is in verifiedPresentations"
+   ],
+   "input": "inputs/RESP-C01.json",
+   "inputSha256": "fce2d743783436871bdf4afdac3fd0da7a90f931658a4c711898f3c3eadf4517"
+  },
+  {
+   "caseId": "RESP-01",
+   "applicabilityClass": "OID4VP-RESPONSE",
+   "profileFamily": "OpenID4VP 1.0 final plus TEST-PROFILE (CF5-OID4VP-P1)",
+   "profile": {
+    "id": "CF5-OID4VP-P1",
+    "file": "PROFILE-CF5-OID4VP-P1.json",
+    "sha256": "0f92f86c269317cbbcbfcded9c66b5c157cff588658558e68adb9b86631f46d7"
+   },
+   "operation": "RESPONSE",
+   "specEdition": "OpenID4VP 1.0 final (tag 1.0-final, e819ed3)",
+   "specSection": "Response Parameters: vp_token; VP Token Validation step 1",
+   "specLines": "1163-1166, 1513-1516",
+   "attribution": "Expected result derived by the Operator from the pinned specification text before any input exists; reviewed by 45 and the Chair before clearance.",
+   "requiredCapabilities": [
+    "DCQL-RESPONSE"
+   ],
+   "requiredChecks": [
+    "VP_TOKEN_SHAPE"
+   ],
+   "description": "vp_token.pid is a single string, not an array",
+   "constructionNotes": [
+    "deterministic JSON, no keys",
+    "vp_token strings are opaque placeholders; credential content is in verifiedPresentations"
+   ],
+   "input": "inputs/RESP-01.json",
+   "inputSha256": "af05f2a09a6cff0e52676e5b3b2e4e535dd30140c95d94ace89c3508c605f731"
+  },
+  {
+   "caseId": "RESP-02",
+   "applicabilityClass": "OID4VP-RESPONSE",
+   "profileFamily": "OpenID4VP 1.0 final plus TEST-PROFILE (CF5-OID4VP-P1)",
+   "profile": {
+    "id": "CF5-OID4VP-P1",
+    "file": "PROFILE-CF5-OID4VP-P1.json",
+    "sha256": "0f92f86c269317cbbcbfcded9c66b5c157cff588658558e68adb9b86631f46d7"
+   },
+   "operation": "RESPONSE",
+   "specEdition": "OpenID4VP 1.0 final (tag 1.0-final, e819ed3)",
+   "specSection": "Response Parameters: vp_token",
+   "specLines": "1163-1166",
+   "attribution": "Expected result derived by the Operator from the pinned specification text before any input exists; reviewed by 45 and the Chair before clearance.",
+   "requiredCapabilities": [
+    "DCQL-RESPONSE"
+   ],
+   "requiredChecks": [
+    "VP_TOKEN_SHAPE"
+   ],
+   "description": "vp_token.pid is []",
+   "constructionNotes": [
+    "deterministic JSON, no keys",
+    "vp_token strings are opaque placeholders; credential content is in verifiedPresentations"
+   ],
+   "input": "inputs/RESP-02.json",
+   "inputSha256": "248215719b96b3a7c2849dc200a0c9fa161110be0bbc88c86897b4402164e229"
+  },
+  {
+   "caseId": "RESP-03",
+   "applicabilityClass": "OID4VP-RESPONSE",
+   "profileFamily": "OpenID4VP 1.0 final plus TEST-PROFILE (CF5-OID4VP-P1)",
+   "profile": {
+    "id": "CF5-OID4VP-P1",
+    "file": "PROFILE-CF5-OID4VP-P1.json",
+    "sha256": "0f92f86c269317cbbcbfcded9c66b5c157cff588658558e68adb9b86631f46d7"
+   },
+   "operation": "RESPONSE",
+   "specEdition": "OpenID4VP 1.0 final (tag 1.0-final, e819ed3)",
+   "specSection": "Response Parameters: vp_token",
+   "specLines": "1163-1166",
+   "attribution": "Expected result derived by the Operator from the pinned specification text before any input exists; reviewed by 45 and the Chair before clearance.",
+   "requiredCapabilities": [
+    "DCQL-RESPONSE"
+   ],
+   "requiredChecks": [
+    "VP_TOKEN_SHAPE"
+   ],
+   "description": "multiple omitted; vp_token.pid holds two Presentations",
+   "constructionNotes": [
+    "deterministic JSON, no keys",
+    "vp_token strings are opaque placeholders; credential content is in verifiedPresentations"
+   ],
+   "input": "inputs/RESP-03.json",
+   "inputSha256": "efecc05ccc58dbb4ce4364153c0a41bbf9299e2c3fc5593eb79ab1162fcd3497"
+  },
+  {
+   "caseId": "RESP-04",
+   "applicabilityClass": "OID4VP-RESPONSE",
+   "profileFamily": "OpenID4VP 1.0 final plus TEST-PROFILE (CF5-OID4VP-P1)",
+   "profile": {
+    "id": "CF5-OID4VP-P1",
+    "file": "PROFILE-CF5-OID4VP-P1.json",
+    "sha256": "0f92f86c269317cbbcbfcded9c66b5c157cff588658558e68adb9b86631f46d7"
+   },
+   "operation": "RESPONSE",
+   "specEdition": "OpenID4VP 1.0 final (tag 1.0-final, e819ed3)",
+   "specSection": "Credential Query: multiple; Response Parameters",
+   "specLines": "750-754, 1163-1166",
+   "attribution": "Expected result derived by the Operator from the pinned specification text before any input exists; reviewed by 45 and the Chair before clearance.",
+   "requiredCapabilities": [
+    "DCQL-RESPONSE"
+   ],
+   "requiredChecks": [
+    "VP_TOKEN_SHAPE",
+    "DCQL_RESULT_MATCH",
+    "HOLDER_BINDING_REQUIRED"
+   ],
+   "description": "multiple true; two valid Presentations",
+   "constructionNotes": [
+    "deterministic JSON, no keys",
+    "vp_token strings are opaque placeholders; credential content is in verifiedPresentations"
+   ],
+   "input": "inputs/RESP-04.json",
+   "inputSha256": "d7eb0a0d519c7ba7552c0e242a2d1207a36dcf751d4d3eca3a298b72ba346107"
+  },
+  {
+   "caseId": "RESP-05",
+   "applicabilityClass": "OID4VP-RESPONSE",
+   "profileFamily": "OpenID4VP 1.0 final plus TEST-PROFILE (CF5-OID4VP-P1)",
+   "profile": {
+    "id": "CF5-OID4VP-P1",
+    "file": "PROFILE-CF5-OID4VP-P1.json",
+    "sha256": "0f92f86c269317cbbcbfcded9c66b5c157cff588658558e68adb9b86631f46d7"
+   },
+   "operation": "RESPONSE",
+   "specEdition": "OpenID4VP 1.0 final (tag 1.0-final, e819ed3)",
+   "specSection": "Selecting Claims",
+   "specLines": "944-950",
+   "attribution": "Expected result derived by the Operator from the pinned specification text before any input exists; reviewed by 45 and the Chair before clearance.",
+   "requiredCapabilities": [
+    "DCQL-RESPONSE"
+   ],
+   "requiredChecks": [
+    "DCQL_RESULT_MATCH",
+    "HOLDER_BINDING_REQUIRED"
+   ],
+   "description": "claim_sets [[a],[b]]; Presentation discloses only b (birthdate)",
+   "constructionNotes": [
+    "deterministic JSON, no keys",
+    "vp_token strings are opaque placeholders; credential content is in verifiedPresentations"
+   ],
+   "input": "inputs/RESP-05.json",
+   "inputSha256": "14af25e70e06628a26b13cc64bdb5e52844b79d28973ddcdedad51305f6be0c1"
+  },
+  {
+   "caseId": "RESP-06",
+   "applicabilityClass": "OID4VP-RESPONSE",
+   "profileFamily": "OpenID4VP 1.0 final plus TEST-PROFILE (CF5-OID4VP-P1)",
+   "profile": {
+    "id": "CF5-OID4VP-P1",
+    "file": "PROFILE-CF5-OID4VP-P1.json",
+    "sha256": "0f92f86c269317cbbcbfcded9c66b5c157cff588658558e68adb9b86631f46d7"
+   },
+   "operation": "RESPONSE",
+   "specEdition": "OpenID4VP 1.0 final (tag 1.0-final, e819ed3)",
+   "specSection": "Selecting Claims; VP Token Validation 2.b and 3; Security Checks on the Returned Credentials",
+   "specLines": "980-983, 1516-1523, 1913-1917",
+   "attribution": "Expected result derived by the Operator from the pinned specification text before any input exists; reviewed by 45 and the Chair before clearance.",
+   "requiredCapabilities": [
+    "DCQL-RESPONSE"
+   ],
+   "requiredChecks": [
+    "DCQL_RESULT_MATCH"
+   ],
+   "description": "claims given_name and family_name requested; only given_name disclosed",
+   "constructionNotes": [
+    "deterministic JSON, no keys",
+    "vp_token strings are opaque placeholders; credential content is in verifiedPresentations"
+   ],
+   "input": "inputs/RESP-06.json",
+   "inputSha256": "e909544787038c04b7f25b5f7f0d5fa73590f2d6eab3e8c3c2586bc79818526b"
+  },
+  {
+   "caseId": "RESP-07",
+   "applicabilityClass": "OID4VP-RESPONSE",
+   "profileFamily": "OpenID4VP 1.0 final plus TEST-PROFILE (CF5-OID4VP-P1)",
+   "profile": {
+    "id": "CF5-OID4VP-P1",
+    "file": "PROFILE-CF5-OID4VP-P1.json",
+    "sha256": "0f92f86c269317cbbcbfcded9c66b5c157cff588658558e68adb9b86631f46d7"
+   },
+   "operation": "RESPONSE",
+   "specEdition": "OpenID4VP 1.0 final (tag 1.0-final, e819ed3)",
+   "specSection": "Selecting Claims; VP Token Validation 2.b and 3",
+   "specLines": "944-950, 1516-1523",
+   "attribution": "Expected result derived by the Operator from the pinned specification text before any input exists; reviewed by 45 and the Chair before clearance.",
+   "requiredCapabilities": [
+    "DCQL-RESPONSE"
+   ],
+   "requiredChecks": [
+    "DCQL_RESULT_MATCH"
+   ],
+   "description": "claim_sets [[a,b],[c]]; only a (given_name) disclosed",
+   "constructionNotes": [
+    "deterministic JSON, no keys",
+    "vp_token strings are opaque placeholders; credential content is in verifiedPresentations"
+   ],
+   "input": "inputs/RESP-07.json",
+   "inputSha256": "d00a4035ff8f26bb3cea8aacc9c0f02647248b6a85dadd968dd08748a0479c4b"
+  },
+  {
+   "caseId": "RESP-08",
+   "applicabilityClass": "OID4VP-RESPONSE",
+   "profileFamily": "OpenID4VP 1.0 final plus TEST-PROFILE (CF5-OID4VP-P1)",
+   "profile": {
+    "id": "CF5-OID4VP-P1",
+    "file": "PROFILE-CF5-OID4VP-P1.json",
+    "sha256": "0f92f86c269317cbbcbfcded9c66b5c157cff588658558e68adb9b86631f46d7"
+   },
+   "operation": "RESPONSE",
+   "specEdition": "OpenID4VP 1.0 final (tag 1.0-final, e819ed3)",
+   "specSection": "Selecting Credentials; SD-JWT VC vct_values; VP Token Validation 2.b and 3",
+   "specLines": "1001-1004, 3160-3168, 1516-1523",
+   "attribution": "Expected result derived by the Operator from the pinned specification text before any input exists; reviewed by 45 and the Chair before clearance.",
+   "requiredCapabilities": [
+    "DCQL-RESPONSE"
+   ],
+   "requiredChecks": [
+    "DCQL_RESULT_MATCH"
+   ],
+   "description": "presented vct is not in vct_values",
+   "constructionNotes": [
+    "deterministic JSON, no keys",
+    "vp_token strings are opaque placeholders; credential content is in verifiedPresentations"
+   ],
+   "input": "inputs/RESP-08.json",
+   "inputSha256": "c3da543f77184831a08bd79d84013d1d770afc20b84c4014093b15f1df2ba2a8"
+  },
+  {
+   "caseId": "RESP-09",
+   "applicabilityClass": "OID4VP-RESPONSE",
+   "profileFamily": "OpenID4VP 1.0 final plus TEST-PROFILE (CF5-OID4VP-P1)",
+   "profile": {
+    "id": "CF5-OID4VP-P1",
+    "file": "PROFILE-CF5-OID4VP-P1.json",
+    "sha256": "0f92f86c269317cbbcbfcded9c66b5c157cff588658558e68adb9b86631f46d7"
+   },
+   "operation": "RESPONSE",
+   "specEdition": "OpenID4VP 1.0 final (tag 1.0-final, e819ed3)",
+   "specSection": "Credential Query: format; VP Token Validation 2.b and 3",
+   "specLines": "746-752, 1516-1523",
+   "attribution": "Expected result derived by the Operator from the pinned specification text before any input exists; reviewed by 45 and the Chair before clearance.",
+   "requiredCapabilities": [
+    "DCQL-RESPONSE"
+   ],
+   "requiredChecks": [
+    "DCQL_RESULT_MATCH"
+   ],
+   "description": "presented format mso_mdoc for a dc+sd-jwt query",
+   "constructionNotes": [
+    "deterministic JSON, no keys",
+    "vp_token strings are opaque placeholders; credential content is in verifiedPresentations"
+   ],
+   "input": "inputs/RESP-09.json",
+   "inputSha256": "86a2e11f04a955d0c237b4f81b9b6ed2a6778e50e7a80c868ab68360e41c14e1"
+  },
+  {
+   "caseId": "RESP-10",
+   "applicabilityClass": "OID4VP-RESPONSE",
+   "profileFamily": "OpenID4VP 1.0 final plus TEST-PROFILE (CF5-OID4VP-P1)",
+   "profile": {
+    "id": "CF5-OID4VP-P1",
+    "file": "PROFILE-CF5-OID4VP-P1.json",
+    "sha256": "0f92f86c269317cbbcbfcded9c66b5c157cff588658558e68adb9b86631f46d7"
+   },
+   "operation": "RESPONSE",
+   "specEdition": "OpenID4VP 1.0 final (tag 1.0-final, e819ed3)",
+   "specSection": "Credential Query: require_cryptographic_holder_binding; VP Token Validation 2.c",
+   "specLines": "771-776, 1516-1520",
+   "attribution": "Expected result derived by the Operator from the pinned specification text before any input exists; reviewed by 45 and the Chair before clearance.",
+   "requiredCapabilities": [
+    "DCQL-RESPONSE"
+   ],
+   "requiredChecks": [
+    "DCQL_RESULT_MATCH",
+    "HOLDER_BINDING_REQUIRED"
+   ],
+   "description": "require_cryptographic_holder_binding omitted (default true); Holder Binding not verified",
+   "constructionNotes": [
+    "deterministic JSON, no keys",
+    "vp_token strings are opaque placeholders; credential content is in verifiedPresentations"
+   ],
+   "input": "inputs/RESP-10.json",
+   "inputSha256": "2088df569c98274d5015356bacd6dd60f0aacbfb0aaa578e3f67a5fcae49c2ce"
+  },
+  {
+   "caseId": "RESP-11",
+   "applicabilityClass": "OID4VP-RESPONSE",
+   "profileFamily": "OpenID4VP 1.0 final plus TEST-PROFILE (CF5-OID4VP-P1)",
+   "profile": {
+    "id": "CF5-OID4VP-P1",
+    "file": "PROFILE-CF5-OID4VP-P1.json",
+    "sha256": "0f92f86c269317cbbcbfcded9c66b5c157cff588658558e68adb9b86631f46d7"
+   },
+   "operation": "RESPONSE",
+   "specEdition": "OpenID4VP 1.0 final (tag 1.0-final, e819ed3)",
+   "specSection": "Credential Query: require_cryptographic_holder_binding; SD-JWT VC",
+   "specLines": "771-776, 3081-3085",
+   "attribution": "Expected result derived by the Operator from the pinned specification text before any input exists; reviewed by 45 and the Chair before clearance.",
+   "requiredCapabilities": [
+    "DCQL-RESPONSE"
+   ],
+   "requiredChecks": [
+    "DCQL_RESULT_MATCH",
+    "HOLDER_BINDING_REQUIRED"
+   ],
+   "description": "require_cryptographic_holder_binding false; no Holder Binding; state returned unchanged",
+   "constructionNotes": [
+    "deterministic JSON, no keys",
+    "vp_token strings are opaque placeholders; credential content is in verifiedPresentations"
+   ],
+   "input": "inputs/RESP-11.json",
+   "inputSha256": "5244b3628e02e21468805fc9d11742aabe40f911f04b7fd0d968d17f442f3923"
+  },
+  {
+   "caseId": "RESP-12",
+   "applicabilityClass": "OID4VP-RESPONSE",
+   "profileFamily": "OpenID4VP 1.0 final plus TEST-PROFILE (CF5-OID4VP-P1)",
+   "profile": {
+    "id": "CF5-OID4VP-P1",
+    "file": "PROFILE-CF5-OID4VP-P1.json",
+    "sha256": "0f92f86c269317cbbcbfcded9c66b5c157cff588658558e68adb9b86631f46d7"
+   },
+   "operation": "RESPONSE",
+   "specEdition": "OpenID4VP 1.0 final (tag 1.0-final, e819ed3)",
+   "specSection": "Selecting Credentials; VP Token Validation step 3",
+   "specLines": "988-993, 1005-1008, 1520-1523",
+   "attribution": "Expected result derived by the Operator from the pinned specification text before any input exists; reviewed by 45 and the Chair before clearance.",
+   "requiredCapabilities": [
+    "DCQL-RESPONSE"
+   ],
+   "requiredChecks": [
+    "DCQL_RESULT_MATCH"
+   ],
+   "description": "two Credential Queries, no credential_sets; only pid returned",
+   "constructionNotes": [
+    "deterministic JSON, no keys",
+    "vp_token strings are opaque placeholders; credential content is in verifiedPresentations"
+   ],
+   "input": "inputs/RESP-12.json",
+   "inputSha256": "202914e28f3b81a362df7a8d7403aeb125f9bdc6950d65ac1f6135f45c247dec"
+  },
+  {
+   "caseId": "RESP-13",
+   "applicabilityClass": "OID4VP-RESPONSE",
+   "profileFamily": "OpenID4VP 1.0 final plus TEST-PROFILE (CF5-OID4VP-P1)",
+   "profile": {
+    "id": "CF5-OID4VP-P1",
+    "file": "PROFILE-CF5-OID4VP-P1.json",
+    "sha256": "0f92f86c269317cbbcbfcded9c66b5c157cff588658558e68adb9b86631f46d7"
+   },
+   "operation": "RESPONSE",
+   "specEdition": "OpenID4VP 1.0 final (tag 1.0-final, e819ed3)",
+   "specSection": "Credential Set Query: required; Selecting Credentials",
+   "specLines": "879-895, 988-1008",
+   "attribution": "Expected result derived by the Operator from the pinned specification text before any input exists; reviewed by 45 and the Chair before clearance.",
+   "requiredCapabilities": [
+    "DCQL-RESPONSE"
+   ],
+   "requiredChecks": [
+    "DCQL_RESULT_MATCH"
+   ],
+   "description": "required set [[pid]], optional set [[loyalty]]; only loyalty returned",
+   "constructionNotes": [
+    "deterministic JSON, no keys",
+    "vp_token strings are opaque placeholders; credential content is in verifiedPresentations"
+   ],
+   "input": "inputs/RESP-13.json",
+   "inputSha256": "119cc03f21a515c6a1a1e48df713cc22a5436b09896422de6d3a1756f7b6745f"
+  },
+  {
+   "caseId": "RESP-14",
+   "applicabilityClass": "OID4VP-RESPONSE",
+   "profileFamily": "OpenID4VP 1.0 final plus TEST-PROFILE (CF5-OID4VP-P1)",
+   "profile": {
+    "id": "CF5-OID4VP-P1",
+    "file": "PROFILE-CF5-OID4VP-P1.json",
+    "sha256": "0f92f86c269317cbbcbfcded9c66b5c157cff588658558e68adb9b86631f46d7"
+   },
+   "operation": "RESPONSE",
+   "specEdition": "OpenID4VP 1.0 final (tag 1.0-final, e819ed3)",
+   "specSection": "Selecting Credentials",
+   "specLines": "988-1001",
+   "attribution": "Expected result derived by the Operator from the pinned specification text before any input exists; reviewed by 45 and the Chair before clearance.",
+   "requiredCapabilities": [
+    "DCQL-RESPONSE"
+   ],
+   "requiredChecks": [
+    "DCQL_RESULT_MATCH",
+    "HOLDER_BINDING_REQUIRED"
+   ],
+   "description": "required set [[pid]], optional set [[loyalty]]; only pid returned",
+   "constructionNotes": [
+    "deterministic JSON, no keys",
+    "vp_token strings are opaque placeholders; credential content is in verifiedPresentations"
+   ],
+   "input": "inputs/RESP-14.json",
+   "inputSha256": "454fe00fafa03f5398895f9544612a2026da39b4677897e8ae59914156e9e4f9"
+  },
+  {
+   "caseId": "RESP-15",
+   "applicabilityClass": "OID4VP-RESPONSE",
+   "profileFamily": "OpenID4VP 1.0 final plus TEST-PROFILE (CF5-OID4VP-P1)",
+   "profile": {
+    "id": "CF5-OID4VP-P1",
+    "file": "PROFILE-CF5-OID4VP-P1.json",
+    "sha256": "0f92f86c269317cbbcbfcded9c66b5c157cff588658558e68adb9b86631f46d7"
+   },
+   "operation": "RESPONSE",
+   "specEdition": "OpenID4VP 1.0 final (tag 1.0-final, e819ed3)",
+   "specSection": "VP Token Validation (last paragraph)",
+   "specLines": "1522-1525",
+   "attribution": "Expected result derived by the Operator from the pinned specification text before any input exists; reviewed by 45 and the Chair before clearance.",
+   "requiredCapabilities": [
+    "DCQL-RESPONSE"
+   ],
+   "requiredChecks": [
+    "DCQL_RESULT_MATCH",
+    "HOLDER_BINDING_REQUIRED",
+    "PER_PRESENTATION_DISCARD"
+   ],
+   "description": "pid valid; loyalty presented with a vct outside its vct_values",
+   "constructionNotes": [
+    "deterministic JSON, no keys",
+    "vp_token strings are opaque placeholders; credential content is in verifiedPresentations"
+   ],
+   "input": "inputs/RESP-15.json",
+   "inputSha256": "9a816ca0700091d093fa4045a9c4e4a81cd79f7a27dd3933ee54c398d8333b76"
+  },
+  {
+   "caseId": "RESP-16",
+   "applicabilityClass": "OID4VP-RESPONSE",
+   "profileFamily": "OpenID4VP 1.0 final plus TEST-PROFILE (CF5-OID4VP-P1)",
+   "profile": {
+    "id": "CF5-OID4VP-P1",
+    "file": "PROFILE-CF5-OID4VP-P1.json",
+    "sha256": "0f92f86c269317cbbcbfcded9c66b5c157cff588658558e68adb9b86631f46d7"
+   },
+   "operation": "RESPONSE",
+   "specEdition": "OpenID4VP 1.0 final (tag 1.0-final, e819ed3)",
+   "specSection": "Response Parameters: vp_token; VP Token Validation step 1",
+   "specLines": "1163-1166, 1513-1516",
+   "attribution": "Expected result derived by the Operator from the pinned specification text before any input exists; reviewed by 45 and the Chair before clearance.",
+   "requiredCapabilities": [
+    "DCQL-RESPONSE"
+   ],
+   "requiredChecks": [
+    "VP_TOKEN_SHAPE"
+   ],
+   "description": "valid pid entry plus an entry 'extra' that is not a Credential Query id",
+   "constructionNotes": [
+    "deterministic JSON, no keys",
+    "vp_token strings are opaque placeholders; credential content is in verifiedPresentations"
+   ],
+   "input": "inputs/RESP-16.json",
+   "inputSha256": "9d7b36314614a00a883ad47043d554be686471e4ff010a58d8752b2c54a236e7"
+  },
+  {
+   "caseId": "RESP-17",
+   "applicabilityClass": "OID4VP-RESPONSE",
+   "profileFamily": "OpenID4VP 1.0 final plus TEST-PROFILE (CF5-OID4VP-P1)",
+   "profile": {
+    "id": "CF5-OID4VP-P1",
+    "file": "PROFILE-CF5-OID4VP-P1.json",
+    "sha256": "0f92f86c269317cbbcbfcded9c66b5c157cff588658558e68adb9b86631f46d7"
+   },
+   "operation": "RESPONSE",
+   "specEdition": "OpenID4VP 1.0 final (tag 1.0-final, e819ed3)",
+   "specSection": "Requesting Presentations without Holder Binding Proofs",
+   "specLines": "395-405",
+   "attribution": "Expected result derived by the Operator from the pinned specification text before any input exists; reviewed by 45 and the Chair before clearance.",
+   "requiredCapabilities": [
+    "DCQL-RESPONSE"
+   ],
+   "requiredChecks": [
+    "STATE_MATCH"
+   ],
+   "description": "request without Holder Binding carries state; response state differs",
+   "constructionNotes": [
+    "deterministic JSON, no keys",
+    "vp_token strings are opaque placeholders; credential content is in verifiedPresentations"
+   ],
+   "input": "inputs/RESP-17.json",
+   "inputSha256": "04bd9a785b6726382ff5d4b655387d09ec82d8195536cf0b202f57d44c7b27cc"
+  }
+ ]
+}

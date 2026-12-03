@@ -1,0 +1,108 @@
+{
+ "schema": "pinned ETSI TS 119 602 v1.1.1 JSON schema (items/launch/specs/etsi-119602-json-v1.1.1)",
+ "validator": "ajv 8.17.1 + ajv-formats 3.0.1",
+ "results": {
+  "L2-C01": {
+   "valid": true,
+   "errors": []
+  },
+  "L2-01": {
+   "valid": true,
+   "errors": []
+  },
+  "L2-02": {
+   "valid": true,
+   "errors": []
+  },
+  "L2-03": {
+   "valid": true,
+   "errors": []
+  },
+  "L2-04": {
+   "valid": true,
+   "errors": []
+  },
+  "L2-05": {
+   "valid": true,
+   "errors": []
+  },
+  "L2-06": {
+   "valid": true,
+   "errors": []
+  },
+  "L2-07": {
+   "valid": true,
+   "errors": []
+  },
+  "L2-08": {
+   "valid": true,
+   "errors": []
+  },
+  "L2-09": {
+   "valid": true,
+   "errors": []
+  },
+  "L2-10": {
+   "valid": true,
+   "errors": []
+  },
+  "L2-11": {
+   "valid": true,
+   "errors": []
+  },
+  "L2-12": {
+   "valid": true,
+   "errors": []
+  },
+  "L2-13": {
+   "valid": true,
+   "errors": []
+  },
+  "L2-14": {
+   "valid": true,
+   "errors": []
+  },
+  "L2-15": {
+   "valid": true,
+   "errors": []
+  },
+  "L2-16": {
+   "valid": true,
+   "errors": []
+  },
+  "L2-17": {
+   "valid": true,
+   "errors": []
+  },
+  "L2-18": {
+   "valid": true,
+   "errors": []
+  },
+  "L2-19": {
+   "valid": true,
+   "errors": []
+  },
+  "L2-20": {
+   "valid": true,
+   "errors": []
+  },
+  "L2-21": {
+   "valid": true,
+   "errors": []
+  },
+  "L2-22": {
+   "valid": false,
+   "errors": [
+    "/LoTE/ListAndSchemeInformation/PolicyOrLegalNotice/0 must have required property 'LoTEPolicy'",
+    "/LoTE/ListAndSchemeInformation/PolicyOrLegalNotice/0/LoTELegalNotice must be string",
+    "/LoTE/ListAndSchemeInformation/PolicyOrLegalNotice must match exactly one schema in oneOf"
+   ]
+  },
+  "L2-23": {
+   "valid": false,
+   "errors": [
+    "/LoTE/ListAndSchemeInformation/LoTESequenceNumber must be integer"
+   ]
+  }
+ }
+}

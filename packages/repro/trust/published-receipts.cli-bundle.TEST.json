@@ -1,0 +1,18 @@
+{
+  "bundleVersion": 0,
+  "authorizedIssuers": [
+    {
+      "issuerId": "bb-referee-lf2-TEST",
+      "keyVersion": 0
+    },
+    {
+      "issuerId": "bb-referee-lf8-TEST",
+      "keyVersion": 0
+    }
+  ],
+  "publicKeysByKeyId": {
+    "bb-referee-lf2-TEST:0": "8c3dcfed376dc910409454a94a46278c5296c61d211c9f1de01be5f07b080e70",
+    "bb-referee-lf8-TEST:0": "8c3dcfed376dc910409454a94a46278c5296c61d211c9f1de01be5f07b080e70"
+  },
+  "revokedKeyIds": []
+}

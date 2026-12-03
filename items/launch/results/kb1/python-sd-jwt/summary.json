@@ -1,0 +1,202 @@
+{
+  "scopeNotes": [
+    "EdDSA holder keys and KB-JWTs only (A7 note 1)",
+    "a matching REJECT shows the library rejected, not that it rejected for the registered reason (A7)",
+    "python REJECT = a ValueError/JWException through sd_jwt/jwcrypto frames: weaker evidence than a typed library exception (A5 note 3)",
+    "corpus written by Black Box; no third-party corpus has been run (45-8)",
+    "TEST signing key, not the Owner's results key",
+    "the binding itself is not tested by the library: the holder key is taken from cnf.jwk by the adapter callback (A9); KB-v1 measures KB-JWT content validation (typ, alg, nonce, aud, iat window, sd_hash) and KB-JWT signature verification against a supplied key (45, KB-v1 clearance)",
+    "only two ACCEPT controls (KB-C01, KB-C02) guard against over-rejection (45)",
+    "R3: DELEGATED_TO_CALLER appears as NOT_SUPPORTED in the receipt; the signed detail carries rule=NORM-PROC-1.4c (RECEIPT-NEXT-VERSION-OWES.md)"
+  ],
+  "provenance": {
+    "preregSha256": "8e2daad44adae1083afb040b3ffdec9fe5eabf124ea083e037ae6dd65e75ebe7",
+    "caseChecksSha256": "29c4c45f3f2b6fbe4673b1c1405cc69d45bb16202234994ca6309b1a5ea360f4",
+    "adapterFiles": [
+      {
+        "artifact": "adapters/python-sd-jwt-adapter.py",
+        "committed": "packages/referee/adapters/lf2/py/python-sd-jwt-adapter.py",
+        "sha256": "31abe2b257895ea0162881dcd8cb7adb90d91c1a208e1ea34a11c6be77731dfb"
+      },
+      {
+        "artifact": "py/requirements.lock",
+        "committed": "packages/referee/adapters/lf2/py/requirements.lock",
+        "sha256": "ac50efeaf99480d25d1bb4c5f84feb92aae9a157d3a863a6b312c09fc04d0553"
+      }
+    ]
+  },
+  "installIdentityBefore": "recordSha256=b86f3d338ada27237f19ba75d335529f861fb2a4883db9a5cacf4fc38c90246e;requirementsLockSha256=ac50efeaf99480d25d1bb4c5f84feb92aae9a157d3a863a6b312c09fc04d0553;python=3.13.18 CPython main|Oct 26 2026 14:08:19 Clang 23.1.3",
+  "installIdentityAfter": "recordSha256=b86f3d338ada27237f19ba75d335529f861fb2a4883db9a5cacf4fc38c90246e;requirementsLockSha256=ac50efeaf99480d25d1bb4c5f84feb92aae9a157d3a863a6b312c09fc04d0553;python=3.13.18 CPython main|Oct 26 2026 14:08:19 Clang 23.1.3",
+  "adapterClass": "VERIFIER",
+  "nativeOperation": "SDJWTVerifier(...) without expected_aud/expected_nonce",
+  "capabilities": [
+    "PARSE",
+    "DIGEST",
+    "SIGNATURE"
+  ],
+  "runStatus": "COMPLETE",
+  "inconclusiveCount": 0,
+  "inconclusive": [],
+  "notSupportedCount": 16,
+  "notSupported": [
+    "KB-C01",
+    "KB-C02",
+    "KB-01",
+    "KB-02",
+    "KB-03",
+    "KB-04",
+    "KB-05",
+    "KB-06",
+    "KB-07",
+    "KB-08",
+    "KB-09",
+    "KB-10",
+    "KB-11",
+    "KB-12",
+    "KB-13",
+    "KB-14"
+  ],
+  "delegatedToCallerCount": 0,
+  "delegatedToCaller": [],
+  "gradedCount": 0,
+  "gradedMatchingExpectation": 0,
+  "adapterId": "python-sd-jwt",
+  "library": "sd-jwt@0.10.4",
+  "corpusId": "BBP-SDJWT-KB-CORPUS-v1",
+  "planId": "TEST-LF2-python-sd-jwt-BBP-SDJWT-KB-CORPUS-v1",
+  "pin": "47c3e9845089f529f0a5bc9b9a59a17bc2d29d7e5067485f4de3912294527763",
+  "receiptSha256": "e45418708c172e03407a1927c4e6073e6d57e65f950771a8ccbd6f625f5afe42",
+  "testSignerPublicKey": "8c3dcfed376dc910409454a94a46278c5296c61d211c9f1de01be5f07b080e70",
+  "recheckValid": true,
+  "recheckReasons": [],
+  "cases": [
+    {
+      "caseId": "KB-C01",
+      "expected": "ACCEPT",
+      "observed": "NOT_SUPPORTED",
+      "receiptObserved": "NOT_SUPPORTED",
+      "native": "ACCEPT",
+      "rule": "NORM-PROC-1.4a"
+    },
+    {
+      "caseId": "KB-C02",
+      "expected": "ACCEPT",
+      "observed": "NOT_SUPPORTED",
+      "receiptObserved": "NOT_SUPPORTED",
+      "native": "ACCEPT",
+      "rule": "NORM-PROC-1.4a"
+    },
+    {
+      "caseId": "KB-01",
+      "expected": "REJECT",
+      "observed": "NOT_SUPPORTED",
+      "receiptObserved": "NOT_SUPPORTED",
+      "native": "ACCEPT",
+      "rule": "NORM-PROC-1.4a"
+    },
+    {
+      "caseId": "KB-02",
+      "expected": "REJECT",
+      "observed": "NOT_SUPPORTED",
+      "receiptObserved": "NOT_SUPPORTED",
+      "native": "ACCEPT",
+      "rule": "NORM-PROC-1.4a"
+    },
+    {
+      "caseId": "KB-03",
+      "expected": "REJECT",
+      "observed": "NOT_SUPPORTED",
+      "receiptObserved": "NOT_SUPPORTED",
+      "native": "ACCEPT",
+      "rule": "NORM-PROC-1.4a"
+    },
+    {
+      "caseId": "KB-04",
+      "expected": "REJECT",
+      "observed": "NOT_SUPPORTED",
+      "receiptObserved": "NOT_SUPPORTED",
+      "native": "ACCEPT",
+      "rule": "NORM-PROC-1.4a"
+    },
+    {
+      "caseId": "KB-05",
+      "expected": "REJECT",
+      "observed": "NOT_SUPPORTED",
+      "receiptObserved": "NOT_SUPPORTED",
+      "native": "ACCEPT",
+      "rule": "NORM-PROC-1.4a"
+    },
+    {
+      "caseId": "KB-06",
+      "expected": "REJECT",
+      "observed": "NOT_SUPPORTED",
+      "receiptObserved": "NOT_SUPPORTED",
+      "native": "ACCEPT",
+      "rule": "NORM-PROC-1.4a"
+    },
+    {
+      "caseId": "KB-07",
+      "expected": "REJECT",
+      "observed": "NOT_SUPPORTED",
+      "receiptObserved": "NOT_SUPPORTED",
+      "native": "ACCEPT",
+      "rule": "NORM-PROC-1.4a"
+    },
+    {
+      "caseId": "KB-08",
+      "expected": "REJECT",
+      "observed": "NOT_SUPPORTED",
+      "receiptObserved": "NOT_SUPPORTED",
+      "native": "ACCEPT",
+      "rule": "NORM-PROC-1.4a"
+    },
+    {
+      "caseId": "KB-09",
+      "expected": "REJECT",
+      "observed": "NOT_SUPPORTED",
+      "receiptObserved": "NOT_SUPPORTED",
+      "native": "ACCEPT",
+      "rule": "NORM-PROC-1.4a"
+    },
+    {
+      "caseId": "KB-10",
+      "expected": "REJECT",
+      "observed": "NOT_SUPPORTED",
+      "receiptObserved": "NOT_SUPPORTED",
+      "native": "ACCEPT",
+      "rule": "NORM-PROC-1.4a"
+    },
+    {
+      "caseId": "KB-11",
+      "expected": "REJECT",
+      "observed": "NOT_SUPPORTED",
+      "receiptObserved": "NOT_SUPPORTED",
+      "native": "ACCEPT",
+      "rule": "NORM-PROC-1.4a"
+    },
+    {
+      "caseId": "KB-12",
+      "expected": "REJECT",
+      "observed": "NOT_SUPPORTED",
+      "receiptObserved": "NOT_SUPPORTED",
+      "native": "ACCEPT",
+      "rule": "NORM-PROC-1.4a"
+    },
+    {
+      "caseId": "KB-13",
+      "expected": "REJECT",
+      "observed": "NOT_SUPPORTED",
+      "receiptObserved": "NOT_SUPPORTED",
+      "native": "ACCEPT",
+      "rule": "NORM-PROC-1.4a"
+    },
+    {
+      "caseId": "KB-14",
+      "expected": "REJECT",
+      "observed": "NOT_SUPPORTED",
+      "receiptObserved": "NOT_SUPPORTED",
+      "native": "ACCEPT",
+      "rule": "NORM-PROC-1.4a"
+    }
+  ]
+}

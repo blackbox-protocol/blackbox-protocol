@@ -1,0 +1,246 @@
+{
+  "plan": {
+    "schema": "BB-PLAN-2",
+    "planId": "TEST-LF2-python-sd-jwt-BBP-SDJWT-CORPUS-v2.3",
+    "tests": [
+      {
+        "id": "CF2-D01",
+        "target": "sd-jwt@0.10.4#BBP-SDJWT-CORPUS-v2.3/CF2-D01",
+        "expected": "REJECT"
+      },
+      {
+        "id": "CF2-D02",
+        "target": "sd-jwt@0.10.4#BBP-SDJWT-CORPUS-v2.3/CF2-D02",
+        "expected": "REJECT"
+      },
+      {
+        "id": "CF2-D03",
+        "target": "sd-jwt@0.10.4#BBP-SDJWT-CORPUS-v2.3/CF2-D03",
+        "expected": "ACCEPT"
+      },
+      {
+        "id": "CF2-D04",
+        "target": "sd-jwt@0.10.4#BBP-SDJWT-CORPUS-v2.3/CF2-D04",
+        "expected": "REJECT"
+      },
+      {
+        "id": "CF2-D05",
+        "target": "sd-jwt@0.10.4#BBP-SDJWT-CORPUS-v2.3/CF2-D05",
+        "expected": "ACCEPT"
+      },
+      {
+        "id": "CF2-D06",
+        "target": "sd-jwt@0.10.4#BBP-SDJWT-CORPUS-v2.3/CF2-D06",
+        "expected": "REJECT"
+      },
+      {
+        "id": "CF2-D07",
+        "target": "sd-jwt@0.10.4#BBP-SDJWT-CORPUS-v2.3/CF2-D07",
+        "expected": "REJECT"
+      },
+      {
+        "id": "CF2-H01",
+        "target": "sd-jwt@0.10.4#BBP-SDJWT-CORPUS-v2.3/CF2-H01",
+        "expected": "REJECT"
+      },
+      {
+        "id": "CF2-H02",
+        "target": "sd-jwt@0.10.4#BBP-SDJWT-CORPUS-v2.3/CF2-H02",
+        "expected": "ACCEPT"
+      },
+      {
+        "id": "CF2-J01",
+        "target": "sd-jwt@0.10.4#BBP-SDJWT-CORPUS-v2.3/CF2-J01",
+        "expected": "REJECT"
+      },
+      {
+        "id": "CF2-K01",
+        "target": "sd-jwt@0.10.4#BBP-SDJWT-CORPUS-v2.3/CF2-K01",
+        "expected": "REJECT"
+      },
+      {
+        "id": "CF2-V01",
+        "target": "sd-jwt@0.10.4#BBP-SDJWT-CORPUS-v2.3/CF2-V01",
+        "expected": "REJECT"
+      }
+    ],
+    "components": [
+      {
+        "logical_name": "python-sd-jwt:adapters/python-sd-jwt-adapter.py",
+        "artifact_path": "adapters/python-sd-jwt-adapter.py",
+        "artifact_sha256": "31abe2b257895ea0162881dcd8cb7adb90d91c1a208e1ea34a11c6be77731dfb",
+        "byte_length": 2779
+      },
+      {
+        "logical_name": "python-sd-jwt:py/requirements.lock",
+        "artifact_path": "py/requirements.lock",
+        "artifact_sha256": "ac50efeaf99480d25d1bb4c5f84feb92aae9a157d3a863a6b312c09fc04d0553",
+        "byte_length": 120
+      },
+      {
+        "logical_name": "python-sd-jwt:py/venv/lib/python3.13/site-packages/sd_jwt/verifier.py",
+        "artifact_path": "py/venv/lib/python3.13/site-packages/sd_jwt/verifier.py",
+        "artifact_sha256": "519605f659dac45dbda9269eebddc085f82ee9ad32d4263a1cb5ca5ccbff3cff",
+        "byte_length": 6993
+      }
+    ]
+  },
+  "pin": "bff0b9445fe78e91a9f9ad098cce67523b126b9b0e50795b6ec1b31577e12160",
+  "recorderOutput": {
+    "schema": "BB-REC-1",
+    "planHash": "bff0b9445fe78e91a9f9ad098cce67523b126b9b0e50795b6ec1b31577e12160",
+    "observations": [
+      {
+        "testId": "CF2-D01",
+        "observed": "ACCEPT",
+        "detail": "stdoutSha256=8e6e140e1fc1ef6d84619490a416ca60633ff46350d1f17cf66a832727993e7e;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;ms=94;recordSha256=b86f3d338ada27237f19ba75d335529f861fb2a4883db9a5cacf4fc38c90246e;requirementsLockSha256=ac50efeaf99480d25d1bb4c5f84feb92aae9a157d3a863a6b312c09fc04d0553;python=3.13.18 CPython main|Oct 26 2026 14:08:19 Clang 23.1.3;configSha256=62d6800bdd4f66872bc7c575012e97c7d0540ce85ab82916467fe70fd901f700;native=ACCEPT;rule=NORM-PROC-1.4"
+      },
+      {
+        "testId": "CF2-D02",
+        "observed": "ACCEPT",
+        "detail": "stdoutSha256=5f0d0c0169922a381d20fcd55ea2939285a39aa072fae639f1df3dc9d79ecc31;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;ms=93;recordSha256=b86f3d338ada27237f19ba75d335529f861fb2a4883db9a5cacf4fc38c90246e;requirementsLockSha256=ac50efeaf99480d25d1bb4c5f84feb92aae9a157d3a863a6b312c09fc04d0553;python=3.13.18 CPython main|Oct 26 2026 14:08:19 Clang 23.1.3;configSha256=62d6800bdd4f66872bc7c575012e97c7d0540ce85ab82916467fe70fd901f700;native=ACCEPT;rule=NORM-PROC-1.4"
+      },
+      {
+        "testId": "CF2-D03",
+        "observed": "ACCEPT",
+        "detail": "stdoutSha256=c97709852003f7e8f3cc63a4c39272df54d1a0088afc80b0e93872bf6999ca55;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;ms=90;recordSha256=b86f3d338ada27237f19ba75d335529f861fb2a4883db9a5cacf4fc38c90246e;requirementsLockSha256=ac50efeaf99480d25d1bb4c5f84feb92aae9a157d3a863a6b312c09fc04d0553;python=3.13.18 CPython main|Oct 26 2026 14:08:19 Clang 23.1.3;configSha256=62d6800bdd4f66872bc7c575012e97c7d0540ce85ab82916467fe70fd901f700;native=ACCEPT;rule=NORM-PROC-1.4"
+      },
+      {
+        "testId": "CF2-D04",
+        "observed": "ACCEPT",
+        "detail": "stdoutSha256=a73eeadf17894baff45e66c0442a4f21ce11812c48ed390962bccac72324f799;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;ms=90;recordSha256=b86f3d338ada27237f19ba75d335529f861fb2a4883db9a5cacf4fc38c90246e;requirementsLockSha256=ac50efeaf99480d25d1bb4c5f84feb92aae9a157d3a863a6b312c09fc04d0553;python=3.13.18 CPython main|Oct 26 2026 14:08:19 Clang 23.1.3;configSha256=62d6800bdd4f66872bc7c575012e97c7d0540ce85ab82916467fe70fd901f700;native=ACCEPT;rule=NORM-PROC-1.4"
+      },
+      {
+        "testId": "CF2-D05",
+        "observed": "ACCEPT",
+        "detail": "stdoutSha256=83bd09e731110136acbb2fc750b5b0d556425333237e9650d02be15af2f0fb20;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;ms=91;recordSha256=b86f3d338ada27237f19ba75d335529f861fb2a4883db9a5cacf4fc38c90246e;requirementsLockSha256=ac50efeaf99480d25d1bb4c5f84feb92aae9a157d3a863a6b312c09fc04d0553;python=3.13.18 CPython main|Oct 26 2026 14:08:19 Clang 23.1.3;configSha256=62d6800bdd4f66872bc7c575012e97c7d0540ce85ab82916467fe70fd901f700;native=ACCEPT;rule=NORM-PROC-1.4"
+      },
+      {
+        "testId": "CF2-D06",
+        "observed": "ACCEPT",
+        "detail": "stdoutSha256=293bba239a29a4f7c6d8d40c0a6dace4c9bc86a1eccaa859dfdd7e743e6cc70b;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;ms=89;recordSha256=b86f3d338ada27237f19ba75d335529f861fb2a4883db9a5cacf4fc38c90246e;requirementsLockSha256=ac50efeaf99480d25d1bb4c5f84feb92aae9a157d3a863a6b312c09fc04d0553;python=3.13.18 CPython main|Oct 26 2026 14:08:19 Clang 23.1.3;configSha256=62d6800bdd4f66872bc7c575012e97c7d0540ce85ab82916467fe70fd901f700;native=ACCEPT;rule=NORM-PROC-1.4"
+      },
+      {
+        "testId": "CF2-D07",
+        "observed": "ACCEPT",
+        "detail": "stdoutSha256=8cb848434a53c715395382f80af88f9fa23f907fe759cf140f6d979eba74debf;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;ms=89;recordSha256=b86f3d338ada27237f19ba75d335529f861fb2a4883db9a5cacf4fc38c90246e;requirementsLockSha256=ac50efeaf99480d25d1bb4c5f84feb92aae9a157d3a863a6b312c09fc04d0553;python=3.13.18 CPython main|Oct 26 2026 14:08:19 Clang 23.1.3;configSha256=62d6800bdd4f66872bc7c575012e97c7d0540ce85ab82916467fe70fd901f700;native=ACCEPT;rule=NORM-PROC-1.4"
+      },
+      {
+        "testId": "CF2-H01",
+        "observed": "ACCEPT",
+        "detail": "stdoutSha256=85fc5636f14cd0f2e73a3a2e2342289a1b8055ed6d047c5399ae2ac02f83053a;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;ms=88;recordSha256=b86f3d338ada27237f19ba75d335529f861fb2a4883db9a5cacf4fc38c90246e;requirementsLockSha256=ac50efeaf99480d25d1bb4c5f84feb92aae9a157d3a863a6b312c09fc04d0553;python=3.13.18 CPython main|Oct 26 2026 14:08:19 Clang 23.1.3;configSha256=62d6800bdd4f66872bc7c575012e97c7d0540ce85ab82916467fe70fd901f700;native=ACCEPT;rule=NORM-PROC-1.4"
+      },
+      {
+        "testId": "CF2-H02",
+        "observed": "ACCEPT",
+        "detail": "stdoutSha256=90a5273105dcd6c65ee08a08ea65bf81753fe7279b137d2cb632b96d054d8463;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;ms=89;recordSha256=b86f3d338ada27237f19ba75d335529f861fb2a4883db9a5cacf4fc38c90246e;requirementsLockSha256=ac50efeaf99480d25d1bb4c5f84feb92aae9a157d3a863a6b312c09fc04d0553;python=3.13.18 CPython main|Oct 26 2026 14:08:19 Clang 23.1.3;configSha256=62d6800bdd4f66872bc7c575012e97c7d0540ce85ab82916467fe70fd901f700;native=ACCEPT;rule=NORM-PROC-1.4"
+      },
+      {
+        "testId": "CF2-J01",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=fca1b91dfb514a93919eb02bde6ec499bb9ec5a9a083565132feb9b723dc0aa3;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;ms=89;recordSha256=b86f3d338ada27237f19ba75d335529f861fb2a4883db9a5cacf4fc38c90246e;requirementsLockSha256=ac50efeaf99480d25d1bb4c5f84feb92aae9a157d3a863a6b312c09fc04d0553;python=3.13.18 CPython main|Oct 26 2026 14:08:19 Clang 23.1.3;configSha256=62d6800bdd4f66872bc7c575012e97c7d0540ce85ab82916467fe70fd901f700;class=jwcrypto.jws.InvalidJWSSignature;native=REJECT;rule=NORM-PROC-1.5"
+      },
+      {
+        "testId": "CF2-K01",
+        "observed": "NOT_SUPPORTED",
+        "detail": "stdoutSha256=0c9f0d5124c855f0f43fc76d04722e731efd7bf367108f62cfc8d559a0d17068;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;ms=93;recordSha256=b86f3d338ada27237f19ba75d335529f861fb2a4883db9a5cacf4fc38c90246e;requirementsLockSha256=ac50efeaf99480d25d1bb4c5f84feb92aae9a157d3a863a6b312c09fc04d0553;python=3.13.18 CPython main|Oct 26 2026 14:08:19 Clang 23.1.3;configSha256=62d6800bdd4f66872bc7c575012e97c7d0540ce85ab82916467fe70fd901f700;native=ACCEPT;missingCapabilities=KEY-BINDING+check:KB_REQUIRED+check:KB_TYP;rule=NORM-PROC-1.4a"
+      },
+      {
+        "testId": "CF2-V01",
+        "observed": "NOT_SUPPORTED",
+        "detail": "stdoutSha256=9a2370cc709a2429d171193072cc033aa8dddf8b574738b8df2ea450b2cb7cba;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;ms=96;recordSha256=b86f3d338ada27237f19ba75d335529f861fb2a4883db9a5cacf4fc38c90246e;requirementsLockSha256=ac50efeaf99480d25d1bb4c5f84feb92aae9a157d3a863a6b312c09fc04d0553;python=3.13.18 CPython main|Oct 26 2026 14:08:19 Clang 23.1.3;configSha256=62d6800bdd4f66872bc7c575012e97c7d0540ce85ab82916467fe70fd901f700;native=ACCEPT;missingCapabilities=VC-PROFILE+check:VC_PROFILE;rule=NORM-PROC-1.4a"
+      }
+    ],
+    "outputHash": "946a3ba22767d26528278b2e416346dda448e955ccdd37ffaa75eee3148df1d2"
+  },
+  "judgeVerdict": {
+    "schema": "BB-JUDGE-1",
+    "planHash": "bff0b9445fe78e91a9f9ad098cce67523b126b9b0e50795b6ec1b31577e12160",
+    "recorderOutputHash": "946a3ba22767d26528278b2e416346dda448e955ccdd37ffaa75eee3148df1d2",
+    "results": [
+      {
+        "testId": "CF2-D01",
+        "expected": "REJECT",
+        "observed": "ACCEPT",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "CF2-D02",
+        "expected": "REJECT",
+        "observed": "ACCEPT",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "CF2-D03",
+        "expected": "ACCEPT",
+        "observed": "ACCEPT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "CF2-D04",
+        "expected": "REJECT",
+        "observed": "ACCEPT",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "CF2-D05",
+        "expected": "ACCEPT",
+        "observed": "ACCEPT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "CF2-D06",
+        "expected": "REJECT",
+        "observed": "ACCEPT",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "CF2-D07",
+        "expected": "REJECT",
+        "observed": "ACCEPT",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "CF2-H01",
+        "expected": "REJECT",
+        "observed": "ACCEPT",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "CF2-H02",
+        "expected": "ACCEPT",
+        "observed": "ACCEPT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "CF2-J01",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "CF2-K01",
+        "expected": "REJECT",
+        "observed": "NOT_SUPPORTED",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "CF2-V01",
+        "expected": "REJECT",
+        "observed": "NOT_SUPPORTED",
+        "match": "MISMATCH"
+      }
+    ],
+    "verdict": "MISMATCH",
+    "coverageStatus": "COMPLETE",
+    "coverageLimitationReason": null,
+    "verdictHash": "e03abb9ef97b37c30d89a67e32bc78514957f8cae31863b1db7e8f3fcc8aec08"
+  },
+  "checkerResult": {
+    "schema": "BB-CHECK-1",
+    "planHash": "bff0b9445fe78e91a9f9ad098cce67523b126b9b0e50795b6ec1b31577e12160",
+    "judgeVerdictHash": "e03abb9ef97b37c30d89a67e32bc78514957f8cae31863b1db7e8f3fcc8aec08",
+    "result": "AGREE",
+    "reasons": []
+  }
+}

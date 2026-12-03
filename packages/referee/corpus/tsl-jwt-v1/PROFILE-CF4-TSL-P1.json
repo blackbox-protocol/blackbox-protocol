@@ -1,0 +1,57 @@
+{
+  "schema": "bbp-verification-profile-1",
+  "id": "CF4-TSL-P1",
+  "appliesTo": "BBP-TSL-JWT-CORPUS-v1 only",
+  "provenance": {
+    "writtenBeforeInputs": true,
+    "note": "Written and hashed before any BBP-TSL-JWT-CORPUS-v1 input existed."
+  },
+  "parameters": [
+    {
+      "name": "referencedTokenFormat",
+      "value": "SD-JWT VC (dc+sd-jwt) carrying status.status_list {idx, uri}; the Referenced Token itself is validated first (signature with keys.public.json issuer, exp against the reference time) as the Validation Rules require",
+      "class": "TEST-PROFILE POLICY",
+      "reason": "draft-21 Validation Rules: Referenced Token validation precedes status evaluation"
+    },
+    {
+      "name": "statusRequired",
+      "value": true,
+      "class": "TEST-PROFILE POLICY",
+      "reason": "draft-21 leaves whether a status claim is required to the Relying Party; this profile requires it, so a token without status_list is rejected"
+    },
+    {
+      "name": "statusListResolution",
+      "value": "statuslists/<file> in the corpus; the uri -> file map is statuslists/INDEX.json (alternative distribution, draft-21 Status List Request)",
+      "class": "TEST-PROFILE POLICY",
+      "reason": "offline, reproducible"
+    },
+    {
+      "name": "trustedStatusIssuerKey",
+      "value": "keys.public.json statusIssuer (configured trust)",
+      "class": "TEST-PROFILE POLICY",
+      "reason": "draft-21 Key Resolution and Trust Management leaves the means to the ecosystem"
+    },
+    {
+      "name": "acceptedStatusValues",
+      "value": [
+        0
+      ],
+      "class": "TEST-PROFILE POLICY",
+      "reason": "0x00 VALID is accepted; 0x01 INVALID and 0x02 SUSPENDED are not; application-specific and reserved values are not accepted"
+    },
+    {
+      "name": "referenceTime",
+      "value": "context.json referenceTimeUtc",
+      "class": "TEST-PROFILE POLICY",
+      "reason": "exp checks of both tokens"
+    },
+    {
+      "name": "acceptedJwsAlgorithms",
+      "value": [
+        "EdDSA"
+      ],
+      "class": "TEST-PROFILE POLICY",
+      "reason": "as CF2-P3"
+    }
+  ]
+}

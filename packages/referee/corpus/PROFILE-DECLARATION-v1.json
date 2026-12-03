@@ -1,0 +1,34 @@
+{
+  "schema": "bbp-profile-declaration-1",
+  "declarationVersion": 1,
+  "copyright": "Black Box Protocol",
+  "declaredBy": "Chair 71 (V23 round), 2026-11-14. A later change is a new file, PROFILE-DECLARATION-v2.json; this file is not rewritten.",
+  "purpose": "States which verification profile each SD-JWT corpus is graded under, so that a result is never reported under a profile it was not registered for.",
+  "rules": [
+    "An acceptance under the RFC 9901 core SD-JWT profile must never be presented as SD-JWT VC conformance.",
+    "Each profile gets its own column in any results matrix. Results under different profiles are never merged into one column or one total.",
+    "A result is reported with its corpus version, profile id and profile file SHA-256. Within a corpus, the per-case profile family is the one in its CORPUS.json row, where that row records it."
+  ],
+  "corpora": [
+    { "corpusId": "W1e-SDJWT-CORPUS-v1", "status": "in the grading set",
+      "profile": "RFC 9901 core SD-JWT profile only",
+      "sdJwtVcDraftApplied": false,
+      "note": "The v1 inputs carry typ dc+sd-jwt and a vct claim (V22-CLOSE task 5 shape record), but no requirement of draft-ietf-oauth-sd-jwt-vc-26 is applied to v1. A v1 result is an RFC 9901 core result only.",
+      "matrixColumn": "RFC9901-CORE (v1)" },
+    { "corpusId": "BBP-SDJWT-CORPUS-v2.1", "status": "in the grading set",
+      "profile": { "id": "CF2-P2", "registeredIn": "sdjwt-v2.1/EXPECTATIONS.json (verificationProfile)", "family": "SD-JWT VC (draft-ietf-oauth-sd-jwt-vc-26) plus TEST-PROFILE POLICY" },
+      "sdJwtVcDraftApplied": true,
+      "matrixColumn": "SDJWT-VC-26 + CF2-P2 (v2.1)" },
+    { "corpusId": "BBP-SDJWT-CORPUS-v2.3", "status": "frozen; NOT CLEARED FOR GRADING until the Auditor and the Chair independently accept it (see VERSIONS.md)",
+      "profile": { "id": "CF2-P3", "file": "sdjwt-v2.3/PROFILE-CF2-P3.json", "sha256": "28e9f6114215342420fa841a149f0f2797834180c2d8b6ca195e8938d3bb6e65", "family": "the registered SD-JWT VC plus TEST-PROFILE POLICY profile CF2-P3, applied per case class" },
+      "sdJwtVcDraftApplied": "only to the case of class SDJWT-VC-PROFILE (CF2-V01)",
+      "perCaseClass": [
+        { "applicabilityClass": "SDJWT-CORE-*", "cases": 11, "profileFamily": "RFC 9901 core SD-JWT plus TEST-PROFILE POLICY (CF2-P3); the SD-JWT VC draft is not applied", "matrixColumn": "RFC9901-CORE + CF2-P3 (v2.3 core cases)" },
+        { "applicabilityClass": "SDJWT-VC-PROFILE", "cases": 1, "profileFamily": "SD-JWT VC (draft-ietf-oauth-sd-jwt-vc-26) plus TEST-PROFILE POLICY (CF2-P3)", "matrixColumn": "SDJWT-VC-26 + CF2-P3 (v2.3 CF2-V01)" }
+      ] },
+    { "corpusId": "BBP-SDJWT-CORPUS-v2.2", "status": "SUPERSEDED by v2.3; not graded",
+      "profile": { "id": "CF2-P3", "file": "sdjwt-v2.2/PROFILE-CF2-P3.json", "sha256": "8eaa5bb8e194e082a430478c7f2cf88e795bdd13d9782f77fa2940d5ed2d79e0" }, "matrixColumn": null },
+    { "corpusId": "BBP-SDJWT-CORPUS-v2", "status": "SUPERSEDED; not graded",
+      "profile": { "id": "CF2-P1", "registeredIn": "sdjwt-v2/EXPECTATIONS.json (verificationProfile)" }, "matrixColumn": null }
+  ]
+}

@@ -1,0 +1,537 @@
+{
+ "schema": "bbp-sdjwt-corpus-2",
+ "corpusId": "BBP-OID4VCI-PROOF-CORPUS-v1",
+ "protocol": "OpenID4VCI 1.0 final: Credential Request proofs (jwt key proof type) validation by a Credential Issuer with a Nonce Endpoint",
+ "composition": {
+  "cases": 19
+ },
+ "readOnly": "Read through loadFrozenCorpus() only. Any byte change fails closed.",
+ "signing": "Ephemeral TEST keys in memory; only public keys appear.",
+ "context": "context.json",
+ "profile": "PROFILE-CF7-VCI-P1.json",
+ "cases": [
+  {
+   "caseId": "P-C01",
+   "applicabilityClass": "OID4VCI-KEY-PROOF",
+   "profileFamily": "OpenID4VCI 1.0 final plus TEST-PROFILE (CF7-VCI-P1)",
+   "profile": {
+    "id": "CF7-VCI-P1",
+    "file": "PROFILE-CF7-VCI-P1.json",
+    "sha256": "f87232c6debae06857fbb57c3b7c5d17deee815fcaf1f4422c9dd59f507c605f"
+   },
+   "specEdition": "OpenID4VCI 1.0 final (tag 1.0-final, 423354b)",
+   "specSection": "jwt Proof Type",
+   "specLines": "2623-2647",
+   "attribution": "Derived by the Operator from the pinned text before any input exists; reviewed by 45 and the Chair.",
+   "requiredCapabilities": [
+    "VCI-PROOF"
+   ],
+   "requiredChecks": [
+    "PROOF_ALG",
+    "PROOF_TYP",
+    "PROOF_KEY_HEADER",
+    "PROOF_SIGNATURE",
+    "PROOF_AUD",
+    "PROOF_IAT",
+    "PROOF_NONCE",
+    "PROOF_ISS",
+    "PROOF_ALG_METADATA"
+   ],
+   "description": "one valid jwt key proof (control)",
+   "constructionNotes": [
+    "ephemeral P-256/P-384 keys in memory; never written",
+    "one self-signed certificate for P-05 made with OpenSSL in a deleted temporary directory"
+   ],
+   "input": "inputs/P-C01.json",
+   "inputSha256": "5682044fc768f63564409c7fa8d77c25ea679dd9d4d1f03f5016d62c0d774a37"
+  },
+  {
+   "caseId": "P-C02",
+   "applicabilityClass": "OID4VCI-KEY-PROOF",
+   "profileFamily": "OpenID4VCI 1.0 final plus TEST-PROFILE (CF7-VCI-P1)",
+   "profile": {
+    "id": "CF7-VCI-P1",
+    "file": "PROFILE-CF7-VCI-P1.json",
+    "sha256": "f87232c6debae06857fbb57c3b7c5d17deee815fcaf1f4422c9dd59f507c605f"
+   },
+   "specEdition": "OpenID4VCI 1.0 final (tag 1.0-final, 423354b)",
+   "specSection": "Credential Request: proofs; Proof Types",
+   "specLines": "852,2610",
+   "attribution": "Derived by the Operator from the pinned text before any input exists; reviewed by 45 and the Chair.",
+   "requiredCapabilities": [
+    "VCI-PROOF"
+   ],
+   "requiredChecks": [
+    "PROOFS_SHAPE",
+    "PROOF_SIGNATURE",
+    "PROOF_NONCE"
+   ],
+   "description": "two valid jwt key proofs for two keys",
+   "constructionNotes": [
+    "ephemeral P-256/P-384 keys in memory; never written",
+    "one self-signed certificate for P-05 made with OpenSSL in a deleted temporary directory"
+   ],
+   "input": "inputs/P-C02.json",
+   "inputSha256": "b4f756743b92928bb89abcd527a167e908cbd4ff281469b01f76797d007007c5"
+  },
+  {
+   "caseId": "P-01",
+   "applicabilityClass": "OID4VCI-KEY-PROOF",
+   "profileFamily": "OpenID4VCI 1.0 final plus TEST-PROFILE (CF7-VCI-P1)",
+   "profile": {
+    "id": "CF7-VCI-P1",
+    "file": "PROFILE-CF7-VCI-P1.json",
+    "sha256": "f87232c6debae06857fbb57c3b7c5d17deee815fcaf1f4422c9dd59f507c605f"
+   },
+   "specEdition": "OpenID4VCI 1.0 final (tag 1.0-final, 423354b)",
+   "specSection": "jwt Proof Type: alg",
+   "specLines": "2628",
+   "attribution": "Derived by the Operator from the pinned text before any input exists; reviewed by 45 and the Chair.",
+   "requiredCapabilities": [
+    "VCI-PROOF"
+   ],
+   "requiredChecks": [
+    "PROOF_ALG"
+   ],
+   "description": "alg none, empty signature",
+   "constructionNotes": [
+    "ephemeral P-256/P-384 keys in memory; never written",
+    "one self-signed certificate for P-05 made with OpenSSL in a deleted temporary directory"
+   ],
+   "input": "inputs/P-01.json",
+   "inputSha256": "3864e1fde8882145004ac477779e0a4e1dcc4ccdbf4d68ea8d29d49afdca41f9"
+  },
+  {
+   "caseId": "P-02",
+   "applicabilityClass": "OID4VCI-KEY-PROOF",
+   "profileFamily": "OpenID4VCI 1.0 final plus TEST-PROFILE (CF7-VCI-P1)",
+   "profile": {
+    "id": "CF7-VCI-P1",
+    "file": "PROFILE-CF7-VCI-P1.json",
+    "sha256": "f87232c6debae06857fbb57c3b7c5d17deee815fcaf1f4422c9dd59f507c605f"
+   },
+   "specEdition": "OpenID4VCI 1.0 final (tag 1.0-final, 423354b)",
+   "specSection": "jwt Proof Type: alg",
+   "specLines": "2628",
+   "attribution": "Derived by the Operator from the pinned text before any input exists; reviewed by 45 and the Chair.",
+   "requiredCapabilities": [
+    "VCI-PROOF"
+   ],
+   "requiredChecks": [
+    "PROOF_ALG"
+   ],
+   "description": "alg HS256 with an HMAC over the JWT",
+   "constructionNotes": [
+    "ephemeral P-256/P-384 keys in memory; never written",
+    "one self-signed certificate for P-05 made with OpenSSL in a deleted temporary directory"
+   ],
+   "input": "inputs/P-02.json",
+   "inputSha256": "c39051a742593e1b488d5f6d2921a17ab8961c6913d1f0a736bfe76681982b72"
+  },
+  {
+   "caseId": "P-03",
+   "applicabilityClass": "OID4VCI-KEY-PROOF",
+   "profileFamily": "OpenID4VCI 1.0 final plus TEST-PROFILE (CF7-VCI-P1)",
+   "profile": {
+    "id": "CF7-VCI-P1",
+    "file": "PROFILE-CF7-VCI-P1.json",
+    "sha256": "f87232c6debae06857fbb57c3b7c5d17deee815fcaf1f4422c9dd59f507c605f"
+   },
+   "specEdition": "OpenID4VCI 1.0 final (tag 1.0-final, 423354b)",
+   "specSection": "jwt Proof Type: typ",
+   "specLines": "2629",
+   "attribution": "Derived by the Operator from the pinned text before any input exists; reviewed by 45 and the Chair.",
+   "requiredCapabilities": [
+    "VCI-PROOF"
+   ],
+   "requiredChecks": [
+    "PROOF_TYP"
+   ],
+   "description": "typ JWT",
+   "constructionNotes": [
+    "ephemeral P-256/P-384 keys in memory; never written",
+    "one self-signed certificate for P-05 made with OpenSSL in a deleted temporary directory"
+   ],
+   "input": "inputs/P-03.json",
+   "inputSha256": "4c995c4a06989b1a08237aaf47b3f9d1f7799910dc5090f4b58c1a288af6683c"
+  },
+  {
+   "caseId": "P-04",
+   "applicabilityClass": "OID4VCI-KEY-PROOF",
+   "profileFamily": "OpenID4VCI 1.0 final plus TEST-PROFILE (CF7-VCI-P1)",
+   "profile": {
+    "id": "CF7-VCI-P1",
+    "file": "PROFILE-CF7-VCI-P1.json",
+    "sha256": "f87232c6debae06857fbb57c3b7c5d17deee815fcaf1f4422c9dd59f507c605f"
+   },
+   "specEdition": "OpenID4VCI 1.0 final (tag 1.0-final, 423354b)",
+   "specSection": "jwt Proof Type: kid",
+   "specLines": "2630",
+   "attribution": "Derived by the Operator from the pinned text before any input exists; reviewed by 45 and the Chair.",
+   "requiredCapabilities": [
+    "VCI-PROOF"
+   ],
+   "requiredChecks": [
+    "PROOF_KEY_HEADER"
+   ],
+   "description": "kid and jwk both present",
+   "constructionNotes": [
+    "ephemeral P-256/P-384 keys in memory; never written",
+    "one self-signed certificate for P-05 made with OpenSSL in a deleted temporary directory"
+   ],
+   "input": "inputs/P-04.json",
+   "inputSha256": "593fc6611c0b23bbccdaf25afe595c743247c43f45c492eaefae45752087783f"
+  },
+  {
+   "caseId": "P-05",
+   "applicabilityClass": "OID4VCI-KEY-PROOF",
+   "profileFamily": "OpenID4VCI 1.0 final plus TEST-PROFILE (CF7-VCI-P1)",
+   "profile": {
+    "id": "CF7-VCI-P1",
+    "file": "PROFILE-CF7-VCI-P1.json",
+    "sha256": "f87232c6debae06857fbb57c3b7c5d17deee815fcaf1f4422c9dd59f507c605f"
+   },
+   "specEdition": "OpenID4VCI 1.0 final (tag 1.0-final, 423354b)",
+   "specSection": "jwt Proof Type: jwk",
+   "specLines": "2631",
+   "attribution": "Derived by the Operator from the pinned text before any input exists; reviewed by 45 and the Chair.",
+   "requiredCapabilities": [
+    "VCI-PROOF"
+   ],
+   "requiredChecks": [
+    "PROOF_KEY_HEADER"
+   ],
+   "description": "jwk and x5c both present (self-signed certificate for the same key)",
+   "constructionNotes": [
+    "ephemeral P-256/P-384 keys in memory; never written",
+    "one self-signed certificate for P-05 made with OpenSSL in a deleted temporary directory"
+   ],
+   "input": "inputs/P-05.json",
+   "inputSha256": "c45f72d8cefe2e245e47091f8bb0ab3e4ae52bacf14b2045aff1d2a5f93f2ad3"
+  },
+  {
+   "caseId": "P-06",
+   "applicabilityClass": "OID4VCI-KEY-PROOF",
+   "profileFamily": "OpenID4VCI 1.0 final plus TEST-PROFILE (CF7-VCI-P1)",
+   "profile": {
+    "id": "CF7-VCI-P1",
+    "file": "PROFILE-CF7-VCI-P1.json",
+    "sha256": "f87232c6debae06857fbb57c3b7c5d17deee815fcaf1f4422c9dd59f507c605f"
+   },
+   "specEdition": "OpenID4VCI 1.0 final (tag 1.0-final, 423354b)",
+   "specSection": "jwt Proof Type: aud",
+   "specLines": "2638",
+   "attribution": "Derived by the Operator from the pinned text before any input exists; reviewed by 45 and the Chair.",
+   "requiredCapabilities": [
+    "VCI-PROOF"
+   ],
+   "requiredChecks": [
+    "PROOF_AUD"
+   ],
+   "description": "no aud",
+   "constructionNotes": [
+    "ephemeral P-256/P-384 keys in memory; never written",
+    "one self-signed certificate for P-05 made with OpenSSL in a deleted temporary directory"
+   ],
+   "input": "inputs/P-06.json",
+   "inputSha256": "69cbed54d468952edd77cd6ac92bb80bcda5924bc3ff8eaf7a5adaf23fa85690"
+  },
+  {
+   "caseId": "P-07",
+   "applicabilityClass": "OID4VCI-KEY-PROOF",
+   "profileFamily": "OpenID4VCI 1.0 final plus TEST-PROFILE (CF7-VCI-P1)",
+   "profile": {
+    "id": "CF7-VCI-P1",
+    "file": "PROFILE-CF7-VCI-P1.json",
+    "sha256": "f87232c6debae06857fbb57c3b7c5d17deee815fcaf1f4422c9dd59f507c605f"
+   },
+   "specEdition": "OpenID4VCI 1.0 final (tag 1.0-final, 423354b)",
+   "specSection": "jwt Proof Type: aud",
+   "specLines": "2638",
+   "attribution": "Derived by the Operator from the pinned text before any input exists; reviewed by 45 and the Chair.",
+   "requiredCapabilities": [
+    "VCI-PROOF"
+   ],
+   "requiredChecks": [
+    "PROOF_AUD"
+   ],
+   "description": "aud of another issuer",
+   "constructionNotes": [
+    "ephemeral P-256/P-384 keys in memory; never written",
+    "one self-signed certificate for P-05 made with OpenSSL in a deleted temporary directory"
+   ],
+   "input": "inputs/P-07.json",
+   "inputSha256": "9416246fef1b7b3f7bc29f8f0e4d23e45890302a17b210b6c5c06fc7df0b5ce3"
+  },
+  {
+   "caseId": "P-08",
+   "applicabilityClass": "OID4VCI-KEY-PROOF",
+   "profileFamily": "OpenID4VCI 1.0 final plus TEST-PROFILE (CF7-VCI-P1)",
+   "profile": {
+    "id": "CF7-VCI-P1",
+    "file": "PROFILE-CF7-VCI-P1.json",
+    "sha256": "f87232c6debae06857fbb57c3b7c5d17deee815fcaf1f4422c9dd59f507c605f"
+   },
+   "specEdition": "OpenID4VCI 1.0 final (tag 1.0-final, 423354b)",
+   "specSection": "jwt Proof Type: iat",
+   "specLines": "2639",
+   "attribution": "Derived by the Operator from the pinned text before any input exists; reviewed by 45 and the Chair.",
+   "requiredCapabilities": [
+    "VCI-PROOF"
+   ],
+   "requiredChecks": [
+    "PROOF_IAT"
+   ],
+   "description": "no iat",
+   "constructionNotes": [
+    "ephemeral P-256/P-384 keys in memory; never written",
+    "one self-signed certificate for P-05 made with OpenSSL in a deleted temporary directory"
+   ],
+   "input": "inputs/P-08.json",
+   "inputSha256": "3c1a8efa74db86feb35a6043e8eb0b386ff2396cb47289cf23980ab4a2135d4d"
+  },
+  {
+   "caseId": "P-09",
+   "applicabilityClass": "OID4VCI-KEY-PROOF",
+   "profileFamily": "OpenID4VCI 1.0 final plus TEST-PROFILE (CF7-VCI-P1)",
+   "profile": {
+    "id": "CF7-VCI-P1",
+    "file": "PROFILE-CF7-VCI-P1.json",
+    "sha256": "f87232c6debae06857fbb57c3b7c5d17deee815fcaf1f4422c9dd59f507c605f"
+   },
+   "specEdition": "OpenID4VCI 1.0 final (tag 1.0-final, 423354b)",
+   "specSection": "jwt Proof Type: nonce; Credential Error Response",
+   "specLines": "2640,1049",
+   "attribution": "Derived by the Operator from the pinned text before any input exists; reviewed by 45 and the Chair.",
+   "requiredCapabilities": [
+    "VCI-PROOF"
+   ],
+   "requiredChecks": [
+    "PROOF_NONCE"
+   ],
+   "description": "no nonce",
+   "constructionNotes": [
+    "ephemeral P-256/P-384 keys in memory; never written",
+    "one self-signed certificate for P-05 made with OpenSSL in a deleted temporary directory"
+   ],
+   "input": "inputs/P-09.json",
+   "inputSha256": "d90a437898273218a5dff844059bb1645e99528e04d9ef6efe166d239491f556"
+  },
+  {
+   "caseId": "P-10",
+   "applicabilityClass": "OID4VCI-KEY-PROOF",
+   "profileFamily": "OpenID4VCI 1.0 final plus TEST-PROFILE (CF7-VCI-P1)",
+   "profile": {
+    "id": "CF7-VCI-P1",
+    "file": "PROFILE-CF7-VCI-P1.json",
+    "sha256": "f87232c6debae06857fbb57c3b7c5d17deee815fcaf1f4422c9dd59f507c605f"
+   },
+   "specEdition": "OpenID4VCI 1.0 final (tag 1.0-final, 423354b)",
+   "specSection": "jwt Proof Type: nonce; invalid_nonce",
+   "specLines": "2640,1050",
+   "attribution": "Derived by the Operator from the pinned text before any input exists; reviewed by 45 and the Chair.",
+   "requiredCapabilities": [
+    "VCI-PROOF"
+   ],
+   "requiredChecks": [
+    "PROOF_NONCE"
+   ],
+   "description": "nonce not the issued c_nonce",
+   "constructionNotes": [
+    "ephemeral P-256/P-384 keys in memory; never written",
+    "one self-signed certificate for P-05 made with OpenSSL in a deleted temporary directory"
+   ],
+   "input": "inputs/P-10.json",
+   "inputSha256": "f265dc60af02da315bc3f10b9d47a3543005a0258b801b52513095570b8100bc"
+  },
+  {
+   "caseId": "P-11",
+   "applicabilityClass": "OID4VCI-KEY-PROOF",
+   "profileFamily": "OpenID4VCI 1.0 final plus TEST-PROFILE (CF7-VCI-P1)",
+   "profile": {
+    "id": "CF7-VCI-P1",
+    "file": "PROFILE-CF7-VCI-P1.json",
+    "sha256": "f87232c6debae06857fbb57c3b7c5d17deee815fcaf1f4422c9dd59f507c605f"
+   },
+   "specEdition": "OpenID4VCI 1.0 final (tag 1.0-final, 423354b)",
+   "specSection": "jwt Proof Type",
+   "specLines": "2642",
+   "attribution": "Derived by the Operator from the pinned text before any input exists; reviewed by 45 and the Chair.",
+   "requiredCapabilities": [
+    "VCI-PROOF"
+   ],
+   "requiredChecks": [
+    "PROOF_SIGNATURE"
+   ],
+   "description": "jwk of key 1, signed by another key",
+   "constructionNotes": [
+    "ephemeral P-256/P-384 keys in memory; never written",
+    "one self-signed certificate for P-05 made with OpenSSL in a deleted temporary directory"
+   ],
+   "input": "inputs/P-11.json",
+   "inputSha256": "568718553d273e16ca139e8530c8d2f0d55a4af1534b960b3c3ccb08c08ea20c"
+  },
+  {
+   "caseId": "P-12",
+   "applicabilityClass": "OID4VCI-KEY-PROOF",
+   "profileFamily": "OpenID4VCI 1.0 final plus TEST-PROFILE (CF7-VCI-P1)",
+   "profile": {
+    "id": "CF7-VCI-P1",
+    "file": "PROFILE-CF7-VCI-P1.json",
+    "sha256": "f87232c6debae06857fbb57c3b7c5d17deee815fcaf1f4422c9dd59f507c605f"
+   },
+   "specEdition": "OpenID4VCI 1.0 final (tag 1.0-final, 423354b)",
+   "specSection": "jwt Proof Type",
+   "specLines": "2647",
+   "attribution": "Derived by the Operator from the pinned text before any input exists; reviewed by 45 and the Chair.",
+   "requiredCapabilities": [
+    "VCI-PROOF"
+   ],
+   "requiredChecks": [
+    "PROOF_ALG_METADATA"
+   ],
+   "description": "ES384 with a P-384 key; metadata allows ES256 only",
+   "constructionNotes": [
+    "ephemeral P-256/P-384 keys in memory; never written",
+    "one self-signed certificate for P-05 made with OpenSSL in a deleted temporary directory"
+   ],
+   "input": "inputs/P-12.json",
+   "inputSha256": "62dbb9e9b63f6f0bc9b189efe233f0793775add0dfdd8a560fb1b8892ab8dd20"
+  },
+  {
+   "caseId": "P-13",
+   "applicabilityClass": "OID4VCI-KEY-PROOF",
+   "profileFamily": "OpenID4VCI 1.0 final plus TEST-PROFILE (CF7-VCI-P1)",
+   "profile": {
+    "id": "CF7-VCI-P1",
+    "file": "PROFILE-CF7-VCI-P1.json",
+    "sha256": "f87232c6debae06857fbb57c3b7c5d17deee815fcaf1f4422c9dd59f507c605f"
+   },
+   "specEdition": "OpenID4VCI 1.0 final (tag 1.0-final, 423354b)",
+   "specSection": "jwt Proof Type: iss",
+   "specLines": "2637",
+   "attribution": "Derived by the Operator from the pinned text before any input exists; reviewed by 45 and the Chair.",
+   "requiredCapabilities": [
+    "VCI-PROOF"
+   ],
+   "requiredChecks": [
+    "PROOF_ISS"
+   ],
+   "description": "iss is not the client_id",
+   "constructionNotes": [
+    "ephemeral P-256/P-384 keys in memory; never written",
+    "one self-signed certificate for P-05 made with OpenSSL in a deleted temporary directory"
+   ],
+   "input": "inputs/P-13.json",
+   "inputSha256": "8bf521907fefce6ca3ffb57a42d16f6202e56ea0e8f54ca7ba1ef35693233da7"
+  },
+  {
+   "caseId": "P-14",
+   "applicabilityClass": "OID4VCI-KEY-PROOF",
+   "profileFamily": "OpenID4VCI 1.0 final plus TEST-PROFILE (CF7-VCI-P1)",
+   "profile": {
+    "id": "CF7-VCI-P1",
+    "file": "PROFILE-CF7-VCI-P1.json",
+    "sha256": "f87232c6debae06857fbb57c3b7c5d17deee815fcaf1f4422c9dd59f507c605f"
+   },
+   "specEdition": "OpenID4VCI 1.0 final (tag 1.0-final, 423354b)",
+   "specSection": "Credential Request: proofs",
+   "specLines": "852",
+   "attribution": "Derived by the Operator from the pinned text before any input exists; reviewed by 45 and the Chair.",
+   "requiredCapabilities": [
+    "VCI-PROOF"
+   ],
+   "requiredChecks": [
+    "PROOFS_SHAPE"
+   ],
+   "description": "proofs.jwt is []",
+   "constructionNotes": [
+    "ephemeral P-256/P-384 keys in memory; never written",
+    "one self-signed certificate for P-05 made with OpenSSL in a deleted temporary directory"
+   ],
+   "input": "inputs/P-14.json",
+   "inputSha256": "39657fd57f1df1f4adddea22074c875e792d43d5748dfbf2dc7b46ecac157c06"
+  },
+  {
+   "caseId": "P-15",
+   "applicabilityClass": "OID4VCI-KEY-PROOF",
+   "profileFamily": "OpenID4VCI 1.0 final plus TEST-PROFILE (CF7-VCI-P1)",
+   "profile": {
+    "id": "CF7-VCI-P1",
+    "file": "PROFILE-CF7-VCI-P1.json",
+    "sha256": "f87232c6debae06857fbb57c3b7c5d17deee815fcaf1f4422c9dd59f507c605f"
+   },
+   "specEdition": "OpenID4VCI 1.0 final (tag 1.0-final, 423354b)",
+   "specSection": "Credential Request: proofs",
+   "specLines": "852",
+   "attribution": "Derived by the Operator from the pinned text before any input exists; reviewed by 45 and the Chair.",
+   "requiredCapabilities": [
+    "VCI-PROOF"
+   ],
+   "requiredChecks": [
+    "PROOFS_SHAPE"
+   ],
+   "description": "two proof types in one proofs object",
+   "constructionNotes": [
+    "ephemeral P-256/P-384 keys in memory; never written",
+    "one self-signed certificate for P-05 made with OpenSSL in a deleted temporary directory"
+   ],
+   "input": "inputs/P-15.json",
+   "inputSha256": "786ab525eb340bf6269d4f3682c37ff3cb9d73a90976babf4a46cf29dee8e509"
+  },
+  {
+   "caseId": "P-16",
+   "applicabilityClass": "OID4VCI-KEY-PROOF",
+   "profileFamily": "OpenID4VCI 1.0 final plus TEST-PROFILE (CF7-VCI-P1)",
+   "profile": {
+    "id": "CF7-VCI-P1",
+    "file": "PROFILE-CF7-VCI-P1.json",
+    "sha256": "f87232c6debae06857fbb57c3b7c5d17deee815fcaf1f4422c9dd59f507c605f"
+   },
+   "specEdition": "OpenID4VCI 1.0 final (tag 1.0-final, 423354b)",
+   "specSection": "Credential Error Response: invalid_nonce",
+   "specLines": "1050",
+   "attribution": "Derived by the Operator from the pinned text before any input exists; reviewed by 45 and the Chair.",
+   "requiredCapabilities": [
+    "VCI-PROOF"
+   ],
+   "requiredChecks": [
+    "PROOF_NONCE"
+   ],
+   "description": "second of two proofs has a wrong nonce",
+   "constructionNotes": [
+    "ephemeral P-256/P-384 keys in memory; never written",
+    "one self-signed certificate for P-05 made with OpenSSL in a deleted temporary directory"
+   ],
+   "input": "inputs/P-16.json",
+   "inputSha256": "486394c55e2d222f7567ebad6b35a1a2a902252540af8ec246a80512482e71c4"
+  },
+  {
+   "caseId": "P-17",
+   "applicabilityClass": "OID4VCI-KEY-PROOF",
+   "profileFamily": "OpenID4VCI 1.0 final plus TEST-PROFILE (CF7-VCI-P1)",
+   "profile": {
+    "id": "CF7-VCI-P1",
+    "file": "PROFILE-CF7-VCI-P1.json",
+    "sha256": "f87232c6debae06857fbb57c3b7c5d17deee815fcaf1f4422c9dd59f507c605f"
+   },
+   "specEdition": "OpenID4VCI 1.0 final (tag 1.0-final, 423354b)",
+   "specSection": "Proof replay (MAY accept near-future iat); TEST-PROFILE POLICY",
+   "specLines": "1518",
+   "attribution": "Derived by the Operator from the pinned text before any input exists; reviewed by 45 and the Chair.",
+   "requiredCapabilities": [
+    "VCI-PROOF"
+   ],
+   "requiredChecks": [
+    "PROOF_IAT"
+   ],
+   "description": "iat one hour after the reference time",
+   "constructionNotes": [
+    "ephemeral P-256/P-384 keys in memory; never written",
+    "one self-signed certificate for P-05 made with OpenSSL in a deleted temporary directory"
+   ],
+   "input": "inputs/P-17.json",
+   "inputSha256": "06104066046fc523356c4e1283ee80453b52430d0ae99f65a818b7d746f0d55a"
+  }
+ ]
+}

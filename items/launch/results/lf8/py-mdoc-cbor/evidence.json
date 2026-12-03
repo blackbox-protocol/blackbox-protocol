@@ -1,0 +1,256 @@
+{
+  "plan": {
+    "schema": "BB-PLAN-2",
+    "planId": "TEST-LF8-py-mdoc-cbor-BBP-MDOC-ISSUERAUTH-CORPUS-v1",
+    "tests": [
+      {
+        "id": "MD-C01",
+        "target": "pymdoccbor@1.4.0#BBP-MDOC-ISSUERAUTH-CORPUS-v1/MD-C01",
+        "expected": "ACCEPT"
+      },
+      {
+        "id": "MD-C02",
+        "target": "pymdoccbor@1.4.0#BBP-MDOC-ISSUERAUTH-CORPUS-v1/MD-C02",
+        "expected": "ACCEPT"
+      },
+      {
+        "id": "MD-C03",
+        "target": "pymdoccbor@1.4.0#BBP-MDOC-ISSUERAUTH-CORPUS-v1/MD-C03",
+        "expected": "ACCEPT"
+      },
+      {
+        "id": "MD-01",
+        "target": "pymdoccbor@1.4.0#BBP-MDOC-ISSUERAUTH-CORPUS-v1/MD-01",
+        "expected": "REJECT"
+      },
+      {
+        "id": "MD-02",
+        "target": "pymdoccbor@1.4.0#BBP-MDOC-ISSUERAUTH-CORPUS-v1/MD-02",
+        "expected": "REJECT"
+      },
+      {
+        "id": "MD-03",
+        "target": "pymdoccbor@1.4.0#BBP-MDOC-ISSUERAUTH-CORPUS-v1/MD-03",
+        "expected": "REJECT"
+      },
+      {
+        "id": "MD-04",
+        "target": "pymdoccbor@1.4.0#BBP-MDOC-ISSUERAUTH-CORPUS-v1/MD-04",
+        "expected": "REJECT"
+      },
+      {
+        "id": "MD-05",
+        "target": "pymdoccbor@1.4.0#BBP-MDOC-ISSUERAUTH-CORPUS-v1/MD-05",
+        "expected": "REJECT"
+      },
+      {
+        "id": "MD-06",
+        "target": "pymdoccbor@1.4.0#BBP-MDOC-ISSUERAUTH-CORPUS-v1/MD-06",
+        "expected": "REJECT"
+      },
+      {
+        "id": "MD-07",
+        "target": "pymdoccbor@1.4.0#BBP-MDOC-ISSUERAUTH-CORPUS-v1/MD-07",
+        "expected": "REJECT"
+      },
+      {
+        "id": "MD-08",
+        "target": "pymdoccbor@1.4.0#BBP-MDOC-ISSUERAUTH-CORPUS-v1/MD-08",
+        "expected": "REJECT"
+      },
+      {
+        "id": "MD-09",
+        "target": "pymdoccbor@1.4.0#BBP-MDOC-ISSUERAUTH-CORPUS-v1/MD-09",
+        "expected": "REJECT"
+      },
+      {
+        "id": "MD-10",
+        "target": "pymdoccbor@1.4.0#BBP-MDOC-ISSUERAUTH-CORPUS-v1/MD-10",
+        "expected": "REJECT"
+      }
+    ],
+    "components": [
+      {
+        "logical_name": "py-mdoc-cbor:py/pymdoccbor-adapter.py",
+        "artifact_path": "py/pymdoccbor-adapter.py",
+        "artifact_sha256": "371aa1f51b830a801915418f2ef0f36aa492cbc83d9b574fa1e33a7417eeabd3",
+        "byte_length": 3525
+      },
+      {
+        "logical_name": "py-mdoc-cbor:py/requirements.txt",
+        "artifact_path": "py/requirements.txt",
+        "artifact_sha256": "ff99df6c092a48f6a35d01712620c62a7b0c5e587b65feee30751445a9c34773",
+        "byte_length": 1234
+      }
+    ]
+  },
+  "pin": "293a0ec562dc04842bc602aae5eca904c722a21c4b02f45fffb0b1f2876f7945",
+  "recorderOutput": {
+    "schema": "BB-REC-1",
+    "planHash": "293a0ec562dc04842bc602aae5eca904c722a21c4b02f45fffb0b1f2876f7945",
+    "observations": [
+      {
+        "testId": "MD-C01",
+        "observed": "ACCEPT",
+        "detail": "stdoutSha256=07014b3ce7ba3e5f0d690f971218d89cebcce15903948a6a6348e46b262977a0;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;configSha256=e44dcdfa166b83f0996903cb242be9c4f52e22e4b51b5e2bff18d75e60df48fa;native=ACCEPT;rule=NORM-PROC-8.5"
+      },
+      {
+        "testId": "MD-C02",
+        "observed": "NOT_SUPPORTED",
+        "detail": "stdoutSha256=23f01bc663fb145d88b9e281835cba5698128fdfb472c80b2220c7f244b43bc3;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;configSha256=e44dcdfa166b83f0996903cb242be9c4f52e22e4b51b5e2bff18d75e60df48fa;native=ACCEPT;missing=check:VALID_FROM;rule=NORM-PROC-8.4a"
+      },
+      {
+        "testId": "MD-C03",
+        "observed": "NOT_SUPPORTED",
+        "detail": "stdoutSha256=33c9c3209896940fc6a22298fe3dd5d0a9c02370626c769298ebf549274d58ec;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;configSha256=e44dcdfa166b83f0996903cb242be9c4f52e22e4b51b5e2bff18d75e60df48fa;native=ACCEPT;missing=check:VALID_UNTIL;rule=NORM-PROC-8.4a"
+      },
+      {
+        "testId": "MD-01",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=018f75b4bbeec26dadefc22f302daa333efc027438445f23b0096e8faa60f1d0;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;configSha256=e44dcdfa166b83f0996903cb242be9c4f52e22e4b51b5e2bff18d75e60df48fa;class=ValueError;chain=[{\"name\":\"ValueError\",\"message\":\"DS certificate not signed by any trusted root\",\"innermostFrame\":\"verifier.py\"}];native=REJECT;rule=NORM-PROC-8.5"
+      },
+      {
+        "testId": "MD-02",
+        "observed": "NOT_SUPPORTED",
+        "detail": "stdoutSha256=04fe80c4a082578c390600982817ea71e81fce80d0cf8603d2bab2f5b98c5cf1;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;configSha256=e44dcdfa166b83f0996903cb242be9c4f52e22e4b51b5e2bff18d75e60df48fa;native=ACCEPT;missing=check:IACA_COUNTRY;rule=NORM-PROC-8.4a"
+      },
+      {
+        "testId": "MD-03",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=bc61edac56a49c42982eec03464283df6bbb03c0b43dbc72bdc4c5501d5ba11b;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;configSha256=e44dcdfa166b83f0996903cb242be9c4f52e22e4b51b5e2bff18d75e60df48fa;class=VerifyReturnedFalse;chain=[{\"name\":\"VerifyReturnedFalse\",\"message\":\"signature verification returned False\"}];native=REJECT;rule=NORM-PROC-8.5"
+      },
+      {
+        "testId": "MD-04",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=8f1c57a50b8d180427e54731000a4f7bb6bd76e6a49faf0b998616c37bf967a9;stderrSha256=8c95a60a221f5d3e5a925d10602bf4aa4a37a52764054d52961ad05d33cacf89;exit=0;configSha256=e44dcdfa166b83f0996903cb242be9c4f52e22e4b51b5e2bff18d75e60df48fa;class=VerifyReturnedFalse;chain=[{\"name\":\"VerifyReturnedFalse\",\"message\":\"hash verification failed: [{\\\"namespace\\\": \\\"org.iso.18013.5.1\\\", \\\"digestID\\\": 0, \\\"elementIdentifier\\\": \\\"family_name\\\", \\\"reason\\\": \\\"hash mismatch\\\", \\\"expected\\\": \\\"7e83bc180afa65ed5d2fae423cecd76fe6b481d90325d11ab4eba6e91b751639\\\", \\\"computed\\\": \\\"1aecade511ef86711f339a44b8cf3a04ecbd4209d5b\"}];native=REJECT;rule=NORM-PROC-8.5"
+      },
+      {
+        "testId": "MD-05",
+        "observed": "NOT_SUPPORTED",
+        "detail": "stdoutSha256=5b9ef2e8d6fd84e38f71134297d10857240c65703a5b00443f47283c159bef5f;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;configSha256=e44dcdfa166b83f0996903cb242be9c4f52e22e4b51b5e2bff18d75e60df48fa;native=ACCEPT;missing=check:DOCTYPE;rule=NORM-PROC-8.4a"
+      },
+      {
+        "testId": "MD-06",
+        "observed": "NOT_SUPPORTED",
+        "detail": "stdoutSha256=4d94823b46a758ef0f285bc35a40af0192c93ca0ec5aa7958eabcdd9c0ea3912;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;configSha256=e44dcdfa166b83f0996903cb242be9c4f52e22e4b51b5e2bff18d75e60df48fa;native=ACCEPT;missing=check:VALID_FROM;rule=NORM-PROC-8.4a"
+      },
+      {
+        "testId": "MD-07",
+        "observed": "NOT_SUPPORTED",
+        "detail": "stdoutSha256=661d2c8d0dad651a848625996855e0dee451e9cf29f67f8e2cc813abcde181c8;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;configSha256=e44dcdfa166b83f0996903cb242be9c4f52e22e4b51b5e2bff18d75e60df48fa;native=ACCEPT;missing=check:VALID_UNTIL;rule=NORM-PROC-8.4a"
+      },
+      {
+        "testId": "MD-08",
+        "observed": "NOT_SUPPORTED",
+        "detail": "stdoutSha256=ab5a040e3cae3de66284175381a7deacc7a19ae46815f372979ace5f332461da;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;configSha256=e44dcdfa166b83f0996903cb242be9c4f52e22e4b51b5e2bff18d75e60df48fa;native=ACCEPT;missing=check:SIGNED_IN_CERT_VALIDITY;rule=NORM-PROC-8.4a"
+      },
+      {
+        "testId": "MD-09",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=0b6c052ba5dbb3736de37529fcd29f1bfff9b1ba8b9d2a0649e6c14a1d5a0bd8;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;configSha256=e44dcdfa166b83f0996903cb242be9c4f52e22e4b51b5e2bff18d75e60df48fa;class=MsoX509ChainNotFound;chain=[{\"name\":\"MsoX509ChainNotFound\",\"message\":\"I can't find any valid X509certs, identified by label number 33, in this MSO.\",\"innermostFrame\":\"verifier.py\"}];native=REJECT;rule=NORM-PROC-8.5"
+      },
+      {
+        "testId": "MD-10",
+        "observed": "NOT_SUPPORTED",
+        "detail": "stdoutSha256=d6c33b0a9a46ef94a94c61139d578b167be347d207b06bdd632ccf414cbc0ca2;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;configSha256=e44dcdfa166b83f0996903cb242be9c4f52e22e4b51b5e2bff18d75e60df48fa;native=ACCEPT;missing=check:IACA_STATE;rule=NORM-PROC-8.4a"
+      }
+    ],
+    "outputHash": "83178a053fff668ca17453e375e28caff29fe6db1511825c89d8da5b23ad386c"
+  },
+  "judgeVerdict": {
+    "schema": "BB-JUDGE-1",
+    "planHash": "293a0ec562dc04842bc602aae5eca904c722a21c4b02f45fffb0b1f2876f7945",
+    "recorderOutputHash": "83178a053fff668ca17453e375e28caff29fe6db1511825c89d8da5b23ad386c",
+    "results": [
+      {
+        "testId": "MD-C01",
+        "expected": "ACCEPT",
+        "observed": "ACCEPT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "MD-C02",
+        "expected": "ACCEPT",
+        "observed": "NOT_SUPPORTED",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "MD-C03",
+        "expected": "ACCEPT",
+        "observed": "NOT_SUPPORTED",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "MD-01",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "MD-02",
+        "expected": "REJECT",
+        "observed": "NOT_SUPPORTED",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "MD-03",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "MD-04",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "MD-05",
+        "expected": "REJECT",
+        "observed": "NOT_SUPPORTED",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "MD-06",
+        "expected": "REJECT",
+        "observed": "NOT_SUPPORTED",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "MD-07",
+        "expected": "REJECT",
+        "observed": "NOT_SUPPORTED",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "MD-08",
+        "expected": "REJECT",
+        "observed": "NOT_SUPPORTED",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "MD-09",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "MD-10",
+        "expected": "REJECT",
+        "observed": "NOT_SUPPORTED",
+        "match": "MISMATCH"
+      }
+    ],
+    "verdict": "MISMATCH",
+    "coverageStatus": "COMPLETE",
+    "coverageLimitationReason": null,
+    "verdictHash": "db7f306d7cdf2908916e948bffebe26c987e4be6918ee588cf01cbc6c462f77b"
+  },
+  "checkerResult": {
+    "schema": "BB-CHECK-1",
+    "planHash": "293a0ec562dc04842bc602aae5eca904c722a21c4b02f45fffb0b1f2876f7945",
+    "judgeVerdictHash": "db7f306d7cdf2908916e948bffebe26c987e4be6918ee588cf01cbc6c462f77b",
+    "result": "AGREE",
+    "reasons": []
+  }
+}

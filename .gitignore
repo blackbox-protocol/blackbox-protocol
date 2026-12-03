@@ -1,0 +1,69 @@
+# Dependency stores
+node_modules/
+
+# Build outputs (broad)
+dist/
+.turbo/
+*.tsbuildinfo
+coverage/
+.cache/
+
+# CLI bundle is intentionally tracked as a baseline
+!packages/cli/dist/
+!packages/cli/dist/cli.js
+
+# Environment files
+.env
+.env.*
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
+.claude/
+
+# Temporary test scratch
+*.tmp
+tmp/
+.tmp/
+
+# Private planning/policy docs — never publish. The patterns below exclude
+# them; the broad slice-*.md pattern matches no shipped file.
+EXECUTION-LAW.md
+CLAUDE.md
+compliance-capability-audit.md
+slice-*.md
+/blackbox-operator-private-preserved/
+
+# ============================================================
+# PUBLISH-SURFACE LOCKDOWN
+# Exclude everything not in the committed SHIP set so `git add -A`
+# cannot sweep in operator tooling, build junk, host-path leaks, or
+# unreviewed work. Experimental ES256 work, the COSE-divergence apparatus,
+# and the adapter/MCP/LangChain/Python families are kept outside this
+# repository and are not part of v0.1.0. Verified: none of these rules
+# match any currently-tracked file.
+# ============================================================
+
+# Undocumented package family (NOT-READY — add later, reviewed)
+/packages/adapter-ap2/
+/packages/adapter-verifiable-intent/
+/packages/connector-langchain/
+/packages/connector-mcp/
+# (packages/mcp-server/ is no longer excluded on this branch; the Owner decides before any upload)
+
+# Build junk that can embed absolute host paths — never ship
+**/target/
+**/.venv/
+**/__pycache__/
+**/*.rustc_info.json
+
+# Launch site: reference inputs are look/layout/copy source material only.
+# The deployable files (site/public, site/scripts, site/netlify.toml) ARE tracked.
+site/_incoming/
+
+# MASTER-1 item 5(B): locally built Python venv for the LF2 python adapter (built from py/requirements.lock)
+packages/referee/adapters/lf2/py/venv/

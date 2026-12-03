@@ -1,0 +1,10 @@
+{
+  "credentialIssuerIdentifier": "https://issuer.bbp-vci.example",
+  "issuedCNonce": "bbp-vci-c-nonce-0001",
+  "clientId": "bbp-wallet-client",
+  "proofSigningAlgValuesSupported": [
+    "ES256"
+  ],
+  "referenceTimeUtc": "2026-06-01T00:00:00Z",
+  "flow": "authorization code (client_id known, so iss MAY be present and must equal client_id)"
+}

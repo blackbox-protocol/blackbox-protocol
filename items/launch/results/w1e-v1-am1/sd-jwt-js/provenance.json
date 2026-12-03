@@ -1,0 +1,31 @@
+{
+  "amendment": "LF2 A12 (+Note 1)",
+  "adapterId": "sd-jwt-js",
+  "preregSha256": "8e2daad44adae1083afb040b3ffdec9fe5eabf124ea083e037ae6dd65e75ebe7",
+  "caseChecksV11Sha256": "6db3ba25f0376242a4b20caf090708f6011dfd41c60fe100b3961b63cc5a28a8",
+  "docs": {
+    "items/launch/LF2-AMENDMENT-A10-REV1.md": "95f7c6e6590f805b9c06d163d9e322f26d7f32aba03c7822f00ecdce8e0214d3",
+    "items/launch/LF2-AMENDMENT-A10-REV2.md": "d668764d5d390de41206a0fe10ef2274cf14e69b80c6c6c5faa9876c3e23e63a",
+    "items/launch/LF2-A10-01-EXECUTION-REGISTER.md": "46aea689cfe213afa7b697e64ce008c8b70fe30ec76d997d1173feac8f25c022",
+    "items/launch/LF2-AMENDMENT-A12-V1-BRANCH.md": "42d360521ac8a656db40e3765142e828a7f117c7dbab7906e1e25930f41ae287",
+    "items/launch/LF2-AMENDMENT-A12-NOTE-1.md": "03b47e07b8b398238cf6cb5426b7469ec62cc8434459f9d9787f9c15d75b638f"
+  },
+  "components": [
+    {
+      "logical_name": "js/sd-jwt-js-adapter.mjs",
+      "artifact_path": "js/sd-jwt-js-adapter.mjs",
+      "artifact_sha256": "5c33b1bbf8720d8ca100cdb3f5180319347f42e0f5a7809df90da9433cee85de"
+    },
+    {
+      "logical_name": "js/node_modules/@sd-jwt/core/dist/index.mjs",
+      "artifact_path": "js/node_modules/@sd-jwt/core/dist/index.mjs",
+      "artifact_sha256": "307c93aec596932c60e58d1c9716a008b76d39eb00d664dc029c7b154d700dc2"
+    }
+  ],
+  "registeredConfigSha256": "31f4f862cf1451d2d32d8486e32fa30a4f67d781e96320e5b8273dd3d7f3a8dc",
+  "corpus": {
+    "corpusJsonSha256": "588437f4004205e99dcf6c449d17d699708c5386bf0e65a62a3b1a2a98de603f",
+    "fixtureManifestSha256": "18b9610c06906c510f9276fd08fa4e7e95caa7701a6aa810e9f080f90bc9b478"
+  },
+  "configuredAllowLists": "no allow-list option; the verify callback accepts Ed25519 or P-256 keys"
+}

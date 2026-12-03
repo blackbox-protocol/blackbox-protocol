@@ -1,0 +1,111 @@
+{
+  "schema": "bb-lf2-annotations-1",
+  "note": "Plain-language annotations added after the run (45 review). They do not change any observed value, rule or receipt.",
+  "annotations": [
+    {
+      "run": "sd-jwt-js-v2.3",
+      "caseId": "CF2-H01",
+      "observed": "ERROR",
+      "annotation": "The library passed the unknown _sd_alg value to the hash function; node:crypto threw 'Digest method not supported'. The library did not refuse the case itself. ERROR by A3/A5 (message is not a library literal)."
+    },
+    {
+      "run": "a Rust SD-JWT library (held for disclosure)-v2.3",
+      "caseId": "CF2-H01",
+      "observed": "ACCEPT",
+      "annotation": "Amendment 1 F1: the disclosure-decoding function never reads _sd_alg; corrected classification NOT_SUPPORTED (check:SD_ALG not exercised)."
+    },
+    {
+      "run": "a Rust SD-JWT library (held for disclosure)-v2.3",
+      "caseId": "CF2-H02",
+      "observed": "ACCEPT",
+      "annotation": "Amendment 1 F1: corrected classification NOT_SUPPORTED (check:SD_ALG not exercised)."
+    },
+    {
+      "run": "a Rust SD-JWT library (held for disclosure)-v2.3",
+      "caseId": "CF2-D02",
+      "observed": "ACCEPT",
+      "annotation": "The crate refused claim name _sd (CF2-D01) but accepted claim name ... (CF2-D02); RFC 9901 Section 7.1 step 3 names both."
+    },
+    {
+      "run": "sd-jwt-js-v2.1",
+      "caseId": "CF2-V02",
+      "observed": "ERROR",
+      "annotation": "NOT EXECUTABLE with this adapter: the case needs the issuer key from JWT VC Issuer Metadata and the configuration resolves no issuer metadata. Fault code HOLDER_KEY_ABSENT was applied to an issuer-role fault (erratum; renamed KEY_ABSENT from the next amendment)."
+    },
+    {
+      "run": "sd-jwt-js-v2.1",
+      "caseId": "CF2-V03",
+      "observed": "ERROR",
+      "annotation": "NOT EXECUTABLE with this adapter: the case needs the issuer key from JWT VC Issuer Metadata and the configuration resolves no issuer metadata. Fault code HOLDER_KEY_ABSENT was applied to an issuer-role fault (erratum; renamed KEY_ABSENT from the next amendment)."
+    },
+    {
+      "run": "sd-jwt-js-v2.1",
+      "caseId": "CF2-V04",
+      "observed": "ERROR",
+      "annotation": "NOT EXECUTABLE with this adapter: the case needs the issuer key from JWT VC Issuer Metadata and the configuration resolves no issuer metadata. Fault code HOLDER_KEY_ABSENT was applied to an issuer-role fault (erratum; renamed KEY_ABSENT from the next amendment)."
+    },
+    {
+      "run": "sd-jwt-js-latest-v2.1",
+      "caseId": "CF2-V02",
+      "observed": "ERROR",
+      "annotation": "NOT EXECUTABLE with this adapter: the case needs the issuer key from JWT VC Issuer Metadata and the configuration resolves no issuer metadata. Fault code HOLDER_KEY_ABSENT was applied to an issuer-role fault (erratum; renamed KEY_ABSENT from the next amendment)."
+    },
+    {
+      "run": "sd-jwt-js-latest-v2.1",
+      "caseId": "CF2-V03",
+      "observed": "ERROR",
+      "annotation": "NOT EXECUTABLE with this adapter: the case needs the issuer key from JWT VC Issuer Metadata and the configuration resolves no issuer metadata. Fault code HOLDER_KEY_ABSENT was applied to an issuer-role fault (erratum; renamed KEY_ABSENT from the next amendment)."
+    },
+    {
+      "run": "sd-jwt-js-latest-v2.1",
+      "caseId": "CF2-V04",
+      "observed": "ERROR",
+      "annotation": "NOT EXECUTABLE with this adapter: the case needs the issuer key from JWT VC Issuer Metadata and the configuration resolves no issuer metadata. Fault code HOLDER_KEY_ABSENT was applied to an issuer-role fault (erratum; renamed KEY_ABSENT from the next amendment)."
+    },
+    {
+      "run": "python-sd-jwt-v2.1",
+      "caseId": "CF2-V02",
+      "observed": "ERROR",
+      "annotation": "NOT EXECUTABLE with this adapter: the case needs the issuer key from JWT VC Issuer Metadata and the configuration resolves no issuer metadata."
+    },
+    {
+      "run": "python-sd-jwt-v2.1",
+      "caseId": "CF2-V03",
+      "observed": "ERROR",
+      "annotation": "NOT EXECUTABLE with this adapter: the case needs the issuer key from JWT VC Issuer Metadata and the configuration resolves no issuer metadata."
+    },
+    {
+      "run": "python-sd-jwt-v2.1",
+      "caseId": "CF2-V04",
+      "observed": "ERROR",
+      "annotation": "NOT EXECUTABLE with this adapter: the case needs the issuer key from JWT VC Issuer Metadata and the configuration resolves no issuer metadata."
+    },
+    {
+      "run": "a Rust SD-JWT library (held for disclosure)-v2.1",
+      "caseId": "CF2-V02",
+      "observed": "NOT_SUPPORTED",
+      "annotation": "NOT EXECUTABLE with this adapter: the case needs the issuer key from JWT VC Issuer Metadata and the configuration resolves no issuer metadata."
+    },
+    {
+      "run": "a Rust SD-JWT library (held for disclosure)-v2.1",
+      "caseId": "CF2-V03",
+      "observed": "NOT_SUPPORTED",
+      "annotation": "NOT EXECUTABLE with this adapter: the case needs the issuer key from JWT VC Issuer Metadata and the configuration resolves no issuer metadata."
+    },
+    {
+      "run": "a Rust SD-JWT library (held for disclosure)-v2.1",
+      "caseId": "CF2-V04",
+      "observed": "NOT_SUPPORTED",
+      "annotation": "NOT EXECUTABLE with this adapter: the case needs the issuer key from JWT VC Issuer Metadata and the configuration resolves no issuer metadata."
+    }
+  ],
+  "blanketRejectionControl": {
+    "cases": [
+      "CF2-D03",
+      "CF2-D05",
+      "CF2-H02"
+    ],
+    "registered": "ACCEPT",
+    "note": "All three VERIFIER adapters returned ACCEPT on all three; Rust ACCEPT on D03 and D05 (H02 NOT_SUPPORTED after amendment 1)."
+  }
+}

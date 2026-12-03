@@ -1,0 +1,31 @@
+{
+  "name": "@blackbox/mcp-server",
+  "version": "1.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./server": "./src/server.ts"
+  },
+  "bin": {
+    "blackbox-mcp-server": "./bin/blackbox-mcp-server.mjs"
+  },
+  "scripts": {
+    "build": "tsc --noEmit",
+    "type-check": "tsc --noEmit",
+    "test": "tsx --test tests/tools.test.ts tests/mcp-client.test.ts tests/package-metadata.test.ts tests/green1-redaction.test.ts tests/ultra1-client.test.ts tests/ultra1-es256.test.ts tests/green10-request-only.test.ts tests/c7-verify-wording.test.ts tests/red02-shipped-tools.test.ts tests/c16a-replay-not-evaluated.test.ts",
+    "test:held": "tsx --test tests-held/tools-held.test.ts tests-held/mcp-client-held.test.ts tests-held/ultra1-client-held.test.ts tests-held/green10-gate-authority.test.ts tests-held/green11-mcp-preview.test.ts"
+  },
+  "dependencies": {
+    "@blackbox/core": "workspace:*",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "4.6.6"
+  },
+  "devDependencies": {
+    "tsx": "4.23.15",
+    "typescript": "5.9.3"
+  }
+}

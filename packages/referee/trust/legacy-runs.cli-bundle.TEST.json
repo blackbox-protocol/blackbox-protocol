@@ -1,0 +1,58 @@
+{
+  "bundleVersion": 0,
+  "authorizedIssuers": [
+    {
+      "issuerId": "bb-referee-lf2-TEST",
+      "keyVersion": 0
+    },
+    {
+      "issuerId": "bb-referee-lf3-TEST",
+      "keyVersion": 0
+    },
+    {
+      "issuerId": "bb-referee-lf4-TEST",
+      "keyVersion": 0
+    },
+    {
+      "issuerId": "bb-referee-lf5-TEST",
+      "keyVersion": 0
+    },
+    {
+      "issuerId": "bb-referee-lf6-TEST",
+      "keyVersion": 0
+    },
+    {
+      "issuerId": "bb-referee-lf8-TEST",
+      "keyVersion": 0
+    },
+    {
+      "issuerId": "bb-referee-lf9-TEST",
+      "keyVersion": 0
+    },
+    {
+      "issuerId": "bb-referee-lf10-TEST",
+      "keyVersion": 0
+    },
+    {
+      "issuerId": "bb-referee-lf11-TEST",
+      "keyVersion": 0
+    },
+    {
+      "issuerId": "bb-referee-lf12-TEST",
+      "keyVersion": 0
+    }
+  ],
+  "publicKeysByKeyId": {
+    "bb-referee-lf2-TEST:0": "8c3dcfed376dc910409454a94a46278c5296c61d211c9f1de01be5f07b080e70",
+    "bb-referee-lf3-TEST:0": "8c3dcfed376dc910409454a94a46278c5296c61d211c9f1de01be5f07b080e70",
+    "bb-referee-lf4-TEST:0": "8c3dcfed376dc910409454a94a46278c5296c61d211c9f1de01be5f07b080e70",
+    "bb-referee-lf5-TEST:0": "8c3dcfed376dc910409454a94a46278c5296c61d211c9f1de01be5f07b080e70",
+    "bb-referee-lf6-TEST:0": "8c3dcfed376dc910409454a94a46278c5296c61d211c9f1de01be5f07b080e70",
+    "bb-referee-lf8-TEST:0": "8c3dcfed376dc910409454a94a46278c5296c61d211c9f1de01be5f07b080e70",
+    "bb-referee-lf9-TEST:0": "8c3dcfed376dc910409454a94a46278c5296c61d211c9f1de01be5f07b080e70",
+    "bb-referee-lf10-TEST:0": "8c3dcfed376dc910409454a94a46278c5296c61d211c9f1de01be5f07b080e70",
+    "bb-referee-lf11-TEST:0": "8c3dcfed376dc910409454a94a46278c5296c61d211c9f1de01be5f07b080e70",
+    "bb-referee-lf12-TEST:0": "8c3dcfed376dc910409454a94a46278c5296c61d211c9f1de01be5f07b080e70"
+  },
+  "revokedKeyIds": []
+}

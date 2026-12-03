@@ -1,0 +1,336 @@
+{
+  "schema": "bbp-corpus-expectations-1",
+  "corpusId": "BBP-TSL-JWT-CORPUS-v1",
+  "preRegistration": "Written on 2026-11-29 (EU launch, plan item 4) BEFORE any input of this corpus was generated. Order: PROFILE-CF4-TSL-P1.json hashed first, these expectations second; tools/tsl1-generate.ts (written after this commit) checks both hashes, generates the inputs once with ephemeral keys and copies both files in byte for byte; frozen with tools/cf-freeze.ts only. No library was run.",
+  "specSourcesPresent": [
+    {
+      "id": "TSL-21",
+      "document": "Token Status List (TSL)",
+      "edition": "draft-ietf-oauth-status-list-21 (21 June 2026; in the RFC Editor queue)",
+      "source": "https://raw.githubusercontent.com/oauth-wg/draft-ietf-oauth-status-list/draft-ietf-oauth-status-list-21/draft-ietf-oauth-status-list.md (the authors' source at the -21 tag)",
+      "bytes": 124781,
+      "sha256": "35f50b2a5901cb264b1cc649856842416180616a9a236319eea62b0834b947d2",
+      "localCopy": "items/launch/specs/draft-ietf-oauth-status-list-21.md",
+      "sectionNaming": "sections are cited by their titles in the source; Validation Rules steps use the source's numbering 1-7 with lettered sub-steps"
+    }
+  ],
+  "verificationProfile": {
+    "id": "CF4-TSL-P1",
+    "file": "PROFILE-CF4-TSL-P1.json",
+    "sha256": "c0f3d5c3490f93dfd47d293cc97357e7ea53ef34abea5b26a0572fe4fa3ba65b"
+  },
+  "purpose": "Revocation (Token Status List, JWT format). Plan item 4. The CWT format is a separate corpus.",
+  "cases": [
+    {
+      "caseId": "TSL-C01",
+      "expected": "ACCEPT",
+      "profile": "CF4-TSL-P1",
+      "specSource": {
+        "document": "Token Status List (TSL)",
+        "edition": "draft-ietf-oauth-status-list-21",
+        "sha256": "35f50b2a5901cb264b1cc649856842416180616a9a236319eea62b0834b947d2",
+        "section": "Validation Rules steps 1-7"
+      },
+      "specReference": "draft-ietf-oauth-status-list-21, Validation Rules steps 1-7",
+      "derivation": "VERIFIER-STEP",
+      "basis": "bits 1, idx 3, status 0x00 VALID; both tokens valid (control)",
+      "attribution": "NO-GROUND (ACCEPT)"
+    },
+    {
+      "caseId": "TSL-C02",
+      "expected": "ACCEPT",
+      "profile": "CF4-TSL-P1",
+      "specSource": {
+        "document": "Token Status List (TSL)",
+        "edition": "draft-ietf-oauth-status-list-21",
+        "sha256": "35f50b2a5901cb264b1cc649856842416180616a9a236319eea62b0834b947d2",
+        "section": "Status List (Compressed Byte Array) step 3"
+      },
+      "specReference": "draft-ietf-oauth-status-list-21, Status List (Compressed Byte Array) step 3",
+      "derivation": "VERIFIER-STEP",
+      "basis": "bits 2, idx 5, status 0x00 VALID among neighbours with other values (control for multi-bit packing, least significant bits first)",
+      "attribution": "NO-GROUND (ACCEPT)"
+    },
+    {
+      "caseId": "TSL-01",
+      "expected": "REJECT",
+      "profile": "CF4-TSL-P1",
+      "specSource": {
+        "document": "Token Status List (TSL)",
+        "edition": "draft-ietf-oauth-status-list-21",
+        "sha256": "35f50b2a5901cb264b1cc649856842416180616a9a236319eea62b0834b947d2",
+        "section": "Status Types Values"
+      },
+      "specReference": "draft-ietf-oauth-status-list-21, Status Types Values",
+      "derivation": "VERIFIER-STEP",
+      "basis": "status at idx is 0x01 INVALID (revoked)",
+      "attribution": "SINGLE-GROUND"
+    },
+    {
+      "caseId": "TSL-02",
+      "expected": "REJECT",
+      "profile": "CF4-TSL-P1",
+      "specSource": {
+        "document": "Token Status List (TSL)",
+        "edition": "draft-ietf-oauth-status-list-21",
+        "sha256": "35f50b2a5901cb264b1cc649856842416180616a9a236319eea62b0834b947d2",
+        "section": "Status Types Values"
+      },
+      "specReference": "draft-ietf-oauth-status-list-21, Status Types Values",
+      "derivation": "VERIFIER-STEP",
+      "basis": "status at idx is 0x02 SUSPENDED; CF4-TSL-P1 accepts 0x00 only",
+      "attribution": "SINGLE-GROUND"
+    },
+    {
+      "caseId": "TSL-03",
+      "expected": "REJECT",
+      "profile": "CF4-TSL-P1",
+      "specSource": {
+        "document": "Token Status List (TSL)",
+        "edition": "draft-ietf-oauth-status-list-21",
+        "sha256": "35f50b2a5901cb264b1cc649856842416180616a9a236319eea62b0834b947d2",
+        "section": "Validation Rules step 6"
+      },
+      "specReference": "draft-ietf-oauth-status-list-21, Validation Rules step 6",
+      "derivation": "VERIFIER-STEP",
+      "basis": "idx beyond the end of the decompressed byte array (MUST be rejected)",
+      "attribution": "SINGLE-GROUND"
+    },
+    {
+      "caseId": "TSL-04",
+      "expected": "REJECT",
+      "profile": "CF4-TSL-P1",
+      "specSource": {
+        "document": "Token Status List (TSL)",
+        "edition": "draft-ietf-oauth-status-list-21",
+        "sha256": "35f50b2a5901cb264b1cc649856842416180616a9a236319eea62b0834b947d2",
+        "section": "Validation Rules step 4.a"
+      },
+      "specReference": "draft-ietf-oauth-status-list-21, Validation Rules step 4.a",
+      "derivation": "VERIFIER-STEP",
+      "basis": "Status List Token sub differs from the Referenced Token status_list.uri",
+      "attribution": "SINGLE-GROUND"
+    },
+    {
+      "caseId": "TSL-05",
+      "expected": "REJECT",
+      "profile": "CF4-TSL-P1",
+      "specSource": {
+        "document": "Token Status List (TSL)",
+        "edition": "draft-ietf-oauth-status-list-21",
+        "sha256": "35f50b2a5901cb264b1cc649856842416180616a9a236319eea62b0834b947d2",
+        "section": "Status List Token in JWT Format rule 2"
+      },
+      "specReference": "draft-ietf-oauth-status-list-21, Status List Token in JWT Format rule 2",
+      "derivation": "VERIFIER-STEP",
+      "basis": "Status List Token signature invalid (one bit flipped)",
+      "attribution": "OVERDETERMINED",
+      "primaryGround": {
+        "document": "Token Status List (TSL)",
+        "edition": "draft-ietf-oauth-status-list-21",
+        "sha256": "35f50b2a5901cb264b1cc649856842416180616a9a236319eea62b0834b947d2",
+        "section": "Status List Token in JWT Format rule 2"
+      },
+      "otherGrounds": [
+        {
+          "document": "Token Status List (TSL)",
+          "edition": "draft-ietf-oauth-status-list-21",
+          "sha256": "35f50b2a5901cb264b1cc649856842416180616a9a236319eea62b0834b947d2",
+          "section": "Validation Rules step 3.a"
+        }
+      ]
+    },
+    {
+      "caseId": "TSL-06",
+      "expected": "REJECT",
+      "profile": "CF4-TSL-P1",
+      "specSource": {
+        "document": "Token Status List (TSL)",
+        "edition": "draft-ietf-oauth-status-list-21",
+        "sha256": "35f50b2a5901cb264b1cc649856842416180616a9a236319eea62b0834b947d2",
+        "section": "Validation Rules step 4.c"
+      },
+      "specReference": "draft-ietf-oauth-status-list-21, Validation Rules step 4.c",
+      "derivation": "VERIFIER-STEP",
+      "basis": "Status List Token exp before the reference time (expired)",
+      "attribution": "SINGLE-GROUND"
+    },
+    {
+      "caseId": "TSL-07",
+      "expected": "REJECT",
+      "profile": "CF4-TSL-P1",
+      "specSource": {
+        "document": "Token Status List (TSL)",
+        "edition": "draft-ietf-oauth-status-list-21",
+        "sha256": "35f50b2a5901cb264b1cc649856842416180616a9a236319eea62b0834b947d2",
+        "section": "Status List Token in JWT Format"
+      },
+      "specReference": "draft-ietf-oauth-status-list-21, Status List Token in JWT Format",
+      "derivation": "VERIFIER-STEP",
+      "basis": "Status List Token typ is JWT, not statuslist+jwt",
+      "attribution": "OVERDETERMINED",
+      "primaryGround": {
+        "document": "Token Status List (TSL)",
+        "edition": "draft-ietf-oauth-status-list-21",
+        "sha256": "35f50b2a5901cb264b1cc649856842416180616a9a236319eea62b0834b947d2",
+        "section": "Status List Token in JWT Format"
+      },
+      "otherGrounds": [
+        {
+          "document": "Token Status List (TSL)",
+          "edition": "draft-ietf-oauth-status-list-21",
+          "sha256": "35f50b2a5901cb264b1cc649856842416180616a9a236319eea62b0834b947d2",
+          "section": "Validation Rules step 3.b"
+        }
+      ]
+    },
+    {
+      "caseId": "TSL-08",
+      "expected": "REJECT",
+      "profile": "CF4-TSL-P1",
+      "specSource": {
+        "document": "Token Status List (TSL)",
+        "edition": "draft-ietf-oauth-status-list-21",
+        "sha256": "35f50b2a5901cb264b1cc649856842416180616a9a236319eea62b0834b947d2",
+        "section": "Status List in JSON Format"
+      },
+      "specReference": "draft-ietf-oauth-status-list-21, Status List in JSON Format",
+      "derivation": "VERIFIER-STEP",
+      "basis": "status_list.bits is 3 (allowed: 1, 2, 4, 8)",
+      "attribution": "SINGLE-GROUND"
+    },
+    {
+      "caseId": "TSL-09",
+      "expected": "REJECT",
+      "profile": "CF4-TSL-P1",
+      "specSource": {
+        "document": "Token Status List (TSL)",
+        "edition": "draft-ietf-oauth-status-list-21",
+        "sha256": "35f50b2a5901cb264b1cc649856842416180616a9a236319eea62b0834b947d2",
+        "section": "Validation Rules step 5"
+      },
+      "specReference": "draft-ietf-oauth-status-list-21, Validation Rules step 5",
+      "derivation": "VERIFIER-STEP",
+      "basis": "lst is base64url of bytes that are not ZLIB/DEFLATE data",
+      "attribution": "SINGLE-GROUND"
+    },
+    {
+      "caseId": "TSL-10",
+      "expected": "REJECT",
+      "profile": "CF4-TSL-P1",
+      "specSource": {
+        "document": "Token Status List (TSL)",
+        "edition": "draft-ietf-oauth-status-list-21",
+        "sha256": "35f50b2a5901cb264b1cc649856842416180616a9a236319eea62b0834b947d2",
+        "section": "Validation Rules step 3.a"
+      },
+      "specReference": "draft-ietf-oauth-status-list-21, Validation Rules step 3.a",
+      "derivation": "VERIFIER-STEP",
+      "basis": "Status List Token signed by a key that is not the trusted status issuer key",
+      "attribution": "SINGLE-GROUND"
+    },
+    {
+      "caseId": "TSL-11",
+      "expected": "REJECT",
+      "profile": "CF4-TSL-P1",
+      "specSource": {
+        "document": "Token Status List (TSL)",
+        "edition": "draft-ietf-oauth-status-list-21",
+        "sha256": "35f50b2a5901cb264b1cc649856842416180616a9a236319eea62b0834b947d2",
+        "section": "Validation Rules (Referenced Token first)"
+      },
+      "specReference": "draft-ietf-oauth-status-list-21, Validation Rules (Referenced Token first)",
+      "derivation": "VERIFIER-STEP",
+      "basis": "Referenced Token expired (exp before the reference time) while its status is 0x00 VALID",
+      "attribution": "OVERDETERMINED",
+      "primaryGround": {
+        "document": "Token Status List (TSL)",
+        "edition": "draft-ietf-oauth-status-list-21",
+        "sha256": "35f50b2a5901cb264b1cc649856842416180616a9a236319eea62b0834b947d2",
+        "section": "Validation Rules (Referenced Token first)"
+      },
+      "otherGrounds": [
+        {
+          "document": "Token Status List (TSL)",
+          "edition": "draft-ietf-oauth-status-list-21",
+          "sha256": "35f50b2a5901cb264b1cc649856842416180616a9a236319eea62b0834b947d2",
+          "section": "Status Types Values"
+        }
+      ]
+    },
+    {
+      "caseId": "TSL-12",
+      "expected": "REJECT",
+      "profile": "CF4-TSL-P1",
+      "specSource": {
+        "document": "Token Status List (TSL)",
+        "edition": "draft-ietf-oauth-status-list-21",
+        "sha256": "35f50b2a5901cb264b1cc649856842416180616a9a236319eea62b0834b947d2",
+        "section": "Validation Rules step 1"
+      },
+      "specReference": "draft-ietf-oauth-status-list-21, Validation Rules step 1",
+      "derivation": "VERIFIER-STEP",
+      "basis": "Referenced Token has no status claim; CF4-TSL-P1 requires one",
+      "attribution": "SINGLE-GROUND"
+    },
+    {
+      "caseId": "TSL-13",
+      "expected": "REJECT",
+      "profile": "CF4-TSL-P1",
+      "specSource": {
+        "document": "Token Status List (TSL)",
+        "edition": "draft-ietf-oauth-status-list-21",
+        "sha256": "35f50b2a5901cb264b1cc649856842416180616a9a236319eea62b0834b947d2",
+        "section": "Referenced Token in JOSE"
+      },
+      "specReference": "draft-ietf-oauth-status-list-21, Referenced Token in JOSE",
+      "derivation": "VERIFIER-STEP",
+      "basis": "status_list has idx but no uri",
+      "attribution": "OVERDETERMINED",
+      "primaryGround": {
+        "document": "Token Status List (TSL)",
+        "edition": "draft-ietf-oauth-status-list-21",
+        "sha256": "35f50b2a5901cb264b1cc649856842416180616a9a236319eea62b0834b947d2",
+        "section": "Referenced Token in JOSE"
+      },
+      "otherGrounds": [
+        {
+          "document": "Token Status List (TSL)",
+          "edition": "draft-ietf-oauth-status-list-21",
+          "sha256": "35f50b2a5901cb264b1cc649856842416180616a9a236319eea62b0834b947d2",
+          "section": "Validation Rules step 1"
+        }
+      ]
+    },
+    {
+      "caseId": "TSL-14",
+      "expected": "REJECT",
+      "profile": "CF4-TSL-P1",
+      "specSource": {
+        "document": "Token Status List (TSL)",
+        "edition": "draft-ietf-oauth-status-list-21",
+        "sha256": "35f50b2a5901cb264b1cc649856842416180616a9a236319eea62b0834b947d2",
+        "section": "Status Types Values"
+      },
+      "specReference": "draft-ietf-oauth-status-list-21, Status Types Values",
+      "derivation": "VERIFIER-STEP",
+      "basis": "bits 8, status 0x03 (application specific); CF4-TSL-P1 accepts 0x00 only",
+      "attribution": "SINGLE-GROUND"
+    },
+    {
+      "caseId": "TSL-15",
+      "expected": "REJECT",
+      "profile": "CF4-TSL-P1",
+      "specSource": {
+        "document": "Token Status List (TSL)",
+        "edition": "draft-ietf-oauth-status-list-21",
+        "sha256": "35f50b2a5901cb264b1cc649856842416180616a9a236319eea62b0834b947d2",
+        "section": "Validation Rules step 3.b"
+      },
+      "specReference": "draft-ietf-oauth-status-list-21, Validation Rules step 3.b",
+      "derivation": "VERIFIER-STEP",
+      "basis": "Status List Token has no status_list claim",
+      "attribution": "SINGLE-GROUND"
+    }
+  ]
+}

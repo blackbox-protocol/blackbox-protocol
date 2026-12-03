@@ -1,0 +1,280 @@
+{
+ "schema": "bb-branch-u-authority-inventory-1",
+ "design": "items/design/BRANCH-U-DESIGN-AGREED.md U2-c (Chair B5); 45: the ten verification-context keys each classed",
+ "rule": "INSTALLED = set at startup or through the root-signed reload path only; INERT_REQUEST_DATA = may arrive in a request but can never authorize or change delivered bytes; OPEN_SURFACE = not yet gate-owned (chain/replay design C2-CHAIR-B / CONTINUOUS-1); while any entry is OPEN_SURFACE the release interlock holds (test 22 red by design)",
+ "components": [
+  {
+   "name": "root",
+   "class": "INSTALLED",
+   "how": "trust runtime install: trustDomainId, rootPublicKey, rootVersion, rootNotAfter (U0-a)",
+   "requirement": "U0-a: the trust root is installed at startup, never taken from a request",
+   "source": "packages/core/src/trust-runtime.ts createTrustRuntime (TrustInstall.rootPublicKey/rootVersion); packages/gate/src/gate.ts GateTrustSlot",
+   "implementation": "trust runtime install; gate trust slot",
+   "tests": "core branchu-u0u1-trust-runtime.test.ts; packages/gate/tests/branchu-u2d-installed-trust.test.ts U2D-00, U2D-07",
+   "status": "INSTALLED when a trust runtime is installed through the gate trust slot (U2-d, b21b977); NOT mandatory for authoritative execution until round U2-d-2; without it the gate still takes the request trustAnchorBundle"
+  },
+  {
+   "name": "pin",
+   "class": "INSTALLED",
+   "how": "trust runtime install: pin (U0-c)",
+   "requirement": "U0-c: the bundle pin is installed at startup",
+   "source": "packages/core/src/trust-runtime.ts TrustInstall.pin",
+   "implementation": "trust runtime install",
+   "tests": "core branchu-u0u1-trust-runtime.test.ts",
+   "status": "INSTALLED when a trust runtime is installed through the gate trust slot (U2-d, b21b977); NOT mandatory for authoritative execution until round U2-d-2; without it the gate still takes the request trustAnchorBundle"
+  },
+  {
+   "name": "clock",
+   "class": "INSTALLED",
+   "how": "trust runtime install: clock (U0-b); gate clock slot (Branch U A1)",
+   "requirement": "U0-b / A1: time is read from an installed clock",
+   "source": "packages/core/src/trust-runtime.ts TrustInstall.clock; packages/gate/src/gate.ts GateClockSlot",
+   "implementation": "trust runtime clock; gate clock slot",
+   "tests": "gate branchu-a1-clock.test.ts; core branchu-u0u1-trust-runtime.test.ts",
+   "status": "gate clock not mandatory (A1-RELEASE-1 held for the Owner)"
+  },
+  {
+   "name": "durable store",
+   "class": "INSTALLED",
+   "how": "trust runtime install: store + markers (U0-d)",
+   "requirement": "U0-d: trust state survives restart; rollback detected",
+   "source": "packages/core/src/trust-runtime.ts TrustStateStore; core branchu-r3-file-store",
+   "implementation": "in-memory and file store",
+   "tests": "core branchu-r3-file-store.test.ts; DURABILITY-EVIDENCE.md (F-11a-e)",
+   "status": "file store durability on POSIX: see DURABILITY-EVIDENCE.md; physical power loss NOT SHOWN"
+  },
+  {
+   "name": "trust bundle",
+   "class": "INSTALLED",
+   "how": "trust runtime start bundles / reload (U1-b, U2-a)",
+   "requirement": "U1-b / U2-a: authority only from root-signed bundles at startup or reload",
+   "source": "packages/core/src/trust-runtime.ts reload; packages/gate/src/gate.ts trustBundleForIntent / request trustAnchorBundle refusal",
+   "implementation": "U2-d option (b) direct key identity",
+   "tests": "packages/gate/tests/branchu-u2d-installed-trust.test.ts U2D-01..17",
+   "status": "INSTALLED when a trust runtime is installed through the gate trust slot (U2-d, b21b977); NOT mandatory for authoritative execution until round U2-d-2; without it the gate still takes the request trustAnchorBundle"
+  },
+  {
+   "name": "policy artifact",
+   "class": "INSTALLED",
+   "how": "bundle policyDigest (U1-a); gate policy slot (HOLE 2)",
+   "requirement": "U1-a policyDigest; HOLE 2 policy registered at startup",
+   "source": "packages/core/src/trust-runtime.ts policyDigest; packages/gate/src/gate.ts GatePolicySlot",
+   "implementation": "gate policy slot (request policyCallback refused)",
+   "tests": "gate c7-hole2-policy.test.ts",
+   "status": "INSTALLED when a trust runtime is installed through the gate trust slot (U2-d, b21b977); NOT mandatory for authoritative execution until round U2-d-2; without it the gate still takes the request trustAnchorBundle (policyDigest part); the gate policy slot itself is in force"
+  },
+  {
+   "name": "signature verifier",
+   "class": "INSTALLED",
+   "how": "core verifier and pinned ML-DSA verifier, not caller-supplied (R-28)",
+   "requirement": "R-28 / C2: the gate's verifier is library-pinned",
+   "source": "packages/gate/src/gate.ts pinnedMlDsaVerify; core verifyAttestation",
+   "implementation": "library-pinned verifiers",
+   "tests": "gate c2-mldsa-pinned-verifier.test.ts, c3-incoming-mldsa.test.ts"
+  },
+  {
+   "name": "revocation evaluator",
+   "class": "INSTALLED",
+   "how": "trust runtime ever-revoked set (U1-c)",
+   "requirement": "U1-c: ever-revoked set; revocation continues across bundles",
+   "source": "packages/core/src/trust-runtime.ts everRevoked / authorize",
+   "implementation": "snapshot.authorize under installed trust",
+   "tests": "packages/gate/tests/branchu-u2d-installed-trust.test.ts U2D-08, U2D-09",
+   "status": "INSTALLED when a trust runtime is installed through the gate trust slot (U2-d, b21b977); NOT mandatory for authoritative execution until round U2-d-2; without it the gate still takes the request trustAnchorBundle"
+  },
+  {
+   "name": "payload decoder",
+   "class": "INSTALLED",
+   "how": "gate delivery evaluator slot (HOLE 5)",
+   "requirement": "HOLE 5/6: the delivery binding comes from the gate's own decode",
+   "source": "packages/gate/src/connector-delivery.ts gateBinding; packages/gate/src/gate.ts GateDeliveryEvaluatorSlot",
+   "implementation": "registered at startup",
+   "tests": "gate c7-hole5-evaluator.test.ts"
+  },
+  {
+   "name": "connector delivery rules",
+   "class": "INSTALLED",
+   "how": "gate delivery rules slot (HOLE 4)",
+   "requirement": "HOLE 4: delivery rules registered at startup",
+   "source": "packages/gate/src/gate.ts GateDeliveryRulesSlot",
+   "implementation": "registered at startup",
+   "tests": "gate c7-hole4-rules.test.ts"
+  },
+  {
+   "name": "transport authorization",
+   "class": "INSTALLED",
+   "how": "deployment configuration",
+   "requirement": "the transport is deployment configuration",
+   "source": "packages/gate/src/connector-delivery.ts transport",
+   "implementation": "deployment configuration",
+   "tests": "gate w1f-connector-delivery.test.ts",
+   "status": "deployment-side; not enforced by the library"
+  },
+  {
+   "name": "gate signer",
+   "class": "INSTALLED",
+   "how": "gate signer slot (R-28)",
+   "requirement": "R-28: the signing key is installed at startup; the request carries a claim",
+   "source": "packages/gate/src/gate.ts GateSignerSlot / signerFromClaim",
+   "implementation": "installed key",
+   "tests": "gate c7-r28-*.test.ts"
+  },
+  {
+   "name": "replay tracker",
+   "class": "INSTALLED",
+   "how": "registrar register() during bootstrapGate (CONTINUOUS-1)",
+   "requirement": "CONTINUOUS-1: only approved/registered durable trackers",
+   "source": "packages/gate/src/gate.ts approvedEntry / bootstrapGate register",
+   "implementation": "approved instances only",
+   "tests": "gate c1-bootstrap-boundary.test.ts, green12-tracker-boundary.test.ts"
+  },
+  {
+   "name": "intent",
+   "class": "INERT_REQUEST_DATA",
+   "why": "verified evidence only; its signer is resolved through the installed trust state",
+   "requirement": "verified evidence only",
+   "source": "packages/gate/src/gate.ts",
+   "implementation": "verified, never authority",
+   "tests": "packages/gate/tests/branchu-u2d-installed-trust.test.ts U2D-03/04"
+  },
+  {
+   "name": "claimed principal",
+   "class": "INERT_REQUEST_DATA",
+   "why": "only compared with the root-signed binding (U1-c PRINCIPAL_MISMATCH)",
+   "requirement": "only compared with the root-signed binding",
+   "source": "packages/core/src/trust-runtime.ts authorize(claimedPrincipal)",
+   "implementation": "PRINCIPAL_MISMATCH",
+   "tests": "packages/gate/tests/branchu-u2d-installed-trust.test.ts U2D-03"
+  },
+  {
+   "name": "arguments",
+   "class": "INERT_REQUEST_DATA",
+   "why": "the action being decided, never authority",
+   "requirement": "the action decided, never authority",
+   "source": "packages/gate/src/gate.ts",
+   "implementation": "policy input only",
+   "tests": "gate gate.test.ts"
+  },
+  {
+   "name": "hint fields",
+   "class": "INERT_REQUEST_DATA",
+   "why": "never read for a decision",
+   "requirement": "never read for a decision",
+   "source": "packages/gate/src/gate.ts",
+   "implementation": "closed request schema",
+   "tests": "gate c7-closed-schema.test.ts"
+  }
+ ],
+ "contextKeys": [
+  {
+   "key": "currentTimestamp",
+   "class": "INSTALLED",
+   "how": "the U0-b clock; a request value is refused",
+   "requirement": "the U0-b / A1 clock; a request value is refused",
+   "source": "packages/gate/src/gate.ts preflightClock",
+   "implementation": "refused when a clock is installed",
+   "tests": "gate branchu-a1-clock.test.ts, c7-hole8-timestamp.test.ts",
+   "status": "refused only with a gate clock installed (A1-RELEASE-1 held)"
+  },
+  {
+   "key": "coseTagPolicy",
+   "class": "INSTALLED",
+   "how": "deployment configuration",
+   "requirement": "deployment configuration",
+   "source": "core verifier",
+   "implementation": "deployment configuration",
+   "tests": "core tests"
+  },
+  {
+   "key": "replayMode",
+   "class": "INSTALLED",
+   "how": "deployment configuration",
+   "requirement": "authoritative path requires strict",
+   "source": "packages/gate/src/gate.ts executeInner",
+   "implementation": "non-strict is denied",
+   "tests": "gate green11-gate-authority.test.ts"
+  },
+  {
+   "key": "chainMode",
+   "class": "INSTALLED",
+   "how": "deployment configuration",
+   "requirement": "deployment configuration; journal mode forces strict",
+   "source": "packages/gate/src/gate.ts journalVerificationContext",
+   "implementation": "journal mode strict",
+   "tests": "gate branchc-1-chain-authority.test.ts"
+  },
+  {
+   "key": "replayConsumption",
+   "class": "INSTALLED",
+   "how": "deployment configuration",
+   "requirement": "deployment configuration",
+   "source": "core verifier",
+   "implementation": "deployment configuration",
+   "tests": "core tests"
+  },
+  {
+   "key": "replayTracker",
+   "class": "INSTALLED",
+   "how": "pinned by the gate (R-28)",
+   "requirement": "pinned by the gate (R-28 / GREEN-12)",
+   "source": "packages/gate/src/gate.ts approvedEntry",
+   "implementation": "approved instances only",
+   "tests": "gate green12-tracker-boundary.test.ts"
+  },
+  {
+   "key": "mlDsaVerifier",
+   "class": "INSTALLED",
+   "how": "experimental; startup only",
+   "requirement": "the authoritative path uses the pinned verifier",
+   "source": "packages/gate/src/gate.ts pinnedMlDsaVerify",
+   "implementation": "caller value ignored on the authoritative path",
+   "tests": "gate c2-mldsa-pinned-verifier.test.ts"
+  },
+  {
+   "key": "lastSeenCounterByKeyId",
+   "class": "INSTALLED",
+   "how": "request value refused pre-flight in every mode; strict durable tracker / journal enforce COUNTER_ROLLBACK",
+   "history": {
+    "previousClass": "OPEN_SURFACE",
+    "previousHow": "chain/replay design (C2-CHAIR-B / CONTINUOUS-1), not Branch U",
+    "changedBy": "U-22b discharge (items/design/U-22b-DISCHARGE-REGISTRATION.md)"
+   },
+   "requirement": "never taken from a request; counter monotonicity is gate-owned",
+   "source": "packages/gate/src/gate.ts GATE_OWNED_CONTEXT_KEYS (every mode) + SEEN_STATE_FIELDS (journal); packages/gate/src/connector-delivery.ts checkDeliveryConfig",
+   "implementation": "request value refused pre-flight in every mode; strict durable tracker / journal enforce COUNTER_ROLLBACK",
+   "tests": "packages/gate/tests/branchu-u22b-context-keys.test.ts U22B-02, U22B-04, U22B-05, U22B-06; gate.test.ts Deny axis temporal v2"
+  },
+  {
+   "key": "lastSeenTimestampByKeyId",
+   "class": "INSTALLED",
+   "how": "request value refused pre-flight in every mode",
+   "history": {
+    "previousClass": "OPEN_SURFACE",
+    "previousHow": "chain/replay design (C2-CHAIR-B / CONTINUOUS-1), not Branch U",
+    "changedBy": "U-22b discharge (items/design/U-22b-DISCHARGE-REGISTRATION.md)"
+   },
+   "requirement": "never taken from a request",
+   "source": "packages/gate/src/gate.ts GATE_OWNED_CONTEXT_KEYS; packages/gate/src/connector-delivery.ts checkDeliveryConfig",
+   "implementation": "request value refused pre-flight in every mode",
+   "tests": "packages/gate/tests/branchu-u22b-context-keys.test.ts U22B-02, U22B-05, U22B-06",
+   "status": "per-key timestamp monotonicity is NOT enforced by gate-owned state (needs a tracker record version bump, separate registration); gate-owned temporal checks are the installed clock window (A1) and strict counter monotonicity"
+  },
+  {
+   "key": "trustedPrevChainHeadHash",
+   "class": "INSTALLED",
+   "how": "request value refused pre-flight in every mode; journal-owned head read once per decision and advanced only by a committed decision",
+   "history": {
+    "previousClass": "OPEN_SURFACE",
+    "previousHow": "chain/replay design (C2-CHAIR-B / CONTINUOUS-1), not Branch U",
+    "changedBy": "U-22b discharge (items/design/U-22b-DISCHARGE-REGISTRATION.md)"
+   },
+   "requirement": "the chain head is never asserted by a caller; it comes from the installed journal",
+   "source": "packages/gate/src/gate.ts GATE_OWNED_CONTEXT_KEYS (every mode) + journalVerificationContext; core gate-journal-file.ts (durable)",
+   "implementation": "request value refused pre-flight in every mode; journal-owned head read once per decision and advanced only by a committed decision",
+   "tests": "packages/gate/tests/branchu-u22b-context-keys.test.ts U22B-02, U22B-03 (live hole closed), U22B-05, U22B-06; gate.test.ts Deny axis chain v2; branchc-1/2/3/4",
+   "status": "without an installed journal no chain continuity is asserted at all (not a caller substitute)"
+  }
+ ],
+ "discharge": "U-22b: the three former OPEN_SURFACE keys are refused in every mode by the authoritative gate (tests cited per entry); see items/design/U-22b-RESULT.md. Second release condition: entries with a status field are not yet mandatory.",
+ "distributionNote": "Added in the published copy only (freeze 6, Chair ruling F-11d option B); the private original is unchanged, SHA-256 f02047d87f81fe15a4629ea65bc78eb2b476b38e43ed365392d2089b37707231. The held trust-runtime implementation (packages/core/src/trust-runtime.ts, packages/core/src/trust-state-file.ts) and its associated tests that this record names (branchu-u0u1-trust-runtime, branchu-r3-file-store) are not distributed in v1.0. A known file-store concurrency defect remains unresolved in that implementation. The packages/gate paths named here are also held and not distributed. Those source and test references are design references only. What a reader can NOT conclude from this record: it is not the shipped surface of v1.0. An entry here does not mean that the component it names ships, runs, or is enforced in v1.0; the shipped surface is the export itself, as listed in its export manifest."
+}

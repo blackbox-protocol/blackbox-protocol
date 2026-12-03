@@ -1,0 +1,298 @@
+{
+  "scopeNotes": [
+    "one library's path at one version in one configuration (SdJwtKb.verify; nonce / aud / iat decisions are adapter callbacks, never credited)",
+    "issuer key supplied by the adapter out of band; mdoc corpus (13) NOT_EXECUTABLE: device authentication mandatory",
+    "a matching REJECT is not shown to be for the registered reason",
+    "corpus by Black Box, TEST keys; TEST receipt key; debts R1-R4",
+    "NOT ratified"
+  ],
+  "provenance": {
+    "head": "f3a04ef8dfe0e5b1cd8f2abe49cee2c23494a410",
+    "preregSha256": "02e9a89ab22de2dde59d3facd28e47074d67b72849cfd4ecf891e193e3573c14",
+    "caseChecksSha256": "9470a66245dd71a32fb807c6eed2471723dec548a3b3b7a9e2bfdcbb7fbb2e77",
+    "classpath": {
+      "org\\multipaz\\multipaz-jvm\\0.102.0\\multipaz-jvm-0.102.0.jar": "13e127ce0579d2aa609165d761102fa10fa27a48e4d6c4cdb9bf6e73a7623437",
+      "org\\jetbrains\\kotlinx\\kotlinx-io-bytestring-jvm\\0.8.2\\kotlinx-io-bytestring-jvm-0.8.2.jar": "3da805e9da2ff3cb119f744dcd11de6a18e32a5b933518f17418ba5795cfa775",
+      "org\\jetbrains\\kotlinx\\kotlinx-io-core-jvm\\0.8.2\\kotlinx-io-core-jvm-0.8.2.jar": "610770cc855edf1c57d9fcd7c69fd040af57adaf8834505f91805de680783d13",
+      "org\\jetbrains\\kotlinx\\kotlinx-datetime-jvm\\0.7.1\\kotlinx-datetime-jvm-0.7.1.jar": "3b8b98657c9aff3be7f6b4b575e9f3fb9a3a1f452a801da0f438901734acdade",
+      "org\\jetbrains\\kotlinx\\kotlinx-serialization-json-jvm\\1.9.0\\kotlinx-serialization-json-jvm-1.9.0.jar": "d94cc34cae39246a1af74fda63f9c4812ce12216ef641d5fa3bbbb539a6922d8",
+      "org\\jetbrains\\kotlinx\\kotlinx-serialization-core-jvm\\1.11.0\\kotlinx-serialization-core-jvm-1.11.0.jar": "f4a801c647d4351327cd9e1ac4113e2be9ea37a64ab0abae269c25a52e28f35d",
+      "io\\ktor\\ktor-client-core-jvm\\3.3.3\\ktor-client-core-jvm-3.3.3.jar": "6c403b39cac342892839c251275cc441b27c7f194983b9226cb46bc3a44259f9",
+      "org\\slf4j\\slf4j-api\\2.0.17\\slf4j-api-2.0.17.jar": "7b751d952061954d5abfed7181c1f645d336091b679891591d63329c622eb832",
+      "io\\ktor\\ktor-http-jvm\\3.3.3\\ktor-http-jvm-3.3.3.jar": "7f70cf5011d9cbafc0a2cc8dc51943e47aea5b25d6fb20b2dfb8b5dc6d591085",
+      "io\\ktor\\ktor-utils-jvm\\3.3.3\\ktor-utils-jvm-3.3.3.jar": "ad020bd9cd5cae0f5f5d743fc8786dfbffb9dc1d8efb76a6b1972b3578c81d7a",
+      "io\\ktor\\ktor-http-cio-jvm\\3.3.3\\ktor-http-cio-jvm-3.3.3.jar": "ff43508bf8fcc179bf672ac6e5e058f8010a62adf944a1e0cf0982b6657e064f",
+      "io\\ktor\\ktor-network-jvm\\3.3.3\\ktor-network-jvm-3.3.3.jar": "f50c3898289c2bfb76aae862b4fa1b19de32e11ed5e3d8090b49eeb57ddf6626",
+      "io\\ktor\\ktor-io-jvm\\3.3.3\\ktor-io-jvm-3.3.3.jar": "c1bead8c0a2218456a3b7c2bdfea79ac1395ad5b20f2c502a7f39e35911b2710",
+      "io\\ktor\\ktor-events-jvm\\3.3.3\\ktor-events-jvm-3.3.3.jar": "0d786a12576309dedc16f9a2ff464016d51cfc1fe20d7890912200ff2abce0ea",
+      "io\\ktor\\ktor-websocket-serialization-jvm\\3.3.3\\ktor-websocket-serialization-jvm-3.3.3.jar": "3fc9047c79ca3f174d86c37855ea846025d56341f7774addd1d369668fcb4f82",
+      "io\\ktor\\ktor-serialization-jvm\\3.3.3\\ktor-serialization-jvm-3.3.3.jar": "5a77106c9737f5abe3a13c41e567148eb9f3d7223fb2bc9613ec28175920fdf7",
+      "io\\ktor\\ktor-websockets-jvm\\3.3.3\\ktor-websockets-jvm-3.3.3.jar": "129cf6de3ee4ef12ad2a265acb932056eac9243ab6e5f053e8eb02e9cb14d894",
+      "io\\ktor\\ktor-sse-jvm\\3.3.3\\ktor-sse-jvm-3.3.3.jar": "a87a8a0168671af46bdc762d9f345daca1ea8133a9c9d367334cc1e9b2c4ae2c",
+      "org\\jetbrains\\kotlinx\\kotlinx-coroutines-slf4j\\1.10.2\\kotlinx-coroutines-slf4j-1.10.2.jar": "d65dee3cafa6f7bfaefedb493fc68b5c63abe750734fb8af92fac7a0d3101457",
+      "co\\touchlab\\skie\\configuration-annotations-jvm\\0.10.8\\configuration-annotations-jvm-0.10.8.jar": "384ea273871f11c1915ae868444ae7f5a6aa7c99f8276d3c28ec2a7d66726264",
+      "io\\ktor\\ktor-client-java-jvm\\3.3.3\\ktor-client-java-jvm-3.3.3.jar": "09d0e87fcd17ca3dde4b9f1f50fc54894eb89cb07784081eb7d69ca29e7da306",
+      "org\\jetbrains\\kotlinx\\kotlinx-coroutines-jdk8\\1.10.2\\kotlinx-coroutines-jdk8-1.10.2.jar": "f861f9fa3b3088e6f7c59bc92a91adacf687b5bdeb081cf3608c5454f7739625",
+      "com\\android\\keyattestation\\keyattestation\\0.4\\keyattestation-0.4.jar": "3d126cc4d339cd58c43be8bb847e4a989030733583c6b3dd770bc5c34494952c",
+      "com\\google\\errorprone\\error_prone_annotations\\2.41.0\\error_prone_annotations-2.41.0.jar": "a56e782b5b50811ac204073a355a21d915a2107fce13ec711331ad036f660fcc",
+      "com\\google\\protobuf\\protobuf-javalite\\4.28.3\\protobuf-javalite-4.28.3.jar": "900f12e5c96540cbb5c6bc7bb5d4cbd0d4f0a30fb23d7300244e93943a16f838",
+      "org\\bouncycastle\\bcpkix-jdk18on\\1.78.1\\bcpkix-jdk18on-1.78.1.jar": "4b48ea084e5232b9d79ebca1887b9de037b124931807cd60710748c2aee08cc9",
+      "org\\bouncycastle\\bcprov-jdk18on\\1.78.1\\bcprov-jdk18on-1.78.1.jar": "add5915e6acfc6ab5836e1fd8a5e21c6488536a8c1f21f386eeb3bf280b702d7",
+      "org\\bouncycastle\\bcutil-jdk18on\\1.78.1\\bcutil-jdk18on-1.78.1.jar": "d9fa56f97b0f761ce3bc8d9d74c5d7137a987bf5bd3abfe1003f9bafa45a1d2f",
+      "com\\google\\guava\\guava\\33.5.0-jre\\guava-33.5.0-jre.jar": "1e301f0c52ac248b0b14fdc3d12283c77252d4d6f48521d572e7d8c4c2cc4ac7",
+      "com\\google\\guava\\failureaccess\\1.0.3\\failureaccess-1.0.3.jar": "cbfc3906b19b8f55dd7cfd6dfe0aa4532e834250d7f080bd8d211a3e246b59cb",
+      "com\\google\\guava\\listenablefuture\\9999.0-empty-to-avoid-conflict-with-guava\\listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar": "b372a037d4230aa57fbeffdef30fd6123f9c0c2db85d0aced00c91b974f33f99",
+      "org\\jspecify\\jspecify\\1.0.0\\jspecify-1.0.0.jar": "1fad6e6be7557781e4d33729d49ae1cdc8fdda6fe477bb0cc68ce351eafdfbab",
+      "com\\google\\j2objc\\j2objc-annotations\\3.1\\j2objc-annotations-3.1.jar": "84d3a150518485f8140ea99b8a985656749629f6433c92b80c75b36aba3b099b",
+      "androidx\\annotation\\annotation-jvm\\1.9.1\\annotation-jvm-1.9.1.jar": "1e343917ebf27ba96fe4dc52b1cad7fd32b738fbc6355bb6cd5b3b305d7212d0",
+      "co\\nstant\\in\\cbor\\0.9\\cbor-0.9.jar": "5ef465c47e34c6b13f93ece2ff49e94b933d69cf9f172cc4997418303884da73",
+      "com\\google\\code\\gson\\gson\\2.11.0\\gson-2.11.0.jar": "57928d6e5a6edeb2abd3770a8f95ba44dce45f3b23b7a9dc2b309c581552a78b",
+      "com\\google\\protobuf\\protobuf-kotlin-lite\\4.28.3\\protobuf-kotlin-lite-4.28.3.jar": "5cfafeb13ebd76fbfdcbb98c95016810d32c37f214570ee3b8731dd45c942ffc",
+      "org\\jetbrains\\kotlinx\\kotlinx-coroutines-guava\\1.10.2\\kotlinx-coroutines-guava-1.10.2.jar": "d54c4c9f9f2d3612afa5801daf70a7b68687f78d8936360341f1a89b535abfee",
+      "org\\jetbrains\\kotlin\\kotlin-stdlib\\2.4.10\\kotlin-stdlib-2.4.10.jar": "4ec0293bc3751423b203f1d8493251c57c42e73eb6377a6b8560d0974ff0a6df",
+      "org\\jetbrains\\annotations\\13.0\\annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+      "org\\jetbrains\\kotlinx\\kotlinx-coroutines-core-jvm\\1.11.0\\kotlinx-coroutines-core-jvm-1.11.0.jar": "d1d75aa01dffbb4d1c520e67e4c4e7f5f6174718e7cb4632412503f2f0e604fa"
+    },
+    "adapterClassSha256": "cc9c13eb587a0d4243e697d1d37257c3bdce50d61e5a7e18c81f6baeee39d5e9",
+    "java": "openjdk version \"21.0.13.1\" 2026-11-17 LTS"
+  },
+  "controls": [
+    {
+      "control": "CTRL-OK",
+      "verdict": "ACCEPT",
+      "rejection": null,
+      "match": true
+    },
+    {
+      "control": "CTRL-CLOCK",
+      "hostUtc": "2026-11-30T01:21:47.637015400Z",
+      "kbIat": "2026-01-01T23:59:00Z",
+      "match": true,
+      "note": "ACCEPT on a host date after the reference time SHOWS no library time check on this path"
+    },
+    {
+      "control": "CTRL-ECHO",
+      "passed": {
+        "nonce": "kb2-nonce-0001",
+        "aud": "https://verifier.kb2.example",
+        "referenceTimeUtc": "2026-01-02T00:00:00Z",
+        "iatWindowSeconds": "300",
+        "issuerKeyX": "rROIAlGbRLGFUvFTaK8Ylc3jqFklb9D3Ono-O82apWA"
+      },
+      "match": true
+    }
+  ],
+  "planId": "TEST-LF11-multipaz-BBP-SDJWT-KB-CORPUS-v2",
+  "pin": "1c1f3393934898c844a1118faad39c5e45a81ac12f1b76f6e34e90110a684082",
+  "receiptSha256": "a157bc4f9a2f2e9167eb616904859343538abc37b1eb9d5954ab4598cf784cbc",
+  "recheckValid": true,
+  "recheckReasons": [],
+  "runStatus": "INCOMPLETE",
+  "counts": {
+    "graded": 14,
+    "gradedMatching": 14,
+    "pairCreditedRejects": 9,
+    "notSupported": 6,
+    "error": 2
+  },
+  "cases": [
+    {
+      "caseId": "KB2-C01",
+      "expected": "ACCEPT",
+      "policyRow": null,
+      "observed": "ACCEPT",
+      "rule": "NORM-PROC-11.4",
+      "pairCredited": null,
+      "message": ""
+    },
+    {
+      "caseId": "KB2-C02",
+      "expected": "ACCEPT",
+      "policyRow": null,
+      "observed": "ACCEPT",
+      "rule": "NORM-PROC-11.4",
+      "pairCredited": null,
+      "message": ""
+    },
+    {
+      "caseId": "KB2-C03",
+      "expected": "ACCEPT",
+      "policyRow": null,
+      "observed": "ACCEPT",
+      "rule": "NORM-PROC-11.4",
+      "pairCredited": null,
+      "message": ""
+    },
+    {
+      "caseId": "KB2-C04",
+      "expected": "ACCEPT",
+      "policyRow": null,
+      "observed": "ACCEPT",
+      "rule": "NORM-PROC-11.4",
+      "pairCredited": null,
+      "message": ""
+    },
+    {
+      "caseId": "KB2-C05",
+      "expected": "ACCEPT",
+      "policyRow": null,
+      "observed": "ACCEPT",
+      "rule": "NORM-PROC-11.4",
+      "pairCredited": null,
+      "message": ""
+    },
+    {
+      "caseId": "KB2-01",
+      "expected": "REJECT",
+      "policyRow": null,
+      "observed": "REJECT",
+      "rule": "NORM-PROC-11.4",
+      "pairCredited": true,
+      "message": "[{\"name\":\"IllegalArgumentException\",\"message\":\"Given compact serialization appears to be a SD-JWT, not SD-JWT+KB\"},{\"name\":\"\",\"message\":\"\"}]"
+    },
+    {
+      "caseId": "KB2-02",
+      "expected": "REJECT",
+      "policyRow": null,
+      "observed": "REJECT",
+      "rule": "NORM-PROC-11.4",
+      "pairCredited": true,
+      "message": "[{\"name\":\"SignatureVerificationException\",\"message\":\"Error validating KB signature\"},{\"name\":\"NullPointerException\",\"message\":\"\"}]"
+    },
+    {
+      "caseId": "KB2-03",
+      "expected": "REJECT",
+      "policyRow": null,
+      "observed": "REJECT",
+      "rule": "NORM-PROC-11.4",
+      "pairCredited": true,
+      "message": "[{\"name\":\"SignatureVerificationException\",\"message\":\"Error validating KB signature\"},{\"name\":\"IllegalArgumentException\",\"message\":\"No algorithm with JOSE identifier none\"}]"
+    },
+    {
+      "caseId": "KB2-04",
+      "expected": "REJECT",
+      "policyRow": null,
+      "observed": "REJECT",
+      "rule": "NORM-PROC-11.4",
+      "pairCredited": true,
+      "message": "[{\"name\":\"SignatureVerificationException\",\"message\":\"Error validating KB signature\"},{\"name\":\"SignatureVerificationException\",\"message\":\"Signature verification failed\"}]"
+    },
+    {
+      "caseId": "KB2-05",
+      "expected": "REJECT",
+      "policyRow": null,
+      "observed": "REJECT",
+      "rule": "NORM-PROC-11.4",
+      "pairCredited": true,
+      "message": "[{\"name\":\"SignatureVerificationException\",\"message\":\"Error validating KB signature\"},{\"name\":\"SignatureVerificationException\",\"message\":\"Signature verification failed\"}]"
+    },
+    {
+      "caseId": "KB2-06",
+      "expected": "REJECT",
+      "policyRow": null,
+      "observed": "NOT_SUPPORTED",
+      "rule": "NORM-PROC-11.3-4a",
+      "pairCredited": null,
+      "message": ""
+    },
+    {
+      "caseId": "KB2-07",
+      "expected": "REJECT",
+      "policyRow": null,
+      "observed": "NOT_SUPPORTED",
+      "rule": "NORM-PROC-11.2-4b",
+      "pairCredited": null,
+      "message": "[{\"name\":\"IllegalStateException\",\"message\":\"Failed verification of creationTime\"},{\"name\":\"\",\"message\":\"\"}];callbackFaults=[{\"role\":\"checkCreationTime\",\"reason\":\"IAT_OUTSIDE_300S\"}]"
+    },
+    {
+      "caseId": "KB2-08",
+      "expected": "REJECT",
+      "policyRow": null,
+      "observed": "NOT_SUPPORTED",
+      "rule": "NORM-PROC-11.2-4b",
+      "pairCredited": null,
+      "message": "[{\"name\":\"IllegalStateException\",\"message\":\"Failed verification of creationTime\"},{\"name\":\"\",\"message\":\"\"}];callbackFaults=[{\"role\":\"checkCreationTime\",\"reason\":\"IAT_OUTSIDE_300S\"}]"
+    },
+    {
+      "caseId": "KB2-09",
+      "expected": "REJECT",
+      "policyRow": null,
+      "observed": "NOT_SUPPORTED",
+      "rule": "NORM-PROC-11.2-4b",
+      "pairCredited": null,
+      "message": "[{\"name\":\"IllegalStateException\",\"message\":\"Failed verification of nonce\"},{\"name\":\"\",\"message\":\"\"}];callbackFaults=[{\"role\":\"checkNonce\",\"reason\":\"NONCE_MISMATCH\"}]"
+    },
+    {
+      "caseId": "KB2-10",
+      "expected": "REJECT",
+      "policyRow": null,
+      "observed": "NOT_SUPPORTED",
+      "rule": "NORM-PROC-11.2-4b",
+      "pairCredited": null,
+      "message": "[{\"name\":\"IllegalStateException\",\"message\":\"Failed verification of audience\"},{\"name\":\"\",\"message\":\"\"}];callbackFaults=[{\"role\":\"checkAudience\",\"reason\":\"AUDIENCE_MISMATCH\"}]"
+    },
+    {
+      "caseId": "KB2-11",
+      "expected": "REJECT",
+      "policyRow": null,
+      "observed": "REJECT",
+      "rule": "NORM-PROC-11.4",
+      "pairCredited": true,
+      "message": "[{\"name\":\"IllegalStateException\",\"message\":\"Error validating KB body - sd_hash didn't match\"},{\"name\":\"\",\"message\":\"\"}]"
+    },
+    {
+      "caseId": "KB2-12",
+      "expected": "REJECT",
+      "policyRow": null,
+      "observed": "ERROR",
+      "rule": "NORM-PROC-11.2-5a",
+      "pairCredited": null,
+      "message": "[{\"name\":\"NullPointerException\",\"message\":\"\"},{\"name\":\"\",\"message\":\"\"}]"
+    },
+    {
+      "caseId": "KB2-13",
+      "expected": "REJECT",
+      "policyRow": null,
+      "observed": "REJECT",
+      "rule": "NORM-PROC-11.4",
+      "pairCredited": true,
+      "message": "[{\"name\":\"IllegalStateException\",\"message\":\"Error validating KB body - sd_hash didn't match\"},{\"name\":\"\",\"message\":\"\"}]"
+    },
+    {
+      "caseId": "KB2-14",
+      "expected": "REJECT",
+      "policyRow": null,
+      "observed": "ERROR",
+      "rule": "NORM-PROC-11.2-5a",
+      "pairCredited": null,
+      "message": "[{\"name\":\"NullPointerException\",\"message\":\"\"},{\"name\":\"\",\"message\":\"\"}]"
+    },
+    {
+      "caseId": "KB2-15",
+      "expected": "REJECT",
+      "policyRow": null,
+      "observed": "REJECT",
+      "rule": "NORM-PROC-11.4",
+      "pairCredited": true,
+      "message": "[{\"name\":\"SignatureVerificationException\",\"message\":\"Error validating KB signature\"},{\"name\":\"NullPointerException\",\"message\":\"\"}]"
+    },
+    {
+      "caseId": "KB2-16",
+      "expected": "REJECT",
+      "policyRow": "TEST-PROFILE POLICY",
+      "observed": "NOT_SUPPORTED",
+      "rule": "NORM-PROC-11.3-4a",
+      "pairCredited": null,
+      "message": ""
+    },
+    {
+      "caseId": "KB2-17",
+      "expected": "REJECT",
+      "policyRow": null,
+      "observed": "REJECT",
+      "rule": "NORM-PROC-11.4",
+      "pairCredited": true,
+      "message": "[{\"name\":\"SignatureVerificationException\",\"message\":\"Error validating KB signature\"},{\"name\":\"NullPointerException\",\"message\":\"\"}]"
+    }
+  ]
+}

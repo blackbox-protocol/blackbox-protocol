@@ -1,0 +1,360 @@
+{
+  "plan": {
+    "schema": "BB-PLAN-2",
+    "planId": "TEST-LF7-jvm-eudi-kotlin-route-c-BBP-SDJWT-CORPUS-v2.3",
+    "tests": [
+      {
+        "id": "CF2-D01",
+        "target": "eu.europa.ec.eudi:eudi-lib-jvm-sdjwt-kt@0.20.1#BBP-SDJWT-CORPUS-v2.3/CF2-D01",
+        "expected": "REJECT"
+      },
+      {
+        "id": "CF2-D02",
+        "target": "eu.europa.ec.eudi:eudi-lib-jvm-sdjwt-kt@0.20.1#BBP-SDJWT-CORPUS-v2.3/CF2-D02",
+        "expected": "REJECT"
+      },
+      {
+        "id": "CF2-D03",
+        "target": "eu.europa.ec.eudi:eudi-lib-jvm-sdjwt-kt@0.20.1#BBP-SDJWT-CORPUS-v2.3/CF2-D03",
+        "expected": "ACCEPT"
+      },
+      {
+        "id": "CF2-D04",
+        "target": "eu.europa.ec.eudi:eudi-lib-jvm-sdjwt-kt@0.20.1#BBP-SDJWT-CORPUS-v2.3/CF2-D04",
+        "expected": "REJECT"
+      },
+      {
+        "id": "CF2-D05",
+        "target": "eu.europa.ec.eudi:eudi-lib-jvm-sdjwt-kt@0.20.1#BBP-SDJWT-CORPUS-v2.3/CF2-D05",
+        "expected": "ACCEPT"
+      },
+      {
+        "id": "CF2-D06",
+        "target": "eu.europa.ec.eudi:eudi-lib-jvm-sdjwt-kt@0.20.1#BBP-SDJWT-CORPUS-v2.3/CF2-D06",
+        "expected": "REJECT"
+      },
+      {
+        "id": "CF2-D07",
+        "target": "eu.europa.ec.eudi:eudi-lib-jvm-sdjwt-kt@0.20.1#BBP-SDJWT-CORPUS-v2.3/CF2-D07",
+        "expected": "REJECT"
+      },
+      {
+        "id": "CF2-H01",
+        "target": "eu.europa.ec.eudi:eudi-lib-jvm-sdjwt-kt@0.20.1#BBP-SDJWT-CORPUS-v2.3/CF2-H01",
+        "expected": "REJECT"
+      },
+      {
+        "id": "CF2-H02",
+        "target": "eu.europa.ec.eudi:eudi-lib-jvm-sdjwt-kt@0.20.1#BBP-SDJWT-CORPUS-v2.3/CF2-H02",
+        "expected": "ACCEPT"
+      },
+      {
+        "id": "CF2-J01",
+        "target": "eu.europa.ec.eudi:eudi-lib-jvm-sdjwt-kt@0.20.1#BBP-SDJWT-CORPUS-v2.3/CF2-J01",
+        "expected": "REJECT"
+      },
+      {
+        "id": "CF2-K01",
+        "target": "eu.europa.ec.eudi:eudi-lib-jvm-sdjwt-kt@0.20.1#BBP-SDJWT-CORPUS-v2.3/CF2-K01",
+        "expected": "REJECT"
+      },
+      {
+        "id": "CF2-V01",
+        "target": "eu.europa.ec.eudi:eudi-lib-jvm-sdjwt-kt@0.20.1#BBP-SDJWT-CORPUS-v2.3/CF2-V01",
+        "expected": "REJECT"
+      }
+    ],
+    "components": [
+      {
+        "logical_name": "route-c:items/launch/LF7-JVM-ADAPTERS-PREREG.md",
+        "artifact_path": "items/launch/LF7-JVM-ADAPTERS-PREREG.md",
+        "artifact_sha256": "8b0b9c0936f3c60cb483bb38eb254c2fda3f23d0f76551e89d5e54eb2dbc1d1d",
+        "byte_length": 35156
+      },
+      {
+        "logical_name": "route-c:items/launch/LF7-ROUTE-C-CASE-CHECKS.json",
+        "artifact_path": "items/launch/LF7-ROUTE-C-CASE-CHECKS.json",
+        "artifact_sha256": "518da83fbc94360fee1d9868d260d78f164187497899c04042104bf6b6f59bbd",
+        "byte_length": 2361
+      },
+      {
+        "logical_name": "route-c:items/launch/prereg-eu-comparators/KOTLIN-RERUN-ROUTE-C-PREREG.md",
+        "artifact_path": "items/launch/prereg-eu-comparators/KOTLIN-RERUN-ROUTE-C-PREREG.md",
+        "artifact_sha256": "634bc1308ad765e58fddc9ea6e9df0c373ebee6116c0c8529f5ea2ec0105eeb8",
+        "byte_length": 6473
+      },
+      {
+        "logical_name": "route-c:items/launch/prereg-eu-comparators/KOTLIN-RERUN-ROUTE-C-AMENDMENT-1.md",
+        "artifact_path": "items/launch/prereg-eu-comparators/KOTLIN-RERUN-ROUTE-C-AMENDMENT-1.md",
+        "artifact_sha256": "1f168d9a2e0919816a87ec9119491e4ab2226c3d8a6961aff57feeeaa53b4534",
+        "byte_length": 4276
+      },
+      {
+        "logical_name": "route-c:items/launch/prereg-eu-comparators/KOTLIN-RERUN-ROUTE-C-AMENDMENT-2.md",
+        "artifact_path": "items/launch/prereg-eu-comparators/KOTLIN-RERUN-ROUTE-C-AMENDMENT-2.md",
+        "artifact_sha256": "fae143aa67718a48a90abfac631ab601f70529c98d82e6ef6ebcd1638dd999da",
+        "byte_length": 5415
+      },
+      {
+        "logical_name": "route-c:items/launch/prereg-eu-comparators/KOTLIN-RERUN-ROUTE-C-AMENDMENT-3.md",
+        "artifact_path": "items/launch/prereg-eu-comparators/KOTLIN-RERUN-ROUTE-C-AMENDMENT-3.md",
+        "artifact_sha256": "9b5d3015d068565426ec391840751c9ee3574768c7d0306ef6439f6468162a10",
+        "byte_length": 1963
+      },
+      {
+        "logical_name": "route-c:items/launch/prereg-eu-comparators/KOTLIN-RERUN-ROUTE-C-AMENDMENT-4.md",
+        "artifact_path": "items/launch/prereg-eu-comparators/KOTLIN-RERUN-ROUTE-C-AMENDMENT-4.md",
+        "artifact_sha256": "1daf51428216c85deef1396cdffa412d4d6bc66539aa2f88ef883e9fe27822a4",
+        "byte_length": 3133
+      },
+      {
+        "logical_name": "route-c:packages/referee/adapters/lf7-route-c/P1KotlinAdapterEdRouteC.kt",
+        "artifact_path": "packages/referee/adapters/lf7-route-c/P1KotlinAdapterEdRouteC.kt",
+        "artifact_sha256": "a5e2a600ff875f5007681779a2537dafca8bba1f0ebe6ec1305938417e965128",
+        "byte_length": 8495
+      },
+      {
+        "logical_name": "route-c:packages/referee/adapters/lf7-route-c/BUILD.md",
+        "artifact_path": "packages/referee/adapters/lf7-route-c/BUILD.md",
+        "artifact_sha256": "882e69c45fd15a84db06af38f1ba7143ef1d08407937acdd077a91fe54e82f43",
+        "byte_length": 2329
+      },
+      {
+        "logical_name": "route-c:items/launch/results/lf7-route-c/controls-1/controls.json",
+        "artifact_path": "items/launch/results/lf7-route-c/controls-1/controls.json",
+        "artifact_sha256": "63123e33647a07e3c099d06cfe7e556042c9675d8cfcfa90327043b0f7eb0156",
+        "byte_length": 19852
+      },
+      {
+        "logical_name": "route-c:items/launch/results/lf7-route-c/controls-hostclock-4/controls.json",
+        "artifact_path": "items/launch/results/lf7-route-c/controls-hostclock-4/controls.json",
+        "artifact_sha256": "5edb325101469956cbbbf8d33b676c7c57406398333f438080e9371c4fbbeb46",
+        "byte_length": 4313
+      },
+      {
+        "logical_name": "route-c:items/launch/results/lf7-route-c/controls-exc-rule-2/controls.json",
+        "artifact_path": "items/launch/results/lf7-route-c/controls-exc-rule-2/controls.json",
+        "artifact_sha256": "43090dead32f1254733828b2fa1dd19906cc00ea752e0a23cef9bfd5176b96d4",
+        "byte_length": 8874
+      },
+      {
+        "logical_name": "route-c:items/launch/results/lf7-route-c/RESULT-EXC-RULE-2.md",
+        "artifact_path": "items/launch/results/lf7-route-c/RESULT-EXC-RULE-2.md",
+        "artifact_sha256": "d9c0961753b538a72625640597eb8096def6371dcef9b2fc6bce1a681d60309a",
+        "byte_length": 1384
+      },
+      {
+        "logical_name": "route-c:items/launch/results/lf7-route-c/RESULT-HOSTCLOCK.md",
+        "artifact_path": "items/launch/results/lf7-route-c/RESULT-HOSTCLOCK.md",
+        "artifact_sha256": "98332bf6c7c937a27bba6b6ef4e3f9bd574b64c076d41528afe8a1a33d41a6cf",
+        "byte_length": 1570
+      },
+      {
+        "logical_name": "route-c:packages/referee/tools/lf7-run.ts",
+        "artifact_path": "packages/referee/tools/lf7-run.ts",
+        "artifact_sha256": "a24795394159bd2da2ecf2bc173ff001aa45d239899c5ebbb8157dbcfafb1363",
+        "byte_length": 27901
+      },
+      {
+        "logical_name": "route-c:packages/referee/tools/lf7-route-c-branch.ts",
+        "artifact_path": "packages/referee/tools/lf7-route-c-branch.ts",
+        "artifact_sha256": "6fd13a5ff4682ae3d1967b754f6d41e2361eefd6b7bf0f0d0e1b924ac8f2e101",
+        "byte_length": 13448
+      },
+      {
+        "logical_name": "route-c:packages/referee/tools/lf7-route-c-plan.ts",
+        "artifact_path": "packages/referee/tools/lf7-route-c-plan.ts",
+        "artifact_sha256": "ac758059ebfafae4ba4895268e50f5448ecc9315fc95328d8ca0e2189fbe2ebb",
+        "byte_length": 3029
+      },
+      {
+        "logical_name": "route-c:packages/referee/tools/lf7-kotlin-holder-controls.mjs",
+        "artifact_path": "packages/referee/tools/lf7-kotlin-holder-controls.mjs",
+        "artifact_sha256": "8503df34785ba4aec7c1c491c353e5cb663d47924d1606b4461d86b864398e81",
+        "byte_length": 12818
+      },
+      {
+        "logical_name": "route-c:packages/referee/corpus/sdjwt-v2.3/ROOT-SHA256.txt",
+        "artifact_path": "packages/referee/corpus/sdjwt-v2.3/ROOT-SHA256.txt",
+        "artifact_sha256": "ce01661be928c8f7203e86e441ffec6cb10e5aed6d90e453cf33ceccfac84b40",
+        "byte_length": 238
+      },
+      {
+        "logical_name": "route-c:packages/referee/corpus/sdjwt-v2.3/EXPECTATIONS.json",
+        "artifact_path": "packages/referee/corpus/sdjwt-v2.3/EXPECTATIONS.json",
+        "artifact_sha256": "9ef8dce927609b5addc5498d2a27dccd720de4e8593e2dff98d0012db891a33c",
+        "byte_length": 21340
+      },
+      {
+        "logical_name": "route-c:packages/referee/corpus/sdjwt-v2.3/context.json",
+        "artifact_path": "packages/referee/corpus/sdjwt-v2.3/context.json",
+        "artifact_sha256": "6c0235ad91f8bc92136dc37f7497b48705ae55fb4434afebb66e4dd3b468cca4",
+        "byte_length": 223
+      },
+      {
+        "logical_name": "route-c:packages/referee/corpus/sdjwt-v2.3/keys.public.json",
+        "artifact_path": "packages/referee/corpus/sdjwt-v2.3/keys.public.json",
+        "artifact_sha256": "1156f141d7bb04b1d91a3ceb71f477e442583e7de444c95261a5c0c8e0432449",
+        "byte_length": 316
+      }
+    ]
+  },
+  "pin": "7dff1a76ac56f2cb9934065b9ba2c583af16587773bf2466b090566d036a5759",
+  "recorderOutput": {
+    "schema": "BB-REC-1",
+    "planHash": "7dff1a76ac56f2cb9934065b9ba2c583af16587773bf2466b090566d036a5759",
+    "observations": [
+      {
+        "testId": "CF2-D01",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=c2c14e8163609ba0aa9c9e0487d6ca135ccc26cdddffe22bd95ac07a125c8609;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;ms=2067;class=eu.europa.ec.eudi.sdjwt.SdJwtVerificationException;kind=exception;stage=NATIVE_VERIFY;msg=SdJwtVerificationException(reason=InvalidDisclosures(invalidDisclosures={Given claim should not contain an attribute named _sd_alg, or _sd, or ...=[WyJrdk9qV1lmT1hFTFpHX0JDbHpGdFd3IiwiX3NkIiwiY2YyLXZh;native=REJECT;rule=ROUTEC.3;missing=;proc=397b0024d9f989d7dab7957f525c93eae0df1a77b33cec04fd0013bfdc83fafa"
+      },
+      {
+        "testId": "CF2-D02",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=986a391026d050fe4474013176289b07837ac8fa55a0d5db062423ce3897ea1d;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;ms=1463;class=eu.europa.ec.eudi.sdjwt.SdJwtVerificationException;kind=exception;stage=NATIVE_VERIFY;msg=SdJwtVerificationException(reason=InvalidDisclosures(invalidDisclosures={Given claim should not contain an attribute named _sd_alg, or _sd, or ...=[WyJhUVVPMktEajRqS2hUSnNVa0RhTEl3IiwiLi4uIiwiY2YyLXZh;native=REJECT;rule=ROUTEC.3;missing=;proc=7b78a62df057ec2e9e56d380a9fddab9bfc61b1c9418548b78d7283932997120"
+      },
+      {
+        "testId": "CF2-D03",
+        "observed": "ACCEPT",
+        "detail": "stdoutSha256=d51884ae27bf3495e4e9f3f09e542921d2684aaa70a3f65910ef924ee5f2bcad;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;ms=1454;class=;kind=verdict;stage=;msg=;native=ACCEPT;rule=ROUTEC.5;missing=;proc=1681d9f3df23a26af5ba4bb5d81b79ee6033bac11f90b6ba3f18db63916aeb44"
+      },
+      {
+        "testId": "CF2-D04",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=721c33b2d29ed73f91afe5cd0fa45c95d4844c4b0aa27f15992ecc91c0684709;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;ms=1405;class=java.lang.IllegalStateException;kind=exception;stage=NATIVE_VERIFY;msg=java.lang.IllegalStateException: Found array element disclosure WyJnTFpRa3hZYmlyVmJxaVRlM1U3dUlnIiwiREUiXQ within _sd claim;native=REJECT;rule=ROUTEC.3-EXC-RULE-2;missing=;proc=c47cc17eb455b0c7dcc9e2f84863b0e7dd0809a096456407e060e65c1af0bd61"
+      },
+      {
+        "testId": "CF2-D05",
+        "observed": "ACCEPT",
+        "detail": "stdoutSha256=6e756a2d82d1d266733c35ad73512006ff18e3c181ccde545d123ba27acbf40e;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;ms=1374;class=;kind=verdict;stage=;msg=;native=ACCEPT;rule=ROUTEC.5;missing=;proc=9694443e417e48f587cf86a768ada9d1a0884b7d9edba2ee619ee7c85c7b78e5"
+      },
+      {
+        "testId": "CF2-D06",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=8fa2ef8c976aa8d946e2e4a101e8620bc4a2723ac847e4b8b1da30bc19bf9579;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;ms=1357;class=eu.europa.ec.eudi.sdjwt.SdJwtVerificationException;kind=exception;stage=NATIVE_VERIFY;msg=SdJwtVerificationException(reason=InvalidDisclosures(invalidDisclosures={Was expecting an json array of 3 or 2 elements=[WyJSUGNxeGt3ZUNxem9pNmlhSGFPNGlBIiwiZ2l2ZW5fbmFtZSIsIkVyaWthIiwiY2YyLWV4dHJhIl0;native=REJECT;rule=ROUTEC.3;missing=;proc=2ca3541677e2ff09578cec15eb59f12b8a812498609567836915ba7f915fb567"
+      },
+      {
+        "testId": "CF2-D07",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=47044cecc75fc8d36ccb679d41add75c1392fc1398196be7552664cfcd715597;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;ms=1376;class=java.lang.IllegalArgumentException;kind=exception;stage=NATIVE_VERIFY;msg=java.lang.IllegalArgumentException: Failed to embed disclosure with key family_name. Already present;native=REJECT;rule=ROUTEC.3-EXC-RULE-2;missing=;proc=887a1398e2789302bc4e40e9aeb9fcbe40b0e2a07e5c18636225a692e421cc3d"
+      },
+      {
+        "testId": "CF2-H01",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=f295ee3c33fd6b467a05420575ae93b555dfe4f8c7eda00543585406d1f64409;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;ms=1353;class=eu.europa.ec.eudi.sdjwt.SdJwtVerificationException;kind=exception;stage=NATIVE_VERIFY;msg=SdJwtVerificationException(reason=UnsupportedHashingAlgorithm(algorithm=bbp-test-unknown-alg));native=REJECT;rule=ROUTEC.3;missing=;proc=1da9236936b8884c8769a7b928c301cdd8e1e047049c5be403a692fb2b70cf9f"
+      },
+      {
+        "testId": "CF2-H02",
+        "observed": "ACCEPT",
+        "detail": "stdoutSha256=d0f724e3826f3e424b191ea58ed8bda90446708eb023b08b4ec2542165db8fc8;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;ms=1379;class=;kind=verdict;stage=;msg=;native=ACCEPT;rule=ROUTEC.5;missing=;proc=47263d6777274cc2c0e35a50070854642603dc1146822d069803d83bbff3bba3"
+      },
+      {
+        "testId": "CF2-J01",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=7933b8c19b159033f71f3a0cde3878834dd0a8dc432bbbaf2939fed980dd2414;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;ms=1347;class=eu.europa.ec.eudi.sdjwt.SdJwtVerificationException;kind=exception;stage=NATIVE_VERIFY;msg=SdJwtVerificationException(reason=InvalidJwt(message=null, cause=null));native=REJECT;rule=ROUTEC.3;missing=;proc=b2b82e230aade27362a8623cd4be90bf76c434fde0be8898ce580431539c1103"
+      },
+      {
+        "testId": "CF2-K01",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=6e428a4b8495a9b36200609b34dcbc97cb4d2910b5185eb31672f1c1f1373e89;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;ms=1828;class=eu.europa.ec.eudi.sdjwt.SdJwtVerificationException;kind=exception;stage=NATIVE_VERIFY;msg=SdJwtVerificationException(reason=KeyBindingFailed(details=InvalidKeyBindingJwt(message=Could not verify KeyBinding JWT, cause=com.nimbusds.jose.proc.BadJOSEException: JOSE header typ (type) JWT not a;native=REJECT;rule=ROUTEC.3;missing=;proc=4331165c16a964dbef89fdaa76503be790e23615ef419ae1e33fc808c1958f2a"
+      },
+      {
+        "testId": "CF2-V01",
+        "observed": "NOT_SUPPORTED",
+        "detail": "stdoutSha256=22a422d2246a5bc064b27e7cb88b9f1dc28e1c4269731f2f536c0796411c659a;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;ms=1400;class=;kind=verdict;stage=;msg=;native=ACCEPT;rule=ROUTEC.5;missing=VC_PROFILE;proc=32543d518a0ebcfe3fb39eff236297f63d35620f3276b8741593de5e471fce34"
+      }
+    ],
+    "outputHash": "ff56594b6522512068384878aa522cd6e5ace0830dbf18bce9337ff57c8023d9"
+  },
+  "judgeVerdict": {
+    "schema": "BB-JUDGE-1",
+    "planHash": "7dff1a76ac56f2cb9934065b9ba2c583af16587773bf2466b090566d036a5759",
+    "recorderOutputHash": "ff56594b6522512068384878aa522cd6e5ace0830dbf18bce9337ff57c8023d9",
+    "results": [
+      {
+        "testId": "CF2-D01",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "CF2-D02",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "CF2-D03",
+        "expected": "ACCEPT",
+        "observed": "ACCEPT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "CF2-D04",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "CF2-D05",
+        "expected": "ACCEPT",
+        "observed": "ACCEPT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "CF2-D06",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "CF2-D07",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "CF2-H01",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "CF2-H02",
+        "expected": "ACCEPT",
+        "observed": "ACCEPT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "CF2-J01",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "CF2-K01",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "CF2-V01",
+        "expected": "REJECT",
+        "observed": "NOT_SUPPORTED",
+        "match": "MISMATCH"
+      }
+    ],
+    "verdict": "MISMATCH",
+    "coverageStatus": "COMPLETE",
+    "coverageLimitationReason": null,
+    "verdictHash": "40f0ab202ea31750aef914886a2fb351c89a8775841ef2a7058000182764d22e"
+  },
+  "checkerResult": {
+    "schema": "BB-CHECK-1",
+    "planHash": "7dff1a76ac56f2cb9934065b9ba2c583af16587773bf2466b090566d036a5759",
+    "judgeVerdictHash": "40f0ab202ea31750aef914886a2fb351c89a8775841ef2a7058000182764d22e",
+    "result": "AGREE",
+    "reasons": []
+  }
+}

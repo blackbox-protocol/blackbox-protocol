@@ -1,0 +1,79 @@
+{
+ "schema": "bbp-sdjwt-corpus-2",
+ "corpusId": "BBP-QEAA-SDJWTVC-CORPUS-v1",
+ "protocol": "SD-JWT VC EAA class checks by a Relying Party (CF13-EAA-P1; ETSI TS 119 472-1 clause 5)",
+ "composition": {
+  "cases": 13
+ },
+ "readOnly": "Read through loadFrozenCorpus() only. Any byte change fails closed.",
+ "signing": "OpenSSL P-256 TEST keys, never in the corpus; TEST qcStatements.",
+ "context": "context.json",
+ "profile": "PROFILE-CF13-EAA-P1.md",
+ "cases": [
+  {
+   "caseId": "QEAA-C01",
+   "input": "inputs/QEAA-C01.txt",
+   "inputSha256": "de5e3f4c77074152549b5083e6fdc8c737ec6c2d610bb92f6396112c936b6113"
+  },
+  {
+   "caseId": "QEAA-C02",
+   "input": "inputs/QEAA-C02.txt",
+   "inputSha256": "f8b1d7f5338a069d04cd443c5deee3b4c9d8a623233abc919f04204b1d4e4c25"
+  },
+  {
+   "caseId": "QEAA-01",
+   "input": "inputs/QEAA-01.txt",
+   "inputSha256": "733b1fe850d79e5efe4065416aad2c6d5d015a4aa1891d64d34a02908c98f65d"
+  },
+  {
+   "caseId": "QEAA-02",
+   "input": "inputs/QEAA-02.txt",
+   "inputSha256": "d1f48d10f5cc2d03c51f83d6fd573475689570cf0b94b4556ec534f635fbd966"
+  },
+  {
+   "caseId": "QEAA-03",
+   "input": "inputs/QEAA-03.txt",
+   "inputSha256": "1298eb7a748557a2ee37372b9159588e3e7e4c1237887cc3396913a17eb316d1"
+  },
+  {
+   "caseId": "QEAA-04",
+   "input": "inputs/QEAA-04.txt",
+   "inputSha256": "3705376c2576e89bc164e7573ec161bef38ac1051c867e20eb46002177634eeb"
+  },
+  {
+   "caseId": "QEAA-05",
+   "input": "inputs/QEAA-05.txt",
+   "inputSha256": "542586aad66fb5ca8e995635a03075db5b434194f96a33100d9631080d85a48c"
+  },
+  {
+   "caseId": "QEAA-06",
+   "input": "inputs/QEAA-06.txt",
+   "inputSha256": "c24368ad3f8027f03ee98e2df399d687cfbf142409ca160d84911dce3ebc1c8f"
+  },
+  {
+   "caseId": "QEAA-07",
+   "input": "inputs/QEAA-07.txt",
+   "inputSha256": "514a55dd77425e24c1104b4b3ae3fef8981e4636555c0f2057061f573e3e6b2a"
+  },
+  {
+   "caseId": "QEAA-08",
+   "input": "inputs/QEAA-08.txt",
+   "inputSha256": "4327761c66b0eebbd8072c7eacaa806caafa1c402dcac39e1c2de895dc5d73a9"
+  },
+  {
+   "caseId": "QEAA-09",
+   "input": "inputs/QEAA-09.txt",
+   "inputSha256": "7adcaa9214492bf695a8868f6853f9d0149535baa49ba32f6b5d0bde02f30e75"
+  },
+  {
+   "caseId": "QEAA-10",
+   "input": "inputs/QEAA-10.txt",
+   "inputSha256": "6c758d5c2a4c573da7d542adc3c83781ba44ca8b57295cd24de1285836e058e3"
+  },
+  {
+   "caseId": "QEAA-11",
+   "input": "inputs/QEAA-11.txt",
+   "inputSha256": "3d2f95f7e33683e4098600f26005c72ced43b482aa28ceee4ea653ef6229c686"
+  }
+ ]
+}

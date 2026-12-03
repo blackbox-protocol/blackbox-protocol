@@ -1,0 +1,28 @@
+{
+  "name": "@blackbox/verify",
+  "version": "1.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "description": "Black Box Protocol public verification: referee result receipts, signed plans, publication manifests, frozen corpora. Verification only; no issuance, no orchestration.",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "bin": {
+    "bb-recheck": "./src/recheck.ts"
+  },
+  "scripts": {
+    "build": "tsc --noEmit",
+    "type-check": "tsc --noEmit",
+    "test": "node ../core/scripts/check-test-files.mjs package.json && tsx --test tests/public-verify.test.ts tests/withheld.test.ts tests/recheck-all.test.ts tests/verify-publication.test.ts"
+  },
+  "dependencies": {
+    "@blackbox/core": "workspace:*"
+  },
+  "devDependencies": {
+    "tsx": "4.23.15",
+    "typescript": "5.9.3"
+  }
+}

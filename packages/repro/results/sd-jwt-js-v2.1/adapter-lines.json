@@ -1,0 +1,161 @@
+[
+  {
+    "schema": "bb-eu-adapter-result-2",
+    "adapterId": "sd-jwt-js",
+    "library": {
+      "name": "@sd-jwt/core",
+      "version": "0.19.0"
+    },
+    "corpusId": "BBP-SDJWT-CORPUS-v2.1",
+    "caseId": "CF2-V02",
+    "inputSha256": "bd5f5a40dbeec6913c5aceebf5708d7963d2c07cbfda1d04ce3eeb21f6866390",
+    "verdict": "REJECT",
+    "rejection": {
+      "errorClass": "_SDJWTException",
+      "libraryErrorClass": true,
+      "raisedInLibrary": true,
+      "throughLibrary": true,
+      "message": "Verify Error: Invalid JWT Signature"
+    },
+    "callbackFaults": [
+      {
+        "role": "issuer",
+        "reason": "HOLDER_KEY_ABSENT",
+        "detail": "jwk is undefined"
+      }
+    ],
+    "configuration": {
+      "enforced": [
+        "issuer signature with keys.public.json issuer (verifier callback)",
+        "key binding required (kb verifier; holder key from cnf.jwk via the library's payload)",
+        "KB-JWT nonce = context.nonce (keyBindingNonce)",
+        "current time = context.referenceTimeUtc (currentDate)"
+      ],
+      "notEnforced": [
+        "KB-JWT aud (no library option)",
+        "KB-JWT iat window 300 s (no library option)",
+        "accepted JWS algorithms EdDSA only (no library option)",
+        "issuer typ (no library option)",
+        "trusted iss value (no library option)"
+      ],
+      "passed": {
+        "instance": {
+          "hashAlg": "sha-256",
+          "hasher": "@sd-jwt/crypto-nodejs digest",
+          "verifier": "Ed25519 keys.issuer",
+          "kbVerifier": "Ed25519 payload.cnf.jwk"
+        },
+        "verifyOptions": {
+          "keyBindingNonce": "cf21-nonce-0001",
+          "currentDate": 1767312000
+        }
+      }
+    }
+  },
+  {
+    "schema": "bb-eu-adapter-result-2",
+    "adapterId": "sd-jwt-js",
+    "library": {
+      "name": "@sd-jwt/core",
+      "version": "0.19.0"
+    },
+    "corpusId": "BBP-SDJWT-CORPUS-v2.1",
+    "caseId": "CF2-V03",
+    "inputSha256": "3364a24c3c95a8aebfe92955342f0ab9b53ac544e5e8a68e8aebbadfd124d7db",
+    "verdict": "REJECT",
+    "rejection": {
+      "errorClass": "_SDJWTException",
+      "libraryErrorClass": true,
+      "raisedInLibrary": true,
+      "throughLibrary": true,
+      "message": "Verify Error: Invalid JWT Signature"
+    },
+    "callbackFaults": [
+      {
+        "role": "issuer",
+        "reason": "HOLDER_KEY_ABSENT",
+        "detail": "jwk is undefined"
+      }
+    ],
+    "configuration": {
+      "enforced": [
+        "issuer signature with keys.public.json issuer (verifier callback)",
+        "key binding required (kb verifier; holder key from cnf.jwk via the library's payload)",
+        "KB-JWT nonce = context.nonce (keyBindingNonce)",
+        "current time = context.referenceTimeUtc (currentDate)"
+      ],
+      "notEnforced": [
+        "KB-JWT aud (no library option)",
+        "KB-JWT iat window 300 s (no library option)",
+        "accepted JWS algorithms EdDSA only (no library option)",
+        "issuer typ (no library option)",
+        "trusted iss value (no library option)"
+      ],
+      "passed": {
+        "instance": {
+          "hashAlg": "sha-256",
+          "hasher": "@sd-jwt/crypto-nodejs digest",
+          "verifier": "Ed25519 keys.issuer",
+          "kbVerifier": "Ed25519 payload.cnf.jwk"
+        },
+        "verifyOptions": {
+          "keyBindingNonce": "cf21-nonce-0001",
+          "currentDate": 1767312000
+        }
+      }
+    }
+  },
+  {
+    "schema": "bb-eu-adapter-result-2",
+    "adapterId": "sd-jwt-js",
+    "library": {
+      "name": "@sd-jwt/core",
+      "version": "0.19.0"
+    },
+    "corpusId": "BBP-SDJWT-CORPUS-v2.1",
+    "caseId": "CF2-V04",
+    "inputSha256": "98d6888fd95344a8ad3df80bbcc6242756ad9229d0dc4f7b25bf5d24763154b9",
+    "verdict": "REJECT",
+    "rejection": {
+      "errorClass": "_SDJWTException",
+      "libraryErrorClass": true,
+      "raisedInLibrary": true,
+      "throughLibrary": true,
+      "message": "Verify Error: Invalid JWT Signature"
+    },
+    "callbackFaults": [
+      {
+        "role": "issuer",
+        "reason": "HOLDER_KEY_ABSENT",
+        "detail": "jwk is undefined"
+      }
+    ],
+    "configuration": {
+      "enforced": [
+        "issuer signature with keys.public.json issuer (verifier callback)",
+        "key binding required (kb verifier; holder key from cnf.jwk via the library's payload)",
+        "KB-JWT nonce = context.nonce (keyBindingNonce)",
+        "current time = context.referenceTimeUtc (currentDate)"
+      ],
+      "notEnforced": [
+        "KB-JWT aud (no library option)",
+        "KB-JWT iat window 300 s (no library option)",
+        "accepted JWS algorithms EdDSA only (no library option)",
+        "issuer typ (no library option)",
+        "trusted iss value (no library option)"
+      ],
+      "passed": {
+        "instance": {
+          "hashAlg": "sha-256",
+          "hasher": "@sd-jwt/crypto-nodejs digest",
+          "verifier": "Ed25519 keys.issuer",
+          "kbVerifier": "Ed25519 payload.cnf.jwk"
+        },
+        "verifyOptions": {
+          "keyBindingNonce": "cf21-nonce-0001",
+          "currentDate": 1767312000
+        }
+      }
+    }
+  }
+]

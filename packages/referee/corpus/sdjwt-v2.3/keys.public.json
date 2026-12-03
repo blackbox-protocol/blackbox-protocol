@@ -1,0 +1,13 @@
+{
+  "note": "Ephemeral test keys. Private halves were never stored and are zeroized.",
+  "issuer": {
+    "kty": "OKP",
+    "crv": "Ed25519",
+    "x": "PydqJlMbnqF-PuwnGgCbcZCv1YIdMYEmjmA61sYpvhM"
+  },
+  "holder": {
+    "kty": "OKP",
+    "crv": "Ed25519",
+    "x": "SYAddrCG_LxCNS86k45N1PnNWh2J8nGb72OWUcevmEA"
+  }
+}

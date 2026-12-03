@@ -1,0 +1,18 @@
+{ "schema": "bb-corpus-expectations-1", "corpusId": "BBP-WRPRC-CORPUS-v1", "profile": "CF12-RP2-P1", "specSources": "SOURCES.json",
+  "role": "Wallet Unit checking a JWT wallet-relying party registration certificate (WRPRC) against the registered TEST provider trust anchor, at 2026-06-01T00:00:00Z",
+  "cases": [
+    { "caseId": "RC-C01", "expected": "ACCEPT", "kind": "positive control", "basis": "legal-person Service_Provider WRPRC: typ rc-wrp+jwt, alg ES256, iat header, x5c chaining to the anchor; payload name, sub_ln, sub NTRFR-123456789, country, entitlements [Service_Provider URI], policy_id 0.4.0.19475.3.1, certificate_policy, iat, exp = iat + 6 months, credentials, purpose", "source": "TS119475 GEN-5.2.1-01/03/04, GEN-5.2.2-01, GEN-5.2.4-01/02/03/06/08, OVR-6.1.3-01, A.2.1, Table 2" },
+    { "caseId": "RC-C02", "expected": "ACCEPT", "kind": "positive control", "basis": "natural-person WRPRC: sub_gn, sub_fn, sub TINFR-1234567890, entitlement PID_Provider", "source": "TS119475 Table 3, Table 4, A.2.5" },
+    { "caseId": "RC-01", "expected": "REJECT", "kind": "spec", "check": "TYP", "basis": "header typ JWT instead of rc-wrp+jwt", "source": "TS119475 GEN-5.2.2-01, Table 5" },
+    { "caseId": "RC-02", "expected": "REJECT", "kind": "spec", "check": "X5C", "basis": "no x5c header", "source": "TS119475 GEN-5.2.2-01, Table 5" },
+    { "caseId": "RC-03", "expected": "REJECT", "kind": "spec", "check": "ENTITLEMENT_A2", "basis": "entitlements is an empty array", "source": "TS119475 GEN-5.2.4-03" },
+    { "caseId": "RC-04", "expected": "REJECT", "kind": "spec", "check": "ENTITLEMENT_A2", "basis": "entitlements contains only https://uri.etsi.org/19475/Entitlement/Unknown_Role", "source": "TS119475 GEN-5.2.4-03" },
+    { "caseId": "RC-05", "expected": "REJECT", "kind": "spec", "check": "POLICY_ID", "basis": "no policy_id", "source": "TS119475 OVR-6.1.3-01/02, Table 7 policy_id" },
+    { "caseId": "RC-06", "expected": "REJECT", "kind": "spec", "check": "EXP_12_MONTHS", "basis": "exp = iat + 13 months", "source": "TS119475 GEN-5.2.4-08" },
+    { "caseId": "RC-07", "expected": "REJECT", "kind": "spec", "check": "SUB_SEMANTIC_PREFIX", "basis": "legal-person sub ABCFR-123456789 (prefix not in Table 2)", "source": "TS119475 GEN-5.2.4-02, GEN-5.1.3-02/03, Table 2" },
+    { "caseId": "RC-08", "expected": "REJECT", "kind": "spec", "check": "SIGNATURE", "basis": "one signature byte altered", "source": "TS119475 GEN-5.2.1-03" },
+    { "caseId": "RC-09", "expected": "REJECT", "kind": "spec", "check": "CHAIN_TO_ANCHOR", "basis": "x5c leaf issued by an unregistered CA", "source": "TS119475 GEN-5.2.1-03 and its NOTE (provider certificate on the trusted list)" },
+    { "caseId": "RC-10", "expected": "REJECT", "kind": "spec", "check": "JADES_IAT", "basis": "no iat in the JWS protected header", "source": "TS119182-1 6.3 a) (SPEC-CHECK-1 #19), via TS119475 GEN-5.2.1-04" },
+    { "caseId": "RC-11", "expected": "REJECT", "kind": "spec", "check": "JADES_NO_X5T", "basis": "x5t header present", "source": "TS119182-1 5.1.6 (SPEC-CHECK-1 #20), via TS119475 GEN-5.2.1-04" }
+  ],
+  "notCovered": ["CWT WRPRC", "full JAdES B-B conformance (only the iat and x5t rules)", "CIR 2025/848 Annex V paragraph 3 (not pinned)", "A.3 sub-entitlements (GEN-5.2.4-04)", "intermediary act.sub (GEN-5.2.4-09)", "status list resolution", "whether x5c must include the anchor"] }

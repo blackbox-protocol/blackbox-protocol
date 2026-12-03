@@ -1,0 +1,119 @@
+{
+  "schema": "bb-corpus-expectations-1",
+  "corpusId": "BBP-HAIP-SDJWTVC-CORPUS-v2",
+  "profile": "CF9-HAIP-P1",
+  "specSource": {
+    "name": "OpenID4VC High Assurance Interoperability Profile 1.0",
+    "repo": "openid/oid4vc-haip",
+    "commit": "cf7207c940b717162fb78fe4c4756fed8047aaae",
+    "file": "1.0/openid4vc-high-assurance-interoperability-profile-1_0.md",
+    "sha256": "eea03eed635ead8ecd696a7b23e50051d98150139ad1bd42d7f5f6b80d494d2d",
+    "finalPublication": {
+      "url": "https://openid.net/specs/openid4vc-high-assurance-interoperability-profile-1_0.html",
+      "status": "Final, published 24 December 2025",
+      "sha256": "3996e0479d06b72d6d68668b8ae3cd39fddfc29ae9220c0c3fead7dc060ec4fb",
+      "equivalence": "every cited line (327, 329, 330, 331, 345, 349, 361, 373) is word-for-word equal to the Final text, ignoring citation brackets (prereg-haip1/HAIP-FINAL-EQUIVALENCE.md)"
+    }
+  },
+  "role": "Verifier receiving an SD-JWT VC presentation (compact serialization, KB-JWT) with the registered trust anchor and expected nonce/aud",
+  "cases": [
+    {
+      "caseId": "H-C01",
+      "expected": "ACCEPT",
+      "kind": "positive control",
+      "basis": "a presentation meeting every HAIP 1.0 SD-JWT VC rule below",
+      "source": "lines 323-350, 351-378"
+    },
+    {
+      "caseId": "H-C02",
+      "expected": "ACCEPT",
+      "kind": "positive control",
+      "basis": "as H-C01 with a two-certificate x5c chain (leaf + intermediate), trust anchor excluded",
+      "source": "lines 343-347"
+    },
+    {
+      "caseId": "H-01",
+      "expected": "REJECT",
+      "kind": "spec",
+      "check": "KB_PRESENT_WHEN_BOUND",
+      "basis": "credential has cnf (cryptographic holder binding) and no KB-JWT is presented",
+      "source": "line 349: 'a KB-JWT ... MUST always be present when presenting an SD-JWT VC'"
+    },
+    {
+      "caseId": "H-02",
+      "expected": "REJECT",
+      "kind": "spec",
+      "check": "ISSUER_X5C_REQUIRED",
+      "basis": "issuer-signed JWT has no x5c header (key given only as a bare jwk header)",
+      "source": "lines 345-347: 'The SD-JWT VC MUST contain the credential issuer's signing certificate along with a trust chain in the x5c JOSE header'"
+    },
+    {
+      "caseId": "H-03",
+      "expected": "REJECT",
+      "kind": "spec",
+      "check": "ISSUER_CHAIN_TO_ANCHOR",
+      "basis": "x5c leaf is self-signed and does not chain to the registered trust anchor",
+      "source": "line 347: 'The X.509 certificate signing the request MUST NOT be self-signed'; X.509 key resolution mandated (345)"
+    },
+    {
+      "caseId": "H-04",
+      "expected": "REJECT",
+      "kind": "spec",
+      "check": "ISSUER_CHAIN_TO_ANCHOR",
+      "basis": "x5c chains to a different (unregistered) trust anchor",
+      "source": "lines 345-347 (X.509 key resolution with a trust chain)"
+    },
+    {
+      "caseId": "H-05",
+      "expected": "REJECT",
+      "kind": "spec",
+      "check": "ISSUER_SIGNATURE",
+      "basis": "valid chain, one issuer-signature byte altered",
+      "source": "line 345: 'validate the issuer signature of an SD-JWT VC'"
+    },
+    {
+      "caseId": "H-06",
+      "expected": "REJECT",
+      "kind": "spec",
+      "check": "KB_SIGNATURE",
+      "basis": "KB-JWT signature altered",
+      "source": "lines 349, 359 (Verifiers validate the KB-JWT signature)"
+    },
+    {
+      "caseId": "H-07",
+      "expected": "REJECT",
+      "kind": "profile-policy",
+      "check": "X5C_NO_TRUST_ANCHOR",
+      "basis": "x5c includes the trust anchor certificate itself (leaf, intermediate, anchor)",
+      "source": "line 346: 'The X.509 certificate of the trust anchor MUST NOT be included in the x5c' (an issuer obligation; rejecting it is CF9-HAIP-P1 policy)"
+    },
+    {
+      "caseId": "H-08",
+      "expected": "REJECT",
+      "kind": "profile-policy",
+      "check": "CNF_JWK",
+      "basis": "credential has cnf with kid only (no jwk member) for a configuration requiring holder binding",
+      "source": "line 328 (issuer obligation; rejecting it is CF9-HAIP-P1 policy)"
+    },
+    {
+      "caseId": "H-09",
+      "expected": "REJECT",
+      "kind": "profile-policy",
+      "check": "STATUS_LIST_MEMBER",
+      "basis": "status claim present without a status_list member",
+      "source": "line 329: 'The status claim, if present, MUST contain status_list' (issuer obligation; rejecting it is CF9-HAIP-P1 policy)"
+    }
+  ],
+  "notCovered": [
+    "Status List Token x5c rules (lines 330-332): needs a status-list fetch; a separate arm",
+    "OID4VP request/response transport (sections 5.x)",
+    "ISO mdoc",
+    "metadata-declared additional algorithms (SHOULD)"
+  ],
+  "supersedes": {
+    "corpusId": "BBP-HAIP-SDJWTVC-CORPUS-v1",
+    "reason": "v1 certificates (anchor, intermediate, leaves) have notBefore 2026-11-29T20:15Z, after the registered reference time 2026-06-01T00:00:00Z, so under temporal path validation the positive controls are not valid; found during HAIP-02 review. v1 stays frozen and unchanged as evidence."
+  },
+  "certificateValidity": "every certificate (anchor, intermediate, leaves) notBefore 2026-01-01T00:00:00Z, notAfter 2028-01-01T00:00:00Z; the reference time 2026-06-01T00:00:00Z lies inside every window",
+  "lineCitationErrata": "prereg-haip1/ERRATA.md applies unchanged"
+}

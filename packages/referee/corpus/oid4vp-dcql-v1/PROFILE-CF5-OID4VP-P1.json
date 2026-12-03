@@ -1,0 +1,43 @@
+{
+  "schema": "bb-profile-1",
+  "id": "CF5-OID4VP-P1",
+  "appliesTo": "BBP-OID4VP-DCQL-CORPUS-v1",
+  "verifierRole": "An OpenID4VP 1.0 Verifier that sent the Authorization Request in the case input and now checks the Authorization Response in the same input: VP Token Validation steps 1, 2.b, 2.c and 3 and its last paragraph, the state check for requests without Holder Binding, and Security Checks on the Returned Credentials and Presentations.",
+  "credentialFormat": "dc+sd-jwt only (IETF SD-JWT VC section of the spec). Another format appears only as a presented format that does not match the query (RESP-09).",
+  "cryptographyOutOfScope": "Signature, Disclosure and Key Binding verification (VP Token Validation step 2.a and 2.d) are NOT tested by this corpus; the SD-JWT and KB corpora test them. Each RESPONSE input therefore carries, next to the raw vp_token, 'verifiedPresentations': for every vp_token entry and position, the format, vct, disclosed claims and whether Cryptographic Holder Binding was verified, as the Verifier's credential layer reports them. The vp_token strings are opaque placeholders; an adapter MUST NOT verify them cryptographically and MUST take credential content only from verifiedPresentations.",
+  "operations": {
+    "QUERY": "Is this DCQL query valid? ACCEPT = valid, REJECT = invalid.",
+    "RESPONSE": "Given the request, is this Authorization Response accepted? ACCEPT = the VP Token is accepted and every required Credential Query is satisfied after discarding failed Presentations; REJECT = the VP Token is rejected."
+  },
+  "perPresentationRule": "VP Token Validation, last paragraph: a Presentation failing a check about itself is discarded; the VP Token is rejected if a check about the VP Token or the overall response fails. A required Credential Query left without a valid Presentation after discarding fails step 3, so the response is REJECTED.",
+  "context": {
+    "client_id": "x509_san_dns:verifier.bbp-oid4vp.example",
+    "nonce": "bbp-oid4vp-nonce-0001",
+    "state": "bbp-oid4vp-state-0001",
+    "response_mode": "direct_post",
+    "response_type": "vp_token"
+  },
+  "excluded": [
+    {
+      "topic": "Claims Query 'values' not matched by a returned claim",
+      "reason": "Selecting Claims says Wallets SHOULD NOT return it and Verifiers MUST NOT rely on 'values' for security checks; whether a Verifier must then reject is not stated. No case."
+    },
+    {
+      "topic": "Holder Binding nonce and audience, including the full Client Identifier with its prefix (Always Use the Full Client Identifier)",
+      "reason": "Needs real KB-JWTs; planned as a separate crypto arm on the KB corpus pattern (KB aud = the full client_id 'x509_san_dns:...')."
+    },
+    {
+      "topic": "Response encryption, direct_post.jwt, response_uri, DC API, transaction data, mdoc, presentation_definition",
+      "reason": "Not in this corpus."
+    }
+  ],
+  "specSource": {
+    "id": "OID4VP-1.0",
+    "document": "OpenID for Verifiable Presentations 1.0 (final)",
+    "edition": "tag 1.0-final, commit e819ed379abe9b0f6e93037e22d678837992e8b2 of github.com/openid/OpenID4VP",
+    "path": "items/launch/specs/openid4vp-1_0-final-e819ed3.md",
+    "url": "https://raw.githubusercontent.com/openid/OpenID4VP/e819ed379abe9b0f6e93037e22d678837992e8b2/openid-4-verifiable-presentations-1_0.md",
+    "sha256": "efd37d2939774fd7af1df997d0519f92d90fe6dd1a0e0e447b86cecb725239a8",
+    "note": "Authors' markdown source at the final tag; line numbers refer to this file. Section names are the spec's headings; numbers are not printed in the markdown source."
+  }
+}

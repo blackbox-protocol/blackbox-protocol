@@ -1,0 +1,402 @@
+{
+  "schema": "bbp-corpus-expectations-1",
+  "corpusId": "BBP-LOTE-PID-CORPUS-v2",
+  "preRegistration": "Written on 2026-11-29 BEFORE any input of v2 exists, after the Chair's review of v1. Profile hashed first, expectations second, both committed; then the generator; then frozen. The generator must validate L2-C01 against the pinned schema and record the result. No library has been run.",
+  "specSourcesPresent": [
+    {
+      "id": "ETSI-TS-119602-V1.1.1",
+      "document": "ETSI TS 119 602 V1.1.1 (2025-11) Lists of trusted entities; Data model",
+      "url": "https://www.etsi.org/deliver/etsi_ts/119600_119699/119602/01.01.01_60/ts_119602v010101p.pdf",
+      "bytes": 412287,
+      "sha256": "27a00765a20661ecd04076a406b26a5be1123228a2f44a2dc74caeb3041155ec",
+      "howPinned": "SHA-256 computed in the Owner's Chrome; quotes read through a text extraction; Black checks hash and quotes on the PC before clearance."
+    },
+    {
+      "id": "ETSI-119602-JSON-SCHEMA-v1.1.1",
+      "document": "ETSI TS 119 602 Annex A.1 JSON schema (1960201_json_schema.json + rfcs/rfc7517.json)",
+      "path": "items/launch/specs/etsi-119602-json-v1.1.1/",
+      "sha256": {
+        "1960201_json_schema.json": "f16d60477359b936cefe0c74d5f1c598e3346daf84a6bad1846c712381ca36b4",
+        "rfcs/rfc7517.json": "02799ec31e4383eb39c93b86070e48022e665ac5996c14500a3da913a08c522c"
+      },
+      "howPinned": "Bytes in the repository; matched to ETSI forge tag v1.1.1 (hashes computed in the Owner's Chrome). See PIN.md."
+    },
+    {
+      "id": "ETSI-TS-119182-1-V1.2.1",
+      "document": "ETSI TS 119 182-1 V1.2.1 (2024-07) JAdES digital signatures; Part 1: Building blocks and JAdES baseline signatures",
+      "url": "https://etsi.org/deliver/etsi_TS/119100_119199/11918201/01.02.01_60/ts_11918201v010201p.pdf",
+      "bytes": 394938,
+      "sha256": "6af9bc5621c878b1ee7dfb64e2ba617368b351ddb91ece755879597c42368f9f",
+      "howPinned": "SHA-256 computed in the Owner's Chrome; quotes read through a text extraction; Black checks hash and quotes on the PC before clearance."
+    }
+  ],
+  "verificationProfile": {
+    "id": "CF6-LOTE-P2",
+    "file": "PROFILE-CF6-LOTE-P2.json",
+    "sha256": "127440aafac61a67a05c44a09b89b482bc0ca6d948df4ae908429e256cb463f7"
+  },
+  "checks": {
+    "SCHEMA": "the LoTE validates against the pinned ETSI JSON schema (definitions/LoTE)",
+    "JADES_BB": "the 'jades' list of the profile",
+    "LIST_SIGNATURE": "compact JWS, alg not none, signature valid under x5c[0]",
+    "LIST_SIGNER_TRUST": "x5c[0] issued by the configured trust anchor",
+    "SIGNER_SUBJECT_MATCH": "signer subject C = SchemeTerritory and O = a SchemeOperatorName value",
+    "NEXT_UPDATE": "NextUpdate not before the reference time",
+    "LOTE_TYPE": "required LoTEType",
+    "SEQUENCE_ROLLBACK": "sequence not below the one held",
+    "SERVICE_MATCH": "candidate byte-identical to a certificate of a PID/Issuance service",
+    "PROVIDER_IDENTITY": "that certificate's subject O = a TEName value of its trusted entity, and organizationIdentifier = a TETradeName value",
+    "PROFILE_NEXT_UPDATE_MAX": "NextUpdate <= ListIssueDateTime + 6 months",
+    "PROFILE_SERVICE_FIELDS": "ServiceStatus / StatusStartingTime absent",
+    "PROFILE_SERVICE_TYPES": "only PID/Issuance and PID/Revocation",
+    "DATE_TIME_FORMAT": "UTC Z, no fraction",
+    "PROFILE_SCHEME_TERRITORY": "EU",
+    "PROFILE_VERSION": "1"
+  },
+  "cases": [
+    {
+      "caseId": "L2-C01",
+      "expected": "ACCEPT",
+      "requiredChecks": [
+        "SCHEMA",
+        "JADES_BB",
+        "LIST_SIGNATURE",
+        "LIST_SIGNER_TRUST",
+        "SIGNER_SUBJECT_MATCH",
+        "NEXT_UPDATE",
+        "LOTE_TYPE",
+        "SERVICE_MATCH",
+        "PROVIDER_IDENTITY"
+      ],
+      "basis": "control: schema-valid PID providers list, JAdES-B-B header (alg ES256, iat, x5c, x5t#S256), signer issued by the anchor with C=EU and O = SchemeOperatorName, candidate listed under PID/Issuance with subject O = TEName and organizationIdentifier = TETradeName",
+      "specSource": "ETSI-TS-119602-V1.1.1",
+      "specReference": {
+        "clause": "D.1-D.4; 119 182-1 6.3",
+        "quote": null
+      },
+      "attribution": "Expected result derived by the Operator from the pinned texts before any input exists; ETSI PDF quotes to be checked by Black against the pinned bytes before clearance; reviewed by 45 and the Chair."
+    },
+    {
+      "caseId": "L2-01",
+      "expected": "REJECT",
+      "requiredChecks": [
+        "SERVICE_MATCH"
+      ],
+      "basis": "candidate not listed",
+      "specSource": "ETSI-TS-119602-V1.1.1",
+      "specReference": {
+        "clause": "D.3",
+        "quote": "one or more X.509 certificates"
+      },
+      "attribution": "Expected result derived by the Operator from the pinned texts before any input exists; ETSI PDF quotes to be checked by Black against the pinned bytes before clearance; reviewed by 45 and the Chair."
+    },
+    {
+      "caseId": "L2-02",
+      "expected": "REJECT",
+      "requiredChecks": [
+        "SERVICE_MATCH"
+      ],
+      "basis": "candidate listed only under PID/Revocation",
+      "specSource": "ETSI-TS-119602-V1.1.1",
+      "specReference": {
+        "clause": "D.3",
+        "quote": null
+      },
+      "attribution": "Expected result derived by the Operator from the pinned texts before any input exists; ETSI PDF quotes to be checked by Black against the pinned bytes before clearance; reviewed by 45 and the Chair."
+    },
+    {
+      "caseId": "L2-03",
+      "expected": "REJECT",
+      "requiredChecks": [
+        "NEXT_UPDATE"
+      ],
+      "basis": "NextUpdate before the reference time",
+      "specSource": "ETSI-TS-119602-V1.1.1",
+      "specReference": {
+        "clause": "6.3.15",
+        "quote": "LoTE with a Next update occurring in the past shall be discarded as expired"
+      },
+      "attribution": "Expected result derived by the Operator from the pinned texts before any input exists; ETSI PDF quotes to be checked by Black against the pinned bytes before clearance; reviewed by 45 and the Chair."
+    },
+    {
+      "caseId": "L2-04",
+      "expected": "REJECT",
+      "requiredChecks": [
+        "LIST_SIGNATURE"
+      ],
+      "basis": "signature bit flipped",
+      "specSource": "ETSI-TS-119602-V1.1.1",
+      "specReference": {
+        "clause": "6.8.0; D.4",
+        "quote": null
+      },
+      "attribution": "Expected result derived by the Operator from the pinned texts before any input exists; ETSI PDF quotes to be checked by Black against the pinned bytes before clearance; reviewed by 45 and the Chair."
+    },
+    {
+      "caseId": "L2-05",
+      "expected": "REJECT",
+      "requiredChecks": [
+        "LIST_SIGNER_TRUST"
+      ],
+      "basis": "signed by a certificate from an untrusted CA",
+      "specSource": "ETSI-TS-119602-V1.1.1",
+      "specReference": {
+        "clause": "6.8.0; profile",
+        "quote": null
+      },
+      "attribution": "Expected result derived by the Operator from the pinned texts before any input exists; ETSI PDF quotes to be checked by Black against the pinned bytes before clearance; reviewed by 45 and the Chair."
+    },
+    {
+      "caseId": "L2-06",
+      "expected": "REJECT",
+      "requiredChecks": [
+        "SIGNER_SUBJECT_MATCH"
+      ],
+      "basis": "signer O matches no SchemeOperatorName",
+      "specSource": "ETSI-TS-119602-V1.1.1",
+      "specReference": {
+        "clause": "6.8.0",
+        "quote": "shall match respectively the \"Scheme Territory\" and one of the \"Scheme operator name\" values"
+      },
+      "attribution": "Expected result derived by the Operator from the pinned texts before any input exists; ETSI PDF quotes to be checked by Black against the pinned bytes before clearance; reviewed by 45 and the Chair."
+    },
+    {
+      "caseId": "L2-07",
+      "expected": "REJECT",
+      "requiredChecks": [
+        "SIGNER_SUBJECT_MATCH"
+      ],
+      "basis": "signer C=BE, SchemeTerritory EU",
+      "specSource": "ETSI-TS-119602-V1.1.1",
+      "specReference": {
+        "clause": "6.8.0",
+        "quote": null
+      },
+      "attribution": "Expected result derived by the Operator from the pinned texts before any input exists; ETSI PDF quotes to be checked by Black against the pinned bytes before clearance; reviewed by 45 and the Chair."
+    },
+    {
+      "caseId": "L2-08",
+      "expected": "REJECT",
+      "requiredChecks": [
+        "LOTE_TYPE"
+      ],
+      "basis": "LoTEType EUWalletProvidersList",
+      "specSource": "ETSI-TS-119602-V1.1.1",
+      "specReference": {
+        "clause": "D.2",
+        "quote": null
+      },
+      "attribution": "Expected result derived by the Operator from the pinned texts before any input exists; ETSI PDF quotes to be checked by Black against the pinned bytes before clearance; reviewed by 45 and the Chair."
+    },
+    {
+      "caseId": "L2-09",
+      "expected": "REJECT",
+      "requiredChecks": [
+        "SEQUENCE_ROLLBACK"
+      ],
+      "basis": "sequence 4 while 5 is held (state in the case file)",
+      "specSource": "ETSI-TS-119602-V1.1.1",
+      "specReference": {
+        "clause": "6.3.2",
+        "quote": "shall not, under any circumstance, be re-cycled"
+      },
+      "attribution": "Expected result derived by the Operator from the pinned texts before any input exists; ETSI PDF quotes to be checked by Black against the pinned bytes before clearance; reviewed by 45 and the Chair."
+    },
+    {
+      "caseId": "L2-10",
+      "expected": "REJECT",
+      "requiredChecks": [
+        "PROFILE_NEXT_UPDATE_MAX"
+      ],
+      "basis": "NextUpdate 7 months after ListIssueDateTime (future at the reference time)",
+      "specSource": "ETSI-TS-119602-V1.1.1",
+      "specReference": {
+        "clause": "D.2",
+        "quote": "shall be 6 months"
+      },
+      "attribution": "Expected result derived by the Operator from the pinned texts before any input exists; ETSI PDF quotes to be checked by Black against the pinned bytes before clearance; reviewed by 45 and the Chair."
+    },
+    {
+      "caseId": "L2-11",
+      "expected": "REJECT",
+      "requiredChecks": [
+        "PROFILE_SERVICE_FIELDS"
+      ],
+      "basis": "the candidate's PID/Issuance service carries ServiceStatus and StatusStartingTime",
+      "specSource": "ETSI-TS-119602-V1.1.1",
+      "specReference": {
+        "clause": "D.3",
+        "quote": "The ServiceStatus component shall not be used"
+      },
+      "attribution": "Expected result derived by the Operator from the pinned texts before any input exists; ETSI PDF quotes to be checked by Black against the pinned bytes before clearance; reviewed by 45 and the Chair."
+    },
+    {
+      "caseId": "L2-12",
+      "expected": "REJECT",
+      "requiredChecks": [
+        "PROFILE_SERVICE_TYPES"
+      ],
+      "basis": "an extra service of type WalletSolution/Issuance (candidate correctly listed)",
+      "specSource": "ETSI-TS-119602-V1.1.1",
+      "specReference": {
+        "clause": "D.3",
+        "quote": "to the exclusion of any other"
+      },
+      "attribution": "Expected result derived by the Operator from the pinned texts before any input exists; ETSI PDF quotes to be checked by Black against the pinned bytes before clearance; reviewed by 45 and the Chair."
+    },
+    {
+      "caseId": "L2-13",
+      "expected": "REJECT",
+      "requiredChecks": [
+        "DATE_TIME_FORMAT"
+      ],
+      "basis": "ListIssueDateTime 2026-05-01T00:00:00.123+02:00 (valid JSON-schema date-time, but not UTC Z without fraction)",
+      "specSource": "ETSI-TS-119602-V1.1.1",
+      "specReference": {
+        "clause": "6.1.3",
+        "quote": "the UTC designator \"Z\""
+      },
+      "attribution": "Expected result derived by the Operator from the pinned texts before any input exists; ETSI PDF quotes to be checked by Black against the pinned bytes before clearance; reviewed by 45 and the Chair."
+    },
+    {
+      "caseId": "L2-14",
+      "expected": "REJECT",
+      "requiredChecks": [
+        "LIST_SIGNATURE"
+      ],
+      "basis": "unsecured JWS (alg none)",
+      "specSource": "ETSI-TS-119602-V1.1.1",
+      "specReference": {
+        "clause": "D.4",
+        "quote": null
+      },
+      "attribution": "Expected result derived by the Operator from the pinned texts before any input exists; ETSI PDF quotes to be checked by Black against the pinned bytes before clearance; reviewed by 45 and the Chair."
+    },
+    {
+      "caseId": "L2-15",
+      "expected": "REJECT",
+      "requiredChecks": [
+        "PROFILE_SCHEME_TERRITORY"
+      ],
+      "basis": "SchemeTerritory DE, signer C=DE",
+      "specSource": "ETSI-TS-119602-V1.1.1",
+      "specReference": {
+        "clause": "D.2",
+        "quote": "shall be \"EU\""
+      },
+      "attribution": "Expected result derived by the Operator from the pinned texts before any input exists; ETSI PDF quotes to be checked by Black against the pinned bytes before clearance; reviewed by 45 and the Chair."
+    },
+    {
+      "caseId": "L2-16",
+      "expected": "REJECT",
+      "requiredChecks": [
+        "PROFILE_VERSION"
+      ],
+      "basis": "LoTEVersionIdentifier 2",
+      "specSource": "ETSI-TS-119602-V1.1.1",
+      "specReference": {
+        "clause": "D.2",
+        "quote": "shall be \"1\""
+      },
+      "attribution": "Expected result derived by the Operator from the pinned texts before any input exists; ETSI PDF quotes to be checked by Black against the pinned bytes before clearance; reviewed by 45 and the Chair."
+    },
+    {
+      "caseId": "L2-17",
+      "expected": "REJECT",
+      "requiredChecks": [
+        "JADES_BB"
+      ],
+      "basis": "protected header has sigT and no iat",
+      "specSource": "ETSI-TS-119182-1-V1.2.1",
+      "specReference": {
+        "clause": "119 182-1 5.1.11, 5.2.1, 6.3 add. req. a",
+        "quote": "Starting at 2025-07-15T00:00:00Z the generator shall include the iat header parameter"
+      },
+      "attribution": "Expected result derived by the Operator from the pinned texts before any input exists; ETSI PDF quotes to be checked by Black against the pinned bytes before clearance; reviewed by 45 and the Chair."
+    },
+    {
+      "caseId": "L2-18",
+      "expected": "REJECT",
+      "requiredChecks": [
+        "JADES_BB"
+      ],
+      "basis": "x5t#S256 does not equal the SHA-256 of x5c[0]",
+      "specSource": "ETSI-TS-119602-V1.1.1",
+      "specReference": {
+        "clause": "119 182-1 5.1.7",
+        "quote": null
+      },
+      "attribution": "Expected result derived by the Operator from the pinned texts before any input exists; ETSI PDF quotes to be checked by Black against the pinned bytes before clearance; reviewed by 45 and the Chair."
+    },
+    {
+      "caseId": "L2-19",
+      "expected": "REJECT",
+      "requiredChecks": [
+        "JADES_BB"
+      ],
+      "basis": "protected header also carries x5t",
+      "specSource": "ETSI-TS-119182-1-V1.2.1",
+      "specReference": {
+        "clause": "119 182-1 5.1.6",
+        "quote": "shall not contain the x5t header parameter"
+      },
+      "attribution": "Expected result derived by the Operator from the pinned texts before any input exists; ETSI PDF quotes to be checked by Black against the pinned bytes before clearance; reviewed by 45 and the Chair."
+    },
+    {
+      "caseId": "L2-20",
+      "expected": "REJECT",
+      "requiredChecks": [
+        "PROVIDER_IDENTITY"
+      ],
+      "basis": "listed candidate certificate subject O differs from every TEName value",
+      "specSource": "ETSI-TS-119602-V1.1.1",
+      "specReference": {
+        "clause": "D.3 ServiceDigitalIdentity",
+        "quote": "as specified in the TEName and TETradeName components"
+      },
+      "attribution": "Expected result derived by the Operator from the pinned texts before any input exists; ETSI PDF quotes to be checked by Black against the pinned bytes before clearance; reviewed by 45 and the Chair."
+    },
+    {
+      "caseId": "L2-21",
+      "expected": "REJECT",
+      "requiredChecks": [
+        "PROVIDER_IDENTITY"
+      ],
+      "basis": "listed candidate certificate organizationIdentifier differs from every TETradeName value",
+      "specSource": "ETSI-TS-119602-V1.1.1",
+      "specReference": {
+        "clause": "D.3; D.2 TETradeName",
+        "quote": null
+      },
+      "attribution": "Expected result derived by the Operator from the pinned texts before any input exists; ETSI PDF quotes to be checked by Black against the pinned bytes before clearance; reviewed by 45 and the Chair."
+    },
+    {
+      "caseId": "L2-22",
+      "expected": "REJECT",
+      "requiredChecks": [
+        "SCHEMA"
+      ],
+      "basis": "PolicyOrLegalNotice[0].LoTELegalNotice is an array of {lang,value} objects (the schema requires a string)",
+      "specSource": "ETSI-TS-119602-V1.1.1",
+      "specReference": {
+        "clause": "D.1; Annex A.1 schema",
+        "quote": "shall comply with the scheme explicit JSON schema"
+      },
+      "attribution": "Expected result derived by the Operator from the pinned texts before any input exists; ETSI PDF quotes to be checked by Black against the pinned bytes before clearance; reviewed by 45 and the Chair."
+    },
+    {
+      "caseId": "L2-23",
+      "expected": "REJECT",
+      "requiredChecks": [
+        "SCHEMA"
+      ],
+      "basis": "LoTESequenceNumber is the JSON string \"6\" (the schema requires an integer)",
+      "specSource": "ETSI-119602-JSON-SCHEMA-v1.1.1",
+      "specReference": {
+        "clause": "D.1; 6.3.2; schema LoTESequenceNumber {type: integer}",
+        "quote": null
+      },
+      "attribution": "Expected result derived by the Operator from the pinned texts before any input exists; ETSI PDF quotes to be checked by Black against the pinned bytes before clearance; reviewed by 45 and the Chair."
+    }
+  ]
+}

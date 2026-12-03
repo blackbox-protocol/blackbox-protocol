@@ -1,0 +1,54 @@
+{
+ "schema": "bbp-sdjwt-corpus-2",
+ "corpusId": "BBP-EAA-SDJWTVC-CORPUS-v1",
+ "protocol": "SD-JWT VC EAA class checks by a Relying Party (CF13-EAA-P1; ETSI TS 119 472-1 clause 5)",
+ "composition": {
+  "cases": 8
+ },
+ "readOnly": "Read through loadFrozenCorpus() only. Any byte change fails closed.",
+ "signing": "OpenSSL P-256 TEST keys, never in the corpus; TEST qcStatements.",
+ "context": "context.json",
+ "profile": "PROFILE-CF13-EAA-P1.md",
+ "cases": [
+  {
+   "caseId": "EAA-C01",
+   "input": "inputs/EAA-C01.txt",
+   "inputSha256": "9a06c32e9513698e918ee3d3bdc6761e21570e61826f37cd23f0eaaedea53918"
+  },
+  {
+   "caseId": "EAA-C02",
+   "input": "inputs/EAA-C02.txt",
+   "inputSha256": "908bea12a2c757a59dff4abad1ba2bec6b44bfae01bf204cff1a5d890d99f991"
+  },
+  {
+   "caseId": "EAA-01",
+   "input": "inputs/EAA-01.txt",
+   "inputSha256": "98bbd4fab270de5ed14046f1daabc8a7010398d5b20ec56f2fd2b234a7edd1ad"
+  },
+  {
+   "caseId": "EAA-02",
+   "input": "inputs/EAA-02.txt",
+   "inputSha256": "dfe650a28ad5a9641a3a7db27bac69352b3d8026d23032194f672163b210d32c"
+  },
+  {
+   "caseId": "EAA-03",
+   "input": "inputs/EAA-03.txt",
+   "inputSha256": "f0089ca47e405a67c042c84a7dcf1f4b05f6b687fface312e98e181d63615445"
+  },
+  {
+   "caseId": "EAA-04",
+   "input": "inputs/EAA-04.txt",
+   "inputSha256": "a81533e3b3b1777555633b8cdbcfe18d3d48e1c7ba11721be18937bf52e5e4b9"
+  },
+  {
+   "caseId": "EAA-05",
+   "input": "inputs/EAA-05.txt",
+   "inputSha256": "b2898dc7c1852446b5e7290075d0801cbd527b92bf1d2300290ef9573d7768a8"
+  },
+  {
+   "caseId": "EAA-06",
+   "input": "inputs/EAA-06.txt",
+   "inputSha256": "ddcbeb4bb9e11b5059cf767fb28d47ea8b9acbbaf5288cf8b5fc64c56fe7868f"
+  }
+ ]
+}

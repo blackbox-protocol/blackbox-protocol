@@ -1,0 +1,141 @@
+{
+  "scopeNotes": [
+    "EdDSA holder keys and KB-JWTs only (A7 note 1)",
+    "a matching REJECT shows the library rejected, not that it rejected for the registered reason (A7)",
+    "@sd-jwt/core 0.19.0 is a KNOWN-VULNERABLE version (GHSA-f9j6-8p6x-r9j6), never a reference (A1)",
+    "corpus written by Black Box; no third-party corpus has been run (45-8)",
+    "TEST signing key, not the Owner's results key"
+  ],
+  "provenance": {
+    "preregSha256": "7f30f0215bd7309d7e55b6b5f6a709841caf465516c0296d6c790737c1e9e2f9",
+    "caseChecksSha256": "1d7f133e9580246dcb80e2d4cfd6cec49e0bbd19a200a98c58263b84df056cf1",
+    "adapterFiles": [
+      {
+        "artifact": "js/sd-jwt-js-adapter.mjs",
+        "committed": "packages/referee/adapters/lf2/js/sd-jwt-js-adapter.mjs",
+        "sha256": "1c2e75178800532a430f6482a067cf65582a406568593b4b94223159b6039104"
+      },
+      {
+        "artifact": "js/package-lock.json",
+        "committed": "packages/referee/adapters/lf2/js/package-lock.json",
+        "sha256": "e1e4fc170773ea402efe69141d4904a91549eb65a6b604ae00320684f1f6ca81"
+      }
+    ]
+  },
+  "installIdentityBefore": "npmIntegrity=sha512-/FeuQjzQFtnxDsHF64Bw+3uixVogNkXlMGBo1CKWrxB/OLNqtGXQZplKBRZMJWgnOJEqDwD6750wrOxsVly6mg==;lockSha256=e1e4fc170773ea402efe69141d4904a91549eb65a6b604ae00320684f1f6ca81;node=v22.23.5",
+  "installIdentityAfter": "npmIntegrity=sha512-/FeuQjzQFtnxDsHF64Bw+3uixVogNkXlMGBo1CKWrxB/OLNqtGXQZplKBRZMJWgnOJEqDwD6750wrOxsVly6mg==;lockSha256=e1e4fc170773ea402efe69141d4904a91549eb65a6b604ae00320684f1f6ca81;node=v22.23.5",
+  "adapterClass": "VERIFIER",
+  "nativeOperation": "SDJwtInstance.verify",
+  "capabilities": [
+    "PARSE",
+    "DIGEST",
+    "SIGNATURE",
+    "KEY-BINDING"
+  ],
+  "runStatus": "INCOMPLETE",
+  "inconclusiveCount": 1,
+  "inconclusive": [
+    "CF2-H01"
+  ],
+  "notSupportedCount": 1,
+  "notSupported": [
+    "CF2-V01"
+  ],
+  "gradedCount": 10,
+  "gradedMatchingExpectation": 6,
+  "adapterId": "sd-jwt-js",
+  "library": "@sd-jwt/core@0.19.0",
+  "corpusId": "BBP-SDJWT-CORPUS-v2.3",
+  "planId": "TEST-LF2-sd-jwt-js-BBP-SDJWT-CORPUS-v2.3",
+  "pin": "1e8580945e12f0c8d634cab1f889f5b502a42082c69fa494bd9567eb1035ff91",
+  "receiptSha256": "0c50c7c8d22a2695c89c3ce923d2487f516c9c1369d36188d89aa69d4261b743",
+  "testSignerPublicKey": "8c3dcfed376dc910409454a94a46278c5296c61d211c9f1de01be5f07b080e70",
+  "recheckValid": true,
+  "recheckReasons": [],
+  "cases": [
+    {
+      "caseId": "CF2-D01",
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "native": "ACCEPT",
+      "rule": "NORM-PROC-1.4"
+    },
+    {
+      "caseId": "CF2-D02",
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "native": "ACCEPT",
+      "rule": "NORM-PROC-1.4"
+    },
+    {
+      "caseId": "CF2-D03",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT",
+      "native": "ACCEPT",
+      "rule": "NORM-PROC-1.4"
+    },
+    {
+      "caseId": "CF2-D04",
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "native": "ACCEPT",
+      "rule": "NORM-PROC-1.4"
+    },
+    {
+      "caseId": "CF2-D05",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT",
+      "native": "ACCEPT",
+      "rule": "NORM-PROC-1.4"
+    },
+    {
+      "caseId": "CF2-D06",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "native": "REJECT",
+      "rule": "NORM-PROC-1.5"
+    },
+    {
+      "caseId": "CF2-D07",
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "native": "ACCEPT",
+      "rule": "NORM-PROC-1.4"
+    },
+    {
+      "caseId": "CF2-H01",
+      "expected": "REJECT",
+      "observed": "ERROR",
+      "native": "ERROR",
+      "rule": "NORM-PROC-1.5a"
+    },
+    {
+      "caseId": "CF2-H02",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT",
+      "native": "ACCEPT",
+      "rule": "NORM-PROC-1.4"
+    },
+    {
+      "caseId": "CF2-J01",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "native": "REJECT",
+      "rule": "NORM-PROC-1.5"
+    },
+    {
+      "caseId": "CF2-K01",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "native": "REJECT",
+      "rule": "NORM-PROC-1.5"
+    },
+    {
+      "caseId": "CF2-V01",
+      "expected": "REJECT",
+      "observed": "NOT_SUPPORTED",
+      "native": "ACCEPT",
+      "rule": "NORM-PROC-1.4a"
+    }
+  ]
+}

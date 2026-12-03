@@ -1,0 +1,140 @@
+{
+ "schema": "bb-corpus-expectations-1",
+ "corpusId": "BBP-SDJWTVC-X5C-CORPUS-v1",
+ "profile": "CF17-X5C-P1",
+ "specSources": "draft-ietf-oauth-sd-jwt-vc-27 2.5; RFC 7515 4.1.6; RFC 5280 6.1",
+ "context": {
+  "nonce": "xk1-nonce-0001",
+  "aud": "Verifier",
+  "vct": "urn:bbp:test:xk:1",
+  "iss": "https://issuer.xk.example",
+  "invarianceWindow": [
+   "2026-06-01T00:00:00Z",
+   "2027-12-01T00:00:00Z"
+  ],
+  "trustAnchor": "TEST root CA (context.json rootPem)"
+ },
+ "cases": [
+  {
+   "caseId": "XK-C01",
+   "expected": "ACCEPT",
+   "checks": [],
+   "basis": "ES256 issuer JWT; x5c [leaf P-256] issued by the TEST root (control)"
+  },
+  {
+   "caseId": "XK-C02",
+   "expected": "ACCEPT",
+   "checks": [],
+   "basis": "as C01 with x5c [leaf, intermediate CA] (root excluded) (control)"
+  },
+  {
+   "caseId": "XK-01",
+   "expected": "REJECT",
+   "checks": [
+    "ISSUER_X5C_CHAIN"
+   ],
+   "basis": "leaf issued by an unregistered TEST CA"
+  },
+  {
+   "caseId": "XK-02",
+   "expected": "REJECT",
+   "checks": [
+    "ISSUER_SIGNATURE"
+   ],
+   "basis": "valid x5c [leaf]; issuer JWT signed by a different P-256 key"
+  },
+  {
+   "caseId": "XK-03",
+   "expected": "REJECT",
+   "checks": [
+    "X5C_VALIDITY"
+   ],
+   "basis": "leaf notAfter 2026-03-01 (expired at every host time in the window)"
+  },
+  {
+   "caseId": "XK-04",
+   "expected": "REJECT",
+   "checks": [
+    "X5C_VALIDITY"
+   ],
+   "basis": "leaf notBefore 2027-12-01 (not yet valid at every host time in the window)"
+  },
+  {
+   "caseId": "XK-05",
+   "expected": "REJECT",
+   "checks": [
+    "KEY_TYPE"
+   ],
+   "basis": "leaf P-384, alg ES384, valid signature",
+   "class": "TEST-PROFILE POLICY"
+  },
+  {
+   "caseId": "XK-06",
+   "expected": "REJECT",
+   "checks": [
+    "KEY_TYPE"
+   ],
+   "basis": "leaf RSA-2048, alg RS256, valid signature",
+   "class": "TEST-PROFILE POLICY"
+  },
+  {
+   "caseId": "XK-07",
+   "expected": "REJECT",
+   "checks": [
+    "ALG_KEY_MATCH"
+   ],
+   "basis": "leaf P-256, header alg ES384 (RFC 7518 3.4 requires P-384), signature over SHA-384 with the P-256 key"
+  },
+  {
+   "caseId": "XK-08",
+   "expected": "REJECT",
+   "checks": [
+    "ISSUER_KEY_DISCOVERY"
+   ],
+   "basis": "no x5c (kid only); no other permitted mechanism (2.5 lines 1142-1145)"
+  },
+  {
+   "caseId": "XK-09",
+   "expected": "REJECT",
+   "checks": [
+    "X5C_PARSE"
+   ],
+   "basis": "x5c[0] is base64 of bytes that are not a DER certificate"
+  },
+  {
+   "caseId": "XK-10",
+   "expected": "REJECT",
+   "checks": [
+    "X5C_CA_CONSTRAINT"
+   ],
+   "basis": "x5c [leaf, intermediate] where the intermediate has basicConstraints cA FALSE (RFC 5280 6.1.4 (k))"
+  },
+  {
+   "caseId": "XK-11",
+   "expected": "REJECT",
+   "checks": [
+    "X5C_ORDER"
+   ],
+   "basis": "x5c [intermediate, leaf]: the certificate holding the key is not first (RFC 7515 4.1.6)"
+  },
+  {
+   "caseId": "XK-12",
+   "expected": "REJECT",
+   "checks": [
+    "KEY_TYPE"
+   ],
+   "basis": "leaf Ed25519, alg EdDSA, valid signature",
+   "class": "TEST-PROFILE POLICY"
+  },
+  {
+   "caseId": "XK-13",
+   "expected": "REJECT",
+   "checks": [
+    "ISSUER_X5C_CHAIN"
+   ],
+   "basis": "x5c [leaf] self-signed (not issued by the trust anchor)"
+  }
+ ],
+ "dependencyRule": "ISSUER_KEY_DISCOVERY, X5C_PARSE, X5C_ORDER and ISSUER_X5C_CHAIN failures leave ISSUER_SIGNATURE, KEY_TYPE and ALG_KEY_MATCH unevaluated; KEY_TYPE and ALG_KEY_MATCH are evaluated before ISSUER_SIGNATURE (a policy or algorithm refusal, not a signature failure)",
+ "kbJwt": "adapter-made at run time (profile section: Holder binding is made at run time); not part of any case check"
+}

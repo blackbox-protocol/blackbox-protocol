@@ -1,0 +1,6 @@
+{
+ "channel": "dc_api",
+ "origin": "https://verifier.example.org",
+ "nonce": "vp2-nonce-7d1c",
+ "referenceTimeUtc": "2026-06-01T00:00:00Z"
+}

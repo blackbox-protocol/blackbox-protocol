@@ -1,0 +1,13 @@
+{
+ "referenceTimeUtc": "2026-06-01T00:00:00Z",
+ "nonce": "haip1-t4ZSKHodu2LieMTf",
+ "aud": "https://verifier.haip1.example",
+ "vct": "urn:bbp:haip1:test",
+ "trustAnchorPem": "-----BEGIN CERTIFICATE-----\r\nMIIBnzCCAUWgAwIBAgIUcCGFQf/1JFzRWX6tvDbrRlZAsjUwCgYIKoZIzj0EAwIw\r\nJTEjMCEGA1UEAwwaQkJQIEhBSVAgVEVTVCBUcnVzdCBBbmNob3IwHhcNMjYwMTAx\r\nMDAwMDAwWhcNMjgwMTAxMDAwMDAwWjAlMSMwIQYDVQQDDBpCQlAgSEFJUCBURVNU\r\nIFRydXN0IEFuY2hvcjBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABGq6+SNgmT+5\r\nlUCB4DmpQIdKRBWcuiB1UqUJ3tgNXPGMobgt4FWKsMuJb+D+ZPgDCM96O7vpaDxQ\r\nm35G2PNUZZajUzBRMB0GA1UdDgQWBBR9k6bEsERayBlWTmM+gzDwFiaNwDAfBgNV\r\nHSMEGDAWgBR9k6bEsERayBlWTmM+gzDwFiaNwDAPBgNVHRMBAf8EBTADAQH/MAoG\r\nCCqGSM49BAMCA0gAMEUCIQDqgtpYBoOCNyphj1vTi1+tjEOiDwp0K9afLqUUcJ0Y\r\n/gIgTayIbRtfALHFFnFi8AWWMGf9/H15RUyN3Y6jhG8HWKA=\r\n-----END CERTIFICATE-----\r\n",
+ "holderPublicJwk": {
+  "kty": "EC",
+  "x": "s6tAhCcjfHpJ-xQb59SZIb1tl3nwqSilYzgvcMFVgQI",
+  "y": "md2fGHtiF0iyvFlCt0ejl4M7cfZdhQh0E1WjllPi-Mw",
+  "crv": "P-256"
+ }
+}

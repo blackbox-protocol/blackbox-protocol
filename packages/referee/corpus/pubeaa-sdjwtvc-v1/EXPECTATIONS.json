@@ -1,0 +1,12 @@
+{ "schema": "bb-corpus-expectations-1", "corpusId": "BBP-PUBEAA-SDJWTVC-CORPUS-v1", "profile": "CF13-EAA-P1", "specSources": "SOURCES.json",
+  "role": "Relying Party checking an SD-JWT VC PuB-EAA against the registered TEST public-body trust anchor at 2026-06-01T00:00:00Z",
+  "cases": [
+    { "caseId": "PUB-C01", "expected": "ACCEPT", "kind": "positive control", "basis": "category urn:etsi:esi:eaa:eu:pub; nbf, exp; status; header x5u, x5t#S256, x5c [leaf] chaining to the TEST public-body anchor; leaf QcCompliance + QcType eseal", "source": "TS119472-1 PuB-EAA-5.2.2.3-01/02, EAA-5.2.7.1-01/03, PuB-EAA-5.2.10.3-01, PuB-EAA-5.6.3-01/02/03; EN319412-5 QCS-5-01; eIDAS Annex VII (a),(e),(g),(h),(i)" },
+    { "caseId": "PUB-01", "expected": "REJECT", "kind": "spec", "check": "CATEGORY_PRESENT", "basis": "no category claim", "source": "TS119472-1 PuB-EAA-5.2.2.3-01; eIDAS Annex VII (a)" },
+    { "caseId": "PUB-02", "expected": "REJECT", "kind": "spec", "check": "CATEGORY_VALUE", "basis": "category urn:etsi:esi:eaa:eu:qualified", "source": "TS119472-1 PuB-EAA-5.2.2.3-02" },
+    { "caseId": "PUB-03", "expected": "REJECT", "kind": "spec", "check": "HEADER_X5U", "basis": "no x5u header", "source": "TS119472-1 PuB-EAA-5.6.3-02 (eIDAS Annex VII (h))" },
+    { "caseId": "PUB-04", "expected": "REJECT", "kind": "spec", "check": "QUALIFIED_CERT", "basis": "signing certificate without QcCompliance", "source": "TS119472-1 PuB-EAA-5.6.3-01; eIDAS Annex VII (g); EN319412-5 QCS-5-01" },
+    { "caseId": "PUB-05", "expected": "REJECT", "kind": "spec", "check": "STATUS_OR_SHORTLIVED", "basis": "neither status nor shortLived", "source": "TS119472-1 PuB-EAA-5.2.10.3-01; eIDAS Annex VII (i)" },
+    { "caseId": "PUB-06", "expected": "REJECT", "kind": "spec", "check": "TRUST_ANCHOR", "basis": "signing certificate issued by an unregistered CA", "source": "ARF-A2 OIA_14 (RP SHALL validate the signature of a PuB-EAA using a trust anchor in the PuB-EAA Provider LoTE)" }
+  ],
+  "notCovered": ["the Commission list of PuB-EAA providers (CIR 2025/1569 Art. 6): a TEST anchor is configured instead", "x5u retrieval", "ISO mdoc and W3C VCDM encodings"] }

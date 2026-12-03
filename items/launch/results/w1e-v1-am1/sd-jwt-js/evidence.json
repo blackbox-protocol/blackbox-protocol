@@ -1,0 +1,342 @@
+{
+  "plan": {
+    "schema": "BB-PLAN-2",
+    "planId": "TEST-LF2-sd-jwt-js-W1e-SDJWT-CORPUS-v1-A10-01-AM1",
+    "tests": [
+      {
+        "id": "W1E-CTRL",
+        "target": "@sd-jwt/core@0.19.0#W1e-SDJWT-CORPUS-v1/W1E-CTRL",
+        "expected": "ACCEPT"
+      },
+      {
+        "id": "W1E-V1",
+        "target": "@sd-jwt/core@0.19.0#W1e-SDJWT-CORPUS-v1/W1E-V1",
+        "expected": "ACCEPT"
+      },
+      {
+        "id": "W1E-V2",
+        "target": "@sd-jwt/core@0.19.0#W1e-SDJWT-CORPUS-v1/W1E-V2",
+        "expected": "ACCEPT"
+      },
+      {
+        "id": "W1E-N1",
+        "target": "@sd-jwt/core@0.19.0#W1e-SDJWT-CORPUS-v1/W1E-N1",
+        "expected": "REJECT"
+      },
+      {
+        "id": "W1E-N2",
+        "target": "@sd-jwt/core@0.19.0#W1e-SDJWT-CORPUS-v1/W1E-N2",
+        "expected": "REJECT"
+      },
+      {
+        "id": "W1E-N3",
+        "target": "@sd-jwt/core@0.19.0#W1e-SDJWT-CORPUS-v1/W1E-N3",
+        "expected": "REJECT"
+      },
+      {
+        "id": "W1E-N4",
+        "target": "@sd-jwt/core@0.19.0#W1e-SDJWT-CORPUS-v1/W1E-N4",
+        "expected": "REJECT"
+      },
+      {
+        "id": "W1E-N5",
+        "target": "@sd-jwt/core@0.19.0#W1e-SDJWT-CORPUS-v1/W1E-N5",
+        "expected": "REJECT"
+      },
+      {
+        "id": "W1E-N6",
+        "target": "@sd-jwt/core@0.19.0#W1e-SDJWT-CORPUS-v1/W1E-N6",
+        "expected": "REJECT"
+      },
+      {
+        "id": "W1E-N7",
+        "target": "@sd-jwt/core@0.19.0#W1e-SDJWT-CORPUS-v1/W1E-N7",
+        "expected": "REJECT"
+      },
+      {
+        "id": "W1E-N8",
+        "target": "@sd-jwt/core@0.19.0#W1e-SDJWT-CORPUS-v1/W1E-N8",
+        "expected": "REJECT"
+      },
+      {
+        "id": "W1E-M1",
+        "target": "@sd-jwt/core@0.19.0#W1e-SDJWT-CORPUS-v1/W1E-M1",
+        "expected": "REJECT"
+      },
+      {
+        "id": "W1E-M2",
+        "target": "@sd-jwt/core@0.19.0#W1e-SDJWT-CORPUS-v1/W1E-M2",
+        "expected": "REJECT"
+      },
+      {
+        "id": "W1E-M3",
+        "target": "@sd-jwt/core@0.19.0#W1e-SDJWT-CORPUS-v1/W1E-M3",
+        "expected": "REJECT"
+      }
+    ],
+    "components": [
+      {
+        "logical_name": "packages/referee/adapters/lf2/js/sd-jwt-js-adapter.mjs",
+        "artifact_path": "packages/referee/adapters/lf2/js/sd-jwt-js-adapter.mjs",
+        "artifact_sha256": "5c33b1bbf8720d8ca100cdb3f5180319347f42e0f5a7809df90da9433cee85de"
+      },
+      {
+        "logical_name": "packages/referee/adapters/lf2/js/node_modules/@sd-jwt/core/dist/index.mjs",
+        "artifact_path": "packages/referee/adapters/lf2/js/node_modules/@sd-jwt/core/dist/index.mjs",
+        "artifact_sha256": "307c93aec596932c60e58d1c9716a008b76d39eb00d664dc029c7b154d700dc2"
+      },
+      {
+        "logical_name": "items/launch/LF2-A10-01-AMENDMENT-1-CONFIG-CHECK.md",
+        "artifact_path": "items/launch/LF2-A10-01-AMENDMENT-1-CONFIG-CHECK.md",
+        "artifact_sha256": "2db3ec22f7990f8ab5d4b00d12c11d0029e267b5b392216ea49738663539b107",
+        "byte_length": 4739
+      },
+      {
+        "logical_name": "items/launch/LF2-A10-01-EXECUTION-REGISTER.md",
+        "artifact_path": "items/launch/LF2-A10-01-EXECUTION-REGISTER.md",
+        "artifact_sha256": "46aea689cfe213afa7b697e64ce008c8b70fe30ec76d997d1173feac8f25c022",
+        "byte_length": 7986
+      },
+      {
+        "logical_name": "items/launch/LF2-AMENDMENT-A12-V1-BRANCH.md",
+        "artifact_path": "items/launch/LF2-AMENDMENT-A12-V1-BRANCH.md",
+        "artifact_sha256": "42d360521ac8a656db40e3765142e828a7f117c7dbab7906e1e25930f41ae287",
+        "byte_length": 5009
+      },
+      {
+        "logical_name": "items/launch/LF2-AMENDMENT-A12-NOTE-1.md",
+        "artifact_path": "items/launch/LF2-AMENDMENT-A12-NOTE-1.md",
+        "artifact_sha256": "03b47e07b8b398238cf6cb5426b7469ec62cc8434459f9d9787f9c15d75b638f",
+        "byte_length": 2101
+      },
+      {
+        "logical_name": "items/launch/eu-run-exit/AMENDMENT-A3-ROSTER-PREFLIGHT.md",
+        "artifact_path": "items/launch/eu-run-exit/AMENDMENT-A3-ROSTER-PREFLIGHT.md",
+        "artifact_sha256": "f1ed7db8b08009bc0386375d2a4ab1a835cb4c6e311adbcbe4dba3e565e82750",
+        "byte_length": 3392
+      },
+      {
+        "logical_name": "items/launch/LF2-CASE-CHECKS-v1.1.json",
+        "artifact_path": "items/launch/LF2-CASE-CHECKS-v1.1.json",
+        "artifact_sha256": "6db3ba25f0376242a4b20caf090708f6011dfd41c60fe100b3961b63cc5a28a8",
+        "byte_length": 4742
+      },
+      {
+        "logical_name": "packages/referee/corpus/w1e-sdjwt-v1/IMPORT-SHA256SUMS.txt",
+        "artifact_path": "packages/referee/corpus/w1e-sdjwt-v1/IMPORT-SHA256SUMS.txt",
+        "artifact_sha256": "824c281cafd8c8a0904480b04741a824e2849d9616ea4c6aac53535db0aeb187",
+        "byte_length": 1627
+      },
+      {
+        "logical_name": "packages/referee/tools/lf2-run.ts",
+        "artifact_path": "packages/referee/tools/lf2-run.ts",
+        "artifact_sha256": "96f2b5873d95b1089ac4675cde85a567d351072b555d1c529ea0634498fdbe74",
+        "byte_length": 30945
+      },
+      {
+        "logical_name": "packages/referee/tools/lf2-v1-branch.ts",
+        "artifact_path": "packages/referee/tools/lf2-v1-branch.ts",
+        "artifact_sha256": "081ed1380a6a1cc09efe78566869e05d75cf92827ca68d764f85022b1cfc6474",
+        "byte_length": 16307
+      },
+      {
+        "logical_name": "packages/referee/tools/lf2-v1-plan.ts",
+        "artifact_path": "packages/referee/tools/lf2-v1-plan.ts",
+        "artifact_sha256": "45945c0b51919f53091e0144a07a3f0d88b084fcd3daafc397eb6f9bb167964f",
+        "byte_length": 6437
+      },
+      {
+        "logical_name": "packages/referee/tools/lf2-v1-config.ts",
+        "artifact_path": "packages/referee/tools/lf2-v1-config.ts",
+        "artifact_sha256": "5bf071815e00eb7af3ba9d4bc18992db1852cb5fdd7d2e24ee119ad73b234eed",
+        "byte_length": 3504
+      },
+      {
+        "logical_name": "packages/referee/src/eu-run-exit.ts",
+        "artifact_path": "packages/referee/src/eu-run-exit.ts",
+        "artifact_sha256": "b6098ea86955da8b4f56cfbc3443cb10801d82dae557edb1743b8fe676796ca7",
+        "byte_length": 24842
+      }
+    ]
+  },
+  "pin": "4edc9da466b3561d54e027aacfe4d3a9044ff0adbc36860b6dd23ef95b24d2db",
+  "recorderOutput": {
+    "schema": "BB-REC-1",
+    "planHash": "4edc9da466b3561d54e027aacfe4d3a9044ff0adbc36860b6dd23ef95b24d2db",
+    "observations": [
+      {
+        "testId": "W1E-CTRL",
+        "observed": "ACCEPT",
+        "detail": "stdoutSha256=b5bee656860d16eea87c1ab6c8ae6a85d2e1fa0b310e2984a432bdf1797d0ce1;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;ms=1165;configuredAllowLists=no allow-list option; the verify callback accepts Ed25519 or P-256 keys;configSha256=1407a9e3b36656e3457dbbc882366a76c6d7167e755541a61892c1a4ae637993;native=ACCEPT;rule=NORM-PROC-1.4;proc=91dd289652b06c4ae1b567d3fae8aee10e3de5732c721428c163fb5a62835649"
+      },
+      {
+        "testId": "W1E-V1",
+        "observed": "ACCEPT",
+        "detail": "stdoutSha256=e2f927f8de0d4adc6df7544946209096246e0b4d200e10a9f05be56269c8bd96;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;ms=185;configuredAllowLists=no allow-list option; the verify callback accepts Ed25519 or P-256 keys;configSha256=1407a9e3b36656e3457dbbc882366a76c6d7167e755541a61892c1a4ae637993;native=ACCEPT;rule=NORM-PROC-1.4;proc=a94f86f53a2990ecab3ba98a7a0d669547a8fb40855325e8239bcc3c0aeabe8c"
+      },
+      {
+        "testId": "W1E-V2",
+        "observed": "ACCEPT",
+        "detail": "stdoutSha256=ff91e7d7a80dd861cc0c8857d985c30e979a2fbbcdeacd3b6a65eddbb5e9236b;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;ms=164;configuredAllowLists=no allow-list option; the verify callback accepts Ed25519 or P-256 keys;configSha256=1407a9e3b36656e3457dbbc882366a76c6d7167e755541a61892c1a4ae637993;native=ACCEPT;rule=NORM-PROC-1.4;proc=8154065d5e8c4d7ef1ceee453f6b254a1e36f6b313f005d7a6c56c57df70bad6"
+      },
+      {
+        "testId": "W1E-N1",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=e96b7588fedd1269f484922f89adb8d9f38e91249c06de9293744810ae53528d;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;ms=168;configuredAllowLists=no allow-list option; the verify callback accepts Ed25519 or P-256 keys;configSha256=1407a9e3b36656e3457dbbc882366a76c6d7167e755541a61892c1a4ae637993;class=_SDJWTException;native=REJECT;rule=NORM-PROC-1.5;proc=4f9cff83657ed8fa362de22c76f391187fec542ef3cab1240b8a42336947cbb4"
+      },
+      {
+        "testId": "W1E-N2",
+        "observed": "ACCEPT",
+        "detail": "stdoutSha256=f566a27e34add3efbe363edfedb65f19ed40634112f92b9c36a3aecc814b6f7f;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;ms=160;configuredAllowLists=no allow-list option; the verify callback accepts Ed25519 or P-256 keys;configSha256=1407a9e3b36656e3457dbbc882366a76c6d7167e755541a61892c1a4ae637993;native=ACCEPT;rule=NORM-PROC-1.4;proc=8fb1e4d5aef8ce09ff51d898c353a6dceddf1e0b7233ca03aa96fdcee758bad7"
+      },
+      {
+        "testId": "W1E-N3",
+        "observed": "ACCEPT",
+        "detail": "stdoutSha256=c3faeb3cf93189f89c569966998a60ec1e683a697b33cf87d9efb49088ef0508;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;ms=157;configuredAllowLists=no allow-list option; the verify callback accepts Ed25519 or P-256 keys;configSha256=1407a9e3b36656e3457dbbc882366a76c6d7167e755541a61892c1a4ae637993;native=ACCEPT;rule=NORM-PROC-1.4;proc=2bd4f13c426bde64a5d49c6bc1c8ae211eb329e2a4a62ae0a338a2ad3e1d75c4"
+      },
+      {
+        "testId": "W1E-N4",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=4768d2de520865fec15f38593ce2a90deef88223eb0db2b098a9b2e2a2b0e2dd;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;ms=170;configuredAllowLists=no allow-list option; the verify callback accepts Ed25519 or P-256 keys;configSha256=1407a9e3b36656e3457dbbc882366a76c6d7167e755541a61892c1a4ae637993;class=_SDJWTException;native=REJECT;rule=NORM-PROC-1.5;proc=20f50ae1191a62ad9c4c9d67a3548ea56ba05794527efe13f5e5aa1e27da8668"
+      },
+      {
+        "testId": "W1E-N5",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=375b4bb77fd1ee6e3a6e0f506fa833cc82a02d7750acab13fd3e5d39ba597007;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;ms=169;configuredAllowLists=no allow-list option; the verify callback accepts Ed25519 or P-256 keys;configSha256=1407a9e3b36656e3457dbbc882366a76c6d7167e755541a61892c1a4ae637993;class=_SDJWTException;native=REJECT;rule=NORM-PROC-1.5;proc=da4e6bf100aa2db7814608ebe0ff4ccb09b7553b9b7e89f08debdb9334ceee5a"
+      },
+      {
+        "testId": "W1E-N6",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=3e78ff1a7bc1f3c6f203dbea275ccf49a8d227e57887b84cb8ee24c6ddfe2b38;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;ms=179;configuredAllowLists=no allow-list option; the verify callback accepts Ed25519 or P-256 keys;configSha256=1407a9e3b36656e3457dbbc882366a76c6d7167e755541a61892c1a4ae637993;class=_SDJWTException;native=REJECT;rule=NORM-PROC-1.5;proc=19e308382def207d94fdeca668874ee826a428d2803801edf5008f02b925ef85"
+      },
+      {
+        "testId": "W1E-N7",
+        "observed": "NOT_SUPPORTED",
+        "detail": "stdoutSha256=5a06e225ab5a61735f1c6efa93517e78c15641c550b22661467123fd9d3cc7e3;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;ms=164;configuredAllowLists=no allow-list option; the verify callback accepts Ed25519 or P-256 keys;configSha256=1407a9e3b36656e3457dbbc882366a76c6d7167e755541a61892c1a4ae637993;native=ACCEPT;missingCapabilities=check:KB_AUDIENCE;rule=NORM-PROC-1.4a;proc=6305f91a70c5cf32b046815ffb2c3e027f0b644b052bd36900d09d9717aa3c5c"
+      },
+      {
+        "testId": "W1E-N8",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=5d11eb58220571de40ab5b7601fd0cf4473bc3b97d7bf42c2f4e4224429ed813;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;ms=173;configuredAllowLists=no allow-list option; the verify callback accepts Ed25519 or P-256 keys;configSha256=1407a9e3b36656e3457dbbc882366a76c6d7167e755541a61892c1a4ae637993;class=_SDJWTException;native=REJECT;rule=NORM-PROC-1.5;proc=2805af40dfe52ffe1380cb3f56ef602d007ca204fd0c0bc86f0f4e2de4549855"
+      },
+      {
+        "testId": "W1E-M1",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=b7411d88ce5e7116e4f2a4394a1574abe1bb0dd2c2564aac07511a0a72828fc4;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;ms=162;configuredAllowLists=no allow-list option; the verify callback accepts Ed25519 or P-256 keys;configSha256=1407a9e3b36656e3457dbbc882366a76c6d7167e755541a61892c1a4ae637993;class=_SDJWTException;native=REJECT;rule=NORM-PROC-1.5;proc=70a42658fb2d0739ae1f1635924a79d3a7449d2549a777de863705031c73ebe4"
+      },
+      {
+        "testId": "W1E-M2",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=8f57403fe1f354cefa3ded655c9d716be34d3b765a93478c84865df491656c39;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;ms=171;configuredAllowLists=no allow-list option; the verify callback accepts Ed25519 or P-256 keys;configSha256=1407a9e3b36656e3457dbbc882366a76c6d7167e755541a61892c1a4ae637993;class=_SDJWTException;native=REJECT;rule=NORM-PROC-1.5;proc=53ec49b270b1c31288acd49e2150cd9bb5d7a74519eb9b422625169b6875bde5"
+      },
+      {
+        "testId": "W1E-M3",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=31bab74cba8e2a64347217b76af4bfecce062c8285543b53f184ecf03f55ac2b;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;ms=167;configuredAllowLists=no allow-list option; the verify callback accepts Ed25519 or P-256 keys;configSha256=1407a9e3b36656e3457dbbc882366a76c6d7167e755541a61892c1a4ae637993;class=_SDJWTException;native=REJECT;rule=NORM-PROC-1.5;proc=56c45c4caba3a4089a234fcbee29ac61cc1f3440c129df0a3d3331e26fecf68d"
+      }
+    ],
+    "outputHash": "018ade31b48365d0172047f034d5109d2b47c78c8a2de08586b263e3621e0497"
+  },
+  "judgeVerdict": {
+    "schema": "BB-JUDGE-1",
+    "planHash": "4edc9da466b3561d54e027aacfe4d3a9044ff0adbc36860b6dd23ef95b24d2db",
+    "recorderOutputHash": "018ade31b48365d0172047f034d5109d2b47c78c8a2de08586b263e3621e0497",
+    "results": [
+      {
+        "testId": "W1E-CTRL",
+        "expected": "ACCEPT",
+        "observed": "ACCEPT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "W1E-V1",
+        "expected": "ACCEPT",
+        "observed": "ACCEPT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "W1E-V2",
+        "expected": "ACCEPT",
+        "observed": "ACCEPT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "W1E-N1",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "W1E-N2",
+        "expected": "REJECT",
+        "observed": "ACCEPT",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "W1E-N3",
+        "expected": "REJECT",
+        "observed": "ACCEPT",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "W1E-N4",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "W1E-N5",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "W1E-N6",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "W1E-N7",
+        "expected": "REJECT",
+        "observed": "NOT_SUPPORTED",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "W1E-N8",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "W1E-M1",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "W1E-M2",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "W1E-M3",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      }
+    ],
+    "verdict": "MISMATCH",
+    "coverageStatus": "COMPLETE",
+    "coverageLimitationReason": null,
+    "verdictHash": "b5bb2278047004a8d6d9f3ab34ddff1b1a2895930b86ddc77d63df835b958415"
+  },
+  "checkerResult": {
+    "schema": "BB-CHECK-1",
+    "planHash": "4edc9da466b3561d54e027aacfe4d3a9044ff0adbc36860b6dd23ef95b24d2db",
+    "judgeVerdictHash": "b5bb2278047004a8d6d9f3ab34ddff1b1a2895930b86ddc77d63df835b958415",
+    "result": "AGREE",
+    "reasons": []
+  }
+}

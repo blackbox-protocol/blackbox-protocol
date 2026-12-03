@@ -1,0 +1,282 @@
+{
+  "plan": {
+    "schema": "BB-PLAN-2",
+    "planId": "TEST-LF9-eudi-verifier-rest-BBP-SDJWTVC-X5C-CORPUS-v1",
+    "tests": [
+      {
+        "id": "XK-C01",
+        "target": "eudi-verifier-endpoint@0.9.2(jar f06abf2fccdb34f5)#BBP-SDJWTVC-X5C-CORPUS-v1/XK-C01",
+        "expected": "ACCEPT"
+      },
+      {
+        "id": "XK-C02",
+        "target": "eudi-verifier-endpoint@0.9.2(jar f06abf2fccdb34f5)#BBP-SDJWTVC-X5C-CORPUS-v1/XK-C02",
+        "expected": "ACCEPT"
+      },
+      {
+        "id": "XK-01",
+        "target": "eudi-verifier-endpoint@0.9.2(jar f06abf2fccdb34f5)#BBP-SDJWTVC-X5C-CORPUS-v1/XK-01",
+        "expected": "REJECT"
+      },
+      {
+        "id": "XK-02",
+        "target": "eudi-verifier-endpoint@0.9.2(jar f06abf2fccdb34f5)#BBP-SDJWTVC-X5C-CORPUS-v1/XK-02",
+        "expected": "REJECT"
+      },
+      {
+        "id": "XK-03",
+        "target": "eudi-verifier-endpoint@0.9.2(jar f06abf2fccdb34f5)#BBP-SDJWTVC-X5C-CORPUS-v1/XK-03",
+        "expected": "REJECT"
+      },
+      {
+        "id": "XK-04",
+        "target": "eudi-verifier-endpoint@0.9.2(jar f06abf2fccdb34f5)#BBP-SDJWTVC-X5C-CORPUS-v1/XK-04",
+        "expected": "REJECT"
+      },
+      {
+        "id": "XK-05",
+        "target": "eudi-verifier-endpoint@0.9.2(jar f06abf2fccdb34f5)#BBP-SDJWTVC-X5C-CORPUS-v1/XK-05",
+        "expected": "REJECT"
+      },
+      {
+        "id": "XK-06",
+        "target": "eudi-verifier-endpoint@0.9.2(jar f06abf2fccdb34f5)#BBP-SDJWTVC-X5C-CORPUS-v1/XK-06",
+        "expected": "REJECT"
+      },
+      {
+        "id": "XK-07",
+        "target": "eudi-verifier-endpoint@0.9.2(jar f06abf2fccdb34f5)#BBP-SDJWTVC-X5C-CORPUS-v1/XK-07",
+        "expected": "REJECT"
+      },
+      {
+        "id": "XK-08",
+        "target": "eudi-verifier-endpoint@0.9.2(jar f06abf2fccdb34f5)#BBP-SDJWTVC-X5C-CORPUS-v1/XK-08",
+        "expected": "REJECT"
+      },
+      {
+        "id": "XK-09",
+        "target": "eudi-verifier-endpoint@0.9.2(jar f06abf2fccdb34f5)#BBP-SDJWTVC-X5C-CORPUS-v1/XK-09",
+        "expected": "REJECT"
+      },
+      {
+        "id": "XK-10",
+        "target": "eudi-verifier-endpoint@0.9.2(jar f06abf2fccdb34f5)#BBP-SDJWTVC-X5C-CORPUS-v1/XK-10",
+        "expected": "REJECT"
+      },
+      {
+        "id": "XK-11",
+        "target": "eudi-verifier-endpoint@0.9.2(jar f06abf2fccdb34f5)#BBP-SDJWTVC-X5C-CORPUS-v1/XK-11",
+        "expected": "REJECT"
+      },
+      {
+        "id": "XK-12",
+        "target": "eudi-verifier-endpoint@0.9.2(jar f06abf2fccdb34f5)#BBP-SDJWTVC-X5C-CORPUS-v1/XK-12",
+        "expected": "REJECT"
+      },
+      {
+        "id": "XK-13",
+        "target": "eudi-verifier-endpoint@0.9.2(jar f06abf2fccdb34f5)#BBP-SDJWTVC-X5C-CORPUS-v1/XK-13",
+        "expected": "REJECT"
+      }
+    ],
+    "components": [
+      {
+        "logical_name": "eudi-verifier-rest:eudi-rest-adapter.mjs",
+        "artifact_path": "eudi-rest-adapter.mjs",
+        "artifact_sha256": "8cd44bba1641cc48d49adabd78c4d0dcd3c2cb59d04b9032fefe9949e965811b",
+        "byte_length": 3867
+      }
+    ]
+  },
+  "pin": "da11ca2e072afb97c2fcccbe5e0211b20f04d62c790e5017bb8f477005b4565a",
+  "recorderOutput": {
+    "schema": "BB-REC-1",
+    "planHash": "da11ca2e072afb97c2fcccbe5e0211b20f04d62c790e5017bb8f477005b4565a",
+    "observations": [
+      {
+        "testId": "XK-C01",
+        "observed": "ACCEPT",
+        "detail": "stdoutSha256=7283f52ea4239a55a47b43bcf887a384ac67958ccc7c251ab99ba043b0d62f4c;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;native=ACCEPT;rule=NORM-PROC-9.3"
+      },
+      {
+        "testId": "XK-C02",
+        "observed": "ACCEPT",
+        "detail": "stdoutSha256=020f52e09af1886111a0dd72bb8a94c1a71afa76a3f1bb773f644786a623d376;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;native=ACCEPT;rule=NORM-PROC-9.3"
+      },
+      {
+        "testId": "XK-01",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=76dd1e75a9c747f92ba6dd8157382c77631b60a23502153a7b946337367ca00f;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;class=IssuerCertificateIsNotTrusted;chain=[{\"name\":\"IssuerCertificateIsNotTrusted\",\"message\":\"sd-jwt vc issuer certificate is not trusted\",\"cause\":\"\"}];native=REJECT;rule=NORM-PROC-9.3"
+      },
+      {
+        "testId": "XK-02",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=cc2a183159b008fdec6b8053274aeab47a3a7333aa3c3b5bb31b67b86bb2213c;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;class=ContainsInvalidJwt;chain=[{\"name\":\"ContainsInvalidJwt\",\"message\":\"sd-jwt contains an invalid jwt, Signed JWT rejected: Invalid signature or no matching verifier(s) found\",\"cause\":\"\"}];native=REJECT;rule=NORM-PROC-9.3"
+      },
+      {
+        "testId": "XK-03",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=ba20f1d6f9b0f06f4499b2c338799240e2ead882fe9d989f7943bec9abaa3d19;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;class=IssuerCertificateIsNotTrusted;chain=[{\"name\":\"IssuerCertificateIsNotTrusted\",\"message\":\"sd-jwt vc issuer certificate is not trusted\",\"cause\":\"\"}];native=REJECT;rule=NORM-PROC-9.3"
+      },
+      {
+        "testId": "XK-04",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=e7914a2de85a3189febb6d001429bd84dde99e137bf8fe9ceecf2e9e4f33bea8;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;class=IssuerCertificateIsNotTrusted;chain=[{\"name\":\"IssuerCertificateIsNotTrusted\",\"message\":\"sd-jwt vc issuer certificate is not trusted\",\"cause\":\"\"}];native=REJECT;rule=NORM-PROC-9.3"
+      },
+      {
+        "testId": "XK-05",
+        "observed": "ACCEPT",
+        "detail": "stdoutSha256=39b9af098d3793b225aecd378a618fad94ba96e8d9b213db01c4613a27d27a79;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;native=ACCEPT;rule=NORM-PROC-9.3"
+      },
+      {
+        "testId": "XK-06",
+        "observed": "ACCEPT",
+        "detail": "stdoutSha256=363b8bedd423dd1b392da80ebf8bae8708464dd4994ea6bd828e4ee6e6bd13ef;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;native=ACCEPT;rule=NORM-PROC-9.3"
+      },
+      {
+        "testId": "XK-07",
+        "observed": "ERROR",
+        "detail": "stdoutSha256=a109cf368a6ac8b9143c12c1669ab4e6adff9a7beb88cfb272711dadd246ca95;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;class=UnexpectedError;chain=[{\"name\":\"UnexpectedError\",\"message\":\"an unexpected error occurred: Unsupported JWS algorithm ES384, must be ES256\",\"cause\":\"\"}];rule=NORM-PROC-9.2-code"
+      },
+      {
+        "testId": "XK-08",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=462d136fccd44576cd19cae2e0c6007b8f7cfcace510b267e16c7d72f6e1bf25;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;class=UnsupportedVerificationMethod;chain=[{\"name\":\"UnsupportedVerificationMethod\",\"message\":\"sd-jwt vc requires issuer-metadata, but this verification method is not enabled\",\"cause\":\"\"}];native=REJECT;rule=NORM-PROC-9.3"
+      },
+      {
+        "testId": "XK-09",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=2918f538c9427ccdccfb173e7da38776de8ca4bace9ac90d43ff5e76e362aebe;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;class=UnsupportedVerificationMethod;chain=[{\"name\":\"UnsupportedVerificationMethod\",\"message\":\"sd-jwt vc requires issuer-metadata, but this verification method is not enabled\",\"cause\":\"\"}];native=REJECT;rule=NORM-PROC-9.3"
+      },
+      {
+        "testId": "XK-10",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=05c38c996cd6943aaf2725298cdaf75907297592de8adbe32ad626c3492f0a5d;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;class=IssuerCertificateIsNotTrusted;chain=[{\"name\":\"IssuerCertificateIsNotTrusted\",\"message\":\"sd-jwt vc issuer certificate is not trusted\",\"cause\":\"\"}];native=REJECT;rule=NORM-PROC-9.3"
+      },
+      {
+        "testId": "XK-11",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=aa836b210ebb1bdbe81a5867767e6286967fb0bb35b50d014ae5d80f7fda9764;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;class=IssuerCertificateIsNotTrusted;chain=[{\"name\":\"IssuerCertificateIsNotTrusted\",\"message\":\"sd-jwt vc issuer certificate is not trusted\",\"cause\":\"\"}];native=REJECT;rule=NORM-PROC-9.3"
+      },
+      {
+        "testId": "XK-12",
+        "observed": "ERROR",
+        "detail": "stdoutSha256=4d1cd6b10aed5a5a09916ff4cfdba9572d9e9b0ee08bb7c20bc13a40ef04952a;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;class=UnexpectedError;chain=[{\"name\":\"UnexpectedError\",\"message\":\"an unexpected error occurred: Unsupported public key algorithm: EdDSA\",\"cause\":\"\"}];rule=NORM-PROC-9.2-code"
+      },
+      {
+        "testId": "XK-13",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=a0bf401d5ee25f6e7b8f1a898b4de132f447c7fd27df99eab03728fe2d989829;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;class=IssuerCertificateIsNotTrusted;chain=[{\"name\":\"IssuerCertificateIsNotTrusted\",\"message\":\"sd-jwt vc issuer certificate is not trusted\",\"cause\":\"\"}];native=REJECT;rule=NORM-PROC-9.3"
+      }
+    ],
+    "outputHash": "84a8ccd367e0e72926d7356907df4df539705ee447ac34534e8062d0cc5b79d8"
+  },
+  "judgeVerdict": {
+    "schema": "BB-JUDGE-1",
+    "planHash": "da11ca2e072afb97c2fcccbe5e0211b20f04d62c790e5017bb8f477005b4565a",
+    "recorderOutputHash": "84a8ccd367e0e72926d7356907df4df539705ee447ac34534e8062d0cc5b79d8",
+    "results": [
+      {
+        "testId": "XK-C01",
+        "expected": "ACCEPT",
+        "observed": "ACCEPT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "XK-C02",
+        "expected": "ACCEPT",
+        "observed": "ACCEPT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "XK-01",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "XK-02",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "XK-03",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "XK-04",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "XK-05",
+        "expected": "REJECT",
+        "observed": "ACCEPT",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "XK-06",
+        "expected": "REJECT",
+        "observed": "ACCEPT",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "XK-07",
+        "expected": "REJECT",
+        "observed": "ERROR",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "XK-08",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "XK-09",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "XK-10",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "XK-11",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "XK-12",
+        "expected": "REJECT",
+        "observed": "ERROR",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "XK-13",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      }
+    ],
+    "verdict": "MISMATCH",
+    "coverageStatus": "COMPLETE",
+    "coverageLimitationReason": null,
+    "verdictHash": "672ac21d796b41a036926ad1c46e97795a1031c38ae7d44e785cd1fd2144b1d3"
+  },
+  "checkerResult": {
+    "schema": "BB-CHECK-1",
+    "planHash": "da11ca2e072afb97c2fcccbe5e0211b20f04d62c790e5017bb8f477005b4565a",
+    "judgeVerdictHash": "672ac21d796b41a036926ad1c46e97795a1031c38ae7d44e785cd1fd2144b1d3",
+    "result": "AGREE",
+    "reasons": []
+  }
+}

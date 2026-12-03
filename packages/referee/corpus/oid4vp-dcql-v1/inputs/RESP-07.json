@@ -1,0 +1,69 @@
+{
+ "authorizationRequest": {
+  "client_id": "x509_san_dns:verifier.bbp-oid4vp.example",
+  "nonce": "bbp-oid4vp-nonce-0001",
+  "response_type": "vp_token",
+  "response_mode": "direct_post",
+  "dcql_query": {
+   "credentials": [
+    {
+     "id": "pid",
+     "format": "dc+sd-jwt",
+     "meta": {
+      "vct_values": [
+       "urn:eudi:pid:1"
+      ]
+     },
+     "claims": [
+      {
+       "id": "a",
+       "path": [
+        "given_name"
+       ]
+      },
+      {
+       "id": "b",
+       "path": [
+        "family_name"
+       ]
+      },
+      {
+       "id": "c",
+       "path": [
+        "birthdate"
+       ]
+      }
+     ],
+     "claim_sets": [
+      [
+       "a",
+       "b"
+      ],
+      [
+       "c"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "authorizationResponse": {
+  "vp_token": {
+   "pid": [
+    "bbp-opaque-presentation-RESP-07-pid-0"
+   ]
+  }
+ },
+ "verifiedPresentations": {
+  "pid": [
+   {
+    "format": "dc+sd-jwt",
+    "vct": "urn:eudi:pid:1",
+    "claims": {
+     "given_name": "Erika"
+    },
+    "holderBindingVerified": true
+   }
+  ]
+ }
+}

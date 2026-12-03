@@ -1,0 +1,3 @@
+# Erratum: ANNOTATIONS-2.json
+
+**Erratum (published copy, Owner decisions 1 Dec 2026).** This file is a publication derivative, not a byte-identical copy of the original. In this published copy the names of evaluated SD-JWT libraries held for disclosure are replaced by "an SD-JWT library (held for disclosure)" or "a Rust SD-JWT library (held for disclosure)", and their identifying version and repository are removed, until disclosure to their maintainers. The original file is kept unchanged in the private repository; its SHA-256 is `353a2b1f8642114c503a6a9adfdb159b8f0389ef6e8f84f421a340e36604dd6e`. No receipt or evidence file is altered.

@@ -1,0 +1,330 @@
+{
+  "schema": "bbp-corpus-expectations-1",
+  "corpusId": "BBP-TSL-CWT-CORPUS-v1",
+  "preRegistration": "Written on 2026-11-29 (EU launch, plan item 4, CWT format) BEFORE any input of this corpus was generated. Order: PROFILE-CF8-TSL-CWT-P1.json hashed first, these expectations second; tools/tsl2-generate.ts (written after this commit) checks both hashes, generates the inputs once with ephemeral keys and copies both files in byte for byte; frozen with tools/cf-freeze.ts only. No library was run.",
+  "specSourcesPresent": [
+    {
+      "id": "TSL-21",
+      "document": "Token Status List (TSL)",
+      "edition": "draft-ietf-oauth-status-list-21 (21 June 2026; in the RFC Editor queue)",
+      "source": "https://raw.githubusercontent.com/oauth-wg/draft-ietf-oauth-status-list/draft-ietf-oauth-status-list-21/draft-ietf-oauth-status-list.md (the authors' source at the -21 tag)",
+      "bytes": 124781,
+      "sha256": "35f50b2a5901cb264b1cc649856842416180616a9a236319eea62b0834b947d2",
+      "localCopy": "items/launch/specs/draft-ietf-oauth-status-list-21.md",
+      "sectionNaming": "sections are cited by their titles in the source; Validation Rules steps use the source's numbering 1-7"
+    }
+  ],
+  "verificationProfile": {
+    "id": "CF8-TSL-CWT-P1",
+    "file": "PROFILE-CF8-TSL-CWT-P1.json",
+    "sha256": "a7980f43ace485c0797535f9f1a39bfab7b5e94ff1dd8affdd98965de0af67d1"
+  },
+  "purpose": "Revocation (Token Status List, CWT format). Plan item 4. The JWT format is BBP-TSL-JWT-CORPUS-v1.",
+  "profilePolicyCases": {
+    "CWT-02": "only 0x00 accepted",
+    "CWT-10": "configured status-issuer trust",
+    "CWT-14": "only 0x00 accepted"
+  },
+  "cases": [
+    {
+      "caseId": "CWT-C01",
+      "expected": "ACCEPT",
+      "profile": "CF8-TSL-CWT-P1",
+      "specSource": {
+        "document": "Token Status List (TSL)",
+        "edition": "draft-ietf-oauth-status-list-21",
+        "sha256": "35f50b2a5901cb264b1cc649856842416180616a9a236319eea62b0834b947d2",
+        "section": "Validation Rules steps 1-7"
+      },
+      "specReference": "draft-ietf-oauth-status-list-21, Validation Rules steps 1-7",
+      "derivation": "VERIFIER-STEP",
+      "basis": "bits 1, idx 3, status 0x00 VALID; both tokens valid (control)",
+      "attribution": "NO-GROUND (ACCEPT)"
+    },
+    {
+      "caseId": "CWT-C02",
+      "expected": "ACCEPT",
+      "profile": "CF8-TSL-CWT-P1",
+      "specSource": {
+        "document": "Token Status List (TSL)",
+        "edition": "draft-ietf-oauth-status-list-21",
+        "sha256": "35f50b2a5901cb264b1cc649856842416180616a9a236319eea62b0834b947d2",
+        "section": "Status List in CBOR Format; Validation Rules"
+      },
+      "specReference": "draft-ietf-oauth-status-list-21, Status List in CBOR Format; Validation Rules",
+      "derivation": "VERIFIER-STEP",
+      "basis": "bits 2, idx 5, status 0x00 among neighbours with other values (control for 2-bit packing, least significant bits first)",
+      "attribution": "NO-GROUND (ACCEPT)"
+    },
+    {
+      "caseId": "CWT-01",
+      "expected": "REJECT",
+      "profile": "CF8-TSL-CWT-P1",
+      "specSource": {
+        "document": "Token Status List (TSL)",
+        "edition": "draft-ietf-oauth-status-list-21",
+        "sha256": "35f50b2a5901cb264b1cc649856842416180616a9a236319eea62b0834b947d2",
+        "section": "Status Types; Validation Rules"
+      },
+      "specReference": "draft-ietf-oauth-status-list-21, Status Types; Validation Rules",
+      "derivation": "VERIFIER-STEP",
+      "basis": "status at idx is 0x01 INVALID (revoked)",
+      "attribution": "SPEC"
+    },
+    {
+      "caseId": "CWT-02",
+      "expected": "REJECT",
+      "profile": "CF8-TSL-CWT-P1",
+      "specSource": {
+        "document": "Token Status List (TSL)",
+        "edition": "draft-ietf-oauth-status-list-21",
+        "sha256": "35f50b2a5901cb264b1cc649856842416180616a9a236319eea62b0834b947d2",
+        "section": "Status Types"
+      },
+      "specReference": "draft-ietf-oauth-status-list-21, Status Types",
+      "derivation": "VERIFIER-STEP",
+      "basis": "status at idx is 0x02 SUSPENDED; CF8-TSL-CWT-P1 accepts 0x00 only",
+      "attribution": "PROFILE-POLICY"
+    },
+    {
+      "caseId": "CWT-03",
+      "expected": "REJECT",
+      "profile": "CF8-TSL-CWT-P1",
+      "specSource": {
+        "document": "Token Status List (TSL)",
+        "edition": "draft-ietf-oauth-status-list-21",
+        "sha256": "35f50b2a5901cb264b1cc649856842416180616a9a236319eea62b0834b947d2",
+        "section": "Validation Rules"
+      },
+      "specReference": "draft-ietf-oauth-status-list-21, Validation Rules",
+      "derivation": "VERIFIER-STEP",
+      "basis": "idx beyond the end of the decompressed byte array",
+      "attribution": "SPEC"
+    },
+    {
+      "caseId": "CWT-04",
+      "expected": "REJECT",
+      "profile": "CF8-TSL-CWT-P1",
+      "specSource": {
+        "document": "Token Status List (TSL)",
+        "edition": "draft-ietf-oauth-status-list-21",
+        "sha256": "35f50b2a5901cb264b1cc649856842416180616a9a236319eea62b0834b947d2",
+        "section": "Status List Token in CWT Format (2 subject)"
+      },
+      "specReference": "draft-ietf-oauth-status-list-21, Status List Token in CWT Format (2 subject)",
+      "derivation": "VERIFIER-STEP",
+      "basis": "Status List Token sub (2) differs from the Referenced Token status_list.uri",
+      "attribution": "SPEC"
+    },
+    {
+      "caseId": "CWT-05",
+      "expected": "REJECT",
+      "profile": "CF8-TSL-CWT-P1",
+      "specSource": {
+        "document": "Token Status List (TSL)",
+        "edition": "draft-ietf-oauth-status-list-21",
+        "sha256": "35f50b2a5901cb264b1cc649856842416180616a9a236319eea62b0834b947d2",
+        "section": "Status List Token in CWT Format (additional rule 2)"
+      },
+      "specReference": "draft-ietf-oauth-status-list-21, Status List Token in CWT Format (additional rule 2)",
+      "derivation": "VERIFIER-STEP",
+      "basis": "Status List Token COSE_Sign1 signature invalid (one bit flipped)",
+      "attribution": "SPEC"
+    },
+    {
+      "caseId": "CWT-06",
+      "expected": "REJECT",
+      "profile": "CF8-TSL-CWT-P1",
+      "specSource": {
+        "document": "Token Status List (TSL)",
+        "edition": "draft-ietf-oauth-status-list-21",
+        "sha256": "35f50b2a5901cb264b1cc649856842416180616a9a236319eea62b0834b947d2",
+        "section": "Status List Token in CWT Format (4 expiration time); RFC 8392"
+      },
+      "specReference": "draft-ietf-oauth-status-list-21, Status List Token in CWT Format (4 expiration time); RFC 8392",
+      "derivation": "VERIFIER-STEP",
+      "basis": "Status List Token exp (4) before the reference time",
+      "attribution": "SPEC"
+    },
+    {
+      "caseId": "CWT-07",
+      "expected": "REJECT",
+      "profile": "CF8-TSL-CWT-P1",
+      "specSource": {
+        "document": "Token Status List (TSL)",
+        "edition": "draft-ietf-oauth-status-list-21",
+        "sha256": "35f50b2a5901cb264b1cc649856842416180616a9a236319eea62b0834b947d2",
+        "section": "Status List Token in CWT Format (16 type)"
+      },
+      "specReference": "draft-ietf-oauth-status-list-21, Status List Token in CWT Format (16 type)",
+      "derivation": "VERIFIER-STEP",
+      "basis": "protected header 16 (typ) is application/cwt, not application/statuslist+cwt",
+      "attribution": "SPEC"
+    },
+    {
+      "caseId": "CWT-08",
+      "expected": "REJECT",
+      "profile": "CF8-TSL-CWT-P1",
+      "specSource": {
+        "document": "Token Status List (TSL)",
+        "edition": "draft-ietf-oauth-status-list-21",
+        "sha256": "35f50b2a5901cb264b1cc649856842416180616a9a236319eea62b0834b947d2",
+        "section": "Status List in CBOR Format (bits)"
+      },
+      "specReference": "draft-ietf-oauth-status-list-21, Status List in CBOR Format (bits)",
+      "derivation": "VERIFIER-STEP",
+      "basis": "status_list bits is 3 (allowed: 1, 2, 4, 8)",
+      "attribution": "SPEC"
+    },
+    {
+      "caseId": "CWT-09",
+      "expected": "REJECT",
+      "profile": "CF8-TSL-CWT-P1",
+      "specSource": {
+        "document": "Token Status List (TSL)",
+        "edition": "draft-ietf-oauth-status-list-21",
+        "sha256": "35f50b2a5901cb264b1cc649856842416180616a9a236319eea62b0834b947d2",
+        "section": "Status List in CBOR Format (lst)"
+      },
+      "specReference": "draft-ietf-oauth-status-list-21, Status List in CBOR Format (lst)",
+      "derivation": "VERIFIER-STEP",
+      "basis": "lst is a byte string that is not ZLIB/DEFLATE data",
+      "attribution": "SPEC"
+    },
+    {
+      "caseId": "CWT-10",
+      "expected": "REJECT",
+      "profile": "CF8-TSL-CWT-P1",
+      "specSource": {
+        "document": "Token Status List (TSL)",
+        "edition": "draft-ietf-oauth-status-list-21",
+        "sha256": "35f50b2a5901cb264b1cc649856842416180616a9a236319eea62b0834b947d2",
+        "section": "Status List Token in CWT Format (additional rule 2); profile trust"
+      },
+      "specReference": "draft-ietf-oauth-status-list-21, Status List Token in CWT Format (additional rule 2); profile trust",
+      "derivation": "VERIFIER-STEP",
+      "basis": "Status List Token signed by a key that is not the trusted status issuer key",
+      "attribution": "PROFILE-POLICY"
+    },
+    {
+      "caseId": "CWT-11",
+      "expected": "REJECT",
+      "profile": "CF8-TSL-CWT-P1",
+      "specSource": {
+        "document": "Token Status List (TSL)",
+        "edition": "draft-ietf-oauth-status-list-21",
+        "sha256": "35f50b2a5901cb264b1cc649856842416180616a9a236319eea62b0834b947d2",
+        "section": "Status List Token in CWT Format (65533 status list)"
+      },
+      "specReference": "draft-ietf-oauth-status-list-21, Status List Token in CWT Format (65533 status list)",
+      "derivation": "VERIFIER-STEP",
+      "basis": "Status List Token has no status_list claim (65533)",
+      "attribution": "SPEC"
+    },
+    {
+      "caseId": "CWT-12",
+      "expected": "REJECT",
+      "profile": "CF8-TSL-CWT-P1",
+      "specSource": {
+        "document": "Token Status List (TSL)",
+        "edition": "draft-ietf-oauth-status-list-21",
+        "sha256": "35f50b2a5901cb264b1cc649856842416180616a9a236319eea62b0834b947d2",
+        "section": "Status List Token in CWT Format (6 issued at)"
+      },
+      "specReference": "draft-ietf-oauth-status-list-21, Status List Token in CWT Format (6 issued at)",
+      "derivation": "VERIFIER-STEP",
+      "basis": "Status List Token has no iat claim (6), which is REQUIRED",
+      "attribution": "SPEC"
+    },
+    {
+      "caseId": "CWT-13",
+      "expected": "REJECT",
+      "profile": "CF8-TSL-CWT-P1",
+      "specSource": {
+        "document": "Token Status List (TSL)",
+        "edition": "draft-ietf-oauth-status-list-21",
+        "sha256": "35f50b2a5901cb264b1cc649856842416180616a9a236319eea62b0834b947d2",
+        "section": "Status List Token in CWT Format"
+      },
+      "specReference": "draft-ietf-oauth-status-list-21, Status List Token in CWT Format",
+      "derivation": "VERIFIER-STEP",
+      "basis": "Status List Token is an untagged COSE_Sign1 (no tag 18); the COSE message MUST be COSE_Sign1_Tagged or COSE_Mac0_Tagged",
+      "attribution": "SPEC"
+    },
+    {
+      "caseId": "CWT-14",
+      "expected": "REJECT",
+      "profile": "CF8-TSL-CWT-P1",
+      "specSource": {
+        "document": "Token Status List (TSL)",
+        "edition": "draft-ietf-oauth-status-list-21",
+        "sha256": "35f50b2a5901cb264b1cc649856842416180616a9a236319eea62b0834b947d2",
+        "section": "Status Types"
+      },
+      "specReference": "draft-ietf-oauth-status-list-21, Status Types",
+      "derivation": "VERIFIER-STEP",
+      "basis": "bits 8, status 0x03 (application specific); CF8-TSL-CWT-P1 accepts 0x00 only",
+      "attribution": "PROFILE-POLICY"
+    },
+    {
+      "caseId": "CWT-15",
+      "expected": "REJECT",
+      "profile": "CF8-TSL-CWT-P1",
+      "specSource": {
+        "document": "Token Status List (TSL)",
+        "edition": "draft-ietf-oauth-status-list-21",
+        "sha256": "35f50b2a5901cb264b1cc649856842416180616a9a236319eea62b0834b947d2",
+        "section": "Validation Rules (Referenced Token validation)"
+      },
+      "specReference": "draft-ietf-oauth-status-list-21, Validation Rules (Referenced Token validation)",
+      "derivation": "VERIFIER-STEP",
+      "basis": "Referenced Token COSE_Sign1 signature invalid (one bit flipped) while its status is 0x00",
+      "attribution": "SPEC"
+    },
+    {
+      "caseId": "CWT-16",
+      "expected": "REJECT",
+      "profile": "CF8-TSL-CWT-P1",
+      "specSource": {
+        "document": "Token Status List (TSL)",
+        "edition": "draft-ietf-oauth-status-list-21",
+        "sha256": "35f50b2a5901cb264b1cc649856842416180616a9a236319eea62b0834b947d2",
+        "section": "Validation Rules (Referenced Token validation); RFC 8392"
+      },
+      "specReference": "draft-ietf-oauth-status-list-21, Validation Rules (Referenced Token validation); RFC 8392",
+      "derivation": "VERIFIER-STEP",
+      "basis": "Referenced Token exp (4) before the reference time while its status is 0x00",
+      "attribution": "SPEC"
+    },
+    {
+      "caseId": "CWT-17",
+      "expected": "REJECT",
+      "profile": "CF8-TSL-CWT-P1",
+      "specSource": {
+        "document": "Token Status List (TSL)",
+        "edition": "draft-ietf-oauth-status-list-21",
+        "sha256": "35f50b2a5901cb264b1cc649856842416180616a9a236319eea62b0834b947d2",
+        "section": "Status List Token in CWT Format (16 type)"
+      },
+      "specReference": "draft-ietf-oauth-status-list-21, Status List Token in CWT Format (16 type)",
+      "derivation": "VERIFIER-STEP",
+      "basis": "protected header has no 16 (typ), which is REQUIRED",
+      "attribution": "SPEC"
+    },
+    {
+      "caseId": "CWT-18",
+      "expected": "REJECT",
+      "profile": "CF8-TSL-CWT-P1",
+      "specSource": {
+        "document": "Token Status List (TSL)",
+        "edition": "draft-ietf-oauth-status-list-21",
+        "sha256": "35f50b2a5901cb264b1cc649856842416180616a9a236319eea62b0834b947d2",
+        "section": "Status List Token in CWT Format (65534 time to live)"
+      },
+      "specReference": "draft-ietf-oauth-status-list-21, Status List Token in CWT Format (65534 time to live)",
+      "derivation": "VERIFIER-STEP",
+      "basis": "ttl (65534) is 0; the value MUST be a positive number",
+      "attribution": "SPEC"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "scopeNotes": [
+    "EdDSA holder keys and KB-JWTs only (A7 note 1)",
+    "a matching REJECT shows the library rejected, not that it rejected for the registered reason (A7)",
+    "corpus written by Black Box; no third-party corpus has been run (45-8)",
+    "TEST signing key, not the Owner's results key"
+  ],
+  "provenance": {
+    "preregSha256": "7f30f0215bd7309d7e55b6b5f6a709841caf465516c0296d6c790737c1e9e2f9",
+    "caseChecksSha256": "1d7f133e9580246dcb80e2d4cfd6cec49e0bbd19a200a98c58263b84df056cf1",
+    "adapterFiles": [
+      {
+        "artifact": "js-latest/sd-jwt-js-latest-adapter.mjs",
+        "committed": "packages/referee/adapters/lf2/js-latest/sd-jwt-js-latest-adapter.mjs",
+        "sha256": "46a056fbb78b01f7b9d17386840d391e0042eb48861fd18fa9c54e50b441a4a8"
+      },
+      {
+        "artifact": "js-latest/package-lock.json",
+        "committed": "packages/referee/adapters/lf2/js-latest/package-lock.json",
+        "sha256": "e2e1dee4438219fcda7d56d0b4195540fb04dda889fca223aad6d27a63730109"
+      }
+    ]
+  },
+  "installIdentityBefore": "npmIntegrity=sha512-ko6P5MUZTOuxClj2v4gcWYQNBV5xfrjQ/OnQMx9/t64YxCjWJ/5eZ3nVrAOJyFddHu0BsVijvKO5j75IdnjLqg==;lockSha256=e2e1dee4438219fcda7d56d0b4195540fb04dda889fca223aad6d27a63730109;node=v22.23.5",
+  "installIdentityAfter": "npmIntegrity=sha512-ko6P5MUZTOuxClj2v4gcWYQNBV5xfrjQ/OnQMx9/t64YxCjWJ/5eZ3nVrAOJyFddHu0BsVijvKO5j75IdnjLqg==;lockSha256=e2e1dee4438219fcda7d56d0b4195540fb04dda889fca223aad6d27a63730109;node=v22.23.5",
+  "adapterClass": "VERIFIER",
+  "nativeOperation": "SdJwtInstance.verify",
+  "capabilities": [
+    "PARSE",
+    "DIGEST",
+    "SIGNATURE",
+    "KEY-BINDING"
+  ],
+  "runStatus": "INCOMPLETE",
+  "inconclusiveCount": 3,
+  "inconclusive": [
+    "CF2-V02",
+    "CF2-V03",
+    "CF2-V04"
+  ],
+  "notSupportedCount": 0,
+  "notSupported": [],
+  "gradedCount": 0,
+  "gradedMatchingExpectation": 0,
+  "adapterId": "sd-jwt-js-latest",
+  "library": "@sd-jwt/core@0.25.1",
+  "corpusId": "BBP-SDJWT-CORPUS-v2.1",
+  "planId": "TEST-LF2-sd-jwt-js-latest-BBP-SDJWT-CORPUS-v2.1",
+  "pin": "9dd65c7bd019ef39d1ad7a9c58c83de4cf10bdedcac8ba83b498c6ce4ae698ff",
+  "receiptSha256": "c04f62373031481c26d84dcd0fc8614938044170ef493860fbd80f9abfe7d820",
+  "testSignerPublicKey": "8c3dcfed376dc910409454a94a46278c5296c61d211c9f1de01be5f07b080e70",
+  "recheckValid": true,
+  "recheckReasons": [],
+  "cases": [
+    {
+      "caseId": "CF2-V02",
+      "expected": "ACCEPT",
+      "observed": "ERROR",
+      "native": "REJECT",
+      "rule": "NORM-PROC-1.5b"
+    },
+    {
+      "caseId": "CF2-V03",
+      "expected": "REJECT",
+      "observed": "ERROR",
+      "native": "REJECT",
+      "rule": "NORM-PROC-1.5b"
+    },
+    {
+      "caseId": "CF2-V04",
+      "expected": "REJECT",
+      "observed": "ERROR",
+      "native": "REJECT",
+      "rule": "NORM-PROC-1.5b"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+ "schema": "bb-corpus-expectations-1",
+ "corpusId": "BBP-RP-ACCESS-CERT-QUALIFIED-CORPUS-v1",
+ "profile": "CF14-QRPA-P1",
+ "specSources": "SOURCES.json",
+ "role": "Wallet Unit checking a qualified RP access certificate (QCP-l-eudiwrp or QCP-n-eudiwrp) against the registered TEST Access CA at 2026-06-01T00:00:00Z",
+ "cases": [
+  {
+   "caseId": "QRP-C01",
+   "expected": "ACCEPT",
+   "kind": "positive control",
+   "basis": "QCP-l-eudiwrp 0.4.0.194118.1.4 with cpsURI; organizationIdentifier; SAN URI; qcStatements QcCompliance + QcType eseal; no QcSSCD",
+   "source": "TS119411-8 5.3 item 4, GEN-6.6.1-02/03/05/06/07; EN319411-2 GEN-6.6.1-02; EN319412-5 QCS-5-01, 4.2.1, 4.2.3"
+  },
+  {
+   "caseId": "QRP-C02",
+   "expected": "ACCEPT",
+   "kind": "positive control",
+   "basis": "QCP-n-eudiwrp 0.4.0.194118.1.3; givenName, surname, serialNumber TINFR-1234567890; SAN URI; QcCompliance + QcType esign; no QcSSCD",
+   "source": "TS119411-8 5.3 item 3, GEN-6.6.1-02/03; TS119475 Table 3/4; EN319412-5 QCS-5-01, 4.2.3"
+  },
+  {
+   "caseId": "QRP-01",
+   "expected": "REJECT",
+   "kind": "spec",
+   "check": "QC_COMPLIANCE",
+   "basis": "QCP-l certificate with no qcStatements extension",
+   "source": "TS119411-8 GEN-6.6.1-02 -> EN319411-2 GEN-6.6.1-02; EN319412-5 QCS-5-01 Table 2 (esi4-qcStatement-1: M)"
+  },
+  {
+   "caseId": "QRP-02",
+   "expected": "REJECT",
+   "kind": "spec",
+   "check": "QC_TYPE_MATCHES_POLICY",
+   "basis": "QCP-l (electronic seal) certificate whose QcType is esign",
+   "source": "TS119411-8 5.3 item 4 (QCP-l-eudiwrp: qualified certificates for electronic seal); EN319412-5 4.2.3 (one and only one purpose)"
+  },
+  {
+   "caseId": "QRP-03",
+   "expected": "REJECT",
+   "kind": "spec",
+   "check": "QC_TYPE_PRESENT",
+   "basis": "QCP-l certificate with QcCompliance but no QcType",
+   "source": "EN319412-5 QCS-5-01 Table 2, esi4-qcStatement-6 row: present when issued per Annex III (seal) of Reg. 910/2014",
+   "reviewConfidence": "UNSURE: Table 2 row attribution read from the pdftotext layout of the pinned PDF; to be confirmed against the rendered page"
+  },
+  {
+   "caseId": "QRP-04",
+   "expected": "REJECT",
+   "kind": "spec",
+   "check": "QC_TYPE_MATCHES_POLICY",
+   "basis": "QCP-n (electronic signature) certificate whose QcType is eseal",
+   "source": "TS119411-8 5.3 item 3 (QCP-n-eudiwrp: qualified certificates for electronic signature); EN319412-5 4.2.3"
+  },
+  {
+   "caseId": "QRP-05",
+   "expected": "REJECT",
+   "kind": "spec",
+   "check": "NO_QCSSCD_OUTSIDE_QSCD",
+   "basis": "QCP-n-eudiwrp certificate that includes QcSSCD (esi4-qcStatement-4)",
+   "source": "EN319411-2 GEN-6.6.1-04 (QcSSCD shall not be included unless issued per QCP-n-qscd / QCP-l-qscd); TS119411-8 5.3 defines no -qscd eudiwrp policy"
+  }
+ ],
+ "notCovered": [
+  "-qscd variants (TS 119 411-8 defines no QCP-*-qscd eudiwrp policy)",
+  "QcCClegislation, QcLimitValue, QcRetentionPeriod, QcPDS (optional statements)",
+  "EN 319 412-2 / 412-3 profile rules beyond the cited subject attributes",
+  "trusted-list status of the CA (TEST anchor configured)",
+  "revocation; multi-level paths"
+ ]
+}

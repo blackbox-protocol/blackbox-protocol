@@ -1,0 +1,104 @@
+{
+  "schema": "bbp-verification-profile-1",
+  "id": "CF3-KB-P1",
+  "appliesTo": "BBP-SDJWT-KB-CORPUS-v1 only",
+  "derivedFrom": {
+    "profile": "CF2-P3",
+    "file": "PROFILE-CF2-P3.json",
+    "sha256": "28e9f6114215342420fa841a149f0f2797834180c2d8b6ca195e8938d3bb6e65",
+    "rule": "every parameter value is copied verbatim from CF2-P3; keys.public.json and context.json are this corpus's own"
+  },
+  "provenance": {
+    "writtenBeforeKb1Inputs": true,
+    "note": "Written and hashed before any BBP-SDJWT-KB-CORPUS-v1 input existed."
+  },
+  "parameters": [
+    {
+      "name": "keyBindingRequired",
+      "value": true,
+      "sameAsCF2P1": true,
+      "class": "TEST-PROFILE POLICY",
+      "reason": "RFC 9901 Section 7.3 step 1 leaves the decision to the Verifier's policy"
+    },
+    {
+      "name": "trustedIssuer",
+      "value": {
+        "iss": "https://issuer.cf2.example",
+        "key": "keys.public.json issuer (configured trust; RFC 9901 Section 7.1 step 2.c)"
+      },
+      "sameAsCF2P1": true,
+      "class": "TEST-PROFILE POLICY",
+      "reason": "the check is normative (RFC 9901 Section 7.1 step 2.c); the means (a configured key) is our choice. keys.public.json is the file of the corpus being checked (v2.2 has its own ephemeral keys)"
+    },
+    {
+      "name": "acceptedJwsAlgorithms",
+      "value": [
+        "EdDSA"
+      ],
+      "sameAsCF2P1": true,
+      "class": "TEST-PROFILE POLICY",
+      "reason": "RFC 9901 Section 7.1 step 2.a excludes none; any other set is the application's choice"
+    },
+    {
+      "name": "acceptedSdAlg",
+      "value": [
+        "sha-256"
+      ],
+      "sameAsCF2P1": true,
+      "class": "TEST-PROFILE POLICY",
+      "reason": "RFC 9901 Section 7.1 step 2.d (policy); sha-256 support is mandatory per Section 4.1.1"
+    },
+    {
+      "name": "issuerTypCore",
+      "value": "example+sd-jwt (explicit typing per RFC 9901 Section 9.11)",
+      "sameAsCF2P1": true,
+      "class": "TEST-PROFILE POLICY",
+      "reason": "Section 9.11 only RECOMMENDS explicit typing; example is a placeholder name"
+    },
+    {
+      "name": "issuerTypVc",
+      "value": "dc+sd-jwt (draft-ietf-oauth-sd-jwt-vc-26 Section 2.2.1), applied only to SDJWT-VC-PROFILE cases",
+      "sameAsCF2P1": true,
+      "class": "SPEC-NORMATIVE",
+      "reason": "draft-ietf-oauth-sd-jwt-vc-26 Section 2.2.1"
+    },
+    {
+      "name": "expectedAudAndNonce",
+      "value": "context.json aud and nonce (RFC 9901 Section 7.3 step 5.f)",
+      "sameAsCF2P1": true,
+      "class": "TEST-PROFILE POLICY",
+      "reason": "the check is normative (RFC 9901 Section 7.3 step 5.f); the values are ours"
+    },
+    {
+      "name": "referenceTime",
+      "value": "context.json referenceTimeUtc",
+      "sameAsCF2P1": true,
+      "class": "TEST-PROFILE POLICY",
+      "reason": "a fixed clock so results are reproducible"
+    },
+    {
+      "name": "kbIatWindow",
+      "value": "iat not after the reference time and not more than 300 seconds before it (RFC 9901 Section 7.3 step 5.e: acceptable window)",
+      "sameAsCF2P1": false,
+      "class": "TEST-PROFILE POLICY",
+      "reason": "RFC 9901 Section 7.3 step 5.e requires an acceptable window but does not size it; 300 s set by the Chair (R1) and hashed before the v2.2 inputs were generated"
+    },
+    {
+      "name": "requiredValidityClaims",
+      "value": "none beyond exp, which is present (RFC 9901 Section 7.1 step 6)",
+      "sameAsCF2P1": true,
+      "class": "TEST-PROFILE POLICY",
+      "reason": "which validity claims are required is policy"
+    },
+    {
+      "name": "vcIssuerKeyNote",
+      "value": "For SDJWT-VC-PROFILE cases, the configured issuer key is not one of the key discovery mechanisms defined in draft-ietf-oauth-sd-jwt-vc-26 Section 2.5 (JWT VC Issuer Metadata, inline x5c).",
+      "sameAsCF2P1": true,
+      "class": "TEST-PROFILE POLICY",
+      "reason": "Section 2.5 lets other specifications define mechanisms; treating the configured key as not permitted is our choice (second ground of CF2-V01)"
+    }
+  ],
+  "notes": [
+    "Key binding is required (keyBindingRequired true), so RFC 9901 Section 7.3 step 5 applies to every case."
+  ]
+}

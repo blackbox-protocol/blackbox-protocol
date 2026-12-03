@@ -1,0 +1,18 @@
+{
+ "specSources": [
+  {
+   "id": "OID4VP",
+   "name": "OpenID for Verifiable Presentations 1.0 Final",
+   "file": "items/launch/specs/openid4vp-1_0-final-e819ed3.md",
+   "sha256": "efd37d2939774fd7af1df997d0519f92d90fe6dd1a0e0e447b86cecb725239a8",
+   "used": "lines 3176-3179 (Annex B.3 Presentation Response: nonce and aud of the Key Binding JWT); 1907-1909 (Always Use the Full Client Identifier); 2543 (DC API: audience is origin: + Origin, even for signed requests)"
+  },
+  {
+   "id": "RFC9901",
+   "name": "RFC 9901 Selective Disclosure for JWTs (SD-JWT)",
+   "sha256": "as pinned in the KB-v1 / v2.x expectations (fd4cb791…84eb)",
+   "used": "Key Binding JWT structure and verification (typ kb+jwt, sd_hash, signature under cnf) for the fixtures; not varied"
+  }
+ ],
+ "testMaterial": "fresh in-memory ES256 TEST keys at generation; only public keys are written"
+}

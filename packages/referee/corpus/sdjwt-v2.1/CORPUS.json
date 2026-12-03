@@ -1,0 +1,76 @@
+{
+  "schema": "bbp-sdjwt-corpus-2",
+  "corpusId": "BBP-SDJWT-CORPUS-v2.1",
+  "protocol": "SD-JWT VC presentation verification with Issuer key discovery by JWT VC Issuer Metadata (control for CF2-V01)",
+  "composition": {
+    "v2PinnedCases": 12,
+    "v2Pin": "V2-PIN.json",
+    "newCases": 3
+  },
+  "readOnly": "Adapters read this corpus through loadFrozenCorpus() (@blackbox/referee/corpus) only. Any byte change fails closed.",
+  "signing": "Ephemeral Ed25519 test keys; only the public keys are kept (keys.public.json).",
+  "context": "context.json",
+  "issuerMetadata": "issuer-metadata.json",
+  "cases": [
+    {
+      "caseId": "CF2-V02",
+      "applicabilityClass": "SDJWT-VC-PROFILE",
+      "role": "POSITIVE-CONTROL",
+      "requiredCapabilities": [
+        "PARSE",
+        "DIGEST",
+        "SIGNATURE",
+        "KEY-BINDING",
+        "VC-PROFILE",
+        "ISSUER-METADATA"
+      ],
+      "description": "SD-JWT VC: Issuer-signed JWT header typ \"dc+sd-jwt\" with kid of the key listed in the Issuer Metadata jwks; payload carries vct, an HTTPS iss and cnf; one given_name Disclosure; KB-JWT typ kb+jwt.",
+      "constructionNotes": [
+        "issuer JWT signed by the metadata-listed key",
+        "KB-JWT signed by the holder key; iat 60 s before the reference time"
+      ],
+      "input": "inputs/CF2-V02.txt",
+      "inputSha256": "bd5f5a40dbeec6913c5aceebf5708d7963d2c07cbfda1d04ce3eeb21f6866390"
+    },
+    {
+      "caseId": "CF2-V03",
+      "applicabilityClass": "SDJWT-VC-PROFILE",
+      "role": "SINGLE-CONDITION",
+      "requiredCapabilities": [
+        "PARSE",
+        "DIGEST",
+        "SIGNATURE",
+        "KEY-BINDING",
+        "VC-PROFILE",
+        "ISSUER-METADATA"
+      ],
+      "description": "As CF2-V02, but the payload has no vct claim. Header, other claims and the Disclosure are unchanged.",
+      "constructionNotes": [
+        "issuer JWT signed by the metadata-listed key",
+        "KB-JWT signed by the holder key"
+      ],
+      "input": "inputs/CF2-V03.txt",
+      "inputSha256": "3364a24c3c95a8aebfe92955342f0ab9b53ac544e5e8a68e8aebbadfd124d7db"
+    },
+    {
+      "caseId": "CF2-V04",
+      "applicabilityClass": "SDJWT-VC-PROFILE",
+      "role": "SINGLE-CONDITION",
+      "requiredCapabilities": [
+        "PARSE",
+        "DIGEST",
+        "SIGNATURE",
+        "KEY-BINDING",
+        "VC-PROFILE",
+        "ISSUER-METADATA"
+      ],
+      "description": "As CF2-V02, but the Issuer-signed JWT is signed by a second key whose kid is not in the Issuer Metadata jwks (the key is known only out of band). Payload and Disclosure are unchanged.",
+      "constructionNotes": [
+        "issuer JWT signed by the out-of-band key (valid signature under that key)",
+        "KB-JWT signed by the holder key"
+      ],
+      "input": "inputs/CF2-V04.txt",
+      "inputSha256": "98d6888fd95344a8ad3df80bbcc6242756ad9229d0dc4f7b25bf5d24763154b9"
+    }
+  ]
+}

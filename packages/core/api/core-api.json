@@ -1,0 +1,960 @@
+{
+  "schemaVersion": 1,
+  "package": "@blackbox/core",
+  "runtimeContract": "node>=20",
+  "moduleFormat": "esm",
+  "subpaths": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./replay-tracker-file": {
+      "types": "./dist/replay-tracker-file.d.ts",
+      "default": "./dist/replay-tracker-file.js"
+    },
+    "./es256-node": {
+      "types": "./dist/es256-node.d.ts",
+      "default": "./dist/es256-node.js"
+    },
+    "./experimental": {
+      "types": "./dist/experimental.d.ts",
+      "default": "./dist/experimental.js"
+    },
+    "./ml-dsa": {
+      "types": "./dist/ml-dsa.d.ts",
+      "default": "./dist/ml-dsa.js"
+    },
+    "./gate-journal-file": {
+      "types": "./dist/gate-journal-file.d.ts",
+      "default": "./dist/gate-journal-file.js"
+    }
+  },
+  "exports": {
+    ".": [
+      {
+        "name": "AdjudicationTranscript",
+        "kind": "type",
+        "stability": "experimental"
+      },
+      {
+        "name": "AttestationEnvelope",
+        "kind": "type",
+        "stability": "stable"
+      },
+      {
+        "name": "AxisError",
+        "kind": "type",
+        "stability": "stable"
+      },
+      {
+        "name": "AxisVerdicts",
+        "kind": "type",
+        "stability": "stable"
+      },
+      {
+        "name": "CborDeterministicError",
+        "kind": "runtime",
+        "stability": "stable"
+      },
+      {
+        "name": "CborKey",
+        "kind": "type",
+        "stability": "stable"
+      },
+      {
+        "name": "CborValue",
+        "kind": "type",
+        "stability": "stable"
+      },
+      {
+        "name": "ChainCommitmentOverrides",
+        "kind": "type",
+        "stability": "stable"
+      },
+      {
+        "name": "ChainRejectionCode",
+        "kind": "type",
+        "stability": "stable"
+      },
+      {
+        "name": "ChainVerificationMode",
+        "kind": "type",
+        "stability": "stable"
+      },
+      {
+        "name": "CoseSign1ParseError",
+        "kind": "runtime",
+        "stability": "stable"
+      },
+      {
+        "name": "CoseSignParseError",
+        "kind": "runtime",
+        "stability": "stable"
+      },
+      {
+        "name": "CoseSignatureBlock",
+        "kind": "type",
+        "stability": "stable"
+      },
+      {
+        "name": "CosignerInput",
+        "kind": "type",
+        "stability": "stable"
+      },
+      {
+        "name": "EDDSA_ALG",
+        "kind": "runtime",
+        "stability": "stable",
+        "roles": [
+          "format-critical"
+        ],
+        "wireValue": -8,
+        "wireValueImmutable": true
+      },
+      {
+        "name": "ES256_ALG",
+        "kind": "runtime",
+        "stability": "stable"
+      },
+      {
+        "name": "ESP256_ALG",
+        "kind": "runtime",
+        "stability": "stable"
+      },
+      {
+        "name": "Ed25519SignerInput",
+        "kind": "type",
+        "stability": "stable"
+      },
+      {
+        "name": "Es256IssuanceInput",
+        "kind": "type",
+        "stability": "stable"
+      },
+      {
+        "name": "IssuanceError",
+        "kind": "runtime",
+        "stability": "stable"
+      },
+      {
+        "name": "IssuanceInput",
+        "kind": "type",
+        "stability": "stable"
+      },
+      {
+        "name": "KeyId",
+        "kind": "type",
+        "stability": "stable"
+      },
+      {
+        "name": "LABEL_PREV_HASH",
+        "kind": "runtime",
+        "stability": "experimental",
+        "roles": [
+          "format-critical"
+        ],
+        "wireValue": "prev_hash",
+        "wireValueImmutable": true
+      },
+      {
+        "name": "LABEL_RECEIPT_KIND",
+        "kind": "runtime",
+        "stability": "experimental",
+        "roles": [
+          "format-critical"
+        ],
+        "wireValue": "receipt_kind",
+        "wireValueImmutable": true
+      },
+      {
+        "name": "LABEL_STREAM_ID",
+        "kind": "runtime",
+        "stability": "experimental",
+        "roles": [
+          "format-critical"
+        ],
+        "wireValue": "stream_id",
+        "wireValueImmutable": true
+      },
+      {
+        "name": "MixedMultiSignerIssuanceInput",
+        "kind": "type",
+        "stability": "stable"
+      },
+      {
+        "name": "MultiSignerAttestationEnvelope",
+        "kind": "type",
+        "stability": "stable"
+      },
+      {
+        "name": "MultiSignerIssuanceInput",
+        "kind": "type",
+        "stability": "stable"
+      },
+      {
+        "name": "MultiSignerVerificationResult",
+        "kind": "type",
+        "stability": "stable"
+      },
+      {
+        "name": "OperationalReplayVerdict",
+        "kind": "type",
+        "stability": "experimental"
+      },
+      {
+        "name": "P256SignerInput",
+        "kind": "type",
+        "stability": "stable"
+      },
+      {
+        "name": "PerSignerVerdict",
+        "kind": "type",
+        "stability": "stable"
+      },
+      {
+        "name": "ProtectedHeaders",
+        "kind": "type",
+        "stability": "stable"
+      },
+      {
+        "name": "REPLAY_ADJUDICATION_STATES",
+        "kind": "runtime",
+        "stability": "experimental"
+      },
+      {
+        "name": "REPLAY_FAILURE_CODES",
+        "kind": "runtime",
+        "stability": "experimental"
+      },
+      {
+        "name": "RecordReplayAttempt",
+        "kind": "type",
+        "stability": "experimental"
+      },
+      {
+        "name": "ReplayAdjudicationEnvelope",
+        "kind": "type",
+        "stability": "experimental"
+      },
+      {
+        "name": "ReplayAdjudicationResult",
+        "kind": "type",
+        "stability": "experimental"
+      },
+      {
+        "name": "ReplayAdjudicationState",
+        "kind": "type",
+        "stability": "experimental"
+      },
+      {
+        "name": "ReplayClassification",
+        "kind": "type",
+        "stability": "experimental"
+      },
+      {
+        "name": "ReplayFailureCode",
+        "kind": "type",
+        "stability": "experimental"
+      },
+      {
+        "name": "ReplayRejectionCode",
+        "kind": "type",
+        "stability": "stable"
+      },
+      {
+        "name": "ReplayScope",
+        "kind": "type",
+        "stability": "stable"
+      },
+      {
+        "name": "ReplayTracker",
+        "kind": "type",
+        "stability": "stable"
+      },
+      {
+        "name": "ReplayVerificationMode",
+        "kind": "type",
+        "stability": "stable"
+      },
+      {
+        "name": "SIG_STRUCTURE_CONTEXT_MULTI",
+        "kind": "runtime",
+        "stability": "experimental",
+        "roles": [
+          "format-critical"
+        ],
+        "wireValue": "Signature",
+        "wireValueImmutable": true
+      },
+      {
+        "name": "SequenceVerificationOptions",
+        "kind": "type",
+        "stability": "stable"
+      },
+      {
+        "name": "SequenceVerificationResult",
+        "kind": "type",
+        "stability": "stable"
+      },
+      {
+        "name": "SignerKeyInput",
+        "kind": "type",
+        "stability": "stable"
+      },
+      {
+        "name": "SignerProtectedHeaders",
+        "kind": "type",
+        "stability": "stable"
+      },
+      {
+        "name": "TrustAnchorBundle",
+        "kind": "type",
+        "stability": "stable"
+      },
+      {
+        "name": "VERSION_MAX",
+        "kind": "runtime",
+        "stability": "stable"
+      },
+      {
+        "name": "VerificationContext",
+        "kind": "type",
+        "stability": "stable"
+      },
+      {
+        "name": "VerificationResult",
+        "kind": "type",
+        "stability": "stable"
+      },
+      {
+        "name": "buildCoseSign",
+        "kind": "runtime",
+        "stability": "experimental",
+        "roles": [
+          "format-critical"
+        ]
+      },
+      {
+        "name": "buildCoseSign1",
+        "kind": "runtime",
+        "stability": "stable",
+        "roles": [
+          "format-critical",
+          "reference-implementation"
+        ]
+      },
+      {
+        "name": "buildMultiSignerSigStructure",
+        "kind": "runtime",
+        "stability": "experimental",
+        "roles": [
+          "format-critical"
+        ]
+      },
+      {
+        "name": "buildProtectedHeadersBytes",
+        "kind": "runtime",
+        "stability": "stable",
+        "roles": [
+          "format-critical",
+          "reference-implementation"
+        ]
+      },
+      {
+        "name": "buildReplayAdjudicationEnvelope",
+        "kind": "runtime",
+        "stability": "experimental"
+      },
+      {
+        "name": "buildReplayKey",
+        "kind": "runtime",
+        "stability": "experimental"
+      },
+      {
+        "name": "buildSigStructure",
+        "kind": "runtime",
+        "stability": "stable",
+        "roles": [
+          "format-critical",
+          "reference-implementation"
+        ]
+      },
+      {
+        "name": "buildSignerProtectedHeadersBytes",
+        "kind": "runtime",
+        "stability": "experimental",
+        "roles": [
+          "format-critical"
+        ]
+      },
+      {
+        "name": "capturedReplayAttempt",
+        "kind": "runtime",
+        "stability": "experimental"
+      },
+      {
+        "name": "cborDecode",
+        "kind": "runtime",
+        "stability": "stable",
+        "roles": [
+          "format-critical",
+          "reference-implementation"
+        ]
+      },
+      {
+        "name": "cborEncodeDeterministic",
+        "kind": "runtime",
+        "stability": "stable",
+        "roles": [
+          "format-critical",
+          "reference-implementation"
+        ]
+      },
+      {
+        "name": "composeVerdict",
+        "kind": "runtime",
+        "stability": "stable"
+      },
+      {
+        "name": "cosignAttestation",
+        "kind": "runtime",
+        "stability": "stable",
+        "roles": [
+          "high-level-product"
+        ]
+      },
+      {
+        "name": "cosignAttestationWithSecretKeyCleanup",
+        "kind": "runtime",
+        "stability": "stable"
+      },
+      {
+        "name": "cosignMixedAttestation",
+        "kind": "runtime",
+        "stability": "stable"
+      },
+      {
+        "name": "createInMemoryReplayTracker",
+        "kind": "runtime",
+        "stability": "stable",
+        "roles": [
+          "operational"
+        ]
+      },
+      {
+        "name": "ed25519PublicKey",
+        "kind": "runtime",
+        "stability": "stable",
+        "roles": [
+          "format-critical",
+          "reference-implementation"
+        ]
+      },
+      {
+        "name": "ed25519Sign",
+        "kind": "runtime",
+        "stability": "stable",
+        "roles": [
+          "format-critical",
+          "reference-implementation"
+        ]
+      },
+      {
+        "name": "ed25519Verify",
+        "kind": "runtime",
+        "stability": "stable",
+        "roles": [
+          "format-critical",
+          "reference-implementation"
+        ]
+      },
+      {
+        "name": "isVersionInRange",
+        "kind": "runtime",
+        "stability": "stable"
+      },
+      {
+        "name": "issueAttestation",
+        "kind": "runtime",
+        "stability": "stable",
+        "roles": [
+          "high-level-product"
+        ]
+      },
+      {
+        "name": "issueAttestationWithSecretKeyCleanup",
+        "kind": "runtime",
+        "stability": "stable"
+      },
+      {
+        "name": "issueEs256Attestation",
+        "kind": "runtime",
+        "stability": "stable"
+      },
+      {
+        "name": "issueMixedMultiSignerAttestation",
+        "kind": "runtime",
+        "stability": "stable"
+      },
+      {
+        "name": "issueMultiSignerAttestation",
+        "kind": "runtime",
+        "stability": "stable",
+        "roles": [
+          "high-level-product"
+        ]
+      },
+      {
+        "name": "issueMultiSignerAttestationWithSecretKeyCleanup",
+        "kind": "runtime",
+        "stability": "stable"
+      },
+      {
+        "name": "p256IsValidPublicKey",
+        "kind": "runtime",
+        "stability": "stable"
+      },
+      {
+        "name": "p256Verify",
+        "kind": "runtime",
+        "stability": "stable"
+      },
+      {
+        "name": "parseCoseSign",
+        "kind": "runtime",
+        "stability": "stable",
+        "roles": [
+          "format-critical"
+        ]
+      },
+      {
+        "name": "parseCoseSign1",
+        "kind": "runtime",
+        "stability": "stable",
+        "roles": [
+          "format-critical",
+          "reference-implementation"
+        ]
+      },
+      {
+        "name": "parseEnvelope",
+        "kind": "runtime",
+        "stability": "stable"
+      },
+      {
+        "name": "parseProtectedHeaders",
+        "kind": "runtime",
+        "stability": "stable",
+        "roles": [
+          "format-critical",
+          "reference-implementation"
+        ]
+      },
+      {
+        "name": "parseSignerProtectedHeaders",
+        "kind": "runtime",
+        "stability": "experimental",
+        "roles": [
+          "format-critical"
+        ]
+      },
+      {
+        "name": "receiptContentHash",
+        "kind": "runtime",
+        "stability": "stable",
+        "roles": [
+          "format-critical",
+          "operational",
+          "reference-implementation"
+        ]
+      },
+      {
+        "name": "receiptEnvelopeHash",
+        "kind": "runtime",
+        "stability": "experimental",
+        "roles": [
+          "operational"
+        ]
+      },
+      {
+        "name": "serializeKeyId",
+        "kind": "runtime",
+        "stability": "stable"
+      },
+      {
+        "name": "serializeReplayScope",
+        "kind": "runtime",
+        "stability": "stable"
+      },
+      {
+        "name": "sha256",
+        "kind": "runtime",
+        "stability": "stable",
+        "roles": [
+          "format-critical",
+          "reference-implementation"
+        ]
+      },
+      {
+        "name": "verifyAttestation",
+        "kind": "runtime",
+        "stability": "stable",
+        "roles": [
+          "high-level-product"
+        ]
+      },
+      {
+        "name": "verifyAttestationSequence",
+        "kind": "runtime",
+        "stability": "stable"
+      },
+      {
+        "name": "verifyMultiSignerReceipt",
+        "kind": "runtime",
+        "stability": "stable",
+        "roles": [
+          "high-level-product"
+        ]
+      },
+      {
+        "name": "versionRangeProblem",
+        "kind": "runtime",
+        "stability": "stable"
+      },
+      {
+        "name": "zeroizeSecretKey",
+        "kind": "runtime",
+        "stability": "stable"
+      }
+    ],
+    "./replay-tracker-file": [
+      {
+        "name": "FileBackedReplayTrackerError",
+        "kind": "runtime",
+        "stability": "stable"
+      },
+      {
+        "name": "FileBackedReplayTrackerOptions",
+        "kind": "type",
+        "stability": "stable"
+      },
+      {
+        "name": "capturedFileBackedReplayAttempt",
+        "kind": "runtime",
+        "stability": "experimental"
+      },
+      {
+        "name": "createFileBackedReplayTracker",
+        "kind": "runtime",
+        "stability": "stable",
+        "roles": [
+          "operational"
+        ]
+      }
+    ],
+    "./es256-node": [
+      {
+        "name": "Es256KeyPair",
+        "kind": "type",
+        "stability": "stable"
+      },
+      {
+        "name": "es256GenerateKeyPair",
+        "kind": "runtime",
+        "stability": "stable"
+      },
+      {
+        "name": "es256KeyPairFromPrivateScalar",
+        "kind": "runtime",
+        "stability": "stable"
+      }
+    ],
+    "./experimental": [
+      {
+        "name": "AuthorityLineageEdge",
+        "kind": "type",
+        "stability": "experimental"
+      },
+      {
+        "name": "BuildVerificationSessionInput",
+        "kind": "type",
+        "stability": "experimental"
+      },
+      {
+        "name": "EXPERIMENTAL_API_VERSION",
+        "kind": "runtime",
+        "stability": "experimental"
+      },
+      {
+        "name": "IssuerAuthorityNode",
+        "kind": "type",
+        "stability": "experimental"
+      },
+      {
+        "name": "LineageResolutionFailure",
+        "kind": "type",
+        "stability": "experimental"
+      },
+      {
+        "name": "LineageResolutionRecord",
+        "kind": "type",
+        "stability": "experimental"
+      },
+      {
+        "name": "RegistryEntry",
+        "kind": "type",
+        "stability": "experimental"
+      },
+      {
+        "name": "ResolveAuthorityLineageInput",
+        "kind": "type",
+        "stability": "experimental"
+      },
+      {
+        "name": "TOPOLOGY_FAILURE_CODES",
+        "kind": "runtime",
+        "stability": "experimental"
+      },
+      {
+        "name": "TOPOLOGY_MODULE_VERSION",
+        "kind": "runtime",
+        "stability": "experimental"
+      },
+      {
+        "name": "TopologyFailureCode",
+        "kind": "type",
+        "stability": "experimental"
+      },
+      {
+        "name": "TopologyResolutionResult",
+        "kind": "type",
+        "stability": "experimental"
+      },
+      {
+        "name": "TrustAnchorRegistry",
+        "kind": "type",
+        "stability": "experimental"
+      },
+      {
+        "name": "TrustAnchorRegistryError",
+        "kind": "runtime",
+        "stability": "experimental"
+      },
+      {
+        "name": "VERIFICATION_SESSION_STATES",
+        "kind": "runtime",
+        "stability": "experimental"
+      },
+      {
+        "name": "VerificationSession",
+        "kind": "type",
+        "stability": "experimental"
+      },
+      {
+        "name": "VerificationSessionState",
+        "kind": "type",
+        "stability": "experimental"
+      },
+      {
+        "name": "VerificationSessionTranscript",
+        "kind": "type",
+        "stability": "experimental"
+      },
+      {
+        "name": "VerificationTranscript",
+        "kind": "type",
+        "stability": "experimental"
+      },
+      {
+        "name": "assertResolvedTopology",
+        "kind": "runtime",
+        "stability": "experimental"
+      },
+      {
+        "name": "buildTrustAnchorRegistry",
+        "kind": "runtime",
+        "stability": "experimental"
+      },
+      {
+        "name": "buildVerificationSession",
+        "kind": "runtime",
+        "stability": "experimental"
+      },
+      {
+        "name": "finalizeVerificationSession",
+        "kind": "runtime",
+        "stability": "experimental"
+      },
+      {
+        "name": "isAuthorityValid",
+        "kind": "runtime",
+        "stability": "experimental"
+      },
+      {
+        "name": "listBundleVersions",
+        "kind": "runtime",
+        "stability": "experimental"
+      },
+      {
+        "name": "lookupBundle",
+        "kind": "runtime",
+        "stability": "experimental"
+      },
+      {
+        "name": "resolveAuthority",
+        "kind": "runtime",
+        "stability": "experimental"
+      },
+      {
+        "name": "resolveAuthorityLineage",
+        "kind": "runtime",
+        "stability": "experimental"
+      },
+      {
+        "name": "sortAuthorityNodes",
+        "kind": "runtime",
+        "stability": "experimental"
+      },
+      {
+        "name": "sortLineageEdges",
+        "kind": "runtime",
+        "stability": "experimental"
+      },
+      {
+        "name": "topologyKeyId",
+        "kind": "runtime",
+        "stability": "experimental"
+      },
+      {
+        "name": "validateTopology",
+        "kind": "runtime",
+        "stability": "experimental"
+      }
+    ],
+    "./ml-dsa": [
+      {
+        "name": "ML_DSA_44_ALG",
+        "kind": "runtime",
+        "stability": "experimental"
+      },
+      {
+        "name": "ML_DSA_65_ALG",
+        "kind": "runtime",
+        "stability": "experimental"
+      },
+      {
+        "name": "ML_DSA_87_ALG",
+        "kind": "runtime",
+        "stability": "experimental"
+      },
+      {
+        "name": "ML_DSA_ALGS",
+        "kind": "runtime",
+        "stability": "experimental"
+      },
+      {
+        "name": "ML_DSA_SIZES",
+        "kind": "runtime",
+        "stability": "experimental"
+      },
+      {
+        "name": "MlDsaIssuanceInput",
+        "kind": "type",
+        "stability": "experimental"
+      },
+      {
+        "name": "MlDsaVerificationContext",
+        "kind": "type",
+        "stability": "experimental"
+      },
+      {
+        "name": "MlDsaVerifier",
+        "kind": "type",
+        "stability": "experimental"
+      },
+      {
+        "name": "isMlDsaAlg",
+        "kind": "runtime",
+        "stability": "experimental"
+      },
+      {
+        "name": "issueMlDsaAttestation",
+        "kind": "runtime",
+        "stability": "experimental"
+      }
+    ],
+    "./gate-journal-file": [
+      {
+        "name": "FileGateJournal",
+        "kind": "type",
+        "stability": "experimental"
+      },
+      {
+        "name": "FileGateJournalOptions",
+        "kind": "type",
+        "stability": "experimental"
+      },
+      {
+        "name": "FileJournalCommit",
+        "kind": "type",
+        "stability": "experimental"
+      },
+      {
+        "name": "FileJournalHead",
+        "kind": "type",
+        "stability": "experimental"
+      },
+      {
+        "name": "FileJournalIntentClaim",
+        "kind": "type",
+        "stability": "experimental"
+      },
+      {
+        "name": "GateJournalFileError",
+        "kind": "runtime",
+        "stability": "experimental"
+      },
+      {
+        "name": "createFileGateJournal",
+        "kind": "runtime",
+        "stability": "experimental"
+      }
+    ]
+  },
+  "protocolConstants": {
+    "EDDSA_ALG": {
+      "symbolStability": "stable",
+      "wireValue": -8,
+      "wireValueImmutable": true
+    },
+    "LABEL_PREV_HASH": {
+      "symbolStability": "experimental",
+      "wireValue": "prev_hash",
+      "wireValueImmutable": true
+    },
+    "LABEL_RECEIPT_KIND": {
+      "symbolStability": "experimental",
+      "wireValue": "receipt_kind",
+      "wireValueImmutable": true
+    },
+    "LABEL_STREAM_ID": {
+      "symbolStability": "experimental",
+      "wireValue": "stream_id",
+      "wireValueImmutable": true
+    },
+    "SIG_STRUCTURE_CONTEXT_MULTI": {
+      "symbolStability": "experimental",
+      "wireValue": "Signature",
+      "wireValueImmutable": true
+    }
+  },
+  "cli": {
+    "bin": "blackbox",
+    "subcommands": [
+      "cosign",
+      "inspect",
+      "sign",
+      "verify"
+    ]
+  }
+}

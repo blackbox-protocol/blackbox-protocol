@@ -1,0 +1,310 @@
+{
+  "plan": {
+    "schema": "BB-PLAN-2",
+    "planId": "TEST-LF2-python-sd-jwt-BBP-SDJWT-KB-CORPUS-v1",
+    "tests": [
+      {
+        "id": "KB-C01",
+        "target": "sd-jwt@0.10.4#BBP-SDJWT-KB-CORPUS-v1/KB-C01",
+        "expected": "ACCEPT"
+      },
+      {
+        "id": "KB-C02",
+        "target": "sd-jwt@0.10.4#BBP-SDJWT-KB-CORPUS-v1/KB-C02",
+        "expected": "ACCEPT"
+      },
+      {
+        "id": "KB-01",
+        "target": "sd-jwt@0.10.4#BBP-SDJWT-KB-CORPUS-v1/KB-01",
+        "expected": "REJECT"
+      },
+      {
+        "id": "KB-02",
+        "target": "sd-jwt@0.10.4#BBP-SDJWT-KB-CORPUS-v1/KB-02",
+        "expected": "REJECT"
+      },
+      {
+        "id": "KB-03",
+        "target": "sd-jwt@0.10.4#BBP-SDJWT-KB-CORPUS-v1/KB-03",
+        "expected": "REJECT"
+      },
+      {
+        "id": "KB-04",
+        "target": "sd-jwt@0.10.4#BBP-SDJWT-KB-CORPUS-v1/KB-04",
+        "expected": "REJECT"
+      },
+      {
+        "id": "KB-05",
+        "target": "sd-jwt@0.10.4#BBP-SDJWT-KB-CORPUS-v1/KB-05",
+        "expected": "REJECT"
+      },
+      {
+        "id": "KB-06",
+        "target": "sd-jwt@0.10.4#BBP-SDJWT-KB-CORPUS-v1/KB-06",
+        "expected": "REJECT"
+      },
+      {
+        "id": "KB-07",
+        "target": "sd-jwt@0.10.4#BBP-SDJWT-KB-CORPUS-v1/KB-07",
+        "expected": "REJECT"
+      },
+      {
+        "id": "KB-08",
+        "target": "sd-jwt@0.10.4#BBP-SDJWT-KB-CORPUS-v1/KB-08",
+        "expected": "REJECT"
+      },
+      {
+        "id": "KB-09",
+        "target": "sd-jwt@0.10.4#BBP-SDJWT-KB-CORPUS-v1/KB-09",
+        "expected": "REJECT"
+      },
+      {
+        "id": "KB-10",
+        "target": "sd-jwt@0.10.4#BBP-SDJWT-KB-CORPUS-v1/KB-10",
+        "expected": "REJECT"
+      },
+      {
+        "id": "KB-11",
+        "target": "sd-jwt@0.10.4#BBP-SDJWT-KB-CORPUS-v1/KB-11",
+        "expected": "REJECT"
+      },
+      {
+        "id": "KB-12",
+        "target": "sd-jwt@0.10.4#BBP-SDJWT-KB-CORPUS-v1/KB-12",
+        "expected": "REJECT"
+      },
+      {
+        "id": "KB-13",
+        "target": "sd-jwt@0.10.4#BBP-SDJWT-KB-CORPUS-v1/KB-13",
+        "expected": "REJECT"
+      },
+      {
+        "id": "KB-14",
+        "target": "sd-jwt@0.10.4#BBP-SDJWT-KB-CORPUS-v1/KB-14",
+        "expected": "REJECT"
+      }
+    ],
+    "components": [
+      {
+        "logical_name": "python-sd-jwt:adapters/python-sd-jwt-adapter.py",
+        "artifact_path": "adapters/python-sd-jwt-adapter.py",
+        "artifact_sha256": "31abe2b257895ea0162881dcd8cb7adb90d91c1a208e1ea34a11c6be77731dfb",
+        "byte_length": 2779
+      },
+      {
+        "logical_name": "python-sd-jwt:py/requirements.lock",
+        "artifact_path": "py/requirements.lock",
+        "artifact_sha256": "ac50efeaf99480d25d1bb4c5f84feb92aae9a157d3a863a6b312c09fc04d0553",
+        "byte_length": 120
+      },
+      {
+        "logical_name": "python-sd-jwt:py/venv/lib/python3.13/site-packages/sd_jwt/verifier.py",
+        "artifact_path": "py/venv/lib/python3.13/site-packages/sd_jwt/verifier.py",
+        "artifact_sha256": "519605f659dac45dbda9269eebddc085f82ee9ad32d4263a1cb5ca5ccbff3cff",
+        "byte_length": 6993
+      }
+    ]
+  },
+  "pin": "47c3e9845089f529f0a5bc9b9a59a17bc2d29d7e5067485f4de3912294527763",
+  "recorderOutput": {
+    "schema": "BB-REC-1",
+    "planHash": "47c3e9845089f529f0a5bc9b9a59a17bc2d29d7e5067485f4de3912294527763",
+    "observations": [
+      {
+        "testId": "KB-C01",
+        "observed": "NOT_SUPPORTED",
+        "detail": "stdoutSha256=b6933e62e4171d9e4b01a24e2bd0db3fad366a68a46be39bacbba8f217df2687;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;ms=91;recordSha256=b86f3d338ada27237f19ba75d335529f861fb2a4883db9a5cacf4fc38c90246e;requirementsLockSha256=ac50efeaf99480d25d1bb4c5f84feb92aae9a157d3a863a6b312c09fc04d0553;python=3.13.18 CPython main|Oct 26 2026 14:08:19 Clang 23.1.3;configSha256=62d6800bdd4f66872bc7c575012e97c7d0540ce85ab82916467fe70fd901f700;native=ACCEPT;missingCapabilities=KEY-BINDING+check:KB_REQUIRED+check:KB_KEY_FROM_CNF+check:KB_SIGNATURE+check:KB_SD_HASH;rule=NORM-PROC-1.4a"
+      },
+      {
+        "testId": "KB-C02",
+        "observed": "NOT_SUPPORTED",
+        "detail": "stdoutSha256=2ca1e97b2c0d253bdea25a49a35888982049ccdd894e87b6b5d0afe61205f45d;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;ms=95;recordSha256=b86f3d338ada27237f19ba75d335529f861fb2a4883db9a5cacf4fc38c90246e;requirementsLockSha256=ac50efeaf99480d25d1bb4c5f84feb92aae9a157d3a863a6b312c09fc04d0553;python=3.13.18 CPython main|Oct 26 2026 14:08:19 Clang 23.1.3;configSha256=62d6800bdd4f66872bc7c575012e97c7d0540ce85ab82916467fe70fd901f700;native=ACCEPT;missingCapabilities=KEY-BINDING+check:KB_REQUIRED+check:KB_KEY_FROM_CNF+check:KB_SIGNATURE+check:KB_SD_HASH;rule=NORM-PROC-1.4a"
+      },
+      {
+        "testId": "KB-01",
+        "observed": "NOT_SUPPORTED",
+        "detail": "stdoutSha256=86e9b9bf73fd4ad8635b3ccf121c4e54d460d18aa4ffc211d28bfcf8d816298c;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;ms=94;recordSha256=b86f3d338ada27237f19ba75d335529f861fb2a4883db9a5cacf4fc38c90246e;requirementsLockSha256=ac50efeaf99480d25d1bb4c5f84feb92aae9a157d3a863a6b312c09fc04d0553;python=3.13.18 CPython main|Oct 26 2026 14:08:19 Clang 23.1.3;configSha256=62d6800bdd4f66872bc7c575012e97c7d0540ce85ab82916467fe70fd901f700;native=ACCEPT;missingCapabilities=KEY-BINDING+check:KB_REQUIRED;rule=NORM-PROC-1.4a"
+      },
+      {
+        "testId": "KB-02",
+        "observed": "NOT_SUPPORTED",
+        "detail": "stdoutSha256=298ec06f3861212ec505823e89694a9059358d63e8b37a0106dfed902b0a269c;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;ms=89;recordSha256=b86f3d338ada27237f19ba75d335529f861fb2a4883db9a5cacf4fc38c90246e;requirementsLockSha256=ac50efeaf99480d25d1bb4c5f84feb92aae9a157d3a863a6b312c09fc04d0553;python=3.13.18 CPython main|Oct 26 2026 14:08:19 Clang 23.1.3;configSha256=62d6800bdd4f66872bc7c575012e97c7d0540ce85ab82916467fe70fd901f700;native=ACCEPT;missingCapabilities=KEY-BINDING+check:KB_KEY_FROM_CNF;rule=NORM-PROC-1.4a"
+      },
+      {
+        "testId": "KB-03",
+        "observed": "NOT_SUPPORTED",
+        "detail": "stdoutSha256=362e9889b045f0a63fcc104b86a47a604cb0b90944fed68f7532ba2b5eb56e7f;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;ms=91;recordSha256=b86f3d338ada27237f19ba75d335529f861fb2a4883db9a5cacf4fc38c90246e;requirementsLockSha256=ac50efeaf99480d25d1bb4c5f84feb92aae9a157d3a863a6b312c09fc04d0553;python=3.13.18 CPython main|Oct 26 2026 14:08:19 Clang 23.1.3;configSha256=62d6800bdd4f66872bc7c575012e97c7d0540ce85ab82916467fe70fd901f700;native=ACCEPT;missingCapabilities=KEY-BINDING+check:KB_ALG_NONE;rule=NORM-PROC-1.4a"
+      },
+      {
+        "testId": "KB-04",
+        "observed": "NOT_SUPPORTED",
+        "detail": "stdoutSha256=9526650beb5fb3bb6b9ac7d22e45f176ce0c53811291f438a357f66f0ad10439;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;ms=89;recordSha256=b86f3d338ada27237f19ba75d335529f861fb2a4883db9a5cacf4fc38c90246e;requirementsLockSha256=ac50efeaf99480d25d1bb4c5f84feb92aae9a157d3a863a6b312c09fc04d0553;python=3.13.18 CPython main|Oct 26 2026 14:08:19 Clang 23.1.3;configSha256=62d6800bdd4f66872bc7c575012e97c7d0540ce85ab82916467fe70fd901f700;native=ACCEPT;missingCapabilities=KEY-BINDING+check:KB_KEY_FROM_CNF+check:KB_SIGNATURE;rule=NORM-PROC-1.4a"
+      },
+      {
+        "testId": "KB-05",
+        "observed": "NOT_SUPPORTED",
+        "detail": "stdoutSha256=bcb332efd91768d46959d96f8478f9d1d45d56c3d9974191eec8792c41f4d561;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;ms=87;recordSha256=b86f3d338ada27237f19ba75d335529f861fb2a4883db9a5cacf4fc38c90246e;requirementsLockSha256=ac50efeaf99480d25d1bb4c5f84feb92aae9a157d3a863a6b312c09fc04d0553;python=3.13.18 CPython main|Oct 26 2026 14:08:19 Clang 23.1.3;configSha256=62d6800bdd4f66872bc7c575012e97c7d0540ce85ab82916467fe70fd901f700;native=ACCEPT;missingCapabilities=KEY-BINDING+check:KB_SIGNATURE;rule=NORM-PROC-1.4a"
+      },
+      {
+        "testId": "KB-06",
+        "observed": "NOT_SUPPORTED",
+        "detail": "stdoutSha256=91885920e277b8a10499cbcfd5c5c3c288da71502d8829ee192e4ace8252a096;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;ms=88;recordSha256=b86f3d338ada27237f19ba75d335529f861fb2a4883db9a5cacf4fc38c90246e;requirementsLockSha256=ac50efeaf99480d25d1bb4c5f84feb92aae9a157d3a863a6b312c09fc04d0553;python=3.13.18 CPython main|Oct 26 2026 14:08:19 Clang 23.1.3;configSha256=62d6800bdd4f66872bc7c575012e97c7d0540ce85ab82916467fe70fd901f700;native=ACCEPT;missingCapabilities=KEY-BINDING+check:KB_TYP;rule=NORM-PROC-1.4a"
+      },
+      {
+        "testId": "KB-07",
+        "observed": "NOT_SUPPORTED",
+        "detail": "stdoutSha256=b53cebc5656cb4879df0ccf3dc22e13cf50dfc6c2960d1b88d486c41e00b97e3;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;ms=90;recordSha256=b86f3d338ada27237f19ba75d335529f861fb2a4883db9a5cacf4fc38c90246e;requirementsLockSha256=ac50efeaf99480d25d1bb4c5f84feb92aae9a157d3a863a6b312c09fc04d0553;python=3.13.18 CPython main|Oct 26 2026 14:08:19 Clang 23.1.3;configSha256=62d6800bdd4f66872bc7c575012e97c7d0540ce85ab82916467fe70fd901f700;native=ACCEPT;missingCapabilities=KEY-BINDING+check:KB_IAT_WINDOW;rule=NORM-PROC-1.4a"
+      },
+      {
+        "testId": "KB-08",
+        "observed": "NOT_SUPPORTED",
+        "detail": "stdoutSha256=00e198a68906c628fba9852e184780bcbc70c81dc1a029fc0bdd2cca543a82eb;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;ms=89;recordSha256=b86f3d338ada27237f19ba75d335529f861fb2a4883db9a5cacf4fc38c90246e;requirementsLockSha256=ac50efeaf99480d25d1bb4c5f84feb92aae9a157d3a863a6b312c09fc04d0553;python=3.13.18 CPython main|Oct 26 2026 14:08:19 Clang 23.1.3;configSha256=62d6800bdd4f66872bc7c575012e97c7d0540ce85ab82916467fe70fd901f700;native=ACCEPT;missingCapabilities=KEY-BINDING+check:KB_IAT_WINDOW;rule=NORM-PROC-1.4a"
+      },
+      {
+        "testId": "KB-09",
+        "observed": "NOT_SUPPORTED",
+        "detail": "stdoutSha256=33e168189082dada265d9e4de545071b8e77780f64fe3a150bad39dc4d47c0a1;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;ms=92;recordSha256=b86f3d338ada27237f19ba75d335529f861fb2a4883db9a5cacf4fc38c90246e;requirementsLockSha256=ac50efeaf99480d25d1bb4c5f84feb92aae9a157d3a863a6b312c09fc04d0553;python=3.13.18 CPython main|Oct 26 2026 14:08:19 Clang 23.1.3;configSha256=62d6800bdd4f66872bc7c575012e97c7d0540ce85ab82916467fe70fd901f700;native=ACCEPT;missingCapabilities=KEY-BINDING+check:KB_NONCE;rule=NORM-PROC-1.4a"
+      },
+      {
+        "testId": "KB-10",
+        "observed": "NOT_SUPPORTED",
+        "detail": "stdoutSha256=150a7c4718d47d216318191769bb8c53aad49a39ef0a7293d9497963b523b28e;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;ms=91;recordSha256=b86f3d338ada27237f19ba75d335529f861fb2a4883db9a5cacf4fc38c90246e;requirementsLockSha256=ac50efeaf99480d25d1bb4c5f84feb92aae9a157d3a863a6b312c09fc04d0553;python=3.13.18 CPython main|Oct 26 2026 14:08:19 Clang 23.1.3;configSha256=62d6800bdd4f66872bc7c575012e97c7d0540ce85ab82916467fe70fd901f700;native=ACCEPT;missingCapabilities=KEY-BINDING+check:KB_AUDIENCE;rule=NORM-PROC-1.4a"
+      },
+      {
+        "testId": "KB-11",
+        "observed": "NOT_SUPPORTED",
+        "detail": "stdoutSha256=9721a4e7253d7fb7b6a028ecda5d4f5ebbd7bf3c13989cf182959b817029f2ae;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;ms=88;recordSha256=b86f3d338ada27237f19ba75d335529f861fb2a4883db9a5cacf4fc38c90246e;requirementsLockSha256=ac50efeaf99480d25d1bb4c5f84feb92aae9a157d3a863a6b312c09fc04d0553;python=3.13.18 CPython main|Oct 26 2026 14:08:19 Clang 23.1.3;configSha256=62d6800bdd4f66872bc7c575012e97c7d0540ce85ab82916467fe70fd901f700;native=ACCEPT;missingCapabilities=KEY-BINDING+check:KB_SD_HASH;rule=NORM-PROC-1.4a"
+      },
+      {
+        "testId": "KB-12",
+        "observed": "NOT_SUPPORTED",
+        "detail": "stdoutSha256=b88b0a4add21f13e003cf70aa91e76ae08ce63b109ddf59bb8702e235380d8a3;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;ms=90;recordSha256=b86f3d338ada27237f19ba75d335529f861fb2a4883db9a5cacf4fc38c90246e;requirementsLockSha256=ac50efeaf99480d25d1bb4c5f84feb92aae9a157d3a863a6b312c09fc04d0553;python=3.13.18 CPython main|Oct 26 2026 14:08:19 Clang 23.1.3;configSha256=62d6800bdd4f66872bc7c575012e97c7d0540ce85ab82916467fe70fd901f700;native=ACCEPT;missingCapabilities=KEY-BINDING+check:KB_SD_HASH;rule=NORM-PROC-1.4a"
+      },
+      {
+        "testId": "KB-13",
+        "observed": "NOT_SUPPORTED",
+        "detail": "stdoutSha256=b6e98be88116eeaf260efc155c3112421605dac5e8fb00735fb0a355e1fb030d;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;ms=88;recordSha256=b86f3d338ada27237f19ba75d335529f861fb2a4883db9a5cacf4fc38c90246e;requirementsLockSha256=ac50efeaf99480d25d1bb4c5f84feb92aae9a157d3a863a6b312c09fc04d0553;python=3.13.18 CPython main|Oct 26 2026 14:08:19 Clang 23.1.3;configSha256=62d6800bdd4f66872bc7c575012e97c7d0540ce85ab82916467fe70fd901f700;native=ACCEPT;missingCapabilities=KEY-BINDING+check:KB_SD_HASH;rule=NORM-PROC-1.4a"
+      },
+      {
+        "testId": "KB-14",
+        "observed": "NOT_SUPPORTED",
+        "detail": "stdoutSha256=991882dd7a307fd4fd3a251c81c1e5ad537fae1eef95bb8692e9bf9f43f6d584;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;ms=90;recordSha256=b86f3d338ada27237f19ba75d335529f861fb2a4883db9a5cacf4fc38c90246e;requirementsLockSha256=ac50efeaf99480d25d1bb4c5f84feb92aae9a157d3a863a6b312c09fc04d0553;python=3.13.18 CPython main|Oct 26 2026 14:08:19 Clang 23.1.3;configSha256=62d6800bdd4f66872bc7c575012e97c7d0540ce85ab82916467fe70fd901f700;native=ACCEPT;missingCapabilities=KEY-BINDING+check:KB_NONCE;rule=NORM-PROC-1.4a"
+      }
+    ],
+    "outputHash": "3a50ed89d3d341b5298307fc8f73f22c3047be3ac6ca046b1e6e9591c026c8c1"
+  },
+  "judgeVerdict": {
+    "schema": "BB-JUDGE-1",
+    "planHash": "47c3e9845089f529f0a5bc9b9a59a17bc2d29d7e5067485f4de3912294527763",
+    "recorderOutputHash": "3a50ed89d3d341b5298307fc8f73f22c3047be3ac6ca046b1e6e9591c026c8c1",
+    "results": [
+      {
+        "testId": "KB-C01",
+        "expected": "ACCEPT",
+        "observed": "NOT_SUPPORTED",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "KB-C02",
+        "expected": "ACCEPT",
+        "observed": "NOT_SUPPORTED",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "KB-01",
+        "expected": "REJECT",
+        "observed": "NOT_SUPPORTED",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "KB-02",
+        "expected": "REJECT",
+        "observed": "NOT_SUPPORTED",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "KB-03",
+        "expected": "REJECT",
+        "observed": "NOT_SUPPORTED",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "KB-04",
+        "expected": "REJECT",
+        "observed": "NOT_SUPPORTED",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "KB-05",
+        "expected": "REJECT",
+        "observed": "NOT_SUPPORTED",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "KB-06",
+        "expected": "REJECT",
+        "observed": "NOT_SUPPORTED",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "KB-07",
+        "expected": "REJECT",
+        "observed": "NOT_SUPPORTED",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "KB-08",
+        "expected": "REJECT",
+        "observed": "NOT_SUPPORTED",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "KB-09",
+        "expected": "REJECT",
+        "observed": "NOT_SUPPORTED",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "KB-10",
+        "expected": "REJECT",
+        "observed": "NOT_SUPPORTED",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "KB-11",
+        "expected": "REJECT",
+        "observed": "NOT_SUPPORTED",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "KB-12",
+        "expected": "REJECT",
+        "observed": "NOT_SUPPORTED",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "KB-13",
+        "expected": "REJECT",
+        "observed": "NOT_SUPPORTED",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "KB-14",
+        "expected": "REJECT",
+        "observed": "NOT_SUPPORTED",
+        "match": "MISMATCH"
+      }
+    ],
+    "verdict": "MISMATCH",
+    "coverageStatus": "COMPLETE",
+    "coverageLimitationReason": null,
+    "verdictHash": "8e695e4f84df93ae53d0b16a49c36dd1f95c9240e849543dd3c5d3bf97821344"
+  },
+  "checkerResult": {
+    "schema": "BB-CHECK-1",
+    "planHash": "47c3e9845089f529f0a5bc9b9a59a17bc2d29d7e5067485f4de3912294527763",
+    "judgeVerdictHash": "8e695e4f84df93ae53d0b16a49c36dd1f95c9240e849543dd3c5d3bf97821344",
+    "result": "AGREE",
+    "reasons": []
+  }
+}

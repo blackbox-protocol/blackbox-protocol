@@ -1,0 +1,559 @@
+{
+  "schema": "bb-lf2-corrected-summary-3",
+  "note": "Corrected, machine-readable view. The signed observations are the receipts named here (unchanged); corrections come only from RESULTS-AMENDMENT-1.md (Chair AGREE) and RESULTS-AMENDMENT-2.md. VERIFIER and LIMITED runs must not be merged into one ranking. Amendment 3 (C3-1) applied to python-sd-jwt-v2.3.",
+  "scopeNotes": [
+    "EdDSA holder keys and KB-JWTs only",
+    "Black Box's own corpora; no third-party corpus run",
+    "a matching REJECT is not shown to be for the registered reason",
+    "TEST signing key; receipts show integrity of the recorded evidence, not library correctness"
+  ],
+  "blanketRejectionControl": [
+    "CF2-D03",
+    "CF2-D05",
+    "CF2-H02"
+  ],
+  "runs": {
+    "sd-jwt-js-v2.3": {
+      "adapterClass": "VERIFIER",
+      "library": "@sd-jwt/core@0.19.0",
+      "corpusId": "BBP-SDJWT-CORPUS-v2.3",
+      "receiptSha256": "0c50c7c8d22a2695c89c3ce923d2487f516c9c1369d36188d89aa69d4261b743",
+      "receiptSha256InSummary": "0c50c7c8d22a2695c89c3ce923d2487f516c9c1369d36188d89aa69d4261b743",
+      "executable": true,
+      "gradedCount": 10,
+      "gradedMatchingExpectation": 6,
+      "notSupportedCount": 1,
+      "inconclusiveCount": 1,
+      "cases": [
+        {
+          "caseId": "CF2-D01",
+          "expected": "REJECT",
+          "recordedObserved": "ACCEPT",
+          "correctedObserved": "ACCEPT"
+        },
+        {
+          "caseId": "CF2-D02",
+          "expected": "REJECT",
+          "recordedObserved": "ACCEPT",
+          "correctedObserved": "ACCEPT"
+        },
+        {
+          "caseId": "CF2-D03",
+          "expected": "ACCEPT",
+          "recordedObserved": "ACCEPT",
+          "correctedObserved": "ACCEPT"
+        },
+        {
+          "caseId": "CF2-D04",
+          "expected": "REJECT",
+          "recordedObserved": "ACCEPT",
+          "correctedObserved": "ACCEPT"
+        },
+        {
+          "caseId": "CF2-D05",
+          "expected": "ACCEPT",
+          "recordedObserved": "ACCEPT",
+          "correctedObserved": "ACCEPT"
+        },
+        {
+          "caseId": "CF2-D06",
+          "expected": "REJECT",
+          "recordedObserved": "REJECT",
+          "correctedObserved": "REJECT"
+        },
+        {
+          "caseId": "CF2-D07",
+          "expected": "REJECT",
+          "recordedObserved": "ACCEPT",
+          "correctedObserved": "ACCEPT"
+        },
+        {
+          "caseId": "CF2-H01",
+          "expected": "REJECT",
+          "recordedObserved": "ERROR",
+          "correctedObserved": "ERROR"
+        },
+        {
+          "caseId": "CF2-H02",
+          "expected": "ACCEPT",
+          "recordedObserved": "ACCEPT",
+          "correctedObserved": "ACCEPT"
+        },
+        {
+          "caseId": "CF2-J01",
+          "expected": "REJECT",
+          "recordedObserved": "REJECT",
+          "correctedObserved": "REJECT"
+        },
+        {
+          "caseId": "CF2-K01",
+          "expected": "REJECT",
+          "recordedObserved": "REJECT",
+          "correctedObserved": "REJECT"
+        },
+        {
+          "caseId": "CF2-V01",
+          "expected": "REJECT",
+          "recordedObserved": "NOT_SUPPORTED",
+          "correctedObserved": "NOT_SUPPORTED"
+        }
+      ],
+      "pairStatus": {
+        "H01/H02": "not shown"
+      },
+      "reportedStandalone": {
+        "graded": 9,
+        "matching": 5
+      },
+      "reportedPairsDiscriminating": 0
+    },
+    "sd-jwt-js-v2.1": {
+      "adapterClass": "VERIFIER",
+      "library": "@sd-jwt/core@0.19.0",
+      "corpusId": "BBP-SDJWT-CORPUS-v2.1",
+      "receiptSha256": "513262a0e8f7e1d8c542622cf4aadbf0238f57da6a69ddda47ca4f125ed41a07",
+      "receiptSha256InSummary": "513262a0e8f7e1d8c542622cf4aadbf0238f57da6a69ddda47ca4f125ed41a07",
+      "executable": false,
+      "gradedCount": 0,
+      "gradedMatchingExpectation": 0,
+      "notSupportedCount": 0,
+      "inconclusiveCount": 3,
+      "cases": [
+        {
+          "caseId": "CF2-V02",
+          "expected": "ACCEPT",
+          "recordedObserved": "ERROR",
+          "correctedObserved": "ERROR",
+          "note": "NOT EXECUTABLE with this adapter (amendment 2): needs issuer metadata"
+        },
+        {
+          "caseId": "CF2-V03",
+          "expected": "REJECT",
+          "recordedObserved": "ERROR",
+          "correctedObserved": "ERROR",
+          "note": "NOT EXECUTABLE with this adapter (amendment 2): needs issuer metadata"
+        },
+        {
+          "caseId": "CF2-V04",
+          "expected": "REJECT",
+          "recordedObserved": "ERROR",
+          "correctedObserved": "ERROR",
+          "note": "NOT EXECUTABLE with this adapter (amendment 2): needs issuer metadata"
+        }
+      ]
+    },
+    "sd-jwt-js-latest-v2.3": {
+      "adapterClass": "VERIFIER",
+      "library": "@sd-jwt/core@0.25.1",
+      "corpusId": "BBP-SDJWT-CORPUS-v2.3",
+      "receiptSha256": "d9a782b2b8572ea57ddf188e87a5407f9566ba6b07ee8378c7959c75288fd0b9",
+      "receiptSha256InSummary": "d9a782b2b8572ea57ddf188e87a5407f9566ba6b07ee8378c7959c75288fd0b9",
+      "executable": true,
+      "gradedCount": 11,
+      "gradedMatchingExpectation": 11,
+      "notSupportedCount": 1,
+      "inconclusiveCount": 0,
+      "cases": [
+        {
+          "caseId": "CF2-D01",
+          "expected": "REJECT",
+          "recordedObserved": "REJECT",
+          "correctedObserved": "REJECT"
+        },
+        {
+          "caseId": "CF2-D02",
+          "expected": "REJECT",
+          "recordedObserved": "REJECT",
+          "correctedObserved": "REJECT"
+        },
+        {
+          "caseId": "CF2-D03",
+          "expected": "ACCEPT",
+          "recordedObserved": "ACCEPT",
+          "correctedObserved": "ACCEPT"
+        },
+        {
+          "caseId": "CF2-D04",
+          "expected": "REJECT",
+          "recordedObserved": "REJECT",
+          "correctedObserved": "REJECT"
+        },
+        {
+          "caseId": "CF2-D05",
+          "expected": "ACCEPT",
+          "recordedObserved": "ACCEPT",
+          "correctedObserved": "ACCEPT"
+        },
+        {
+          "caseId": "CF2-D06",
+          "expected": "REJECT",
+          "recordedObserved": "REJECT",
+          "correctedObserved": "REJECT"
+        },
+        {
+          "caseId": "CF2-D07",
+          "expected": "REJECT",
+          "recordedObserved": "REJECT",
+          "correctedObserved": "REJECT"
+        },
+        {
+          "caseId": "CF2-H01",
+          "expected": "REJECT",
+          "recordedObserved": "REJECT",
+          "correctedObserved": "REJECT"
+        },
+        {
+          "caseId": "CF2-H02",
+          "expected": "ACCEPT",
+          "recordedObserved": "ACCEPT",
+          "correctedObserved": "ACCEPT"
+        },
+        {
+          "caseId": "CF2-J01",
+          "expected": "REJECT",
+          "recordedObserved": "REJECT",
+          "correctedObserved": "REJECT"
+        },
+        {
+          "caseId": "CF2-K01",
+          "expected": "REJECT",
+          "recordedObserved": "REJECT",
+          "correctedObserved": "REJECT"
+        },
+        {
+          "caseId": "CF2-V01",
+          "expected": "REJECT",
+          "recordedObserved": "NOT_SUPPORTED",
+          "correctedObserved": "NOT_SUPPORTED"
+        }
+      ],
+      "pairStatus": {
+        "H01/H02": "discriminates"
+      },
+      "reportedStandalone": {
+        "graded": 9,
+        "matching": 9
+      },
+      "reportedPairsDiscriminating": 1
+    },
+    "sd-jwt-js-latest-v2.1": {
+      "adapterClass": "VERIFIER",
+      "library": "@sd-jwt/core@0.25.1",
+      "corpusId": "BBP-SDJWT-CORPUS-v2.1",
+      "receiptSha256": "c04f62373031481c26d84dcd0fc8614938044170ef493860fbd80f9abfe7d820",
+      "receiptSha256InSummary": "c04f62373031481c26d84dcd0fc8614938044170ef493860fbd80f9abfe7d820",
+      "executable": false,
+      "gradedCount": 0,
+      "gradedMatchingExpectation": 0,
+      "notSupportedCount": 0,
+      "inconclusiveCount": 3,
+      "cases": [
+        {
+          "caseId": "CF2-V02",
+          "expected": "ACCEPT",
+          "recordedObserved": "ERROR",
+          "correctedObserved": "ERROR",
+          "note": "NOT EXECUTABLE with this adapter (amendment 2): needs issuer metadata"
+        },
+        {
+          "caseId": "CF2-V03",
+          "expected": "REJECT",
+          "recordedObserved": "ERROR",
+          "correctedObserved": "ERROR",
+          "note": "NOT EXECUTABLE with this adapter (amendment 2): needs issuer metadata"
+        },
+        {
+          "caseId": "CF2-V04",
+          "expected": "REJECT",
+          "recordedObserved": "ERROR",
+          "correctedObserved": "ERROR",
+          "note": "NOT EXECUTABLE with this adapter (amendment 2): needs issuer metadata"
+        }
+      ]
+    },
+    "python-sd-jwt-v2.3": {
+      "adapterClass": "VERIFIER",
+      "library": "sd-jwt@0.10.4",
+      "corpusId": "BBP-SDJWT-CORPUS-v2.3",
+      "receiptSha256": "bac92e7cbb07d82d989908b52cfae8d80d72f52451869727cb9d843d6bfa712a",
+      "receiptSha256InSummary": "bac92e7cbb07d82d989908b52cfae8d80d72f52451869727cb9d843d6bfa712a",
+      "executable": true,
+      "gradedCount": 1,
+      "gradedMatchingExpectation": 1,
+      "notSupportedCount": 11,
+      "inconclusiveCount": 0,
+      "cases": [
+        {
+          "caseId": "CF2-D01",
+          "expected": "REJECT",
+          "recordedObserved": "ACCEPT",
+          "correctedObserved": "NOT_SUPPORTED",
+          "note": "amendment 3 C3-1: check not exercised by the SDJWTVerifier constructor"
+        },
+        {
+          "caseId": "CF2-D02",
+          "expected": "REJECT",
+          "recordedObserved": "ACCEPT",
+          "correctedObserved": "NOT_SUPPORTED",
+          "note": "amendment 3 C3-1: check not exercised by the SDJWTVerifier constructor"
+        },
+        {
+          "caseId": "CF2-D03",
+          "expected": "ACCEPT",
+          "recordedObserved": "ACCEPT",
+          "correctedObserved": "NOT_SUPPORTED",
+          "note": "amendment 3 C3-1: check not exercised by the SDJWTVerifier constructor"
+        },
+        {
+          "caseId": "CF2-D04",
+          "expected": "REJECT",
+          "recordedObserved": "ACCEPT",
+          "correctedObserved": "NOT_SUPPORTED",
+          "note": "amendment 3 C3-1: check not exercised by the SDJWTVerifier constructor"
+        },
+        {
+          "caseId": "CF2-D05",
+          "expected": "ACCEPT",
+          "recordedObserved": "ACCEPT",
+          "correctedObserved": "NOT_SUPPORTED",
+          "note": "amendment 3 C3-1: check not exercised by the SDJWTVerifier constructor"
+        },
+        {
+          "caseId": "CF2-D06",
+          "expected": "REJECT",
+          "recordedObserved": "ACCEPT",
+          "correctedObserved": "NOT_SUPPORTED",
+          "note": "amendment 3 C3-1: check not exercised by the SDJWTVerifier constructor"
+        },
+        {
+          "caseId": "CF2-D07",
+          "expected": "REJECT",
+          "recordedObserved": "ACCEPT",
+          "correctedObserved": "NOT_SUPPORTED",
+          "note": "amendment 3 C3-1: check not exercised by the SDJWTVerifier constructor"
+        },
+        {
+          "caseId": "CF2-H01",
+          "expected": "REJECT",
+          "recordedObserved": "ACCEPT",
+          "correctedObserved": "NOT_SUPPORTED",
+          "note": "amendment 3 C3-1: check not exercised by the SDJWTVerifier constructor"
+        },
+        {
+          "caseId": "CF2-H02",
+          "expected": "ACCEPT",
+          "recordedObserved": "ACCEPT",
+          "correctedObserved": "NOT_SUPPORTED",
+          "note": "amendment 3 C3-1: check not exercised by the SDJWTVerifier constructor"
+        },
+        {
+          "caseId": "CF2-J01",
+          "expected": "REJECT",
+          "recordedObserved": "REJECT",
+          "correctedObserved": "REJECT"
+        },
+        {
+          "caseId": "CF2-K01",
+          "expected": "REJECT",
+          "recordedObserved": "NOT_SUPPORTED",
+          "correctedObserved": "NOT_SUPPORTED"
+        },
+        {
+          "caseId": "CF2-V01",
+          "expected": "REJECT",
+          "recordedObserved": "NOT_SUPPORTED",
+          "correctedObserved": "NOT_SUPPORTED"
+        }
+      ],
+      "pairStatus": {
+        "H01/H02": "not shown"
+      },
+      "reportedStandalone": {
+        "graded": 1,
+        "matching": 1
+      },
+      "reportedPairsDiscriminating": 0,
+      "blanketRejectionControl": "VOID: no graded ACCEPT; nothing in this run rules out rejecting everything"
+    },
+    "python-sd-jwt-v2.1": {
+      "adapterClass": "VERIFIER",
+      "library": "sd-jwt@0.10.4",
+      "corpusId": "BBP-SDJWT-CORPUS-v2.1",
+      "receiptSha256": "c1aae6102636e1233e7b94a26ee8f912bb958cc61b56117d5a1f4fb61e982502",
+      "receiptSha256InSummary": "c1aae6102636e1233e7b94a26ee8f912bb958cc61b56117d5a1f4fb61e982502",
+      "executable": false,
+      "gradedCount": 0,
+      "gradedMatchingExpectation": 0,
+      "notSupportedCount": 0,
+      "inconclusiveCount": 3,
+      "cases": [
+        {
+          "caseId": "CF2-V02",
+          "expected": "ACCEPT",
+          "recordedObserved": "ERROR",
+          "correctedObserved": "ERROR",
+          "note": "NOT EXECUTABLE with this adapter (amendment 2): needs issuer metadata"
+        },
+        {
+          "caseId": "CF2-V03",
+          "expected": "REJECT",
+          "recordedObserved": "ERROR",
+          "correctedObserved": "ERROR",
+          "note": "NOT EXECUTABLE with this adapter (amendment 2): needs issuer metadata"
+        },
+        {
+          "caseId": "CF2-V04",
+          "expected": "REJECT",
+          "recordedObserved": "ERROR",
+          "correctedObserved": "ERROR",
+          "note": "NOT EXECUTABLE with this adapter (amendment 2): needs issuer metadata"
+        }
+      ]
+    },
+    "a Rust SD-JWT library (held for disclosure)-v2.3": {
+      "adapterClass": "LIMITED",
+      "library": "a Rust SD-JWT library (held for disclosure)",
+      "corpusId": "BBP-SDJWT-CORPUS-v2.3",
+      "receiptSha256": "e7f8af5c7c537741380e41e34591904cbe244a830fb0167f953a738ee58358a4",
+      "receiptSha256InSummary": "e7f8af5c7c537741380e41e34591904cbe244a830fb0167f953a738ee58358a4",
+      "executable": true,
+      "gradedCount": 7,
+      "gradedMatchingExpectation": 6,
+      "notSupportedCount": 5,
+      "inconclusiveCount": 0,
+      "cases": [
+        {
+          "caseId": "CF2-D01",
+          "expected": "REJECT",
+          "recordedObserved": "REJECT",
+          "correctedObserved": "REJECT"
+        },
+        {
+          "caseId": "CF2-D02",
+          "expected": "REJECT",
+          "recordedObserved": "ACCEPT",
+          "correctedObserved": "ACCEPT"
+        },
+        {
+          "caseId": "CF2-D03",
+          "expected": "ACCEPT",
+          "recordedObserved": "ACCEPT",
+          "correctedObserved": "ACCEPT"
+        },
+        {
+          "caseId": "CF2-D04",
+          "expected": "REJECT",
+          "recordedObserved": "REJECT",
+          "correctedObserved": "REJECT"
+        },
+        {
+          "caseId": "CF2-D05",
+          "expected": "ACCEPT",
+          "recordedObserved": "ACCEPT",
+          "correctedObserved": "ACCEPT"
+        },
+        {
+          "caseId": "CF2-D06",
+          "expected": "REJECT",
+          "recordedObserved": "REJECT",
+          "correctedObserved": "REJECT"
+        },
+        {
+          "caseId": "CF2-D07",
+          "expected": "REJECT",
+          "recordedObserved": "REJECT",
+          "correctedObserved": "REJECT"
+        },
+        {
+          "caseId": "CF2-H01",
+          "expected": "REJECT",
+          "recordedObserved": "ACCEPT",
+          "correctedObserved": "NOT_SUPPORTED",
+          "note": "amendment 1 F1: check SD_ALG not exercised by the disclosure-decoding function"
+        },
+        {
+          "caseId": "CF2-H02",
+          "expected": "ACCEPT",
+          "recordedObserved": "ACCEPT",
+          "correctedObserved": "NOT_SUPPORTED",
+          "note": "amendment 1 F1: check SD_ALG not exercised by the disclosure-decoding function"
+        },
+        {
+          "caseId": "CF2-J01",
+          "expected": "REJECT",
+          "recordedObserved": "NOT_SUPPORTED",
+          "correctedObserved": "NOT_SUPPORTED"
+        },
+        {
+          "caseId": "CF2-K01",
+          "expected": "REJECT",
+          "recordedObserved": "NOT_SUPPORTED",
+          "correctedObserved": "NOT_SUPPORTED"
+        },
+        {
+          "caseId": "CF2-V01",
+          "expected": "REJECT",
+          "recordedObserved": "NOT_SUPPORTED",
+          "correctedObserved": "NOT_SUPPORTED"
+        }
+      ],
+      "pairStatus": {
+        "H01/H02": "not shown"
+      },
+      "reportedStandalone": {
+        "graded": 7,
+        "matching": 6
+      },
+      "reportedPairsDiscriminating": 0
+    },
+    "a Rust SD-JWT library (held for disclosure)-v2.1": {
+      "adapterClass": "LIMITED",
+      "library": "a Rust SD-JWT library (held for disclosure)",
+      "corpusId": "BBP-SDJWT-CORPUS-v2.1",
+      "receiptSha256": "3efe4d8fc0e93f958ea9d54a328ae7dfe4bb6754fe20ce50219da6e1a1e97f82",
+      "receiptSha256InSummary": "3efe4d8fc0e93f958ea9d54a328ae7dfe4bb6754fe20ce50219da6e1a1e97f82",
+      "executable": false,
+      "gradedCount": 0,
+      "gradedMatchingExpectation": 0,
+      "notSupportedCount": 3,
+      "inconclusiveCount": 0,
+      "cases": [
+        {
+          "caseId": "CF2-V02",
+          "expected": "ACCEPT",
+          "recordedObserved": "NOT_SUPPORTED",
+          "correctedObserved": "NOT_SUPPORTED",
+          "note": "NOT EXECUTABLE with this adapter (amendment 2): needs issuer metadata"
+        },
+        {
+          "caseId": "CF2-V03",
+          "expected": "REJECT",
+          "recordedObserved": "NOT_SUPPORTED",
+          "correctedObserved": "NOT_SUPPORTED",
+          "note": "NOT EXECUTABLE with this adapter (amendment 2): needs issuer metadata"
+        },
+        {
+          "caseId": "CF2-V04",
+          "expected": "REJECT",
+          "recordedObserved": "NOT_SUPPORTED",
+          "correctedObserved": "NOT_SUPPORTED",
+          "note": "NOT EXECUTABLE with this adapter (amendment 2): needs issuer metadata"
+        }
+      ]
+    }
+  },
+  "h01h02Pairs": {
+    "sd-jwt-js-latest": "discriminates (H01 REJECT, H02 ACCEPT; source: getSdAlgAndPayload 337-345)",
+    "sd-jwt-js": "not shown (H01 ERROR from node:crypto, H02 ACCEPT; source: no library check, value handed to caller's hasher)",
+    "python-sd-jwt": "not graded (both NOT_SUPPORTED after C3-1)",
+    "a Rust SD-JWT library (held for disclosure)": "not graded (both NOT_SUPPORTED after F1)"
+  },
+  "pairRule": "amendment 4 R4-1: the ACCEPT member of a pair counts only if the pair discriminates; otherwise neither member counts",
+  "pairs": [
+    {
+      "accept": "CF2-H02",
+      "reject": "CF2-H01",
+      "field": "_sd_alg"
+    }
+  ]
+}

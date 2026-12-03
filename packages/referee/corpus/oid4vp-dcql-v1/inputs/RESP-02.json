@@ -1,0 +1,41 @@
+{
+ "authorizationRequest": {
+  "client_id": "x509_san_dns:verifier.bbp-oid4vp.example",
+  "nonce": "bbp-oid4vp-nonce-0001",
+  "response_type": "vp_token",
+  "response_mode": "direct_post",
+  "dcql_query": {
+   "credentials": [
+    {
+     "id": "pid",
+     "format": "dc+sd-jwt",
+     "meta": {
+      "vct_values": [
+       "urn:eudi:pid:1"
+      ]
+     },
+     "claims": [
+      {
+       "path": [
+        "given_name"
+       ]
+      },
+      {
+       "path": [
+        "family_name"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "authorizationResponse": {
+  "vp_token": {
+   "pid": []
+  }
+ },
+ "verifiedPresentations": {
+  "pid": []
+ }
+}

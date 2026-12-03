@@ -1,0 +1,25 @@
+{
+  "schema": "bbp-offline-http-response-1",
+  "note": "Offline stand-in for the HTTPS retrieval of the JWT VC Issuer Metadata (CF2-P2 parameter issuerMetadataRetrieval).",
+  "request": {
+    "method": "GET",
+    "url": "https://vc-issuer.cf2.example/.well-known/jwt-vc-issuer"
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+      "issuer": "https://vc-issuer.cf2.example",
+      "jwks": {
+        "keys": [
+          {
+            "kid": "cf21-vc-key-1",
+            "kty": "OKP",
+            "crv": "Ed25519",
+            "x": "o8ybd63-H_sHYLVX44p__YHNyCJL9gkgxajaX98eHjg"
+          }
+        ]
+      }
+    }
+  }
+}

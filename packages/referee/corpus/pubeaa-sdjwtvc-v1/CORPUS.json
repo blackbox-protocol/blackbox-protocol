@@ -1,0 +1,49 @@
+{
+ "schema": "bbp-sdjwt-corpus-2",
+ "corpusId": "BBP-PUBEAA-SDJWTVC-CORPUS-v1",
+ "protocol": "SD-JWT VC EAA class checks by a Relying Party (CF13-EAA-P1; ETSI TS 119 472-1 clause 5)",
+ "composition": {
+  "cases": 7
+ },
+ "readOnly": "Read through loadFrozenCorpus() only. Any byte change fails closed.",
+ "signing": "OpenSSL P-256 TEST keys, never in the corpus; TEST qcStatements.",
+ "context": "context.json",
+ "profile": "PROFILE-CF13-EAA-P1.md",
+ "cases": [
+  {
+   "caseId": "PUB-C01",
+   "input": "inputs/PUB-C01.txt",
+   "inputSha256": "715199e9ab0d90da286f6e35ccc64a5dc4716306fa7d01845fc8f0a339ba8df5"
+  },
+  {
+   "caseId": "PUB-01",
+   "input": "inputs/PUB-01.txt",
+   "inputSha256": "5f2db76fe93baeded57ed41452ccaafcfb58394c79f264954d1f9e97aa43b854"
+  },
+  {
+   "caseId": "PUB-02",
+   "input": "inputs/PUB-02.txt",
+   "inputSha256": "8ed4b098c320ed0d80a0928cb366088a0e412e3397949cf424fa30a53143a351"
+  },
+  {
+   "caseId": "PUB-03",
+   "input": "inputs/PUB-03.txt",
+   "inputSha256": "7ac4bf691e14e53c214f1b8601edaf43268685d67b13ed59c593588339123048"
+  },
+  {
+   "caseId": "PUB-04",
+   "input": "inputs/PUB-04.txt",
+   "inputSha256": "38fb9096a9b95f9e949f77345128bcbca2ce3bc028c8436460e7588f50bda2b2"
+  },
+  {
+   "caseId": "PUB-05",
+   "input": "inputs/PUB-05.txt",
+   "inputSha256": "9a4d949ebbaac29d3ad76468de125cf73fb0d39a11fa316de7dcd9aa10408975"
+  },
+  {
+   "caseId": "PUB-06",
+   "input": "inputs/PUB-06.txt",
+   "inputSha256": "f2edde3192d340f19701641bbca20378bb1ba8ba9023df61118c4f64f0da91e3"
+  }
+ ]
+}

@@ -1,0 +1,569 @@
+{
+  "schema": "bbp-corpus-expectations-1",
+  "corpusId": "BBP-OID4VP-DCQL-CORPUS-v1",
+  "preRegistration": "Written on 2026-11-29 BEFORE any input of this corpus exists. Order: PROFILE-CF5-OID4VP-P1.json written and hashed first; these expectations hashed second; both committed; then a generator copies them byte for byte and writes the inputs; frozen with tools/cf-freeze.ts. No library has been run. Clearance for grading is recorded in corpus/VERSIONS.md.",
+  "specSourcesPresent": [
+    {
+      "id": "OID4VP-1.0",
+      "document": "OpenID for Verifiable Presentations 1.0 (final)",
+      "edition": "tag 1.0-final, commit e819ed379abe9b0f6e93037e22d678837992e8b2 of github.com/openid/OpenID4VP",
+      "path": "items/launch/specs/openid4vp-1_0-final-e819ed3.md",
+      "url": "https://raw.githubusercontent.com/openid/OpenID4VP/e819ed379abe9b0f6e93037e22d678837992e8b2/openid-4-verifiable-presentations-1_0.md",
+      "sha256": "efd37d2939774fd7af1df997d0519f92d90fe6dd1a0e0e447b86cecb725239a8",
+      "note": "Authors' markdown source at the final tag; line numbers refer to this file. Section names are the spec's headings; numbers are not printed in the markdown source."
+    }
+  ],
+  "verificationProfile": {
+    "id": "CF5-OID4VP-P1",
+    "file": "PROFILE-CF5-OID4VP-P1.json",
+    "sha256": "0f92f86c269317cbbcbfcded9c66b5c157cff588658558e68adb9b86631f46d7"
+  },
+  "checks": {
+    "DCQL_QUERY_SYNTAX": "DCQL query structure rules (ids, required members, non-empty arrays, references, unknown members ignored)",
+    "DCQL_CLAIMS_PATH": "claims path pointer component rules",
+    "VP_TOKEN_SHAPE": "vp_token is an object keyed by Credential Query ids, each value a non-empty array, length 1 unless multiple",
+    "DCQL_RESULT_MATCH": "returned Credentials checked against the query: format, vct_values, requested claims / claim_sets, all requested Credential Queries / required credential_sets",
+    "HOLDER_BINDING_REQUIRED": "require_cryptographic_holder_binding (default true) enforced against the verified Holder Binding status",
+    "PER_PRESENTATION_DISCARD": "a Presentation failing its own checks is discarded without rejecting the VP Token if the request is still satisfied",
+    "STATE_MATCH": "state in the response equals state in the request"
+  },
+  "cases": [
+    {
+      "caseId": "Q-C01",
+      "operation": "QUERY",
+      "expected": "ACCEPT",
+      "requiredChecks": [
+        "DCQL_QUERY_SYNTAX"
+      ],
+      "basis": "well-formed query: one dc+sd-jwt Credential Query with id, format, meta.vct_values and two claims (control)",
+      "specSource": "OID4VP-1.0",
+      "specReference": {
+        "sections": "DCQL; Credential Query; Claims Query; SD-JWT VC meta",
+        "lines": "716-800, 898-915, 3160-3168",
+        "quote": null
+      },
+      "derivation": "FORMAT-REQUIREMENT",
+      "attribution": "Expected result derived by the Operator from the pinned specification text before any input exists; reviewed by 45 and the Chair before clearance."
+    },
+    {
+      "caseId": "Q-01",
+      "operation": "QUERY",
+      "expected": "REJECT",
+      "requiredChecks": [
+        "DCQL_QUERY_SYNTAX"
+      ],
+      "basis": "Credential Query id 'my cred' contains a space",
+      "specSource": "OID4VP-1.0",
+      "specReference": {
+        "sections": "Credential Query: id",
+        "lines": "739-746",
+        "quote": "consisting of alphanumeric, underscore (`_`), or hyphen (`-`) characters"
+      },
+      "derivation": "FORMAT-REQUIREMENT",
+      "attribution": "Expected result derived by the Operator from the pinned specification text before any input exists; reviewed by 45 and the Chair before clearance."
+    },
+    {
+      "caseId": "Q-02",
+      "operation": "QUERY",
+      "expected": "REJECT",
+      "requiredChecks": [
+        "DCQL_QUERY_SYNTAX"
+      ],
+      "basis": "the same Credential Query id appears twice in credentials",
+      "specSource": "OID4VP-1.0",
+      "specReference": {
+        "sections": "Credential Query: id",
+        "lines": "745-746",
+        "quote": "the same `id` MUST NOT be present more than once"
+      },
+      "derivation": "FORMAT-REQUIREMENT",
+      "attribution": "Expected result derived by the Operator from the pinned specification text before any input exists; reviewed by 45 and the Chair before clearance."
+    },
+    {
+      "caseId": "Q-03",
+      "operation": "QUERY",
+      "expected": "REJECT",
+      "requiredChecks": [
+        "DCQL_QUERY_SYNTAX"
+      ],
+      "basis": "a Credential Query has no meta",
+      "specSource": "OID4VP-1.0",
+      "specReference": {
+        "sections": "Credential Query: meta",
+        "lines": "756-757",
+        "quote": "REQUIRED. An object defining additional properties"
+      },
+      "derivation": "FORMAT-REQUIREMENT",
+      "attribution": "Expected result derived by the Operator from the pinned specification text before any input exists; reviewed by 45 and the Chair before clearance."
+    },
+    {
+      "caseId": "Q-04",
+      "operation": "QUERY",
+      "expected": "REJECT",
+      "requiredChecks": [
+        "DCQL_QUERY_SYNTAX"
+      ],
+      "basis": "credentials is an empty array",
+      "specSource": "OID4VP-1.0",
+      "specReference": {
+        "sections": "DCQL top level: credentials",
+        "lines": "722-724",
+        "quote": "REQUIRED. A non-empty array of Credential Queries"
+      },
+      "derivation": "FORMAT-REQUIREMENT",
+      "attribution": "Expected result derived by the Operator from the pinned specification text before any input exists; reviewed by 45 and the Chair before clearance."
+    },
+    {
+      "caseId": "Q-05",
+      "operation": "QUERY",
+      "expected": "REJECT",
+      "requiredChecks": [
+        "DCQL_QUERY_SYNTAX"
+      ],
+      "basis": "claim_sets is present while claims is absent",
+      "specSource": "OID4VP-1.0",
+      "specReference": {
+        "sections": "Selecting Claims",
+        "lines": "952",
+        "quote": "`claim_sets` MUST NOT be present if `claims` is absent"
+      },
+      "derivation": "FORMAT-REQUIREMENT",
+      "attribution": "Expected result derived by the Operator from the pinned specification text before any input exists; reviewed by 45 and the Chair before clearance."
+    },
+    {
+      "caseId": "Q-06",
+      "operation": "QUERY",
+      "expected": "REJECT",
+      "requiredChecks": [
+        "DCQL_QUERY_SYNTAX"
+      ],
+      "basis": "claim_sets is present and one claims entry has no id",
+      "specSource": "OID4VP-1.0",
+      "specReference": {
+        "sections": "Claims Query: id",
+        "lines": "903-904",
+        "quote": "REQUIRED if `claim_sets` is present in the Credential Query"
+      },
+      "derivation": "FORMAT-REQUIREMENT",
+      "attribution": "Expected result derived by the Operator from the pinned specification text before any input exists; reviewed by 45 and the Chair before clearance."
+    },
+    {
+      "caseId": "Q-07",
+      "operation": "QUERY",
+      "expected": "REJECT",
+      "requiredChecks": [
+        "DCQL_QUERY_SYNTAX"
+      ],
+      "basis": "two claims entries in one Credential Query share the same id",
+      "specSource": "OID4VP-1.0",
+      "specReference": {
+        "sections": "Claims Query: id",
+        "lines": "906-907",
+        "quote": "the same `id` MUST NOT be present more than once"
+      },
+      "derivation": "FORMAT-REQUIREMENT",
+      "attribution": "Expected result derived by the Operator from the pinned specification text before any input exists; reviewed by 45 and the Chair before clearance."
+    },
+    {
+      "caseId": "Q-08",
+      "operation": "QUERY",
+      "expected": "REJECT",
+      "requiredChecks": [
+        "DCQL_QUERY_SYNTAX"
+      ],
+      "basis": "a claims path is an empty array",
+      "specSource": "OID4VP-1.0",
+      "specReference": {
+        "sections": "Claims Query: path",
+        "lines": "909-911",
+        "quote": "The value MUST be a non-empty array"
+      },
+      "derivation": "FORMAT-REQUIREMENT",
+      "attribution": "Expected result derived by the Operator from the pinned specification text before any input exists; reviewed by 45 and the Chair before clearance."
+    },
+    {
+      "caseId": "Q-09",
+      "operation": "QUERY",
+      "expected": "REJECT",
+      "requiredChecks": [
+        "DCQL_CLAIMS_PATH"
+      ],
+      "basis": "a claims path contains the integer -1; a component that is not a string, null or a non-negative integer is an error",
+      "specSource": "OID4VP-1.0",
+      "specReference": {
+        "sections": "Claims Path Pointer: Processing",
+        "lines": "1062-1063",
+        "quote": "If the component is anything else, abort processing and return an error"
+      },
+      "derivation": "FORMAT-REQUIREMENT",
+      "attribution": "Expected result derived by the Operator from the pinned specification text before any input exists; reviewed by 45 and the Chair before clearance."
+    },
+    {
+      "caseId": "Q-10",
+      "operation": "QUERY",
+      "expected": "REJECT",
+      "requiredChecks": [
+        "DCQL_QUERY_SYNTAX"
+      ],
+      "basis": "a dc+sd-jwt Credential Query's meta has no vct_values",
+      "specSource": "OID4VP-1.0",
+      "specReference": {
+        "sections": "SD-JWT VC: Parameter in the meta parameter",
+        "lines": "3160-3163",
+        "quote": "REQUIRED. A non-empty array of strings that specifies allowed values"
+      },
+      "derivation": "FORMAT-REQUIREMENT",
+      "attribution": "Expected result derived by the Operator from the pinned specification text before any input exists; reviewed by 45 and the Chair before clearance."
+    },
+    {
+      "caseId": "Q-11",
+      "operation": "QUERY",
+      "expected": "REJECT",
+      "requiredChecks": [
+        "DCQL_QUERY_SYNTAX"
+      ],
+      "basis": "a credential_sets option references an id that is not in credentials",
+      "specSource": "OID4VP-1.0",
+      "specReference": {
+        "sections": "Credential Set Query: options",
+        "lines": "887-892",
+        "quote": "non-empty array of identifiers which reference elements in `credentials`"
+      },
+      "derivation": "FORMAT-REQUIREMENT",
+      "attribution": "Expected result derived by the Operator from the pinned specification text before any input exists; reviewed by 45 and the Chair before clearance."
+    },
+    {
+      "caseId": "Q-12",
+      "operation": "QUERY",
+      "expected": "ACCEPT",
+      "requiredChecks": [
+        "DCQL_QUERY_SYNTAX"
+      ],
+      "basis": "an unknown top-level property is present; implementations MUST ignore unknown properties",
+      "specSource": "OID4VP-1.0",
+      "specReference": {
+        "sections": "DCQL top level (Note)",
+        "lines": "730-732",
+        "quote": "Implementations MUST ignore any unknown properties"
+      },
+      "derivation": "FORMAT-REQUIREMENT",
+      "attribution": "Expected result derived by the Operator from the pinned specification text before any input exists; reviewed by 45 and the Chair before clearance."
+    },
+    {
+      "caseId": "RESP-C01",
+      "operation": "RESPONSE",
+      "expected": "ACCEPT",
+      "requiredChecks": [
+        "VP_TOKEN_SHAPE",
+        "DCQL_RESULT_MATCH",
+        "HOLDER_BINDING_REQUIRED"
+      ],
+      "basis": "one required Credential Query; one Presentation of the requested format and vct, disclosing both requested claims, Holder Binding verified (control)",
+      "specSource": "OID4VP-1.0",
+      "specReference": {
+        "sections": "Response Parameters; VP Token Validation",
+        "lines": "1161-1170, 1512-1525",
+        "quote": null
+      },
+      "derivation": "VERIFIER-STEP",
+      "attribution": "Expected result derived by the Operator from the pinned specification text before any input exists; reviewed by 45 and the Chair before clearance."
+    },
+    {
+      "caseId": "RESP-01",
+      "operation": "RESPONSE",
+      "expected": "REJECT",
+      "requiredChecks": [
+        "VP_TOKEN_SHAPE"
+      ],
+      "basis": "the vp_token value for the query id is a single string, not an array; VP Token format check (step 1) fails",
+      "specSource": "OID4VP-1.0",
+      "specReference": {
+        "sections": "Response Parameters: vp_token; VP Token Validation step 1",
+        "lines": "1163-1166, 1513-1516",
+        "quote": "the value is an array of one or more Presentations"
+      },
+      "derivation": "VERIFIER-STEP",
+      "attribution": "Expected result derived by the Operator from the pinned specification text before any input exists; reviewed by 45 and the Chair before clearance."
+    },
+    {
+      "caseId": "RESP-02",
+      "operation": "RESPONSE",
+      "expected": "REJECT",
+      "requiredChecks": [
+        "VP_TOKEN_SHAPE"
+      ],
+      "basis": "the vp_token value for the query id is an empty array",
+      "specSource": "OID4VP-1.0",
+      "specReference": {
+        "sections": "Response Parameters: vp_token",
+        "lines": "1163-1166",
+        "quote": "an array of one or more Presentations"
+      },
+      "derivation": "VERIFIER-STEP",
+      "attribution": "Expected result derived by the Operator from the pinned specification text before any input exists; reviewed by 45 and the Chair before clearance."
+    },
+    {
+      "caseId": "RESP-03",
+      "operation": "RESPONSE",
+      "expected": "REJECT",
+      "requiredChecks": [
+        "VP_TOKEN_SHAPE"
+      ],
+      "basis": "multiple is omitted and the array holds two Presentations",
+      "specSource": "OID4VP-1.0",
+      "specReference": {
+        "sections": "Response Parameters: vp_token",
+        "lines": "1163-1166",
+        "quote": "When `multiple` is omitted, or set to `false`, the array MUST contain only one Presentation"
+      },
+      "derivation": "VERIFIER-STEP",
+      "attribution": "Expected result derived by the Operator from the pinned specification text before any input exists; reviewed by 45 and the Chair before clearance."
+    },
+    {
+      "caseId": "RESP-04",
+      "operation": "RESPONSE",
+      "expected": "ACCEPT",
+      "requiredChecks": [
+        "VP_TOKEN_SHAPE",
+        "DCQL_RESULT_MATCH",
+        "HOLDER_BINDING_REQUIRED"
+      ],
+      "basis": "multiple is true and the array holds two valid Presentations",
+      "specSource": "OID4VP-1.0",
+      "specReference": {
+        "sections": "Credential Query: multiple; Response Parameters",
+        "lines": "750-754, 1163-1166",
+        "quote": "indicates whether multiple Credentials can be returned"
+      },
+      "derivation": "VERIFIER-STEP",
+      "attribution": "Expected result derived by the Operator from the pinned specification text before any input exists; reviewed by 45 and the Chair before clearance."
+    },
+    {
+      "caseId": "RESP-05",
+      "operation": "RESPONSE",
+      "expected": "ACCEPT",
+      "requiredChecks": [
+        "DCQL_RESULT_MATCH",
+        "HOLDER_BINDING_REQUIRED"
+      ],
+      "basis": "claim_sets [[a],[b]]; the Presentation discloses only b (the second option); the Wallet SHOULD return the first option but may deviate",
+      "specSource": "OID4VP-1.0",
+      "specReference": {
+        "sections": "Selecting Claims",
+        "lines": "944-950",
+        "quote": "the Wallet SHOULD return the first option that it can satisfy"
+      },
+      "derivation": "VERIFIER-STEP",
+      "attribution": "Expected result derived by the Operator from the pinned specification text before any input exists; reviewed by 45 and the Chair before clearance."
+    },
+    {
+      "caseId": "RESP-06",
+      "operation": "RESPONSE",
+      "expected": "REJECT",
+      "requiredChecks": [
+        "DCQL_RESULT_MATCH"
+      ],
+      "basis": "claims [given_name, family_name], no claim_sets; the Presentation discloses only given_name: it does not meet the query (step 2.b) and is discarded, so the only required Credential Query is unsatisfied (step 3)",
+      "specSource": "OID4VP-1.0",
+      "specReference": {
+        "sections": "Selecting Claims; VP Token Validation 2.b and 3; Security Checks on the Returned Credentials",
+        "lines": "980-983, 1516-1523, 1913-1917",
+        "quote": "MUST perform its own security checks on the returned Credentials"
+      },
+      "derivation": "VERIFIER-STEP",
+      "attribution": "Expected result derived by the Operator from the pinned specification text before any input exists; reviewed by 45 and the Chair before clearance."
+    },
+    {
+      "caseId": "RESP-07",
+      "operation": "RESPONSE",
+      "expected": "REJECT",
+      "requiredChecks": [
+        "DCQL_RESULT_MATCH"
+      ],
+      "basis": "claim_sets [[a,b],[c]]; the Presentation discloses only a: no option is satisfied; discarded, required query unsatisfied",
+      "specSource": "OID4VP-1.0",
+      "specReference": {
+        "sections": "Selecting Claims; VP Token Validation 2.b and 3",
+        "lines": "944-950, 1516-1523",
+        "quote": "the Verifier requests one combination of the claims listed in"
+      },
+      "derivation": "VERIFIER-STEP",
+      "attribution": "Expected result derived by the Operator from the pinned specification text before any input exists; reviewed by 45 and the Chair before clearance."
+    },
+    {
+      "caseId": "RESP-08",
+      "operation": "RESPONSE",
+      "expected": "REJECT",
+      "requiredChecks": [
+        "DCQL_RESULT_MATCH"
+      ],
+      "basis": "the presented vct is not in the query's vct_values: the Credential does not match the query constraints; discarded, required query unsatisfied",
+      "specSource": "OID4VP-1.0",
+      "specReference": {
+        "sections": "Selecting Credentials; SD-JWT VC vct_values; VP Token Validation 2.b and 3",
+        "lines": "1001-1004, 3160-3168, 1516-1523",
+        "quote": "Credentials not matching the respective constraints expressed within `credentials` MUST NOT be returned"
+      },
+      "derivation": "VERIFIER-STEP",
+      "attribution": "Expected result derived by the Operator from the pinned specification text before any input exists; reviewed by 45 and the Chair before clearance."
+    },
+    {
+      "caseId": "RESP-09",
+      "operation": "RESPONSE",
+      "expected": "REJECT",
+      "requiredChecks": [
+        "DCQL_RESULT_MATCH"
+      ],
+      "basis": "the Presentation's format is mso_mdoc while the query asks for dc+sd-jwt; discarded, required query unsatisfied",
+      "specSource": "OID4VP-1.0",
+      "specReference": {
+        "sections": "Credential Query: format; VP Token Validation 2.b and 3",
+        "lines": "746-752, 1516-1523",
+        "quote": "A string that specifies the format of the requested Credential"
+      },
+      "derivation": "VERIFIER-STEP",
+      "attribution": "Expected result derived by the Operator from the pinned specification text before any input exists; reviewed by 45 and the Chair before clearance."
+    },
+    {
+      "caseId": "RESP-10",
+      "operation": "RESPONSE",
+      "expected": "REJECT",
+      "requiredChecks": [
+        "DCQL_RESULT_MATCH",
+        "HOLDER_BINDING_REQUIRED"
+      ],
+      "basis": "require_cryptographic_holder_binding is omitted (default true) and the Presentation has no verified Holder Binding; discarded (step 2.c), required query unsatisfied",
+      "specSource": "OID4VP-1.0",
+      "specReference": {
+        "sections": "Credential Query: require_cryptographic_holder_binding; VP Token Validation 2.c",
+        "lines": "771-776, 1516-1520",
+        "quote": "The default value is `true`"
+      },
+      "derivation": "VERIFIER-STEP",
+      "attribution": "Expected result derived by the Operator from the pinned specification text before any input exists; reviewed by 45 and the Chair before clearance."
+    },
+    {
+      "caseId": "RESP-11",
+      "operation": "RESPONSE",
+      "expected": "ACCEPT",
+      "requiredChecks": [
+        "DCQL_RESULT_MATCH",
+        "HOLDER_BINDING_REQUIRED"
+      ],
+      "basis": "require_cryptographic_holder_binding is false and the Presentation has no Holder Binding",
+      "specSource": "OID4VP-1.0",
+      "specReference": {
+        "sections": "Credential Query: require_cryptographic_holder_binding; SD-JWT VC",
+        "lines": "771-776, 3081-3085",
+        "quote": "an SD-JWT without the Key Binding JWT MAY be returned"
+      },
+      "derivation": "VERIFIER-STEP",
+      "attribution": "Expected result derived by the Operator from the pinned specification text before any input exists; reviewed by 45 and the Chair before clearance."
+    },
+    {
+      "caseId": "RESP-12",
+      "operation": "RESPONSE",
+      "expected": "REJECT",
+      "requiredChecks": [
+        "DCQL_RESULT_MATCH"
+      ],
+      "basis": "two Credential Queries and no credential_sets (all are requested); vp_token holds only the first",
+      "specSource": "OID4VP-1.0",
+      "specReference": {
+        "sections": "Selecting Credentials; VP Token Validation step 3",
+        "lines": "988-993, 1005-1008, 1520-1523",
+        "quote": "the Verifier requests presentations for all"
+      },
+      "derivation": "VERIFIER-STEP",
+      "attribution": "Expected result derived by the Operator from the pinned specification text before any input exists; reviewed by 45 and the Chair before clearance."
+    },
+    {
+      "caseId": "RESP-13",
+      "operation": "RESPONSE",
+      "expected": "REJECT",
+      "requiredChecks": [
+        "DCQL_RESULT_MATCH"
+      ],
+      "basis": "credential_sets: one required set (options [[pid]]) and one optional set (options [[loyalty]], required false); only loyalty is returned",
+      "specSource": "OID4VP-1.0",
+      "specReference": {
+        "sections": "Credential Set Query: required; Selecting Credentials",
+        "lines": "879-895, 988-1008",
+        "quote": "where the `required` attribute is true or omitted"
+      },
+      "derivation": "VERIFIER-STEP",
+      "attribution": "Expected result derived by the Operator from the pinned specification text before any input exists; reviewed by 45 and the Chair before clearance."
+    },
+    {
+      "caseId": "RESP-14",
+      "operation": "RESPONSE",
+      "expected": "ACCEPT",
+      "requiredChecks": [
+        "DCQL_RESULT_MATCH",
+        "HOLDER_BINDING_REQUIRED"
+      ],
+      "basis": "the query of RESP-13; only pid is returned (the optional set is absent)",
+      "specSource": "OID4VP-1.0",
+      "specReference": {
+        "sections": "Selecting Credentials",
+        "lines": "988-1001",
+        "quote": "optionally, any of the other Credential Set Queries"
+      },
+      "derivation": "VERIFIER-STEP",
+      "attribution": "Expected result derived by the Operator from the pinned specification text before any input exists; reviewed by 45 and the Chair before clearance."
+    },
+    {
+      "caseId": "RESP-15",
+      "operation": "RESPONSE",
+      "expected": "ACCEPT",
+      "requiredChecks": [
+        "DCQL_RESULT_MATCH",
+        "HOLDER_BINDING_REQUIRED",
+        "PER_PRESENTATION_DISCARD"
+      ],
+      "basis": "the query of RESP-13; pid valid, loyalty presented with a vct outside its vct_values: loyalty is discarded (a check about that Presentation failed), the required set is still satisfied, so the VP Token is not rejected",
+      "specSource": "OID4VP-1.0",
+      "specReference": {
+        "sections": "VP Token Validation (last paragraph)",
+        "lines": "1522-1525",
+        "quote": "the effected Presentation MUST be discarded"
+      },
+      "derivation": "VERIFIER-STEP",
+      "attribution": "Expected result derived by the Operator from the pinned specification text before any input exists; reviewed by 45 and the Chair before clearance."
+    },
+    {
+      "caseId": "RESP-16",
+      "operation": "RESPONSE",
+      "expected": "REJECT",
+      "requiredChecks": [
+        "VP_TOKEN_SHAPE"
+      ],
+      "basis": "vp_token has an extra entry whose key is not the id of any Credential Query in the request",
+      "specSource": "OID4VP-1.0",
+      "specReference": {
+        "sections": "Response Parameters: vp_token; VP Token Validation step 1",
+        "lines": "1163-1166, 1513-1516",
+        "quote": "the key is the `id` value used for a Credential Query in the DCQL query"
+      },
+      "derivation": "VERIFIER-STEP",
+      "attribution": "Expected result derived by the Operator from the pinned specification text before any input exists; reviewed by 45 and the Chair before clearance."
+    },
+    {
+      "caseId": "RESP-17",
+      "operation": "RESPONSE",
+      "expected": "REJECT",
+      "requiredChecks": [
+        "STATE_MATCH"
+      ],
+      "basis": "the request asks for a Presentation without Holder Binding and carries state; the response carries a different state",
+      "specSource": "OID4VP-1.0",
+      "specReference": {
+        "sections": "Requesting Presentations without Holder Binding Proofs",
+        "lines": "395-405",
+        "quote": "check that the same `state` value is returned in the Authorization Response"
+      },
+      "derivation": "VERIFIER-STEP",
+      "attribution": "Expected result derived by the Operator from the pinned specification text before any input exists; reviewed by 45 and the Chair before clearance."
+    }
+  ]
+}

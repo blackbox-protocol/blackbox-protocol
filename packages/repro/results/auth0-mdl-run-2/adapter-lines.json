@@ -1,0 +1,443 @@
+[
+  {
+    "schema": "bb-eu-adapter-result-3",
+    "adapterId": "auth0-mdl",
+    "library": {
+      "name": "@auth0/mdl",
+      "version": "3.0.1"
+    },
+    "corpusId": "BBP-MDOC-ISSUERAUTH-CORPUS-v1",
+    "caseId": "MD-C01",
+    "inputSha256": "53045084cb33ade26be5415afee6198e30e7acb3a4c25a5708343de5871f6b6b",
+    "verdict": "ACCEPT",
+    "rejection": null,
+    "callbackFaults": [],
+    "configuration": {
+      "passed": {
+        "trustAnchorSha256": "c3aba590d8b8628aa24fa65b2c06cc715d7a374e81a2fac0de9a1141f26caf1b",
+        "expectedDocType": "org.iso.18013.5.1.mDL",
+        "currentTimestamp": "2026-06-01T00:00:00Z",
+        "droppedCategory": "DEVICE_AUTH"
+      }
+    },
+    "clockSeen": "2026-06-01T00:00:00.000Z",
+    "clockFrozen": "2026-06-01T00:00:00.000Z",
+    "droppedDeviceAuthChecks": [
+      "DOCUMENT_DEVICE_SIGNATURE_PRESENCE"
+    ]
+  },
+  {
+    "schema": "bb-eu-adapter-result-3",
+    "adapterId": "auth0-mdl",
+    "library": {
+      "name": "@auth0/mdl",
+      "version": "3.0.1"
+    },
+    "corpusId": "BBP-MDOC-ISSUERAUTH-CORPUS-v1",
+    "caseId": "MD-C02",
+    "inputSha256": "010df57fdc739fb64aa75b6dccc63ca976e2ab27e4e7bac85c8f2aa4ac7e55e3",
+    "verdict": "ACCEPT",
+    "rejection": null,
+    "callbackFaults": [],
+    "configuration": {
+      "passed": {
+        "trustAnchorSha256": "c3aba590d8b8628aa24fa65b2c06cc715d7a374e81a2fac0de9a1141f26caf1b",
+        "expectedDocType": "org.iso.18013.5.1.mDL",
+        "currentTimestamp": "2026-06-01T00:00:00Z",
+        "droppedCategory": "DEVICE_AUTH"
+      }
+    },
+    "clockSeen": "2026-06-01T00:00:00.000Z",
+    "clockFrozen": "2026-06-01T00:00:00.000Z",
+    "droppedDeviceAuthChecks": [
+      "DOCUMENT_DEVICE_SIGNATURE_PRESENCE"
+    ]
+  },
+  {
+    "schema": "bb-eu-adapter-result-3",
+    "adapterId": "auth0-mdl",
+    "library": {
+      "name": "@auth0/mdl",
+      "version": "3.0.1"
+    },
+    "corpusId": "BBP-MDOC-ISSUERAUTH-CORPUS-v1",
+    "caseId": "MD-C03",
+    "inputSha256": "63e53e8191c39efc8ee7d1d699a0268b7e6956bb86556e051332ca9b9614e930",
+    "verdict": "ACCEPT",
+    "rejection": null,
+    "callbackFaults": [],
+    "configuration": {
+      "passed": {
+        "trustAnchorSha256": "c3aba590d8b8628aa24fa65b2c06cc715d7a374e81a2fac0de9a1141f26caf1b",
+        "expectedDocType": "org.iso.18013.5.1.mDL",
+        "currentTimestamp": "2026-06-01T00:00:00Z",
+        "droppedCategory": "DEVICE_AUTH"
+      }
+    },
+    "clockSeen": "2026-06-01T00:00:00.000Z",
+    "clockFrozen": "2026-06-01T00:00:00.000Z",
+    "droppedDeviceAuthChecks": [
+      "DOCUMENT_DEVICE_SIGNATURE_PRESENCE"
+    ]
+  },
+  {
+    "schema": "bb-eu-adapter-result-3",
+    "adapterId": "auth0-mdl",
+    "library": {
+      "name": "@auth0/mdl",
+      "version": "3.0.1"
+    },
+    "corpusId": "BBP-MDOC-ISSUERAUTH-CORPUS-v1",
+    "caseId": "MD-01",
+    "inputSha256": "06c50d2184bafdb1c3803bdd049d868544a75ba9015dc70fe1d9a8343ca49d0d",
+    "verdict": "REJECT",
+    "rejection": {
+      "errorClass": "MDLError",
+      "libraryErrorClass": true,
+      "throughLibrary": true,
+      "adapterFault": false,
+      "causeChain": [
+        {
+          "name": "MDLError",
+          "message": "No valid certificate paths found",
+          "code": "ISSUER_CERTIFICATE_VALIDITY"
+        }
+      ]
+    },
+    "callbackFaults": [],
+    "configuration": {
+      "passed": {
+        "trustAnchorSha256": "c3aba590d8b8628aa24fa65b2c06cc715d7a374e81a2fac0de9a1141f26caf1b",
+        "expectedDocType": "org.iso.18013.5.1.mDL",
+        "currentTimestamp": "2026-06-01T00:00:00Z",
+        "droppedCategory": "DEVICE_AUTH"
+      }
+    },
+    "clockSeen": "2026-06-01T00:00:00.000Z",
+    "clockFrozen": "2026-06-01T00:00:00.000Z",
+    "droppedDeviceAuthChecks": [],
+    "libraryCheckId": "ISSUER_CERTIFICATE_VALIDITY"
+  },
+  {
+    "schema": "bb-eu-adapter-result-3",
+    "adapterId": "auth0-mdl",
+    "library": {
+      "name": "@auth0/mdl",
+      "version": "3.0.1"
+    },
+    "corpusId": "BBP-MDOC-ISSUERAUTH-CORPUS-v1",
+    "caseId": "MD-02",
+    "inputSha256": "73566d75a306ae8f4a36b486f0c44f41fd3d18e8506cabe8e65a9ca056fbcb0f",
+    "verdict": "ACCEPT",
+    "rejection": null,
+    "callbackFaults": [],
+    "configuration": {
+      "passed": {
+        "trustAnchorSha256": "c3aba590d8b8628aa24fa65b2c06cc715d7a374e81a2fac0de9a1141f26caf1b",
+        "expectedDocType": "org.iso.18013.5.1.mDL",
+        "currentTimestamp": "2026-06-01T00:00:00Z",
+        "droppedCategory": "DEVICE_AUTH"
+      }
+    },
+    "clockSeen": "2026-06-01T00:00:00.000Z",
+    "clockFrozen": "2026-06-01T00:00:00.000Z",
+    "droppedDeviceAuthChecks": [
+      "DOCUMENT_DEVICE_SIGNATURE_PRESENCE"
+    ]
+  },
+  {
+    "schema": "bb-eu-adapter-result-3",
+    "adapterId": "auth0-mdl",
+    "library": {
+      "name": "@auth0/mdl",
+      "version": "3.0.1"
+    },
+    "corpusId": "BBP-MDOC-ISSUERAUTH-CORPUS-v1",
+    "caseId": "MD-03",
+    "inputSha256": "68189abd9360ec3efa4c8e348e6a3254cbac74dfbc9fd35bf70ac0d63506ef75",
+    "verdict": "REJECT",
+    "rejection": {
+      "errorClass": "MDLError",
+      "libraryErrorClass": true,
+      "throughLibrary": true,
+      "adapterFault": false,
+      "causeChain": [
+        {
+          "name": "MDLError",
+          "message": "Issuer signature must be valid",
+          "code": "ISSUER_SIGNATURE_VALIDITY"
+        }
+      ]
+    },
+    "callbackFaults": [],
+    "configuration": {
+      "passed": {
+        "trustAnchorSha256": "c3aba590d8b8628aa24fa65b2c06cc715d7a374e81a2fac0de9a1141f26caf1b",
+        "expectedDocType": "org.iso.18013.5.1.mDL",
+        "currentTimestamp": "2026-06-01T00:00:00Z",
+        "droppedCategory": "DEVICE_AUTH"
+      }
+    },
+    "clockSeen": "2026-06-01T00:00:00.000Z",
+    "clockFrozen": "2026-06-01T00:00:00.000Z",
+    "droppedDeviceAuthChecks": [],
+    "libraryCheckId": "ISSUER_SIGNATURE_VALIDITY"
+  },
+  {
+    "schema": "bb-eu-adapter-result-3",
+    "adapterId": "auth0-mdl",
+    "library": {
+      "name": "@auth0/mdl",
+      "version": "3.0.1"
+    },
+    "corpusId": "BBP-MDOC-ISSUERAUTH-CORPUS-v1",
+    "caseId": "MD-04",
+    "inputSha256": "cec179460624ddb025dd88b15aea4a652bcfc43763ed3cdcb3d6245b2116132c",
+    "verdict": "REJECT",
+    "rejection": {
+      "errorClass": "MDLError",
+      "libraryErrorClass": true,
+      "throughLibrary": true,
+      "adapterFault": false,
+      "causeChain": [
+        {
+          "name": "MDLError",
+          "message": "The calculated digest for org.iso.18013.5.1/family_name attribute must match the digest in the issuerAuth element",
+          "code": "ATTRIBUTE_DIGEST_MATCH"
+        }
+      ]
+    },
+    "callbackFaults": [],
+    "configuration": {
+      "passed": {
+        "trustAnchorSha256": "c3aba590d8b8628aa24fa65b2c06cc715d7a374e81a2fac0de9a1141f26caf1b",
+        "expectedDocType": "org.iso.18013.5.1.mDL",
+        "currentTimestamp": "2026-06-01T00:00:00Z",
+        "droppedCategory": "DEVICE_AUTH"
+      }
+    },
+    "clockSeen": "2026-06-01T00:00:00.000Z",
+    "clockFrozen": "2026-06-01T00:00:00.000Z",
+    "droppedDeviceAuthChecks": [
+      "DOCUMENT_DEVICE_SIGNATURE_PRESENCE"
+    ],
+    "libraryCheckId": "ATTRIBUTE_DIGEST_MATCH"
+  },
+  {
+    "schema": "bb-eu-adapter-result-3",
+    "adapterId": "auth0-mdl",
+    "library": {
+      "name": "@auth0/mdl",
+      "version": "3.0.1"
+    },
+    "corpusId": "BBP-MDOC-ISSUERAUTH-CORPUS-v1",
+    "caseId": "MD-05",
+    "inputSha256": "40d57aa667d720bf0b0880cd926de1271593d87ae4e2e57289e9735ad94689b6",
+    "verdict": "REJECT",
+    "rejection": {
+      "errorClass": "MDLParseError",
+      "libraryErrorClass": true,
+      "throughLibrary": true,
+      "adapterFault": false,
+      "causeChain": [
+        {
+          "name": "MDLParseError",
+          "message": "The issuerAuth docType must be org.iso.18013.5.1.mDL",
+          "code": null
+        }
+      ]
+    },
+    "callbackFaults": [],
+    "configuration": {
+      "passed": {
+        "trustAnchorSha256": "c3aba590d8b8628aa24fa65b2c06cc715d7a374e81a2fac0de9a1141f26caf1b",
+        "expectedDocType": "org.iso.18013.5.1.mDL",
+        "currentTimestamp": "2026-06-01T00:00:00Z",
+        "droppedCategory": "DEVICE_AUTH"
+      }
+    },
+    "clockSeen": "2026-06-01T00:00:00.000Z",
+    "clockFrozen": "2026-06-01T00:00:00.000Z",
+    "droppedDeviceAuthChecks": [],
+    "libraryCheckId": null
+  },
+  {
+    "schema": "bb-eu-adapter-result-3",
+    "adapterId": "auth0-mdl",
+    "library": {
+      "name": "@auth0/mdl",
+      "version": "3.0.1"
+    },
+    "corpusId": "BBP-MDOC-ISSUERAUTH-CORPUS-v1",
+    "caseId": "MD-06",
+    "inputSha256": "bc53a59919e38db512ec8526f2c9479444773595b870a4d7041c628875892121",
+    "verdict": "REJECT",
+    "rejection": {
+      "errorClass": "MDLError",
+      "libraryErrorClass": true,
+      "throughLibrary": true,
+      "adapterFault": false,
+      "causeChain": [
+        {
+          "name": "MDLError",
+          "message": "The MSO must be valid at the time of verification (Mon, 01 Jun 2026 00:00:00 GMT)",
+          "code": "MSO_VALIDITY_AT_VERIFICATION_TIME"
+        }
+      ]
+    },
+    "callbackFaults": [],
+    "configuration": {
+      "passed": {
+        "trustAnchorSha256": "c3aba590d8b8628aa24fa65b2c06cc715d7a374e81a2fac0de9a1141f26caf1b",
+        "expectedDocType": "org.iso.18013.5.1.mDL",
+        "currentTimestamp": "2026-06-01T00:00:00Z",
+        "droppedCategory": "DEVICE_AUTH"
+      }
+    },
+    "clockSeen": "2026-06-01T00:00:00.000Z",
+    "clockFrozen": "2026-06-01T00:00:00.000Z",
+    "droppedDeviceAuthChecks": [],
+    "libraryCheckId": "MSO_VALIDITY_AT_VERIFICATION_TIME"
+  },
+  {
+    "schema": "bb-eu-adapter-result-3",
+    "adapterId": "auth0-mdl",
+    "library": {
+      "name": "@auth0/mdl",
+      "version": "3.0.1"
+    },
+    "corpusId": "BBP-MDOC-ISSUERAUTH-CORPUS-v1",
+    "caseId": "MD-07",
+    "inputSha256": "9b03ae447c7117697f8e9351381f1ad499478e45057f3fbccf52db9bb74506bf",
+    "verdict": "REJECT",
+    "rejection": {
+      "errorClass": "MDLError",
+      "libraryErrorClass": true,
+      "throughLibrary": true,
+      "adapterFault": false,
+      "causeChain": [
+        {
+          "name": "MDLError",
+          "message": "The MSO must be valid at the time of verification (Mon, 01 Jun 2026 00:00:00 GMT)",
+          "code": "MSO_VALIDITY_AT_VERIFICATION_TIME"
+        }
+      ]
+    },
+    "callbackFaults": [],
+    "configuration": {
+      "passed": {
+        "trustAnchorSha256": "c3aba590d8b8628aa24fa65b2c06cc715d7a374e81a2fac0de9a1141f26caf1b",
+        "expectedDocType": "org.iso.18013.5.1.mDL",
+        "currentTimestamp": "2026-06-01T00:00:00Z",
+        "droppedCategory": "DEVICE_AUTH"
+      }
+    },
+    "clockSeen": "2026-06-01T00:00:00.000Z",
+    "clockFrozen": "2026-06-01T00:00:00.000Z",
+    "droppedDeviceAuthChecks": [],
+    "libraryCheckId": "MSO_VALIDITY_AT_VERIFICATION_TIME"
+  },
+  {
+    "schema": "bb-eu-adapter-result-3",
+    "adapterId": "auth0-mdl",
+    "library": {
+      "name": "@auth0/mdl",
+      "version": "3.0.1"
+    },
+    "corpusId": "BBP-MDOC-ISSUERAUTH-CORPUS-v1",
+    "caseId": "MD-08",
+    "inputSha256": "11049db754a79d7dbee7e03f0424309e64e23d01e548b7033a98f2d9dbee1090",
+    "verdict": "REJECT",
+    "rejection": {
+      "errorClass": "MDLError",
+      "libraryErrorClass": true,
+      "throughLibrary": true,
+      "adapterFault": false,
+      "causeChain": [
+        {
+          "name": "MDLError",
+          "message": "The MSO signed date (Wed, 31 Dec 2025 00:00:00 GMT) must be within the validity period of the certificate (Thu, 01 Jan 2026 00:00:00 GMT to Sat, 01 Jan 2028 00:00:00 GMT)",
+          "code": "MSO_SIGNED_DATE_WITHIN_CERTIFICATE_VALIDITY"
+        }
+      ]
+    },
+    "callbackFaults": [],
+    "configuration": {
+      "passed": {
+        "trustAnchorSha256": "c3aba590d8b8628aa24fa65b2c06cc715d7a374e81a2fac0de9a1141f26caf1b",
+        "expectedDocType": "org.iso.18013.5.1.mDL",
+        "currentTimestamp": "2026-06-01T00:00:00Z",
+        "droppedCategory": "DEVICE_AUTH"
+      }
+    },
+    "clockSeen": "2026-06-01T00:00:00.000Z",
+    "clockFrozen": "2026-06-01T00:00:00.000Z",
+    "droppedDeviceAuthChecks": [],
+    "libraryCheckId": "MSO_SIGNED_DATE_WITHIN_CERTIFICATE_VALIDITY"
+  },
+  {
+    "schema": "bb-eu-adapter-result-3",
+    "adapterId": "auth0-mdl",
+    "library": {
+      "name": "@auth0/mdl",
+      "version": "3.0.1"
+    },
+    "corpusId": "BBP-MDOC-ISSUERAUTH-CORPUS-v1",
+    "caseId": "MD-09",
+    "inputSha256": "be2c8f24fad882e074d041c314b8dae65702c8b019bed62a9c6f7e45974ccc4d",
+    "verdict": "REJECT",
+    "rejection": {
+      "errorClass": "MDLError",
+      "libraryErrorClass": true,
+      "throughLibrary": true,
+      "adapterFault": false,
+      "causeChain": [
+        {
+          "name": "MDLError",
+          "message": "no applicable certificate found in the COSE headers",
+          "code": "ISSUER_CERTIFICATE_VALIDITY"
+        }
+      ]
+    },
+    "callbackFaults": [],
+    "configuration": {
+      "passed": {
+        "trustAnchorSha256": "c3aba590d8b8628aa24fa65b2c06cc715d7a374e81a2fac0de9a1141f26caf1b",
+        "expectedDocType": "org.iso.18013.5.1.mDL",
+        "currentTimestamp": "2026-06-01T00:00:00Z",
+        "droppedCategory": "DEVICE_AUTH"
+      }
+    },
+    "clockSeen": "2026-06-01T00:00:00.000Z",
+    "clockFrozen": "2026-06-01T00:00:00.000Z",
+    "droppedDeviceAuthChecks": [],
+    "libraryCheckId": "ISSUER_CERTIFICATE_VALIDITY"
+  },
+  {
+    "schema": "bb-eu-adapter-result-3",
+    "adapterId": "auth0-mdl",
+    "library": {
+      "name": "@auth0/mdl",
+      "version": "3.0.1"
+    },
+    "corpusId": "BBP-MDOC-ISSUERAUTH-CORPUS-v1",
+    "caseId": "MD-10",
+    "inputSha256": "28786551235de7ea8b4623fc0dbf94e4c5ac0a63213f3d267bf40c44768b92e6",
+    "verdict": "ACCEPT",
+    "rejection": null,
+    "callbackFaults": [],
+    "configuration": {
+      "passed": {
+        "trustAnchorSha256": "c3aba590d8b8628aa24fa65b2c06cc715d7a374e81a2fac0de9a1141f26caf1b",
+        "expectedDocType": "org.iso.18013.5.1.mDL",
+        "currentTimestamp": "2026-06-01T00:00:00Z",
+        "droppedCategory": "DEVICE_AUTH"
+      }
+    },
+    "clockSeen": "2026-06-01T00:00:00.000Z",
+    "clockFrozen": "2026-06-01T00:00:00.000Z",
+    "droppedDeviceAuthChecks": [
+      "DOCUMENT_DEVICE_SIGNATURE_PRESENCE"
+    ]
+  }
+]

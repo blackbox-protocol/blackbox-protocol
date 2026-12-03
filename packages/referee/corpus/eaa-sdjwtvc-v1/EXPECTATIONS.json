@@ -1,0 +1,13 @@
+{ "schema": "bb-corpus-expectations-1", "corpusId": "BBP-EAA-SDJWTVC-CORPUS-v1", "profile": "CF13-EAA-P1", "specSources": "SOURCES.json",
+  "role": "Relying Party checking a non-qualified SD-JWT VC EAA against the trust anchor named by its (TEST) rulebook, at 2026-06-01T00:00:00Z",
+  "cases": [
+    { "caseId": "EAA-C01", "expected": "ACCEPT", "kind": "positive control", "basis": "no category claim; nbf, exp; status {type, purpose, index, uri}; header x5c [leaf] chaining to the TEST EAA-provider anchor (non-qualified leaf, no qcStatements)", "source": "TS119472-1 EAA-5.2.2.1-01, EAA-5.2.7.1-01/03, EAA-5.2.10.1-03..11; ARF-A2 OIA_15" },
+    { "caseId": "EAA-C02", "expected": "ACCEPT", "kind": "positive control", "basis": "as C01 without status (status is optional for EAA)", "source": "TS119472-1 EAA-5.2.10.1-02" },
+    { "caseId": "EAA-01", "expected": "REJECT", "kind": "spec", "check": "NO_CATEGORY", "basis": "category urn:etsi:esi:eaa:eu:qualified on a non-qualified EAA", "source": "TS119472-1 EAA-5.2.2.1-01 ('shall not include the category claim')" },
+    { "caseId": "EAA-02", "expected": "REJECT", "kind": "spec", "check": "NBF", "basis": "no nbf claim", "source": "TS119472-1 EAA-5.2.7.1-01" },
+    { "caseId": "EAA-03", "expected": "REJECT", "kind": "spec", "check": "EXP", "basis": "no exp claim", "source": "TS119472-1 EAA-5.2.7.1-03" },
+    { "caseId": "EAA-04", "expected": "REJECT", "kind": "spec", "check": "STATUS_MEMBERS", "basis": "status object without the type member", "source": "TS119472-1 EAA-5.2.10.1-04" },
+    { "caseId": "EAA-05", "expected": "REJECT", "kind": "spec", "check": "STATUS_MEMBERS", "basis": "status index is the string \"7\", not a JSON Integer", "source": "TS119472-1 EAA-5.2.10.1-09" },
+    { "caseId": "EAA-06", "expected": "REJECT", "kind": "spec", "check": "SIGNATURE", "basis": "one issuer-signature byte altered", "source": "ARF-A2 OIA_15 (RP SHALL validate the signature of a non-qualified EAA)" }
+  ],
+  "notCovered": ["trust-anchor mechanism of a real rulebook (OIA_15): a TEST anchor is configured", "ISO mdoc and W3C VCDM encodings", "iss_reg_id syntax (EN 319 412-1 5.1.4)"] }

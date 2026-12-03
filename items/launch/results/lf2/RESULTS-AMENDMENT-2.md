@@ -1,0 +1,19 @@
+# LF2 results, amendment 2 (after 45's review of d41cd26)
+
+Copyright Black Box Protocol. Observations, receipts, RESULTS.md and amendment 1 are unchanged. This file sets how these results may be presented and records four more facts.
+
+## Presentation rules (binding on every write-up, README, page or post)
+1. **VERIFIER and LIMITED results are never in one list.** @sd-jwt/core 0.19.0, @sd-jwt/core 0.25.1 and Python sd-jwt 0.10.4 are VERIFIER adapters and go in one block. a Rust SD-JWT library (held for disclosure) is LIMITED (parse and disclose only) and goes in a separate block. The line next to them says: "Different adapter classes grade different case sets; the figures are not comparable across blocks and are not a ranking."
+2. **No bare fraction.** Every figure is written with its composition. Example: "11 of 11 graded cases (one more not supported), on Black Box's own EdDSA-only corpus BBP-SDJWT-CORPUS-v2.3; a matching REJECT is not shown to be for the registered reason."
+3. **v2.1 is reported as NOT EXECUTABLE with these adapters**, not as three inconclusive results. Reason: every v2.1 case needs the issuer key from JWT VC Issuer Metadata, and none of the four registered configurations resolves issuer metadata. The run happened and is kept, signed, but it is not presented as a run that produced results.
+4. **The blanket-rejection control is named.** CF2-D03, CF2-D05 and CF2-H02 are registered ACCEPT. Every verifier returned ACCEPT on all three. Rust returned ACCEPT on D03 and D05; H02 is NOT_SUPPORTED for Rust after amendment 1. So no library in these runs rejects everything. This answers the objection "a library that refuses everything would score well" with in-corpus data.
+
+## Facts worth stating on their own
+- **a Rust SD-JWT library (held for disclosure) refuses one reserved Disclosure claim name and not the other.** It returned REJECT on CF2-D01 (claim name `_sd`) and ACCEPT on CF2-D02 (claim name `...`). RFC 9901 Section 7.1 step 3 names both. Scope: the crate's parse-and-disclose operation only.
+- **@sd-jwt/core 0.19.0 on CF2-H01:** the library passed the unknown `_sd_alg` value to the hash function, and node:crypto threw "Digest method not supported". The registered rule makes this ERROR (not a library-native rejection). The plain-language reason is now also machine-readable, in ANNOTATIONS.json next to the summaries.
+- **Erratum, no re-run:** in these runs, the fault code HOLDER_KEY_ABSENT was also applied to issuer-role faults (v2.1, both JS adapters). The classification follows the role (issuer = ERROR; amendment 1, F2), so it is correct. From the next amendment the code is KEY_ABSENT and the role carries the meaning. A re-run would change every hash for a cosmetic reason, so there is none.
+
+## New clearance step for every corpus (45 point 3)
+Before any corpus is cleared for grading, a satisfiability check is recorded. It confirms that every case's inputs (keys, metadata, status lists, trusted fixtures, context values) can be supplied by the declared adapter configuration, and it lists any case that cannot. Nobody ran this check for v2.1. It now applies to KB-v1, TSL-JWT-v1 and OID4VP-DCQL-v1 before their clearance.
+
+**Erratum (published copy, Owner decisions 1 Dec 2026).** This file is a publication derivative, not a byte-identical copy of the original. In this published copy the names of evaluated SD-JWT libraries held for disclosure are replaced by "an SD-JWT library (held for disclosure)" or "a Rust SD-JWT library (held for disclosure)", and their identifying version and repository are removed, until disclosure to their maintainers. The original file is kept unchanged in the private repository; its SHA-256 is `642fc9c3cbf1ed4ddddf2a91e87300979773c0e0ce39cbcd55aeb0d40d3917db`. No receipt or evidence file is altered.

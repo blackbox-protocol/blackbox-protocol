@@ -1,0 +1,59 @@
+{
+ "schema": "bbp-sdjwt-corpus-2",
+ "corpusId": "BBP-RP-ACCESS-CERT-CORPUS-v1",
+ "protocol": "Wallet-side check of a legal-person RP access certificate (CF11-RPA-P1, ETSI TS 119 411-8 V1.1.1)",
+ "composition": {
+  "cases": 9
+ },
+ "readOnly": "Read through loadFrozenCorpus() only. Any byte change fails closed.",
+ "signing": "OpenSSL P-256 TEST keys, never in the corpus.",
+ "context": "context.json",
+ "profile": "PROFILE-CF11-RPA-P1.md",
+ "cases": [
+  {
+   "caseId": "RPA-C01",
+   "input": "inputs/RPA-C01.pem",
+   "inputSha256": "2db879d82eb2c8aecb7cea09ba7fdcc20ef34b3ad2d7d2faf642654324dba5f9"
+  },
+  {
+   "caseId": "RPA-C02",
+   "input": "inputs/RPA-C02.pem",
+   "inputSha256": "8aada9bf4c09ee86ad5e4a4faf2123aa913ae348dc54e9f9aadc0c69eab61bf7"
+  },
+  {
+   "caseId": "RPA-01",
+   "input": "inputs/RPA-01.pem",
+   "inputSha256": "c03dcf1b06861a2efbe21a7b4c9f5606441574ba4667fce5dcd885bb61c55294"
+  },
+  {
+   "caseId": "RPA-02",
+   "input": "inputs/RPA-02.pem",
+   "inputSha256": "4528d8c6447a64450bbe8a31d8bc1f2bb8a9e98798f9220e652d9d3e57ea8bbe"
+  },
+  {
+   "caseId": "RPA-03",
+   "input": "inputs/RPA-03.pem",
+   "inputSha256": "b23139ad08d32469a8e31e1a35746f4fea74f4200d30c0db372a613cbfab3b63"
+  },
+  {
+   "caseId": "RPA-04",
+   "input": "inputs/RPA-04.pem",
+   "inputSha256": "2c8ccc1985640542169b24fc897b552e630854d307fb1a6bdeda6d9cd2876886"
+  },
+  {
+   "caseId": "RPA-05",
+   "input": "inputs/RPA-05.pem",
+   "inputSha256": "2f4e6141cce57a703298254acaba04a2aa6118597ae2a8afcd460f0d9421fd68"
+  },
+  {
+   "caseId": "RPA-06",
+   "input": "inputs/RPA-06.pem",
+   "inputSha256": "ee2a9bfc7e78b1da1edc2e3db0294fe00668b579e1f93212f467f36f634eb268"
+  },
+  {
+   "caseId": "RPA-07",
+   "input": "inputs/RPA-07.pem",
+   "inputSha256": "1f576e4567f9ba82af70562dde82e0dc9f3e29052057f88be38ba25200fa248d"
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+  "preregSha256": "47d4a2d2905343ae9c7de865d186b6f1d5c490dbe27b90f5c36090cd3e41e3a7",
+  "caseChecksSha256": "f3b2fa5bab607d6f6711ddd81544c9e2e637a23f8624a54b1644db08674c9cf3",
+  "adapterSha256": "b24f2fce66d35af741718993f3e5e2cd5db22bfa68b891d6658b9b2e98089c5b",
+  "lockSha256": "cde06a820da868ac89ee8b1248e1a4af61bd961ff60a052640a484abf49368d5",
+  "libDists": {
+    "node_modules/@openid4vc/openid4vci/dist/index.mjs": "7abdb89fe0652441c3c761a33fef43a9cce1f2621732809be1a62146cfb87678",
+    "node_modules/@openid4vc/oauth2/dist/index.mjs": "5f23debf62b0286f68a9586c511f7291533df81889a73d5f46d608755682a1dc",
+    "node_modules/@openid4vc/utils/dist/index.mjs": "9505b80719786ac19101e9c106d8f239a4ae73eaee5b7c461861a8ecb2b49284",
+    "node_modules/@owf/jose/dist/index.mjs": "d75317e26bbc35861e31e9ae4d12ee47fbbe40f4f935bc7ee09293a104c06a23",
+    "node_modules/@owf/identity-common/dist/index.mjs": "97762d0e2eec28451fdb37524133e0747276a3f14a533d8a3e50feb9765fd820"
+  }
+}

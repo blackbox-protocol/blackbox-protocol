@@ -1,0 +1,18 @@
+{
+  "preregSha256": "1f1f3d5a7aa45d0348fc0c198c57cb4492beec86594c6aa512090fccf24a7868",
+  "caseChecksSha256": "66bf931d57c937dd2342f3761a7d371827fea930195129f544ff7d91b2142c5a",
+  "adapterFiles": [
+    {
+      "artifact": "sdjwt-vc/tsl-sdjwt-vc-adapter.mjs",
+      "sha256": "4de34f3324ca8086d8a2e71cc9462fce42240765d682c3ddde13b87ee185d1f6"
+    },
+    {
+      "artifact": "sdjwt-vc/package.json",
+      "sha256": "4250a92e99526e792ed9f9a7c3501be8a3f01adb6dbec43f92211b2385da1b34"
+    },
+    {
+      "artifact": "sdjwt-vc/package-lock.json",
+      "sha256": "63a2d39716697d8e0d7ef1b04045495248657f4d9ea801788e7fe614e994e6a3"
+    }
+  ]
+}

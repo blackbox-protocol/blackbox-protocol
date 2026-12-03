@@ -1,0 +1,29 @@
+{
+ "dcql_query": {
+  "credentials": [
+   {
+    "id": "pid",
+    "format": "dc+sd-jwt",
+    "meta": {
+     "vct_values": [
+      "urn:eudi:pid:1"
+     ]
+    },
+    "claims": [
+     {
+      "id": "a",
+      "path": [
+       "given_name"
+      ]
+     },
+     {
+      "id": "a",
+      "path": [
+       "family_name"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

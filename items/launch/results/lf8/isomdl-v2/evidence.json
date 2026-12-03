@@ -1,0 +1,262 @@
+{
+  "plan": {
+    "schema": "BB-PLAN-2",
+    "planId": "TEST-LF8-isomdl-BBP-MDOC-ISSUERAUTH-CORPUS-v2",
+    "tests": [
+      {
+        "id": "MD-C01",
+        "target": "isomdl@0.2.0#BBP-MDOC-ISSUERAUTH-CORPUS-v2/MD-C01",
+        "expected": "ACCEPT"
+      },
+      {
+        "id": "MD-C02",
+        "target": "isomdl@0.2.0#BBP-MDOC-ISSUERAUTH-CORPUS-v2/MD-C02",
+        "expected": "ACCEPT"
+      },
+      {
+        "id": "MD-C03",
+        "target": "isomdl@0.2.0#BBP-MDOC-ISSUERAUTH-CORPUS-v2/MD-C03",
+        "expected": "ACCEPT"
+      },
+      {
+        "id": "MD-01",
+        "target": "isomdl@0.2.0#BBP-MDOC-ISSUERAUTH-CORPUS-v2/MD-01",
+        "expected": "REJECT"
+      },
+      {
+        "id": "MD-02",
+        "target": "isomdl@0.2.0#BBP-MDOC-ISSUERAUTH-CORPUS-v2/MD-02",
+        "expected": "REJECT"
+      },
+      {
+        "id": "MD-03",
+        "target": "isomdl@0.2.0#BBP-MDOC-ISSUERAUTH-CORPUS-v2/MD-03",
+        "expected": "REJECT"
+      },
+      {
+        "id": "MD-04",
+        "target": "isomdl@0.2.0#BBP-MDOC-ISSUERAUTH-CORPUS-v2/MD-04",
+        "expected": "REJECT"
+      },
+      {
+        "id": "MD-05",
+        "target": "isomdl@0.2.0#BBP-MDOC-ISSUERAUTH-CORPUS-v2/MD-05",
+        "expected": "REJECT"
+      },
+      {
+        "id": "MD-06",
+        "target": "isomdl@0.2.0#BBP-MDOC-ISSUERAUTH-CORPUS-v2/MD-06",
+        "expected": "REJECT"
+      },
+      {
+        "id": "MD-07",
+        "target": "isomdl@0.2.0#BBP-MDOC-ISSUERAUTH-CORPUS-v2/MD-07",
+        "expected": "REJECT"
+      },
+      {
+        "id": "MD-08",
+        "target": "isomdl@0.2.0#BBP-MDOC-ISSUERAUTH-CORPUS-v2/MD-08",
+        "expected": "REJECT"
+      },
+      {
+        "id": "MD-09",
+        "target": "isomdl@0.2.0#BBP-MDOC-ISSUERAUTH-CORPUS-v2/MD-09",
+        "expected": "REJECT"
+      },
+      {
+        "id": "MD-10",
+        "target": "isomdl@0.2.0#BBP-MDOC-ISSUERAUTH-CORPUS-v2/MD-10",
+        "expected": "REJECT"
+      }
+    ],
+    "components": [
+      {
+        "logical_name": "isomdl:rs/src/main.rs",
+        "artifact_path": "rs/src/main.rs",
+        "artifact_sha256": "eebc9055b3253cacaaff6af266b69edca9d237d8996cb6ba6e76befed3a34af7",
+        "byte_length": 4293
+      },
+      {
+        "logical_name": "isomdl:rs/Cargo.toml",
+        "artifact_path": "rs/Cargo.toml",
+        "artifact_sha256": "09a2188c9efb8fd5ace1fe76d9cb3507d9b4feaf52ee4e27304c8bd8e645fbda",
+        "byte_length": 243
+      },
+      {
+        "logical_name": "isomdl:rs/Cargo.lock",
+        "artifact_path": "rs/Cargo.lock",
+        "artifact_sha256": "88d00b4601f92977cf85c322b1d0d62cfc3f9a9b73bb275514382e4a4aa37edc",
+        "byte_length": 76554
+      }
+    ]
+  },
+  "pin": "ebceb6a6ee1d4c7a158924300939a757ade101c177d05eb8fe9c8ee4d34494f7",
+  "recorderOutput": {
+    "schema": "BB-REC-1",
+    "planHash": "ebceb6a6ee1d4c7a158924300939a757ade101c177d05eb8fe9c8ee4d34494f7",
+    "observations": [
+      {
+        "testId": "MD-C01",
+        "observed": "NOT_SUPPORTED",
+        "detail": "stdoutSha256=de0fd5fe048a0a03b71600f94d2066667aaa2465b3b25ea1e75c038041913ffd;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;configSha256=7238d6bd762f09e642de4381f9ee3ea0ebdcba746cd75bdae572306ce868ee10;native=ACCEPT;missing=check:VALUE_DIGEST;rule=NORM-PROC-8.4a"
+      },
+      {
+        "testId": "MD-C02",
+        "observed": "NOT_SUPPORTED",
+        "detail": "stdoutSha256=dcfac463c503914a29803ee9bb7595ce183429d539c737d3142730e13d6ac247;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;configSha256=7238d6bd762f09e642de4381f9ee3ea0ebdcba746cd75bdae572306ce868ee10;native=ACCEPT;missing=check:VALUE_DIGEST+check:VALID_FROM;rule=NORM-PROC-8.4a"
+      },
+      {
+        "testId": "MD-C03",
+        "observed": "NOT_SUPPORTED",
+        "detail": "stdoutSha256=8d653eadc500500ff8982346ca378516735e9506bc62e0cc03019cfd0a312922;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;configSha256=7238d6bd762f09e642de4381f9ee3ea0ebdcba746cd75bdae572306ce868ee10;native=ACCEPT;missing=check:VALUE_DIGEST+check:VALID_UNTIL;rule=NORM-PROC-8.4a"
+      },
+      {
+        "testId": "MD-01",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=9b85a7e3e088485147826d790baf69e840aa5f24065c8768bb1c20c2b7b387e5;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;configSha256=7238d6bd762f09e642de4381f9ee3ea0ebdcba746cd75bdae572306ce868ee10;class=ValidationOutcome;chain=[{\"message\":\"IACA certificate error: no valid trust anchor found\",\"name\":\"ValidationOutcome\"}];native=REJECT;rule=NORM-PROC-8.5"
+      },
+      {
+        "testId": "MD-02",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=145ae3f2c604ea2277d24aaae5af8f7520e01e16849a7f593b1525a85fa30556;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;configSha256=7238d6bd762f09e642de4381f9ee3ea0ebdcba746cd75bdae572306ce868ee10;class=ValidationOutcome;chain=[{\"message\":\"Comparison error: subject 'c' does not match: ZY != ZZ\",\"name\":\"ValidationOutcome\"}];native=REJECT;rule=NORM-PROC-8.5"
+      },
+      {
+        "testId": "MD-03",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=882f0ccd176dfd6cdaa4327c67acf05865b85b78844a24ad5951e9c48be2eb75;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;configSha256=7238d6bd762f09e642de4381f9ee3ea0ebdcba746cd75bdae572306ce868ee10;class=IssuerAuthentication;chain=[{\"message\":\"issuer authentication failed: signature is not authentic: signature error\",\"name\":\"IssuerAuthentication\"}];native=REJECT;rule=NORM-PROC-8.5"
+      },
+      {
+        "testId": "MD-04",
+        "observed": "NOT_SUPPORTED",
+        "detail": "stdoutSha256=df81f5bf514da573901832a64c70ba08ef36ff4a6edc6d1cc9704627eb5bc219;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;configSha256=7238d6bd762f09e642de4381f9ee3ea0ebdcba746cd75bdae572306ce868ee10;native=ACCEPT;missing=check:VALUE_DIGEST;rule=NORM-PROC-8.4a"
+      },
+      {
+        "testId": "MD-05",
+        "observed": "NOT_SUPPORTED",
+        "detail": "stdoutSha256=114c16d0c07581a5cf9f159c5d0163cce7e2358d71d0e89790b57138147fdbcd;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;configSha256=7238d6bd762f09e642de4381f9ee3ea0ebdcba746cd75bdae572306ce868ee10;native=ACCEPT;missing=check:DOCTYPE;rule=NORM-PROC-8.4a"
+      },
+      {
+        "testId": "MD-06",
+        "observed": "NOT_SUPPORTED",
+        "detail": "stdoutSha256=2c397ac01899a8574ac3ca09cf971701b4fdba8a4d3842331fa06a727103a42e;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;configSha256=7238d6bd762f09e642de4381f9ee3ea0ebdcba746cd75bdae572306ce868ee10;native=ACCEPT;missing=check:VALID_FROM;rule=NORM-PROC-8.4a"
+      },
+      {
+        "testId": "MD-07",
+        "observed": "NOT_SUPPORTED",
+        "detail": "stdoutSha256=71f4a14d0ac72e838231b1a32e52d7c9534aecd467e473bdeb6c206ebc89cbdc;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;configSha256=7238d6bd762f09e642de4381f9ee3ea0ebdcba746cd75bdae572306ce868ee10;native=ACCEPT;missing=check:VALID_UNTIL;rule=NORM-PROC-8.4a"
+      },
+      {
+        "testId": "MD-08",
+        "observed": "NOT_SUPPORTED",
+        "detail": "stdoutSha256=58f1ed8a45f8ca16e6cc161086d7152251b970c2e987ccd74451c1d637357db8;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;configSha256=7238d6bd762f09e642de4381f9ee3ea0ebdcba746cd75bdae572306ce868ee10;native=ACCEPT;missing=check:SIGNED_IN_CERT_VALIDITY;rule=NORM-PROC-8.4a"
+      },
+      {
+        "testId": "MD-09",
+        "observed": "ERROR",
+        "detail": "stdoutSha256=ef62812bc895b6f2717a6599c95b969172c32b8c4b9ebd7200717112ee145b78;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;configSha256=7238d6bd762f09e642de4381f9ee3ea0ebdcba746cd75bdae572306ce868ee10;class=X5ChainNotLocated;chain=[{\"message\":\"adapter found no label 33 in the unprotected header\",\"name\":\"X5ChainNotLocated\"}];rule=NORM-PROC-8.3-5a"
+      },
+      {
+        "testId": "MD-10",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=183573f304a7763c0f2ae4062bb53528d3e3d53e1eee98cade1d1b6b89d0fd51;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;configSha256=7238d6bd762f09e642de4381f9ee3ea0ebdcba746cd75bdae572306ce868ee10;class=ValidationOutcome;chain=[{\"message\":\"Comparison error: subject 'stateOrProvinceName' does not match: TEST-OTHER != TEST-ST\",\"name\":\"ValidationOutcome\"}];native=REJECT;rule=NORM-PROC-8.5"
+      }
+    ],
+    "outputHash": "66199a5ca3a594c8025f3fa7f2ecd8382d8f7e67487c577068cca2d2eec91b15"
+  },
+  "judgeVerdict": {
+    "schema": "BB-JUDGE-1",
+    "planHash": "ebceb6a6ee1d4c7a158924300939a757ade101c177d05eb8fe9c8ee4d34494f7",
+    "recorderOutputHash": "66199a5ca3a594c8025f3fa7f2ecd8382d8f7e67487c577068cca2d2eec91b15",
+    "results": [
+      {
+        "testId": "MD-C01",
+        "expected": "ACCEPT",
+        "observed": "NOT_SUPPORTED",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "MD-C02",
+        "expected": "ACCEPT",
+        "observed": "NOT_SUPPORTED",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "MD-C03",
+        "expected": "ACCEPT",
+        "observed": "NOT_SUPPORTED",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "MD-01",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "MD-02",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "MD-03",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "MD-04",
+        "expected": "REJECT",
+        "observed": "NOT_SUPPORTED",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "MD-05",
+        "expected": "REJECT",
+        "observed": "NOT_SUPPORTED",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "MD-06",
+        "expected": "REJECT",
+        "observed": "NOT_SUPPORTED",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "MD-07",
+        "expected": "REJECT",
+        "observed": "NOT_SUPPORTED",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "MD-08",
+        "expected": "REJECT",
+        "observed": "NOT_SUPPORTED",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "MD-09",
+        "expected": "REJECT",
+        "observed": "ERROR",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "MD-10",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      }
+    ],
+    "verdict": "MISMATCH",
+    "coverageStatus": "COMPLETE",
+    "coverageLimitationReason": null,
+    "verdictHash": "a7f5a8490ddf3eea28e6e3984f0129b3285a092bdffb9613aca0d9f3cc072765"
+  },
+  "checkerResult": {
+    "schema": "BB-CHECK-1",
+    "planHash": "ebceb6a6ee1d4c7a158924300939a757ade101c177d05eb8fe9c8ee4d34494f7",
+    "judgeVerdictHash": "a7f5a8490ddf3eea28e6e3984f0129b3285a092bdffb9613aca0d9f3cc072765",
+    "result": "AGREE",
+    "reasons": []
+  }
+}

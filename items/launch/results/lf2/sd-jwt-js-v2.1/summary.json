@@ -1,0 +1,78 @@
+{
+  "scopeNotes": [
+    "EdDSA holder keys and KB-JWTs only (A7 note 1)",
+    "a matching REJECT shows the library rejected, not that it rejected for the registered reason (A7)",
+    "@sd-jwt/core 0.19.0 is a KNOWN-VULNERABLE version (GHSA-f9j6-8p6x-r9j6), never a reference (A1)",
+    "corpus written by Black Box; no third-party corpus has been run (45-8)",
+    "TEST signing key, not the Owner's results key"
+  ],
+  "provenance": {
+    "preregSha256": "7f30f0215bd7309d7e55b6b5f6a709841caf465516c0296d6c790737c1e9e2f9",
+    "caseChecksSha256": "1d7f133e9580246dcb80e2d4cfd6cec49e0bbd19a200a98c58263b84df056cf1",
+    "adapterFiles": [
+      {
+        "artifact": "js/sd-jwt-js-adapter.mjs",
+        "committed": "packages/referee/adapters/lf2/js/sd-jwt-js-adapter.mjs",
+        "sha256": "1c2e75178800532a430f6482a067cf65582a406568593b4b94223159b6039104"
+      },
+      {
+        "artifact": "js/package-lock.json",
+        "committed": "packages/referee/adapters/lf2/js/package-lock.json",
+        "sha256": "e1e4fc170773ea402efe69141d4904a91549eb65a6b604ae00320684f1f6ca81"
+      }
+    ]
+  },
+  "installIdentityBefore": "npmIntegrity=sha512-/FeuQjzQFtnxDsHF64Bw+3uixVogNkXlMGBo1CKWrxB/OLNqtGXQZplKBRZMJWgnOJEqDwD6750wrOxsVly6mg==;lockSha256=e1e4fc170773ea402efe69141d4904a91549eb65a6b604ae00320684f1f6ca81;node=v22.23.5",
+  "installIdentityAfter": "npmIntegrity=sha512-/FeuQjzQFtnxDsHF64Bw+3uixVogNkXlMGBo1CKWrxB/OLNqtGXQZplKBRZMJWgnOJEqDwD6750wrOxsVly6mg==;lockSha256=e1e4fc170773ea402efe69141d4904a91549eb65a6b604ae00320684f1f6ca81;node=v22.23.5",
+  "adapterClass": "VERIFIER",
+  "nativeOperation": "SDJwtInstance.verify",
+  "capabilities": [
+    "PARSE",
+    "DIGEST",
+    "SIGNATURE",
+    "KEY-BINDING"
+  ],
+  "runStatus": "INCOMPLETE",
+  "inconclusiveCount": 3,
+  "inconclusive": [
+    "CF2-V02",
+    "CF2-V03",
+    "CF2-V04"
+  ],
+  "notSupportedCount": 0,
+  "notSupported": [],
+  "gradedCount": 0,
+  "gradedMatchingExpectation": 0,
+  "adapterId": "sd-jwt-js",
+  "library": "@sd-jwt/core@0.19.0",
+  "corpusId": "BBP-SDJWT-CORPUS-v2.1",
+  "planId": "TEST-LF2-sd-jwt-js-BBP-SDJWT-CORPUS-v2.1",
+  "pin": "550dca4162ccbe39e421a240a64c30e3e194a3a0a589d90a443a2fa186f40942",
+  "receiptSha256": "513262a0e8f7e1d8c542622cf4aadbf0238f57da6a69ddda47ca4f125ed41a07",
+  "testSignerPublicKey": "8c3dcfed376dc910409454a94a46278c5296c61d211c9f1de01be5f07b080e70",
+  "recheckValid": true,
+  "recheckReasons": [],
+  "cases": [
+    {
+      "caseId": "CF2-V02",
+      "expected": "ACCEPT",
+      "observed": "ERROR",
+      "native": "REJECT",
+      "rule": "NORM-PROC-1.5b"
+    },
+    {
+      "caseId": "CF2-V03",
+      "expected": "REJECT",
+      "observed": "ERROR",
+      "native": "REJECT",
+      "rule": "NORM-PROC-1.5b"
+    },
+    {
+      "caseId": "CF2-V04",
+      "expected": "REJECT",
+      "observed": "ERROR",
+      "native": "REJECT",
+      "rule": "NORM-PROC-1.5b"
+    }
+  ]
+}

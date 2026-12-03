@@ -1,0 +1,34 @@
+{
+  "name": "@blackbox/core",
+  "version": "1.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./replay-tracker-file": "./src/replay-tracker-file.ts",
+    "./gate-journal-file": "./src/gate-journal-file.ts",
+    "./es256-node": "./src/es256-node.ts",
+    "./ml-dsa": "./src/ml-dsa.ts",
+    "./experimental": "./src/experimental.ts"
+  },
+  "scripts": {
+    "build": "tsc --noEmit",
+    "build:browser": "node browser-build.config.mjs",
+    "type-check": "tsc --noEmit",
+    "test": "node browser-build.config.mjs && node scripts/check-test-files.mjs package.json && tsx --test tests/smoke.test.ts tests/replay-tracker.test.ts tests/receipt-hashes.test.ts tests/replay-axis.test.ts tests/replay-adversarial.test.ts tests/chain-axis.test.ts tests/chain-modes.test.ts tests/chain-adversarial.test.ts tests/multi-signer.test.ts tests/input-validation.test.ts tests/r-repair-core.test.ts tests/r3-authorization-parity.test.ts tests/r3-replay-hardening.test.ts tests/a1-replay-durable-state.test.ts tests/a1-emit-tag18.test.ts tests/c8-closed-headers.test.ts tests/c8-signer-set.test.ts tests/es256.test.ts tests/es256-paths.test.ts tests/es256-multisigner.test.ts tests/registry-topology-session.test.ts tests/experimental-api.test.ts tests/green2-blind4-registry.test.ts tests/green6-samekey-authority.test.ts tests/green1-i4-failclosed.test.ts tests/ultra1-i1-direct.test.ts tests/ultra1-i2-direct.test.ts tests/ultra1-i29-direct.test.ts tests/ultra1-i4-direct.test.ts tests/ultra1-i5-direct.test.ts tests/green7-revocation-reach.test.ts tests/browser-smoke.test.ts tests/green9-external-revocation.test.ts tests/green9-replay-authority.test.ts tests/green10-identity-binding.test.ts tests/green10-r9-signer-lineage.test.ts tests/green10-required-authority.test.ts tests/green11-read-once.test.ts tests/green11-key-version-range.test.ts tests/green12-snapshot-depth.test.ts tests/green12-version-range.test.ts tests/c1-shapes.v2.test.ts tests/c1-scope-migration.test.ts tests/c2-strict-shapes.v2.test.ts tests/c3-registry-detach.test.ts tests/c3-reconciliation-coverage.test.ts tests/c3-boundary-map.test.ts tests/c3-proxy-trap-count.v2.test.ts tests/c3-ledger-retro.test.ts tests/cddl-schema.test.ts tests/w1g-signer-trust.test.ts tests/w1-trust-regression.test.ts tests/w1-pinned-components.test.ts tests/w1-replay-contract.test.ts tests/s828-subpath-no-builder.test.ts tests/gate-journal-file.test.ts tests/branchu-u2c-inventory.test.ts tests/w1reg-multi-revocation-shape.test.ts tests/w1reg-options.v2.test.ts tests/w1reg-01c-authority-snapshot.test.ts tests/public-test-list.test.ts",
+    "test:browser": "node browser-build.config.mjs && tsx --test tests/browser-smoke.test.ts",
+    "build:dist": "tsc -p tsconfig.build.json && node scripts/rewrite-dts-extensions.mjs",
+    "api:generate": "npm run build:dist && node scripts/api-manifest.mjs generate",
+    "api:check": "npm run build:dist && node scripts/api-manifest.mjs check"
+  },
+  "dependencies": {
+    "@noble/ed25519": "2.1.0",
+    "@noble/hashes": "1.5.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

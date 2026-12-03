@@ -1,0 +1,320 @@
+{
+  "schema": "bbp-corpus-expectations-1",
+  "corpusId": "BBP-SDJWT-KB-CORPUS-v1",
+  "preRegistration": "Written on 2026-11-28/29 (EU launch, plan item 3) BEFORE any input of this corpus was generated. Order: PROFILE-CF3-KB-P1.json written and hashed first; these expectations hashed second; tools/kb1-generate.ts (written after this commit) checks both hashes, generates the inputs once with ephemeral keys and copies both files in byte for byte; the corpus is frozen with tools/cf-freeze.ts only. No library was run.",
+  "specSourcesPresent": [
+    {
+      "id": "RFC9901",
+      "document": "RFC 9901, Selective Disclosure for JSON Web Tokens",
+      "edition": "RFC 9901 (November 2025)",
+      "url": "https://www.rfc-editor.org/rfc/rfc9901.txt",
+      "bytes": 177316,
+      "sha256": "fd4cb79184162fa7ef95f4f63abab8ee6d03c9a04c19b8f83758946464b284eb",
+      "note": "Same document bytes as recorded for BBP-SDJWT-CORPUS-v2.3. Section numbers for this corpus were read again from the published RFC (rfc-editor.org) on 2026-11-29: 4.3, 4.3.1, 4.3.2, 7.3 steps 2 and 5.a-5.h."
+    }
+  ],
+  "verificationProfile": {
+    "id": "CF3-KB-P1",
+    "file": "PROFILE-CF3-KB-P1.json",
+    "sha256": "f22d8016b58b0c25a49dab1c7df66a7de81f6192650c106bb1eab0a23c521ead"
+  },
+  "purpose": "Holder binding (Key Binding JWT) cases. Plan item 3: proving the wallet holder is the real owner. The ARF treats verifying device binding as recommended for relying parties, which is why it is tested on its own.",
+  "cases": [
+    {
+      "caseId": "KB-C01",
+      "expected": "ACCEPT",
+      "profile": "CF3-KB-P1",
+      "specSource": {
+        "document": "RFC 9901, Selective Disclosure for JSON Web Tokens",
+        "edition": "RFC 9901",
+        "sha256": "fd4cb79184162fa7ef95f4f63abab8ee6d03c9a04c19b8f83758946464b284eb",
+        "section": "7.3"
+      },
+      "specReference": "RFC 9901 Section 7.3",
+      "derivation": "VERIFIER-STEP",
+      "basis": "all Section 7.1 and 7.3 step 5 checks pass under CF3-KB-P1 (control)",
+      "attribution": "NO-GROUND (ACCEPT)"
+    },
+    {
+      "caseId": "KB-C02",
+      "expected": "ACCEPT",
+      "profile": "CF3-KB-P1",
+      "specSource": {
+        "document": "RFC 9901, Selective Disclosure for JSON Web Tokens",
+        "edition": "RFC 9901",
+        "sha256": "fd4cb79184162fa7ef95f4f63abab8ee6d03c9a04c19b8f83758946464b284eb",
+        "section": "4.3.1"
+      },
+      "specReference": "RFC 9901 Section 4.3.1",
+      "derivation": "VERIFIER-STEP",
+      "basis": "selective presentation: one of two Disclosures presented; sd_hash computed over exactly the presented SD-JWT; all other checks pass (control)",
+      "attribution": "NO-GROUND (ACCEPT)"
+    },
+    {
+      "caseId": "KB-01",
+      "expected": "REJECT",
+      "profile": "CF3-KB-P1",
+      "specSource": {
+        "document": "RFC 9901, Selective Disclosure for JSON Web Tokens",
+        "edition": "RFC 9901",
+        "sha256": "fd4cb79184162fa7ef95f4f63abab8ee6d03c9a04c19b8f83758946464b284eb",
+        "section": "7.3 step 2"
+      },
+      "specReference": "RFC 9901 Section 7.3 step 2",
+      "derivation": "VERIFIER-STEP",
+      "basis": "Key Binding required by CF3-KB-P1 and the Holder presented an SD-JWT without a KB-JWT",
+      "attribution": "SINGLE-GROUND"
+    },
+    {
+      "caseId": "KB-02",
+      "expected": "REJECT",
+      "profile": "CF3-KB-P1",
+      "specSource": {
+        "document": "RFC 9901, Selective Disclosure for JSON Web Tokens",
+        "edition": "RFC 9901",
+        "sha256": "fd4cb79184162fa7ef95f4f63abab8ee6d03c9a04c19b8f83758946464b284eb",
+        "section": "7.3 step 5.a"
+      },
+      "specReference": "RFC 9901 Section 7.3 step 5.a",
+      "derivation": "VERIFIER-STEP",
+      "basis": "Issuer-signed JWT carries no cnf claim, so no Holder public key can be determined; a KB-JWT is present",
+      "attribution": "SINGLE-GROUND"
+    },
+    {
+      "caseId": "KB-03",
+      "expected": "REJECT",
+      "profile": "CF3-KB-P1",
+      "specSource": {
+        "document": "RFC 9901, Selective Disclosure for JSON Web Tokens",
+        "edition": "RFC 9901",
+        "sha256": "fd4cb79184162fa7ef95f4f63abab8ee6d03c9a04c19b8f83758946464b284eb",
+        "section": "7.3 step 5.b"
+      },
+      "specReference": "RFC 9901 Section 7.3 step 5.b",
+      "derivation": "VERIFIER-STEP",
+      "basis": "KB-JWT header alg is none and the KB-JWT has no signature",
+      "attribution": "OVERDETERMINED",
+      "primaryGround": {
+        "document": "RFC 9901, Selective Disclosure for JSON Web Tokens",
+        "edition": "RFC 9901",
+        "sha256": "fd4cb79184162fa7ef95f4f63abab8ee6d03c9a04c19b8f83758946464b284eb",
+        "section": "7.3 step 5.b"
+      },
+      "otherGrounds": [
+        {
+          "document": "RFC 9901, Selective Disclosure for JSON Web Tokens",
+          "edition": "RFC 9901",
+          "sha256": "fd4cb79184162fa7ef95f4f63abab8ee6d03c9a04c19b8f83758946464b284eb",
+          "section": "4.3"
+        }
+      ]
+    },
+    {
+      "caseId": "KB-04",
+      "expected": "REJECT",
+      "profile": "CF3-KB-P1",
+      "specSource": {
+        "document": "RFC 9901, Selective Disclosure for JSON Web Tokens",
+        "edition": "RFC 9901",
+        "sha256": "fd4cb79184162fa7ef95f4f63abab8ee6d03c9a04c19b8f83758946464b284eb",
+        "section": "7.3 step 5.c"
+      },
+      "specReference": "RFC 9901 Section 7.3 step 5.c",
+      "derivation": "VERIFIER-STEP",
+      "basis": "KB-JWT is signed by a key other than the one in the Issuer-signed JWT cnf.jwk",
+      "attribution": "SINGLE-GROUND"
+    },
+    {
+      "caseId": "KB-05",
+      "expected": "REJECT",
+      "profile": "CF3-KB-P1",
+      "specSource": {
+        "document": "RFC 9901, Selective Disclosure for JSON Web Tokens",
+        "edition": "RFC 9901",
+        "sha256": "fd4cb79184162fa7ef95f4f63abab8ee6d03c9a04c19b8f83758946464b284eb",
+        "section": "7.3 step 5.c"
+      },
+      "specReference": "RFC 9901 Section 7.3 step 5.c",
+      "derivation": "VERIFIER-STEP",
+      "basis": "KB-JWT signature bytes altered after signing",
+      "attribution": "SINGLE-GROUND"
+    },
+    {
+      "caseId": "KB-06",
+      "expected": "REJECT",
+      "profile": "CF3-KB-P1",
+      "specSource": {
+        "document": "RFC 9901, Selective Disclosure for JSON Web Tokens",
+        "edition": "RFC 9901",
+        "sha256": "fd4cb79184162fa7ef95f4f63abab8ee6d03c9a04c19b8f83758946464b284eb",
+        "section": "7.3 step 5.d"
+      },
+      "specReference": "RFC 9901 Section 7.3 step 5.d",
+      "derivation": "VERIFIER-STEP",
+      "basis": "KB-JWT header has no typ (typ kb+jwt is required)",
+      "attribution": "OVERDETERMINED",
+      "primaryGround": {
+        "document": "RFC 9901, Selective Disclosure for JSON Web Tokens",
+        "edition": "RFC 9901",
+        "sha256": "fd4cb79184162fa7ef95f4f63abab8ee6d03c9a04c19b8f83758946464b284eb",
+        "section": "7.3 step 5.d"
+      },
+      "otherGrounds": [
+        {
+          "document": "RFC 9901, Selective Disclosure for JSON Web Tokens",
+          "edition": "RFC 9901",
+          "sha256": "fd4cb79184162fa7ef95f4f63abab8ee6d03c9a04c19b8f83758946464b284eb",
+          "section": "4.3"
+        }
+      ]
+    },
+    {
+      "caseId": "KB-07",
+      "expected": "REJECT",
+      "profile": "CF3-KB-P1",
+      "specSource": {
+        "document": "RFC 9901, Selective Disclosure for JSON Web Tokens",
+        "edition": "RFC 9901",
+        "sha256": "fd4cb79184162fa7ef95f4f63abab8ee6d03c9a04c19b8f83758946464b284eb",
+        "section": "7.3 step 5.e"
+      },
+      "specReference": "RFC 9901 Section 7.3 step 5.e",
+      "derivation": "VERIFIER-STEP",
+      "basis": "KB-JWT iat 3600 s before the reference time, outside the 300 s window of CF3-KB-P1",
+      "attribution": "SINGLE-GROUND"
+    },
+    {
+      "caseId": "KB-08",
+      "expected": "REJECT",
+      "profile": "CF3-KB-P1",
+      "specSource": {
+        "document": "RFC 9901, Selective Disclosure for JSON Web Tokens",
+        "edition": "RFC 9901",
+        "sha256": "fd4cb79184162fa7ef95f4f63abab8ee6d03c9a04c19b8f83758946464b284eb",
+        "section": "7.3 step 5.e"
+      },
+      "specReference": "RFC 9901 Section 7.3 step 5.e",
+      "derivation": "VERIFIER-STEP",
+      "basis": "KB-JWT iat 3600 s after the reference time (in the future), outside the window",
+      "attribution": "SINGLE-GROUND"
+    },
+    {
+      "caseId": "KB-09",
+      "expected": "REJECT",
+      "profile": "CF3-KB-P1",
+      "specSource": {
+        "document": "RFC 9901, Selective Disclosure for JSON Web Tokens",
+        "edition": "RFC 9901",
+        "sha256": "fd4cb79184162fa7ef95f4f63abab8ee6d03c9a04c19b8f83758946464b284eb",
+        "section": "7.3 step 5.f"
+      },
+      "specReference": "RFC 9901 Section 7.3 step 5.f",
+      "derivation": "VERIFIER-STEP",
+      "basis": "KB-JWT nonce differs from context.json nonce",
+      "attribution": "SINGLE-GROUND"
+    },
+    {
+      "caseId": "KB-10",
+      "expected": "REJECT",
+      "profile": "CF3-KB-P1",
+      "specSource": {
+        "document": "RFC 9901, Selective Disclosure for JSON Web Tokens",
+        "edition": "RFC 9901",
+        "sha256": "fd4cb79184162fa7ef95f4f63abab8ee6d03c9a04c19b8f83758946464b284eb",
+        "section": "7.3 step 5.f"
+      },
+      "specReference": "RFC 9901 Section 7.3 step 5.f",
+      "derivation": "VERIFIER-STEP",
+      "basis": "KB-JWT aud differs from context.json aud",
+      "attribution": "SINGLE-GROUND"
+    },
+    {
+      "caseId": "KB-11",
+      "expected": "REJECT",
+      "profile": "CF3-KB-P1",
+      "specSource": {
+        "document": "RFC 9901, Selective Disclosure for JSON Web Tokens",
+        "edition": "RFC 9901",
+        "sha256": "fd4cb79184162fa7ef95f4f63abab8ee6d03c9a04c19b8f83758946464b284eb",
+        "section": "7.3 step 5.g"
+      },
+      "specReference": "RFC 9901 Section 7.3 step 5.g",
+      "derivation": "VERIFIER-STEP",
+      "basis": "sd_hash computed over a different selection of Disclosures than the one presented",
+      "attribution": "SINGLE-GROUND"
+    },
+    {
+      "caseId": "KB-12",
+      "expected": "REJECT",
+      "profile": "CF3-KB-P1",
+      "specSource": {
+        "document": "RFC 9901, Selective Disclosure for JSON Web Tokens",
+        "edition": "RFC 9901",
+        "sha256": "fd4cb79184162fa7ef95f4f63abab8ee6d03c9a04c19b8f83758946464b284eb",
+        "section": "7.3 step 5.g"
+      },
+      "specReference": "RFC 9901 Section 7.3 step 5.g",
+      "derivation": "VERIFIER-STEP",
+      "basis": "KB-JWT payload has no sd_hash claim",
+      "attribution": "OVERDETERMINED",
+      "primaryGround": {
+        "document": "RFC 9901, Selective Disclosure for JSON Web Tokens",
+        "edition": "RFC 9901",
+        "sha256": "fd4cb79184162fa7ef95f4f63abab8ee6d03c9a04c19b8f83758946464b284eb",
+        "section": "7.3 step 5.g"
+      },
+      "otherGrounds": [
+        {
+          "document": "RFC 9901, Selective Disclosure for JSON Web Tokens",
+          "edition": "RFC 9901",
+          "sha256": "fd4cb79184162fa7ef95f4f63abab8ee6d03c9a04c19b8f83758946464b284eb",
+          "section": "4.3"
+        }
+      ]
+    },
+    {
+      "caseId": "KB-13",
+      "expected": "REJECT",
+      "profile": "CF3-KB-P1",
+      "specSource": {
+        "document": "RFC 9901, Selective Disclosure for JSON Web Tokens",
+        "edition": "RFC 9901",
+        "sha256": "fd4cb79184162fa7ef95f4f63abab8ee6d03c9a04c19b8f83758946464b284eb",
+        "section": "7.3 step 5.g"
+      },
+      "specReference": "RFC 9901 Section 7.3 step 5.g",
+      "derivation": "VERIFIER-STEP",
+      "basis": "a Disclosure was appended to the presentation after the KB-JWT was made; sd_hash covers the shorter presentation",
+      "attribution": "SINGLE-GROUND"
+    },
+    {
+      "caseId": "KB-14",
+      "expected": "REJECT",
+      "profile": "CF3-KB-P1",
+      "specSource": {
+        "document": "RFC 9901, Selective Disclosure for JSON Web Tokens",
+        "edition": "RFC 9901",
+        "sha256": "fd4cb79184162fa7ef95f4f63abab8ee6d03c9a04c19b8f83758946464b284eb",
+        "section": "4.3"
+      },
+      "specReference": "RFC 9901 Section 4.3",
+      "derivation": "VERIFIER-STEP",
+      "basis": "KB-JWT payload has no nonce claim (nonce is REQUIRED)",
+      "attribution": "OVERDETERMINED",
+      "primaryGround": {
+        "document": "RFC 9901, Selective Disclosure for JSON Web Tokens",
+        "edition": "RFC 9901",
+        "sha256": "fd4cb79184162fa7ef95f4f63abab8ee6d03c9a04c19b8f83758946464b284eb",
+        "section": "4.3"
+      },
+      "otherGrounds": [
+        {
+          "document": "RFC 9901, Selective Disclosure for JSON Web Tokens",
+          "edition": "RFC 9901",
+          "sha256": "fd4cb79184162fa7ef95f4f63abab8ee6d03c9a04c19b8f83758946464b284eb",
+          "section": "7.3 step 5.f"
+        }
+      ]
+    }
+  ]
+}

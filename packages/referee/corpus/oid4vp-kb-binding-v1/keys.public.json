@@ -1,0 +1,9 @@
+{
+ "issuer": {
+  "kty": "EC",
+  "x": "GAasSDIAVRgdLhaNQzwTQMTCAEGCgpmnE26-1J3x-8I",
+  "y": "rI_FUfVzxk7BHLm2i2XhVMoAlRT8Su4X4Pv70hZrgpU",
+  "crv": "P-256"
+ },
+ "note": "TEST issuer key (ES256); the holder key is in each credential's cnf"
+}

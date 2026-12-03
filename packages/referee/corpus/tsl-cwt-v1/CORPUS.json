@@ -1,0 +1,575 @@
+{
+ "schema": "bbp-sdjwt-corpus-2",
+ "corpusId": "BBP-TSL-CWT-CORPUS-v1",
+ "protocol": "Token Status List (CWT format): status of a CWT Referenced Token, draft-ietf-oauth-status-list-21",
+ "composition": {
+  "cases": 20
+ },
+ "readOnly": "Read through loadFrozenCorpus() only. Any byte change fails closed.",
+ "signing": "Ephemeral Ed25519 test keys (COSE alg -8); only the public keys are kept (keys.public.json).",
+ "context": "context.json",
+ "profile": "PROFILE-CF8-TSL-CWT-P1.json",
+ "statusListResolution": "statuslists/INDEX.json maps each uri to its Status List Token file (raw CBOR bytes)",
+ "cases": [
+  {
+   "caseId": "CWT-C01",
+   "applicabilityClass": "TSL-CWT",
+   "profileFamily": "draft-ietf-oauth-status-list-21 plus TEST-PROFILE POLICY (CF8-TSL-CWT-P1)",
+   "profile": {
+    "id": "CF8-TSL-CWT-P1",
+    "file": "PROFILE-CF8-TSL-CWT-P1.json",
+    "sha256": "a7980f43ace485c0797535f9f1a39bfab7b5e94ff1dd8affdd98965de0af67d1"
+   },
+   "specEdition": "draft-ietf-oauth-status-list-21",
+   "specSection": "Validation Rules steps 1-7",
+   "attribution": "NO-GROUND (ACCEPT)",
+   "requiredCapabilities": [
+    "PARSE",
+    "SIGNATURE",
+    "STATUS-LIST"
+   ],
+   "description": "bits 1, idx 3 = 0x00 VALID.",
+   "constructionNotes": [
+    "Referenced Token: CWT (COSE_Sign1_Tagged) signed by the issuer key; case file = base64url of its bytes",
+    "Status List Token signed by the status issuer key unless stated",
+    "ephemeral keys, private halves zeroized"
+   ],
+   "input": "inputs/CWT-C01.txt",
+   "inputSha256": "41b1bad371f9671dfa1af6928318c2e255e21c9414b2e50a886cb1826800a35f",
+   "statusListToken": "statuslists/CWT-C01.cwt",
+   "statusListTokenSha256": "7d5274f284a57c77b7faf7d2e64a5e289e27dcb159b2e8c844f60e720eaa8451"
+  },
+  {
+   "caseId": "CWT-C02",
+   "applicabilityClass": "TSL-CWT",
+   "profileFamily": "draft-ietf-oauth-status-list-21 plus TEST-PROFILE POLICY (CF8-TSL-CWT-P1)",
+   "profile": {
+    "id": "CF8-TSL-CWT-P1",
+    "file": "PROFILE-CF8-TSL-CWT-P1.json",
+    "sha256": "a7980f43ace485c0797535f9f1a39bfab7b5e94ff1dd8affdd98965de0af67d1"
+   },
+   "specEdition": "draft-ietf-oauth-status-list-21",
+   "specSection": "Status List in CBOR Format; Validation Rules",
+   "attribution": "NO-GROUND (ACCEPT)",
+   "requiredCapabilities": [
+    "PARSE",
+    "SIGNATURE",
+    "STATUS-LIST"
+   ],
+   "description": "bits 2, idx 5 = 0x00 among 0x02 / 0x01 neighbours.",
+   "constructionNotes": [
+    "Referenced Token: CWT (COSE_Sign1_Tagged) signed by the issuer key; case file = base64url of its bytes",
+    "Status List Token signed by the status issuer key unless stated",
+    "ephemeral keys, private halves zeroized"
+   ],
+   "input": "inputs/CWT-C02.txt",
+   "inputSha256": "3817e60c08fce326c18a08a951145bbcf70fc81fe8d8eeb03cfa7583f2a5e2ee",
+   "statusListToken": "statuslists/CWT-C02.cwt",
+   "statusListTokenSha256": "949bbc0148b512d2ec1c4202546eba86fe0bb4475c882eebb50cf5cf80ea75b2"
+  },
+  {
+   "caseId": "CWT-01",
+   "applicabilityClass": "TSL-CWT",
+   "profileFamily": "draft-ietf-oauth-status-list-21 plus TEST-PROFILE POLICY (CF8-TSL-CWT-P1)",
+   "profile": {
+    "id": "CF8-TSL-CWT-P1",
+    "file": "PROFILE-CF8-TSL-CWT-P1.json",
+    "sha256": "a7980f43ace485c0797535f9f1a39bfab7b5e94ff1dd8affdd98965de0af67d1"
+   },
+   "specEdition": "draft-ietf-oauth-status-list-21",
+   "specSection": "Status Types; Validation Rules",
+   "attribution": "SPEC",
+   "requiredCapabilities": [
+    "PARSE",
+    "SIGNATURE",
+    "STATUS-LIST"
+   ],
+   "description": "bits 1, idx 0 = 0x01 INVALID.",
+   "constructionNotes": [
+    "Referenced Token: CWT (COSE_Sign1_Tagged) signed by the issuer key; case file = base64url of its bytes",
+    "Status List Token signed by the status issuer key unless stated",
+    "ephemeral keys, private halves zeroized"
+   ],
+   "input": "inputs/CWT-01.txt",
+   "inputSha256": "e94d5ea32b4f3b6d141d4b13eaa7075703f6bd8157866d6f05717532c23d4da8",
+   "statusListToken": "statuslists/CWT-01.cwt",
+   "statusListTokenSha256": "b8da13c0f5aad26ef92cac7b6c9f5c3816f62facdd5e8d2c0db5df72bb3afc29"
+  },
+  {
+   "caseId": "CWT-02",
+   "applicabilityClass": "TSL-CWT",
+   "profileFamily": "draft-ietf-oauth-status-list-21 plus TEST-PROFILE POLICY (CF8-TSL-CWT-P1)",
+   "profile": {
+    "id": "CF8-TSL-CWT-P1",
+    "file": "PROFILE-CF8-TSL-CWT-P1.json",
+    "sha256": "a7980f43ace485c0797535f9f1a39bfab7b5e94ff1dd8affdd98965de0af67d1"
+   },
+   "specEdition": "draft-ietf-oauth-status-list-21",
+   "specSection": "Status Types",
+   "attribution": "PROFILE-POLICY",
+   "requiredCapabilities": [
+    "PARSE",
+    "SIGNATURE",
+    "STATUS-LIST"
+   ],
+   "description": "bits 2, idx 1 = 0x02 SUSPENDED.",
+   "constructionNotes": [
+    "Referenced Token: CWT (COSE_Sign1_Tagged) signed by the issuer key; case file = base64url of its bytes",
+    "Status List Token signed by the status issuer key unless stated",
+    "ephemeral keys, private halves zeroized"
+   ],
+   "input": "inputs/CWT-02.txt",
+   "inputSha256": "6fd15c87afca3eae19d3ea05e58e79089116c5e483037b249be96e206594574b",
+   "statusListToken": "statuslists/CWT-02.cwt",
+   "statusListTokenSha256": "9eca9919fa77db604004366c2daf088059031e8c1699daf462106d4065012aa0"
+  },
+  {
+   "caseId": "CWT-03",
+   "applicabilityClass": "TSL-CWT",
+   "profileFamily": "draft-ietf-oauth-status-list-21 plus TEST-PROFILE POLICY (CF8-TSL-CWT-P1)",
+   "profile": {
+    "id": "CF8-TSL-CWT-P1",
+    "file": "PROFILE-CF8-TSL-CWT-P1.json",
+    "sha256": "a7980f43ace485c0797535f9f1a39bfab7b5e94ff1dd8affdd98965de0af67d1"
+   },
+   "specEdition": "draft-ietf-oauth-status-list-21",
+   "specSection": "Validation Rules",
+   "attribution": "SPEC",
+   "requiredCapabilities": [
+    "PARSE",
+    "SIGNATURE",
+    "STATUS-LIST"
+   ],
+   "description": "idx 200; the list decompresses to 2 bytes (16 entries).",
+   "constructionNotes": [
+    "Referenced Token: CWT (COSE_Sign1_Tagged) signed by the issuer key; case file = base64url of its bytes",
+    "Status List Token signed by the status issuer key unless stated",
+    "ephemeral keys, private halves zeroized"
+   ],
+   "input": "inputs/CWT-03.txt",
+   "inputSha256": "197027a27596f7ed11896100dd9206093744ea653a047ab92ead6364ff446564",
+   "statusListToken": "statuslists/CWT-03.cwt",
+   "statusListTokenSha256": "c72a55cc3d3280c43b3db732b5227d6a117eeb0afe34253106317a1fa1db0770"
+  },
+  {
+   "caseId": "CWT-04",
+   "applicabilityClass": "TSL-CWT",
+   "profileFamily": "draft-ietf-oauth-status-list-21 plus TEST-PROFILE POLICY (CF8-TSL-CWT-P1)",
+   "profile": {
+    "id": "CF8-TSL-CWT-P1",
+    "file": "PROFILE-CF8-TSL-CWT-P1.json",
+    "sha256": "a7980f43ace485c0797535f9f1a39bfab7b5e94ff1dd8affdd98965de0af67d1"
+   },
+   "specEdition": "draft-ietf-oauth-status-list-21",
+   "specSection": "Status List Token in CWT Format (2 subject)",
+   "attribution": "SPEC",
+   "requiredCapabilities": [
+    "PARSE",
+    "SIGNATURE",
+    "STATUS-LIST"
+   ],
+   "description": "sub is a different uri.",
+   "constructionNotes": [
+    "Referenced Token: CWT (COSE_Sign1_Tagged) signed by the issuer key; case file = base64url of its bytes",
+    "Status List Token signed by the status issuer key unless stated",
+    "ephemeral keys, private halves zeroized"
+   ],
+   "input": "inputs/CWT-04.txt",
+   "inputSha256": "36711d197a53ee7bb1a987ffed355136c022a140f396e0e2e99d96615e7b4da6",
+   "statusListToken": "statuslists/CWT-04.cwt",
+   "statusListTokenSha256": "a49b5f61fc8c3698bc958d7d93a706b8f6a23e4e05a30511a6b94041afdb0408"
+  },
+  {
+   "caseId": "CWT-05",
+   "applicabilityClass": "TSL-CWT",
+   "profileFamily": "draft-ietf-oauth-status-list-21 plus TEST-PROFILE POLICY (CF8-TSL-CWT-P1)",
+   "profile": {
+    "id": "CF8-TSL-CWT-P1",
+    "file": "PROFILE-CF8-TSL-CWT-P1.json",
+    "sha256": "a7980f43ace485c0797535f9f1a39bfab7b5e94ff1dd8affdd98965de0af67d1"
+   },
+   "specEdition": "draft-ietf-oauth-status-list-21",
+   "specSection": "Status List Token in CWT Format (additional rule 2)",
+   "attribution": "SPEC",
+   "requiredCapabilities": [
+    "PARSE",
+    "SIGNATURE",
+    "STATUS-LIST"
+   ],
+   "description": "first signature byte flipped.",
+   "constructionNotes": [
+    "Referenced Token: CWT (COSE_Sign1_Tagged) signed by the issuer key; case file = base64url of its bytes",
+    "Status List Token signed by the status issuer key unless stated",
+    "ephemeral keys, private halves zeroized"
+   ],
+   "input": "inputs/CWT-05.txt",
+   "inputSha256": "9c7353c84d8729ee29485f2b4a58fa8112249c86c6009049c6c89a67fd5a5b3a",
+   "statusListToken": "statuslists/CWT-05.cwt",
+   "statusListTokenSha256": "1a667c6633627a7a651742fc45f07c5b6437dd3f5bd93b07bf6640255ab3c87e"
+  },
+  {
+   "caseId": "CWT-06",
+   "applicabilityClass": "TSL-CWT",
+   "profileFamily": "draft-ietf-oauth-status-list-21 plus TEST-PROFILE POLICY (CF8-TSL-CWT-P1)",
+   "profile": {
+    "id": "CF8-TSL-CWT-P1",
+    "file": "PROFILE-CF8-TSL-CWT-P1.json",
+    "sha256": "a7980f43ace485c0797535f9f1a39bfab7b5e94ff1dd8affdd98965de0af67d1"
+   },
+   "specEdition": "draft-ietf-oauth-status-list-21",
+   "specSection": "Status List Token in CWT Format (4 expiration time); RFC 8392",
+   "attribution": "SPEC",
+   "requiredCapabilities": [
+    "PARSE",
+    "SIGNATURE",
+    "STATUS-LIST"
+   ],
+   "description": "Status List Token exp 60 s before the reference time.",
+   "constructionNotes": [
+    "Referenced Token: CWT (COSE_Sign1_Tagged) signed by the issuer key; case file = base64url of its bytes",
+    "Status List Token signed by the status issuer key unless stated",
+    "ephemeral keys, private halves zeroized"
+   ],
+   "input": "inputs/CWT-06.txt",
+   "inputSha256": "703778574bfae045ca89266a37fd43fc692be58bca016c8507d31ed6ca59e500",
+   "statusListToken": "statuslists/CWT-06.cwt",
+   "statusListTokenSha256": "743b9512a4d7e628c38b4ce58c14f916feb6ee0c5c5b89555610feeb7788b8e3"
+  },
+  {
+   "caseId": "CWT-07",
+   "applicabilityClass": "TSL-CWT",
+   "profileFamily": "draft-ietf-oauth-status-list-21 plus TEST-PROFILE POLICY (CF8-TSL-CWT-P1)",
+   "profile": {
+    "id": "CF8-TSL-CWT-P1",
+    "file": "PROFILE-CF8-TSL-CWT-P1.json",
+    "sha256": "a7980f43ace485c0797535f9f1a39bfab7b5e94ff1dd8affdd98965de0af67d1"
+   },
+   "specEdition": "draft-ietf-oauth-status-list-21",
+   "specSection": "Status List Token in CWT Format (16 type)",
+   "attribution": "SPEC",
+   "requiredCapabilities": [
+    "PARSE",
+    "SIGNATURE",
+    "STATUS-LIST"
+   ],
+   "description": "protected header 16 = application/cwt.",
+   "constructionNotes": [
+    "Referenced Token: CWT (COSE_Sign1_Tagged) signed by the issuer key; case file = base64url of its bytes",
+    "Status List Token signed by the status issuer key unless stated",
+    "ephemeral keys, private halves zeroized"
+   ],
+   "input": "inputs/CWT-07.txt",
+   "inputSha256": "5bab73f0eac2ec712d3b6832f12ac1fba3dd49714b4b6ca531c6fc63caac4f89",
+   "statusListToken": "statuslists/CWT-07.cwt",
+   "statusListTokenSha256": "392e6c93a03a1386d27d254b59d8784115f8c614b87ccb7bf6edaa34086c2137"
+  },
+  {
+   "caseId": "CWT-08",
+   "applicabilityClass": "TSL-CWT",
+   "profileFamily": "draft-ietf-oauth-status-list-21 plus TEST-PROFILE POLICY (CF8-TSL-CWT-P1)",
+   "profile": {
+    "id": "CF8-TSL-CWT-P1",
+    "file": "PROFILE-CF8-TSL-CWT-P1.json",
+    "sha256": "a7980f43ace485c0797535f9f1a39bfab7b5e94ff1dd8affdd98965de0af67d1"
+   },
+   "specEdition": "draft-ietf-oauth-status-list-21",
+   "specSection": "Status List in CBOR Format (bits)",
+   "attribution": "SPEC",
+   "requiredCapabilities": [
+    "PARSE",
+    "SIGNATURE",
+    "STATUS-LIST"
+   ],
+   "description": "bits 3.",
+   "constructionNotes": [
+    "Referenced Token: CWT (COSE_Sign1_Tagged) signed by the issuer key; case file = base64url of its bytes",
+    "Status List Token signed by the status issuer key unless stated",
+    "ephemeral keys, private halves zeroized"
+   ],
+   "input": "inputs/CWT-08.txt",
+   "inputSha256": "422e32cab09a04f29fe2a4a01c5da31b348f4d2beab336efab6028d1818cbe2c",
+   "statusListToken": "statuslists/CWT-08.cwt",
+   "statusListTokenSha256": "5b03919875c02baf2ffc3de9251932e0b05bc3e2f1f0f56b8edd38187b4945f5"
+  },
+  {
+   "caseId": "CWT-09",
+   "applicabilityClass": "TSL-CWT",
+   "profileFamily": "draft-ietf-oauth-status-list-21 plus TEST-PROFILE POLICY (CF8-TSL-CWT-P1)",
+   "profile": {
+    "id": "CF8-TSL-CWT-P1",
+    "file": "PROFILE-CF8-TSL-CWT-P1.json",
+    "sha256": "a7980f43ace485c0797535f9f1a39bfab7b5e94ff1dd8affdd98965de0af67d1"
+   },
+   "specEdition": "draft-ietf-oauth-status-list-21",
+   "specSection": "Status List in CBOR Format (lst)",
+   "attribution": "SPEC",
+   "requiredCapabilities": [
+    "PARSE",
+    "SIGNATURE",
+    "STATUS-LIST"
+   ],
+   "description": "lst = the bytes of 'not zlib data'.",
+   "constructionNotes": [
+    "Referenced Token: CWT (COSE_Sign1_Tagged) signed by the issuer key; case file = base64url of its bytes",
+    "Status List Token signed by the status issuer key unless stated",
+    "ephemeral keys, private halves zeroized"
+   ],
+   "input": "inputs/CWT-09.txt",
+   "inputSha256": "da2eb74e2dad1eef15f10b83951f1387580341e3813f41f40926283e034e2663",
+   "statusListToken": "statuslists/CWT-09.cwt",
+   "statusListTokenSha256": "6b48e3583f820cc62c96bd1b34e7659ee0152497a416eb18c6874be2bce11cd5"
+  },
+  {
+   "caseId": "CWT-10",
+   "applicabilityClass": "TSL-CWT",
+   "profileFamily": "draft-ietf-oauth-status-list-21 plus TEST-PROFILE POLICY (CF8-TSL-CWT-P1)",
+   "profile": {
+    "id": "CF8-TSL-CWT-P1",
+    "file": "PROFILE-CF8-TSL-CWT-P1.json",
+    "sha256": "a7980f43ace485c0797535f9f1a39bfab7b5e94ff1dd8affdd98965de0af67d1"
+   },
+   "specEdition": "draft-ietf-oauth-status-list-21",
+   "specSection": "Status List Token in CWT Format (additional rule 2); profile trust",
+   "attribution": "PROFILE-POLICY",
+   "requiredCapabilities": [
+    "PARSE",
+    "SIGNATURE",
+    "STATUS-LIST"
+   ],
+   "description": "signed by the 'other' key.",
+   "constructionNotes": [
+    "Referenced Token: CWT (COSE_Sign1_Tagged) signed by the issuer key; case file = base64url of its bytes",
+    "Status List Token signed by the status issuer key unless stated",
+    "ephemeral keys, private halves zeroized"
+   ],
+   "input": "inputs/CWT-10.txt",
+   "inputSha256": "5355a57beb59d237db70caee7107fe3964987690b391ab33e022390faffb2e66",
+   "statusListToken": "statuslists/CWT-10.cwt",
+   "statusListTokenSha256": "3213cfb1fb19a3b20d3be86d56b49e668b4380eebf91e6dfd821168919136323"
+  },
+  {
+   "caseId": "CWT-11",
+   "applicabilityClass": "TSL-CWT",
+   "profileFamily": "draft-ietf-oauth-status-list-21 plus TEST-PROFILE POLICY (CF8-TSL-CWT-P1)",
+   "profile": {
+    "id": "CF8-TSL-CWT-P1",
+    "file": "PROFILE-CF8-TSL-CWT-P1.json",
+    "sha256": "a7980f43ace485c0797535f9f1a39bfab7b5e94ff1dd8affdd98965de0af67d1"
+   },
+   "specEdition": "draft-ietf-oauth-status-list-21",
+   "specSection": "Status List Token in CWT Format (65533 status list)",
+   "attribution": "SPEC",
+   "requiredCapabilities": [
+    "PARSE",
+    "SIGNATURE",
+    "STATUS-LIST"
+   ],
+   "description": "no 65533 claim.",
+   "constructionNotes": [
+    "Referenced Token: CWT (COSE_Sign1_Tagged) signed by the issuer key; case file = base64url of its bytes",
+    "Status List Token signed by the status issuer key unless stated",
+    "ephemeral keys, private halves zeroized"
+   ],
+   "input": "inputs/CWT-11.txt",
+   "inputSha256": "b807adc6a41161bab46f538870b2bac82fdc7e5283c6af62039ce3add3e2cd2d",
+   "statusListToken": "statuslists/CWT-11.cwt",
+   "statusListTokenSha256": "0f6ab90dc6bfc9a4a620d2fef2d820960fed324f1c208eaa5c78f085f7b567b1"
+  },
+  {
+   "caseId": "CWT-12",
+   "applicabilityClass": "TSL-CWT",
+   "profileFamily": "draft-ietf-oauth-status-list-21 plus TEST-PROFILE POLICY (CF8-TSL-CWT-P1)",
+   "profile": {
+    "id": "CF8-TSL-CWT-P1",
+    "file": "PROFILE-CF8-TSL-CWT-P1.json",
+    "sha256": "a7980f43ace485c0797535f9f1a39bfab7b5e94ff1dd8affdd98965de0af67d1"
+   },
+   "specEdition": "draft-ietf-oauth-status-list-21",
+   "specSection": "Status List Token in CWT Format (6 issued at)",
+   "attribution": "SPEC",
+   "requiredCapabilities": [
+    "PARSE",
+    "SIGNATURE",
+    "STATUS-LIST"
+   ],
+   "description": "no 6 (iat) claim.",
+   "constructionNotes": [
+    "Referenced Token: CWT (COSE_Sign1_Tagged) signed by the issuer key; case file = base64url of its bytes",
+    "Status List Token signed by the status issuer key unless stated",
+    "ephemeral keys, private halves zeroized"
+   ],
+   "input": "inputs/CWT-12.txt",
+   "inputSha256": "90f045ae5b9f184720769b295b87a877625015cbcf6723dd9dc82affb1559fba",
+   "statusListToken": "statuslists/CWT-12.cwt",
+   "statusListTokenSha256": "8d6eb0951d333f322051ac552cc3fc50080c5a318b3f9d1d6bdf84dee84b136a"
+  },
+  {
+   "caseId": "CWT-13",
+   "applicabilityClass": "TSL-CWT",
+   "profileFamily": "draft-ietf-oauth-status-list-21 plus TEST-PROFILE POLICY (CF8-TSL-CWT-P1)",
+   "profile": {
+    "id": "CF8-TSL-CWT-P1",
+    "file": "PROFILE-CF8-TSL-CWT-P1.json",
+    "sha256": "a7980f43ace485c0797535f9f1a39bfab7b5e94ff1dd8affdd98965de0af67d1"
+   },
+   "specEdition": "draft-ietf-oauth-status-list-21",
+   "specSection": "Status List Token in CWT Format",
+   "attribution": "SPEC",
+   "requiredCapabilities": [
+    "PARSE",
+    "SIGNATURE",
+    "STATUS-LIST"
+   ],
+   "description": "COSE_Sign1 without tag 18.",
+   "constructionNotes": [
+    "Referenced Token: CWT (COSE_Sign1_Tagged) signed by the issuer key; case file = base64url of its bytes",
+    "Status List Token signed by the status issuer key unless stated",
+    "ephemeral keys, private halves zeroized"
+   ],
+   "input": "inputs/CWT-13.txt",
+   "inputSha256": "d6ab7f7c44797f09542a81d0667770bd4a6b0119c1de69c1dfaee2287c0fa467",
+   "statusListToken": "statuslists/CWT-13.cwt",
+   "statusListTokenSha256": "40f5f4c1fa77552294f0152b0a1f1a8521f92f8908b14cd0c2ac852221279e6d"
+  },
+  {
+   "caseId": "CWT-14",
+   "applicabilityClass": "TSL-CWT",
+   "profileFamily": "draft-ietf-oauth-status-list-21 plus TEST-PROFILE POLICY (CF8-TSL-CWT-P1)",
+   "profile": {
+    "id": "CF8-TSL-CWT-P1",
+    "file": "PROFILE-CF8-TSL-CWT-P1.json",
+    "sha256": "a7980f43ace485c0797535f9f1a39bfab7b5e94ff1dd8affdd98965de0af67d1"
+   },
+   "specEdition": "draft-ietf-oauth-status-list-21",
+   "specSection": "Status Types",
+   "attribution": "PROFILE-POLICY",
+   "requiredCapabilities": [
+    "PARSE",
+    "SIGNATURE",
+    "STATUS-LIST"
+   ],
+   "description": "bits 8, idx 2 = 0x03.",
+   "constructionNotes": [
+    "Referenced Token: CWT (COSE_Sign1_Tagged) signed by the issuer key; case file = base64url of its bytes",
+    "Status List Token signed by the status issuer key unless stated",
+    "ephemeral keys, private halves zeroized"
+   ],
+   "input": "inputs/CWT-14.txt",
+   "inputSha256": "63f37dacc198b0b516a2535f57cd7c6863978373d8d32894f5eeaf5b045c6ead",
+   "statusListToken": "statuslists/CWT-14.cwt",
+   "statusListTokenSha256": "1532e40f32011ea7dc43e5f2a34740737b70928d5625c52acda0902c5570c967"
+  },
+  {
+   "caseId": "CWT-15",
+   "applicabilityClass": "TSL-CWT",
+   "profileFamily": "draft-ietf-oauth-status-list-21 plus TEST-PROFILE POLICY (CF8-TSL-CWT-P1)",
+   "profile": {
+    "id": "CF8-TSL-CWT-P1",
+    "file": "PROFILE-CF8-TSL-CWT-P1.json",
+    "sha256": "a7980f43ace485c0797535f9f1a39bfab7b5e94ff1dd8affdd98965de0af67d1"
+   },
+   "specEdition": "draft-ietf-oauth-status-list-21",
+   "specSection": "Validation Rules (Referenced Token validation)",
+   "attribution": "SPEC",
+   "requiredCapabilities": [
+    "PARSE",
+    "SIGNATURE",
+    "STATUS-LIST"
+   ],
+   "description": "Referenced Token first signature byte flipped; idx 3 = 0x00.",
+   "constructionNotes": [
+    "Referenced Token: CWT (COSE_Sign1_Tagged) signed by the issuer key; case file = base64url of its bytes",
+    "Status List Token signed by the status issuer key unless stated",
+    "ephemeral keys, private halves zeroized"
+   ],
+   "input": "inputs/CWT-15.txt",
+   "inputSha256": "f264e946da8b01ba653e027ce9684c0bce648809e8c4dbfe0642e0bf681795d8",
+   "statusListToken": "statuslists/CWT-15.cwt",
+   "statusListTokenSha256": "7432223a17e92d8779abdbe1a93e28edf18d44b38bb6949587754741b5edd999"
+  },
+  {
+   "caseId": "CWT-16",
+   "applicabilityClass": "TSL-CWT",
+   "profileFamily": "draft-ietf-oauth-status-list-21 plus TEST-PROFILE POLICY (CF8-TSL-CWT-P1)",
+   "profile": {
+    "id": "CF8-TSL-CWT-P1",
+    "file": "PROFILE-CF8-TSL-CWT-P1.json",
+    "sha256": "a7980f43ace485c0797535f9f1a39bfab7b5e94ff1dd8affdd98965de0af67d1"
+   },
+   "specEdition": "draft-ietf-oauth-status-list-21",
+   "specSection": "Validation Rules (Referenced Token validation); RFC 8392",
+   "attribution": "SPEC",
+   "requiredCapabilities": [
+    "PARSE",
+    "SIGNATURE",
+    "STATUS-LIST"
+   ],
+   "description": "Referenced Token exp 60 s before the reference time; idx 3 = 0x00.",
+   "constructionNotes": [
+    "Referenced Token: CWT (COSE_Sign1_Tagged) signed by the issuer key; case file = base64url of its bytes",
+    "Status List Token signed by the status issuer key unless stated",
+    "ephemeral keys, private halves zeroized"
+   ],
+   "input": "inputs/CWT-16.txt",
+   "inputSha256": "2acfd7f88d2252cf18443f15b1bf40a8a8bec553e11c90dbab2ddf4d71b71350",
+   "statusListToken": "statuslists/CWT-16.cwt",
+   "statusListTokenSha256": "4a5a4e74befca939d2cda84d4f614f440c9125e77dad3e086cd3d5f25eed4f5f"
+  },
+  {
+   "caseId": "CWT-17",
+   "applicabilityClass": "TSL-CWT",
+   "profileFamily": "draft-ietf-oauth-status-list-21 plus TEST-PROFILE POLICY (CF8-TSL-CWT-P1)",
+   "profile": {
+    "id": "CF8-TSL-CWT-P1",
+    "file": "PROFILE-CF8-TSL-CWT-P1.json",
+    "sha256": "a7980f43ace485c0797535f9f1a39bfab7b5e94ff1dd8affdd98965de0af67d1"
+   },
+   "specEdition": "draft-ietf-oauth-status-list-21",
+   "specSection": "Status List Token in CWT Format (16 type)",
+   "attribution": "SPEC",
+   "requiredCapabilities": [
+    "PARSE",
+    "SIGNATURE",
+    "STATUS-LIST"
+   ],
+   "description": "no protected header 16.",
+   "constructionNotes": [
+    "Referenced Token: CWT (COSE_Sign1_Tagged) signed by the issuer key; case file = base64url of its bytes",
+    "Status List Token signed by the status issuer key unless stated",
+    "ephemeral keys, private halves zeroized"
+   ],
+   "input": "inputs/CWT-17.txt",
+   "inputSha256": "8db439dd95dd5f80735527671001b9ded71c1c821d0e5bcbbc53e3da8a759807",
+   "statusListToken": "statuslists/CWT-17.cwt",
+   "statusListTokenSha256": "178e6f8e531dba341ac57c2409ab8bfae8c629c3059d945442366da9acdde828"
+  },
+  {
+   "caseId": "CWT-18",
+   "applicabilityClass": "TSL-CWT",
+   "profileFamily": "draft-ietf-oauth-status-list-21 plus TEST-PROFILE POLICY (CF8-TSL-CWT-P1)",
+   "profile": {
+    "id": "CF8-TSL-CWT-P1",
+    "file": "PROFILE-CF8-TSL-CWT-P1.json",
+    "sha256": "a7980f43ace485c0797535f9f1a39bfab7b5e94ff1dd8affdd98965de0af67d1"
+   },
+   "specEdition": "draft-ietf-oauth-status-list-21",
+   "specSection": "Status List Token in CWT Format (65534 time to live)",
+   "attribution": "SPEC",
+   "requiredCapabilities": [
+    "PARSE",
+    "SIGNATURE",
+    "STATUS-LIST"
+   ],
+   "description": "ttl (65534) = 0.",
+   "constructionNotes": [
+    "Referenced Token: CWT (COSE_Sign1_Tagged) signed by the issuer key; case file = base64url of its bytes",
+    "Status List Token signed by the status issuer key unless stated",
+    "ephemeral keys, private halves zeroized"
+   ],
+   "input": "inputs/CWT-18.txt",
+   "inputSha256": "e852d8e49509df10378c8d24858a5892a12e2d1730185ff35679ca75e260b65b",
+   "statusListToken": "statuslists/CWT-18.cwt",
+   "statusListTokenSha256": "80df86de722d187fcc7e8a5ed61dbc8282398aaa7661045b44d80262c07f5494"
+  }
+ ]
+}

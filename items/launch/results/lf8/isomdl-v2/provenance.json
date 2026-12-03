@@ -1,0 +1,11 @@
+{
+  "head": "1a982f7f3b813e34e86901f519d82c8ba282ae74",
+  "preregSha256": "de2591264e1eba2e050aaccba2ff8951ffc8edbcfc02410eee7a35500b375a22",
+  "caseChecksSha256": "56ea91bcdf2aa879f62646e63545c5c0dae8e0e03cd1dfcbe85c0a6fb5ef0a5c",
+  "components": {
+    "rs/src/main.rs": "eebc9055b3253cacaaff6af266b69edca9d237d8996cb6ba6e76befed3a34af7",
+    "rs/Cargo.toml": "09a2188c9efb8fd5ace1fe76d9cb3507d9b4feaf52ee4e27304c8bd8e645fbda",
+    "rs/Cargo.lock": "88d00b4601f92977cf85c322b1d0d62cfc3f9a9b73bb275514382e4a4aa37edc"
+  },
+  "exeSha256": "2a518a38dad587314f7c4c5d4d8a00ca682aaccafd782855de7936a175277670"
+}

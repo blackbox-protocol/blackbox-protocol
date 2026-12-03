@@ -1,0 +1,33 @@
+{
+  "note": "Ephemeral TEST keys, in memory only at generation. 'other' signs KB4-04; 'holder384' is the cnf key of KB4-16; 'otherIssuer' signs KB4-18 (the header jwk stays 'issuer').",
+  "issuer": {
+    "kty": "EC",
+    "x": "5Il_PEqu0r63EpWPo2GXh-B7yPtSX4gQVFogx8g5kqY",
+    "y": "5i390uxme8TPP7i8_MRCvQ7-Yjoggm0lRkgFIiLYWzg",
+    "crv": "P-256"
+  },
+  "otherIssuer": {
+    "kty": "EC",
+    "x": "rbbPOLPuIrP8XgM55iHXqpvaWUTa6C5Bu5Cbntzsct4",
+    "y": "rpcYxaaZvnin1WPTBzHqoAn1EuKC0liEB9GwySxxS3I",
+    "crv": "P-256"
+  },
+  "holder": {
+    "kty": "EC",
+    "x": "60npreTuB4ofra7-75mOZExx29HUnQDIG3iwCoOmmUU",
+    "y": "XtWIJ-jVavpizF7pxXY5bqAnSn6xCaxIF65j2Lxmup8",
+    "crv": "P-256"
+  },
+  "other": {
+    "kty": "EC",
+    "x": "-nvIy0-lAo82VW8xDF5F0rlB1_ySEGmx_vrFiqW2EgE",
+    "y": "rfQZUO-sLQluj3i2qqoTMPtwru8pWPfOwkjPGGoU1nE",
+    "crv": "P-256"
+  },
+  "holder384": {
+    "kty": "EC",
+    "x": "8L8cUNFZdT3P_o6fjsQxmgGIeOtJd_kOb2xzQqjoIshrI75peKWARP7adNcLVh5c",
+    "y": "6kITBaOdjlRVrAAw85qshrxEOMFfHAgWQf4PrBeNaw5iar0rj77zhHKcoT6e72Ue",
+    "crv": "P-384"
+  }
+}

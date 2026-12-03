@@ -1,0 +1,18 @@
+{
+  "note": "Ephemeral test keys. Private halves were never stored and are zeroized. 'other' signs case CWT-10 only.",
+  "issuer": {
+    "kty": "OKP",
+    "crv": "Ed25519",
+    "x": "uTd1RBhvEqmrOMpq5giHOC1rxahN_Uiuvg2SoJM0eLM"
+  },
+  "statusIssuer": {
+    "kty": "OKP",
+    "crv": "Ed25519",
+    "x": "XFo0fcCWMrmoh5oodALyIfhYBhOMOVg1_Nlt6Uj5-Ds"
+  },
+  "other": {
+    "kty": "OKP",
+    "crv": "Ed25519",
+    "x": "d7zj-Bc4peW-y82tSaNlz5-1dYFNn4vA-pHByd8MUwM"
+  }
+}

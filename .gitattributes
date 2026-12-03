@@ -1,0 +1,46 @@
+# Keep text files normalized to LF across platforms.
+* text=auto eol=lf
+
+# Keep common binary artifacts out of text normalization.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.pdf binary
+*.zip binary
+*.gz binary
+*.tgz binary
+provenance/** -text
+
+# OVERNIGHT-5: byte-exact copy of the P-BUILD-2 contained runner (SHA-256 f8f6e6fc...ff8c)
+packages/referee/tools/p2-slot-runner.ps1 -text
+
+# GREEN-2 B4: byte-exact NIST ACVP ML-DSA vector files (SHA-256 pinned in packages/pqsig/tests/acvp.test.ts)
+packages/pqsig/vectors/acvp/*.json -text
+
+# GREEN-11 Item 6: byte-exact copy of the scorer's external reporter (SHA-256 167b0b31...c8b9, pinned in
+# tools/scorer/tests/reporter-copy.test.mjs); the file carries a CRLF that normalization would remove
+tools/scorer/g3-reporter.mjs -text
+
+# Raw CBOR receipt fixtures for packages/core/tests/cddl-schema.test.ts: byte-exact, never normalized
+packages/core/tests/fixtures/cddl/*.cbor binary
+
+# PRIVATE STAGING (operator ruling, 28 Nov): these tracked files carry CR bytes outside the rules above; keep their bytes exact
+evidence/** -text
+packages/referee/evidence/** -text
+packages/referee/fixtures/** -text
+tools/es2/selftest/** -text
+
+# Import port: every CBOR file is binary (receipt fixtures must keep their exact bytes).
+*.cbor binary
+
+# MASTER-1 item 14: raw adapter stdout/stderr evidence is hashed over its exact bytes (JVM output carries CRLF); never normalize
+items/launch/results/**/raw/** -text
+
+# MASTER-1 item 9b: OpenSSL-written PEM inputs carry CRLF; the freeze hashes them byte-exact
+packages/referee/corpus/rp-access-cert-v1/inputs/** -text
+
+# MASTER-1 #7a E2 (Chair LoTE-01): pinned specification artifacts are byte-exact; never normalize
+items/launch/specs/** -text

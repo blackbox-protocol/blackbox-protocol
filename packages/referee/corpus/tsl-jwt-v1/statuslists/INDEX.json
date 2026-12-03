@@ -1,0 +1,19 @@
+{
+  "https://status.tsl1.example/lists/TSL-C01": "statuslists/TSL-C01.jwt",
+  "https://status.tsl1.example/lists/TSL-C02": "statuslists/TSL-C02.jwt",
+  "https://status.tsl1.example/lists/TSL-01": "statuslists/TSL-01.jwt",
+  "https://status.tsl1.example/lists/TSL-02": "statuslists/TSL-02.jwt",
+  "https://status.tsl1.example/lists/TSL-03": "statuslists/TSL-03.jwt",
+  "https://status.tsl1.example/lists/TSL-04": "statuslists/TSL-04.jwt",
+  "https://status.tsl1.example/lists/TSL-05": "statuslists/TSL-05.jwt",
+  "https://status.tsl1.example/lists/TSL-06": "statuslists/TSL-06.jwt",
+  "https://status.tsl1.example/lists/TSL-07": "statuslists/TSL-07.jwt",
+  "https://status.tsl1.example/lists/TSL-08": "statuslists/TSL-08.jwt",
+  "https://status.tsl1.example/lists/TSL-09": "statuslists/TSL-09.jwt",
+  "https://status.tsl1.example/lists/TSL-10": "statuslists/TSL-10.jwt",
+  "https://status.tsl1.example/lists/TSL-11": "statuslists/TSL-11.jwt",
+  "https://status.tsl1.example/lists/TSL-12": "statuslists/TSL-12.jwt",
+  "https://status.tsl1.example/lists/TSL-13": "statuslists/TSL-13.jwt",
+  "https://status.tsl1.example/lists/TSL-14": "statuslists/TSL-14.jwt",
+  "https://status.tsl1.example/lists/TSL-15": "statuslists/TSL-15.jwt"
+}

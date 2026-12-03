@@ -1,0 +1,33 @@
+{
+  "schema": "bbp-verification-profile-1",
+  "id": "CF2-P3",
+  "appliesTo": "the 12 cases of BBP-SDJWT-CORPUS-v2.2 only; CF2-P2 still governs v2.1",
+  "derivedFrom": {
+    "profile": "CF2-P1",
+    "corpusId": "BBP-SDJWT-CORPUS-v2",
+    "expectationsSha256": "a9d9b5cab57509953f708e759ea5fceb8cc91abea0f7b0f74694d94083e40f3f",
+    "rule": "every parameter value is copied verbatim from CF2-P1 except kbIatWindow (Chair R1)"
+  },
+  "provenance": {
+    "writtenBeforeV22Inputs": true,
+    "aPriori": "Only kbIatWindow (300 s) was chosen for CF2-P3. It was written and hashed before any v2.2 input existed.",
+    "inherited": "All other values are inherited from CF2-P1, which was written after the v2 inputs were frozen and fitted to them. The v2 case designs, reused in v2.2, also predate this pre-registration. CF2-P3 is pre-registered only with respect to the v2.2 input bytes."
+  },
+  "parameters": [
+    { "name": "keyBindingRequired", "value": true, "sameAsCF2P1": true, "class": "TEST-PROFILE POLICY", "reason": "RFC 9901 Section 7.3 step 1 leaves the decision to the Verifier's policy" },
+    { "name": "trustedIssuer", "value": { "iss": "https://issuer.cf2.example", "key": "keys.public.json issuer (configured trust; RFC 9901 Section 7.1 step 2.c)" }, "sameAsCF2P1": true, "class": "TEST-PROFILE POLICY", "reason": "the check is normative (RFC 9901 Section 7.1 step 2.c); the means (a configured key) is our choice. keys.public.json is the file of the corpus being checked (v2.2 has its own ephemeral keys)" },
+    { "name": "acceptedJwsAlgorithms", "value": ["EdDSA"], "sameAsCF2P1": true, "class": "TEST-PROFILE POLICY", "reason": "RFC 9901 Section 7.1 step 2.a excludes none; any other set is the application's choice" },
+    { "name": "acceptedSdAlg", "value": ["sha-256"], "sameAsCF2P1": true, "class": "TEST-PROFILE POLICY", "reason": "RFC 9901 Section 7.1 step 2.d (policy); sha-256 support is mandatory per Section 4.1.1" },
+    { "name": "issuerTypCore", "value": "example+sd-jwt (explicit typing per RFC 9901 Section 9.11)", "sameAsCF2P1": true, "class": "TEST-PROFILE POLICY", "reason": "Section 9.11 only RECOMMENDS explicit typing; example is a placeholder name" },
+    { "name": "issuerTypVc", "value": "dc+sd-jwt (draft-ietf-oauth-sd-jwt-vc-26 Section 2.2.1), applied only to SDJWT-VC-PROFILE cases", "sameAsCF2P1": true, "class": "SPEC-NORMATIVE", "reason": "draft-ietf-oauth-sd-jwt-vc-26 Section 2.2.1" },
+    { "name": "expectedAudAndNonce", "value": "context.json aud and nonce (RFC 9901 Section 7.3 step 5.f)", "sameAsCF2P1": true, "class": "TEST-PROFILE POLICY", "reason": "the check is normative (RFC 9901 Section 7.3 step 5.f); the values are ours" },
+    { "name": "referenceTime", "value": "context.json referenceTimeUtc", "sameAsCF2P1": true, "class": "TEST-PROFILE POLICY", "reason": "a fixed clock so results are reproducible" },
+    { "name": "kbIatWindow", "value": "iat not after the reference time and not more than 300 seconds before it (RFC 9901 Section 7.3 step 5.e: acceptable window)", "sameAsCF2P1": false, "class": "TEST-PROFILE POLICY", "reason": "RFC 9901 Section 7.3 step 5.e requires an acceptable window but does not size it; 300 s set by the Chair (R1) and hashed before the v2.2 inputs were generated" },
+    { "name": "requiredValidityClaims", "value": "none beyond exp, which is present (RFC 9901 Section 7.1 step 6)", "sameAsCF2P1": true, "class": "TEST-PROFILE POLICY", "reason": "which validity claims are required is policy" },
+    { "name": "vcIssuerKeyNote", "value": "For SDJWT-VC-PROFILE cases, the configured issuer key is not one of the key discovery mechanisms defined in draft-ietf-oauth-sd-jwt-vc-26 Section 2.5 (JWT VC Issuer Metadata, inline x5c).", "sameAsCF2P1": true, "class": "TEST-PROFILE POLICY", "reason": "Section 2.5 lets other specifications define mechanisms; treating the configured key as not permitted is our choice (second ground of CF2-V01)" }
+  ],
+  "notes": [
+    "The KB-JWT typ kb+jwt is fixed by RFC 9901 Section 4.3; it is not a CF2-P1 field and is unchanged.",
+    "Under CF2-P3, CF2-V01 keeps both of its CF2-P1 grounds (missing vct; configured key not a Section 2.5 mechanism), so its REJECT stays OVERDETERMINED. Its single-condition split is corpus v2.1."
+  ]
+}

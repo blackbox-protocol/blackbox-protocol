@@ -1,0 +1,49 @@
+{
+ "schema": "bbp-sdjwt-corpus-2",
+ "corpusId": "BBP-RP-ACCESS-CERT-NP-CORPUS-v1",
+ "protocol": "Natural-person RP access certificate checks (CF12-RP2-P1; ETSI TS 119 411-8 + TS 119 475)",
+ "composition": {
+  "cases": 7
+ },
+ "readOnly": "Read through loadFrozenCorpus() only. Any byte change fails closed.",
+ "signing": "OpenSSL P-256 TEST keys, never in the corpus.",
+ "context": "context.json",
+ "profile": "PROFILE-CF12-RP2-P1.md",
+ "cases": [
+  {
+   "caseId": "NP-C01",
+   "input": "inputs/NP-C01.pem",
+   "inputSha256": "156f1eadfff256789bbd1f44ee43f99b4d91b2e57882373d0465ab26d77be63e"
+  },
+  {
+   "caseId": "NP-01",
+   "input": "inputs/NP-01.pem",
+   "inputSha256": "cc581b628adc897d61ea7757dc545b3a5076bd5d64e4862626facd0b211383e8"
+  },
+  {
+   "caseId": "NP-02",
+   "input": "inputs/NP-02.pem",
+   "inputSha256": "f125a3de6a2080e2f0d7eaedb0b971a46766ae66fa2b77a7b0bbb28ee1e144e0"
+  },
+  {
+   "caseId": "NP-03",
+   "input": "inputs/NP-03.pem",
+   "inputSha256": "fa551bb3a5317177a682a598d703f288af36456694eafece878e71672d6ed75b"
+  },
+  {
+   "caseId": "NP-04",
+   "input": "inputs/NP-04.pem",
+   "inputSha256": "2165e4e1b6213a4348b9b43ac73f776fb79bf05c48664cbe0a59658e6fa3fe9b"
+  },
+  {
+   "caseId": "NP-05",
+   "input": "inputs/NP-05.pem",
+   "inputSha256": "c870b24ddf9e2bc76278bce7197b631fa71c72723085e389e5efc6494774bb96"
+  },
+  {
+   "caseId": "NP-06",
+   "input": "inputs/NP-06.pem",
+   "inputSha256": "5eb844947cb72a7e3ecf887dcf4d5bf381ec749a24595da16d66af6644e25a07"
+  }
+ ]
+}

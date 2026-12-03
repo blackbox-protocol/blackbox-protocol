@@ -1,0 +1,102 @@
+{
+  "derivative": "DERIVATIVE, not the hash-bound original. This is a sanitized copy of packages/referee/corpus/rp-access-cert-v1/EXPECTATIONS.json, which is withheld because it contains a local environment identifier (packages/referee/corpus/WITHHELD-ARTIFACTS.tsv). The only change: the value of specSources[0].local (a local file path) is replaced by \"(local path removed)\", and this field is added. The original's SHA-256 is 258a3009913943dd45dd551c5a51939515085e09651f243911a832011a9635c8; this file does not hash to it and is not read by any check. Published for reading under the Chair ruling GAP-AUDIT G6 (2 Dec 2026).",
+  "schema": "bb-corpus-expectations-1",
+  "corpusId": "BBP-RP-ACCESS-CERT-CORPUS-v1",
+  "profile": "CF11-RPA-P1",
+  "specSources": [
+    {
+      "id": "TS119411-8",
+      "name": "ETSI TS 119 411-8 V1.1.1 (2025-10) Access Certificate Policy for EUDI Wallet Relying Parties",
+      "url": "https://www.etsi.org/deliver/etsi_ts/119400_119499/11941108/01.01.01_60/ts_11941108v010101p.pdf",
+      "bytes": 116429,
+      "sha256": "2bbfffeca655b96b09e52d937a930744215c2c9e3ee7f41f14d990968c845fe3",
+      "local": "(local path removed)"
+    },
+    {
+      "id": "ARF-A2",
+      "commit": "f5789a77dfc6d5a85834c431465afbe543d0141a",
+      "file": "docs/annexes/annex-2/annex-2.02-high-level-requirements-by-topic.md",
+      "sha256": "9c54048375ddf11ff8b943233508352ed5382abd095768fe221cf13ad51441ce",
+      "hlr": "RPA_02"
+    }
+  ],
+  "role": "Wallet Unit checking a wallet-relying party access certificate issued to a legal person (NCP-l-eudiwrp) against the registered TEST Access CA",
+  "cases": [
+    {
+      "caseId": "RPA-C01",
+      "expected": "ACCEPT",
+      "kind": "positive control",
+      "basis": "policy OID 0.4.0.194118.1.2 with cpsURI; organizationIdentifier; SAN uniformResourceIdentifier; chains to the registered Access CA; valid at the reference time",
+      "source": "TS119411-8 5.3 item 2; GEN-6.6.1-03, -05, -06, -07"
+    },
+    {
+      "caseId": "RPA-C02",
+      "expected": "ACCEPT",
+      "kind": "positive control",
+      "basis": "as RPA-C01, contact as SAN rfc822Name only",
+      "source": "GEN-6.6.1-07 (email option)"
+    },
+    {
+      "caseId": "RPA-01",
+      "expected": "REJECT",
+      "kind": "spec",
+      "check": "POLICY_IDENTIFIER",
+      "basis": "no certificatePolicies extension",
+      "source": "GEN-6.6.1-03: 'The certificate shall include at least one of the following policy identifiers'"
+    },
+    {
+      "caseId": "RPA-02",
+      "expected": "REJECT",
+      "kind": "spec",
+      "check": "ORGANIZATION_IDENTIFIER",
+      "basis": "legal-person subject without organizationIdentifier (2.5.4.97)",
+      "source": "GEN-6.6.1-05: 'The organizationIdentifier field shall be present'"
+    },
+    {
+      "caseId": "RPA-03",
+      "expected": "REJECT",
+      "kind": "spec",
+      "check": "CPS_URI",
+      "basis": "certificatePolicies present with the eudiwrp OID but no cpsURI qualifier",
+      "source": "GEN-6.6.1-06: 'The cpsURI under Certificate policies shall indicate a URL'"
+    },
+    {
+      "caseId": "RPA-04",
+      "expected": "REJECT",
+      "kind": "spec",
+      "check": "SAN_CONTACT",
+      "basis": "no subjectAltName extension",
+      "source": "GEN-6.6.1-07: contact information 'shall be at least one of' URI, telephone otherName, rfc822Name in the SAN"
+    },
+    {
+      "caseId": "RPA-05",
+      "expected": "REJECT",
+      "kind": "spec",
+      "check": "SAN_CONTACT",
+      "basis": "subjectAltName with a dNSName only (none of the three permitted contact forms)",
+      "source": "GEN-6.6.1-07"
+    },
+    {
+      "caseId": "RPA-06",
+      "expected": "REJECT",
+      "kind": "spec",
+      "check": "CHAIN_TO_ACCESS_CA",
+      "basis": "otherwise valid certificate issued by an unregistered CA",
+      "source": "ARF-A2 RPA_02 (access certificates per ETSI TS 119 475 / TS 119 411-8); RFC 5280 path validation"
+    },
+    {
+      "caseId": "RPA-07",
+      "expected": "REJECT",
+      "kind": "spec",
+      "check": "VALIDITY",
+      "basis": "notAfter before the reference time 2026-06-01T00:00:00Z",
+      "source": "RFC 5280 4.1.2.5 validity (path validation at the reference time)"
+    }
+  ],
+  "notCovered": [
+    "natural-person and qualified variants (NCP-n, QCP-n, QCP-l; EN 319 411-2 rules)",
+    "organizationIdentifier syntax (EN 319 412-1 clause 5.1.4, not pinned)",
+    "registration certificates (ETSI TS 119 475) and identifier lists",
+    "CRL/OCSP"
+  ]
+}

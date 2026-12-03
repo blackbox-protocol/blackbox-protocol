@@ -1,0 +1,13 @@
+blackbox CLI (Black Box Protocol)
+Copyright Black Box Protocol.
+The Black Box Protocol referee engine and adapter fleet are NOT part of this release and are not covered by this licence.
+
+This package is licensed under the Apache License, Version 2.0 (see LICENSE), except for the
+third-party code bundled into dist/cli.js, which keeps its own licence. This NOTICE makes no new
+licence grant and does not relicense any third-party material.
+
+THIRD-PARTY CODE BUNDLED INTO dist/cli.js (unmodified apart from bundling by esbuild)
+1. @noble/ed25519 2.1.0, MIT License. Copyright (c) 2019 Paul Miller (https://paulmillr.com).
+   Licence text: third-party-licenses/noble-ed25519-2.1.0.LICENSE
+2. @noble/hashes 1.5.0, MIT License. Copyright (c) 2022 Paul Miller (https://paulmillr.com).
+   Licence text: third-party-licenses/noble-hashes-1.5.0.LICENSE

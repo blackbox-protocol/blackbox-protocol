@@ -1,0 +1,204 @@
+{
+  "scopeNotes": [
+    "VCI-Q1: P-09 tests the registered issuer that has a Nonce Endpoint and issued c_nonce; it is not evidence that every JWT proof needs a nonce",
+    "VCI-Q2: P-13 is read against the registered client and authorization context; iss is not universally mandatory",
+    "P-12 is NOT_SUPPORTED: the invoked operation does not consume the issuer algorithm restriction (proof_signing_alg_values_supported); its native verdict is shown, not graded",
+    "P-01 and P-02 are credited for the library's generic guards only (alg not none; no symmetric algorithm), not for an issuer allow-list",
+    "the library's past iat window is 360 s (300 + 60 skew), established by the -360/-361 boundary controls, not by a corpus case; the profile's is 300 s; no graded case exercises the difference",
+    "P-17 is a profile-policy case (CF7-VCI-P1 iat window); an outcome on it is a disagreement with the profile, never a defect",
+    "the proof loop and aggregation over proofs.jwt are the adapter's (P-C02, P-16); P-14 and P-15 are enforced by the library's parse schema and library-credited",
+    "signature computation is the adapter's (ES256/ES384, node:crypto) with the key the library took from the header",
+    "one library's path (@openid4vc/openid4vci on @owf/jose), not a comparison between libraries",
+    "a matching REJECT is not shown to be for the registered reason",
+    "corpus written by Black Box",
+    "TEST keys and TEST signing key"
+  ],
+  "provenance": {
+    "preregSha256": "47d4a2d2905343ae9c7de865d186b6f1d5c490dbe27b90f5c36090cd3e41e3a7",
+    "caseChecksSha256": "f3b2fa5bab607d6f6711ddd81544c9e2e637a23f8624a54b1644db08674c9cf3",
+    "adapterSha256": "b24f2fce66d35af741718993f3e5e2cd5db22bfa68b891d6658b9b2e98089c5b",
+    "lockSha256": "cde06a820da868ac89ee8b1248e1a4af61bd961ff60a052640a484abf49368d5",
+    "libDists": {
+      "node_modules/@openid4vc/openid4vci/dist/index.mjs": "7abdb89fe0652441c3c761a33fef43a9cce1f2621732809be1a62146cfb87678",
+      "node_modules/@openid4vc/oauth2/dist/index.mjs": "5f23debf62b0286f68a9586c511f7291533df81889a73d5f46d608755682a1dc",
+      "node_modules/@openid4vc/utils/dist/index.mjs": "9505b80719786ac19101e9c106d8f239a4ae73eaee5b7c461861a8ecb2b49284",
+      "node_modules/@owf/jose/dist/index.mjs": "d75317e26bbc35861e31e9ae4d12ee47fbbe40f4f935bc7ee09293a104c06a23",
+      "node_modules/@owf/identity-common/dist/index.mjs": "97762d0e2eec28451fdb37524133e0747276a3f14a533d8a3e50feb9765fd820"
+    }
+  },
+  "installIdentityBefore": "npmIntegrity=sha512-R2LsjkCMTw0VipD4Ki3Hgb5+NM6BpjNmu71iZ7JhcwbfKk5aTRykD6h1OaJ0sPpsq8bchaZsUltTSTv35rd+Ww==;lockSha256=cde06a820da868ac89ee8b1248e1a4af61bd961ff60a052640a484abf49368d5;libDists=7abdb89fe0652441,5f23debf62b0286f,9505b80719786ac1,d75317e26bbc3586,97762d0e2eec2845;node=v22.22.2",
+  "installIdentityAfter": "npmIntegrity=sha512-R2LsjkCMTw0VipD4Ki3Hgb5+NM6BpjNmu71iZ7JhcwbfKk5aTRykD6h1OaJ0sPpsq8bchaZsUltTSTv35rd+Ww==;lockSha256=cde06a820da868ac89ee8b1248e1a4af61bd961ff60a052640a484abf49368d5;libDists=7abdb89fe0652441,5f23debf62b0286f,9505b80719786ac1,d75317e26bbc3586,97762d0e2eec2845;node=v22.22.2",
+  "nativeOperation": "Openid4vciIssuer.parseCredentialRequest (proofs schema) then Openid4vciIssuer.verifyCredentialRequestJwtProof per proofs.jwt entry (adapter loop); verifyJws injected; allowedSkewInSeconds 60",
+  "runStatus": "COMPLETE",
+  "inconclusiveCount": 0,
+  "inconclusive": [],
+  "notSupportedCount": 1,
+  "notSupported": [
+    "P-12"
+  ],
+  "gradedCount": 18,
+  "gradedMatchingExpectation": 18,
+  "adapterId": "vci-openid4vc",
+  "library": "@openid4vc/openid4vci@0.11.0",
+  "corpusId": "BBP-OID4VCI-PROOF-CORPUS-v1",
+  "planId": "TEST-LF6-vci-openid4vc-BBP-OID4VCI-PROOF-CORPUS-v1",
+  "pin": "1bfd0fdbc3f3c2c3b83e08cc2d633438788dc3fa574e27159471a9a5051c3c8d",
+  "receiptSha256": "bb9f1649fc9951cbd474dec00c13e26736af37def77fc4f98cc9a5536315a3e4",
+  "testSignerPublicKey": "8c3dcfed376dc910409454a94a46278c5296c61d211c9f1de01be5f07b080e70",
+  "recheckValid": true,
+  "recheckReasons": [],
+  "cases": [
+    {
+      "caseId": "P-C01",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT",
+      "profilePolicy": null,
+      "native": "ACCEPT",
+      "rule": "NORM-PROC-6.4"
+    },
+    {
+      "caseId": "P-C02",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT",
+      "profilePolicy": null,
+      "native": "ACCEPT",
+      "rule": "NORM-PROC-6.4"
+    },
+    {
+      "caseId": "P-01",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "profilePolicy": null,
+      "native": "REJECT",
+      "rule": "NORM-PROC-6.5"
+    },
+    {
+      "caseId": "P-02",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "profilePolicy": null,
+      "native": "REJECT",
+      "rule": "NORM-PROC-6.5"
+    },
+    {
+      "caseId": "P-03",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "profilePolicy": null,
+      "native": "REJECT",
+      "rule": "NORM-PROC-6.5"
+    },
+    {
+      "caseId": "P-04",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "profilePolicy": null,
+      "native": "REJECT",
+      "rule": "NORM-PROC-6.5"
+    },
+    {
+      "caseId": "P-05",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "profilePolicy": null,
+      "native": "REJECT",
+      "rule": "NORM-PROC-6.5"
+    },
+    {
+      "caseId": "P-06",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "profilePolicy": null,
+      "native": "REJECT",
+      "rule": "NORM-PROC-6.5"
+    },
+    {
+      "caseId": "P-07",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "profilePolicy": null,
+      "native": "REJECT",
+      "rule": "NORM-PROC-6.5"
+    },
+    {
+      "caseId": "P-08",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "profilePolicy": null,
+      "native": "REJECT",
+      "rule": "NORM-PROC-6.5"
+    },
+    {
+      "caseId": "P-09",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "profilePolicy": null,
+      "native": "REJECT",
+      "rule": "NORM-PROC-6.5"
+    },
+    {
+      "caseId": "P-10",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "profilePolicy": null,
+      "native": "REJECT",
+      "rule": "NORM-PROC-6.5"
+    },
+    {
+      "caseId": "P-11",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "profilePolicy": null,
+      "native": "REJECT",
+      "rule": "NORM-PROC-6.5"
+    },
+    {
+      "caseId": "P-12",
+      "expected": "REJECT",
+      "observed": "NOT_SUPPORTED",
+      "profilePolicy": null,
+      "native": "ACCEPT",
+      "rule": "NORM-PROC-6.4a"
+    },
+    {
+      "caseId": "P-13",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "profilePolicy": null,
+      "native": "REJECT",
+      "rule": "NORM-PROC-6.5"
+    },
+    {
+      "caseId": "P-14",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "profilePolicy": null,
+      "native": "REJECT",
+      "rule": "NORM-PROC-6.5"
+    },
+    {
+      "caseId": "P-15",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "profilePolicy": null,
+      "native": "REJECT",
+      "rule": "NORM-PROC-6.5"
+    },
+    {
+      "caseId": "P-16",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "profilePolicy": null,
+      "native": "REJECT",
+      "rule": "NORM-PROC-6.5"
+    },
+    {
+      "caseId": "P-17",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "profilePolicy": "iat window left to the issuer by the spec; CF7-VCI-P1 accepts 300 s before to 60 s after",
+      "native": "REJECT",
+      "rule": "NORM-PROC-6.5"
+    }
+  ]
+}

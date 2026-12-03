@@ -1,0 +1,89 @@
+{
+ "schema": "bbp-sdjwt-corpus-2",
+ "corpusId": "BBP-SDJWTVC-X5C-CORPUS-v1",
+ "protocol": "SD-JWT VC issuer key by Inline X.509 (x5c) and key type (CF17-X5C-P1)",
+ "composition": {
+  "cases": 15
+ },
+ "readOnly": "Read through loadFrozenCorpus() only. Any byte change fails closed.",
+ "signing": "OpenSSL TEST PKI; issuer keys never in the corpus; holder TEST key labelled.",
+ "context": "context.json",
+ "profile": "PROFILE-CF17-X5C-P1.md",
+ "cases": [
+  {
+   "caseId": "XK-C01",
+   "input": "inputs/XK-C01.txt",
+   "inputSha256": "fdfac295ae29b0983bee7af4951c1f0c34ecf90410254e5837fb0f16a59c9105"
+  },
+  {
+   "caseId": "XK-C02",
+   "input": "inputs/XK-C02.txt",
+   "inputSha256": "5295d97301fe5f7fa8c948dc7b676f1618e18bc85ebb95fae965dd8e1794315f"
+  },
+  {
+   "caseId": "XK-01",
+   "input": "inputs/XK-01.txt",
+   "inputSha256": "a9381364efddbe31a3283b143ee369cf536dd92b0a69601551d0b29a4417c850"
+  },
+  {
+   "caseId": "XK-02",
+   "input": "inputs/XK-02.txt",
+   "inputSha256": "d180c416f3f09242df5c6891461750b84f685255049caeda5b15be4b6193fb3b"
+  },
+  {
+   "caseId": "XK-03",
+   "input": "inputs/XK-03.txt",
+   "inputSha256": "8788e5da03bd7e92384f3897b199ec7765fb056717102e41f959b99caba8697f"
+  },
+  {
+   "caseId": "XK-04",
+   "input": "inputs/XK-04.txt",
+   "inputSha256": "095cfc2d5a39233fdde21d4a42ff74f3732079702ed3d4e482bed721756286ed"
+  },
+  {
+   "caseId": "XK-05",
+   "input": "inputs/XK-05.txt",
+   "inputSha256": "f1192024b634845817c9150e0755355d097039711fc91fb7d3b87df92867b813"
+  },
+  {
+   "caseId": "XK-06",
+   "input": "inputs/XK-06.txt",
+   "inputSha256": "ed26c97f6a5adb054176f8b27d99734125c5b525aa1db7146c908ea25ad2068e"
+  },
+  {
+   "caseId": "XK-07",
+   "input": "inputs/XK-07.txt",
+   "inputSha256": "2e70cbca3f6b60d2e5625503a8f6495c2a9a86cc17f8ceecbfa6e54144c7b3bb"
+  },
+  {
+   "caseId": "XK-08",
+   "input": "inputs/XK-08.txt",
+   "inputSha256": "723373d6fcbeffa7dac4f6aa25cfe358214956cbd59ee9a1afe12db49dc80856"
+  },
+  {
+   "caseId": "XK-09",
+   "input": "inputs/XK-09.txt",
+   "inputSha256": "81f611a3f8fdc98b46356eb035fc2ec87c594b99a4df64a6e31fe6d25054e920"
+  },
+  {
+   "caseId": "XK-10",
+   "input": "inputs/XK-10.txt",
+   "inputSha256": "fea2ae8124ee8f22adc8bf18c2ef22b8f0b510f191fa57a6257e9aea1a6f1283"
+  },
+  {
+   "caseId": "XK-11",
+   "input": "inputs/XK-11.txt",
+   "inputSha256": "e69fd3ee6b623fe0aaf0751158928fb38b3a03a7d7891696db5d92f63b3e44e6"
+  },
+  {
+   "caseId": "XK-12",
+   "input": "inputs/XK-12.txt",
+   "inputSha256": "284be589582a82f0f9cbbcfc29a9aba3270c45db8b0419254b7ea42c6bae8f0a"
+  },
+  {
+   "caseId": "XK-13",
+   "input": "inputs/XK-13.txt",
+   "inputSha256": "29b691aa64ec7b1bb02513456183d2e8709166169ec9b459732dd8368ed78560"
+  }
+ ]
+}

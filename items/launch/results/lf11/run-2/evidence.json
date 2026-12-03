@@ -1,0 +1,406 @@
+{
+  "plan": {
+    "schema": "BB-PLAN-2",
+    "planId": "TEST-LF11-multipaz-BBP-SDJWT-KB-CORPUS-v2",
+    "tests": [
+      {
+        "id": "KB2-C01",
+        "target": "org.multipaz:multipaz-jvm@0.102.0#BBP-SDJWT-KB-CORPUS-v2/KB2-C01",
+        "expected": "ACCEPT"
+      },
+      {
+        "id": "KB2-C02",
+        "target": "org.multipaz:multipaz-jvm@0.102.0#BBP-SDJWT-KB-CORPUS-v2/KB2-C02",
+        "expected": "ACCEPT"
+      },
+      {
+        "id": "KB2-C03",
+        "target": "org.multipaz:multipaz-jvm@0.102.0#BBP-SDJWT-KB-CORPUS-v2/KB2-C03",
+        "expected": "ACCEPT"
+      },
+      {
+        "id": "KB2-C04",
+        "target": "org.multipaz:multipaz-jvm@0.102.0#BBP-SDJWT-KB-CORPUS-v2/KB2-C04",
+        "expected": "ACCEPT"
+      },
+      {
+        "id": "KB2-C05",
+        "target": "org.multipaz:multipaz-jvm@0.102.0#BBP-SDJWT-KB-CORPUS-v2/KB2-C05",
+        "expected": "ACCEPT"
+      },
+      {
+        "id": "KB2-01",
+        "target": "org.multipaz:multipaz-jvm@0.102.0#BBP-SDJWT-KB-CORPUS-v2/KB2-01",
+        "expected": "REJECT"
+      },
+      {
+        "id": "KB2-02",
+        "target": "org.multipaz:multipaz-jvm@0.102.0#BBP-SDJWT-KB-CORPUS-v2/KB2-02",
+        "expected": "REJECT"
+      },
+      {
+        "id": "KB2-03",
+        "target": "org.multipaz:multipaz-jvm@0.102.0#BBP-SDJWT-KB-CORPUS-v2/KB2-03",
+        "expected": "REJECT"
+      },
+      {
+        "id": "KB2-04",
+        "target": "org.multipaz:multipaz-jvm@0.102.0#BBP-SDJWT-KB-CORPUS-v2/KB2-04",
+        "expected": "REJECT"
+      },
+      {
+        "id": "KB2-05",
+        "target": "org.multipaz:multipaz-jvm@0.102.0#BBP-SDJWT-KB-CORPUS-v2/KB2-05",
+        "expected": "REJECT"
+      },
+      {
+        "id": "KB2-06",
+        "target": "org.multipaz:multipaz-jvm@0.102.0#BBP-SDJWT-KB-CORPUS-v2/KB2-06",
+        "expected": "REJECT"
+      },
+      {
+        "id": "KB2-07",
+        "target": "org.multipaz:multipaz-jvm@0.102.0#BBP-SDJWT-KB-CORPUS-v2/KB2-07",
+        "expected": "REJECT"
+      },
+      {
+        "id": "KB2-08",
+        "target": "org.multipaz:multipaz-jvm@0.102.0#BBP-SDJWT-KB-CORPUS-v2/KB2-08",
+        "expected": "REJECT"
+      },
+      {
+        "id": "KB2-09",
+        "target": "org.multipaz:multipaz-jvm@0.102.0#BBP-SDJWT-KB-CORPUS-v2/KB2-09",
+        "expected": "REJECT"
+      },
+      {
+        "id": "KB2-10",
+        "target": "org.multipaz:multipaz-jvm@0.102.0#BBP-SDJWT-KB-CORPUS-v2/KB2-10",
+        "expected": "REJECT"
+      },
+      {
+        "id": "KB2-11",
+        "target": "org.multipaz:multipaz-jvm@0.102.0#BBP-SDJWT-KB-CORPUS-v2/KB2-11",
+        "expected": "REJECT"
+      },
+      {
+        "id": "KB2-12",
+        "target": "org.multipaz:multipaz-jvm@0.102.0#BBP-SDJWT-KB-CORPUS-v2/KB2-12",
+        "expected": "REJECT"
+      },
+      {
+        "id": "KB2-13",
+        "target": "org.multipaz:multipaz-jvm@0.102.0#BBP-SDJWT-KB-CORPUS-v2/KB2-13",
+        "expected": "REJECT"
+      },
+      {
+        "id": "KB2-14",
+        "target": "org.multipaz:multipaz-jvm@0.102.0#BBP-SDJWT-KB-CORPUS-v2/KB2-14",
+        "expected": "REJECT"
+      },
+      {
+        "id": "KB2-15",
+        "target": "org.multipaz:multipaz-jvm@0.102.0#BBP-SDJWT-KB-CORPUS-v2/KB2-15",
+        "expected": "REJECT"
+      },
+      {
+        "id": "KB2-16",
+        "target": "org.multipaz:multipaz-jvm@0.102.0#BBP-SDJWT-KB-CORPUS-v2/KB2-16",
+        "expected": "REJECT"
+      },
+      {
+        "id": "KB2-17",
+        "target": "org.multipaz:multipaz-jvm@0.102.0#BBP-SDJWT-KB-CORPUS-v2/KB2-17",
+        "expected": "REJECT"
+      }
+    ],
+    "components": [
+      {
+        "logical_name": "multipaz:pom.xml",
+        "artifact_path": "pom.xml",
+        "artifact_sha256": "d04e743689ca3dbc065f890dbad0855f1d4e076b8f6457315f85c5379ce77844",
+        "byte_length": 2774
+      },
+      {
+        "logical_name": "multipaz:src/main/kotlin/MultipazAdapter.kt",
+        "artifact_path": "src/main/kotlin/MultipazAdapter.kt",
+        "artifact_sha256": "a54f4c4c291420ca97a06e9a10610501cdb6ba29e17d1233d6e433e56f7989c6",
+        "byte_length": 4820
+      },
+      {
+        "logical_name": "multipaz:target/classes/MultipazAdapterKt.class",
+        "artifact_path": "target/classes/MultipazAdapterKt.class",
+        "artifact_sha256": "cc9c13eb587a0d4243e697d1d37257c3bdce50d61e5a7e18c81f6baeee39d5e9",
+        "byte_length": 13982
+      }
+    ]
+  },
+  "pin": "1c1f3393934898c844a1118faad39c5e45a81ac12f1b76f6e34e90110a684082",
+  "recorderOutput": {
+    "schema": "BB-REC-1",
+    "planHash": "1c1f3393934898c844a1118faad39c5e45a81ac12f1b76f6e34e90110a684082",
+    "observations": [
+      {
+        "testId": "KB2-C01",
+        "observed": "ACCEPT",
+        "detail": "stdoutSha256=8398b6f4ef1821c646f0c5ffdc1098e291b7297b9d03b87e3c8b4484a3128ece;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;native=ACCEPT;rule=NORM-PROC-11.4"
+      },
+      {
+        "testId": "KB2-C02",
+        "observed": "ACCEPT",
+        "detail": "stdoutSha256=a589a82469d0925f81157a00639fa45817a55e5cbfebb56ecae434e942fb57df;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;native=ACCEPT;rule=NORM-PROC-11.4"
+      },
+      {
+        "testId": "KB2-C03",
+        "observed": "ACCEPT",
+        "detail": "stdoutSha256=a37b7530f55cc353dc81ff04970f1137727621e6e5767e203096801ca019da99;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;native=ACCEPT;rule=NORM-PROC-11.4"
+      },
+      {
+        "testId": "KB2-C04",
+        "observed": "ACCEPT",
+        "detail": "stdoutSha256=1c90643611dd3de7e84fad2bea1dbd9e963d2b5e575f792352a75f2a4c7050f5;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;native=ACCEPT;rule=NORM-PROC-11.4"
+      },
+      {
+        "testId": "KB2-C05",
+        "observed": "ACCEPT",
+        "detail": "stdoutSha256=5604a2029c6e8c492c041e0735c3a0b51d4dbae3199dcd0b2e5e6fced2b352a1;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;native=ACCEPT;rule=NORM-PROC-11.4"
+      },
+      {
+        "testId": "KB2-01",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=02654c7fdf8ec7fa642e9cb17f1590ce97e534df25f0e3b6bbc0ac1fb3639ef3;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;class=java.lang.IllegalArgumentException;chain=[{\"name\":\"IllegalArgumentException\",\"message\":\"Given compact serialization appears to be a SD-JWT, not SD-JWT+KB\"},{\"name\":\"\",\"message\":\"\"}];native=REJECT;rule=NORM-PROC-11.4"
+      },
+      {
+        "testId": "KB2-02",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=96de579491b1547e891cd329c3d5ec2c794a9737d266531969298b5d4ef5681c;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;class=org.multipaz.crypto.SignatureVerificationException;chain=[{\"name\":\"SignatureVerificationException\",\"message\":\"Error validating KB signature\"},{\"name\":\"NullPointerException\",\"message\":\"\"}];native=REJECT;rule=NORM-PROC-11.4"
+      },
+      {
+        "testId": "KB2-03",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=0386673b3861e5e53c4b08d6bf7a633603a3b57dc5b1821e05c96f98878caed7;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;class=org.multipaz.crypto.SignatureVerificationException;chain=[{\"name\":\"SignatureVerificationException\",\"message\":\"Error validating KB signature\"},{\"name\":\"IllegalArgumentException\",\"message\":\"No algorithm with JOSE identifier none\"}];native=REJECT;rule=NORM-PROC-11.4"
+      },
+      {
+        "testId": "KB2-04",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=a34a501724d14f971824a09c85d3dc880c70e880745cbb88c2307f653d7eed1f;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;class=org.multipaz.crypto.SignatureVerificationException;chain=[{\"name\":\"SignatureVerificationException\",\"message\":\"Error validating KB signature\"},{\"name\":\"SignatureVerificationException\",\"message\":\"Signature verification failed\"}];native=REJECT;rule=NORM-PROC-11.4"
+      },
+      {
+        "testId": "KB2-05",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=3adfa67dd1494c323773e34bdb4c3b617d8a6e61fe520ff2810a66a499cd4fb2;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;class=org.multipaz.crypto.SignatureVerificationException;chain=[{\"name\":\"SignatureVerificationException\",\"message\":\"Error validating KB signature\"},{\"name\":\"SignatureVerificationException\",\"message\":\"Signature verification failed\"}];native=REJECT;rule=NORM-PROC-11.4"
+      },
+      {
+        "testId": "KB2-06",
+        "observed": "NOT_SUPPORTED",
+        "detail": "stdoutSha256=f14fcd12e0079e1214303c282cfae1e7f6e1b41a380ff48257268b21b966cf41;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;native=ACCEPT;missing=check:KB_TYP;rule=NORM-PROC-11.3-4a"
+      },
+      {
+        "testId": "KB2-07",
+        "observed": "NOT_SUPPORTED",
+        "detail": "stdoutSha256=ef210885b9c43b6977c8a02faf582dd4e377d85eff2bb4a9f3057197c0f16d34;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;class=java.lang.IllegalStateException;chain=[{\"name\":\"IllegalStateException\",\"message\":\"Failed verification of creationTime\"},{\"name\":\"\",\"message\":\"\"}];callbackFaults=[{\"role\":\"checkCreationTime\",\"reason\":\"IAT_OUTSIDE_300S\"}];rule=NORM-PROC-11.2-4b"
+      },
+      {
+        "testId": "KB2-08",
+        "observed": "NOT_SUPPORTED",
+        "detail": "stdoutSha256=12c7f8af67472deb7aaa3b19ae4d777a71b81eff7ae5faf564532c9d2dca03e8;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;class=java.lang.IllegalStateException;chain=[{\"name\":\"IllegalStateException\",\"message\":\"Failed verification of creationTime\"},{\"name\":\"\",\"message\":\"\"}];callbackFaults=[{\"role\":\"checkCreationTime\",\"reason\":\"IAT_OUTSIDE_300S\"}];rule=NORM-PROC-11.2-4b"
+      },
+      {
+        "testId": "KB2-09",
+        "observed": "NOT_SUPPORTED",
+        "detail": "stdoutSha256=685eca14b23ceec603778d43d22e29e55f20f34f753a3707a32a196cd5b32a6e;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;class=java.lang.IllegalStateException;chain=[{\"name\":\"IllegalStateException\",\"message\":\"Failed verification of nonce\"},{\"name\":\"\",\"message\":\"\"}];callbackFaults=[{\"role\":\"checkNonce\",\"reason\":\"NONCE_MISMATCH\"}];rule=NORM-PROC-11.2-4b"
+      },
+      {
+        "testId": "KB2-10",
+        "observed": "NOT_SUPPORTED",
+        "detail": "stdoutSha256=18b4c272e5ae208fb50e7cb137b4421abb5a133ad7d51374dc741577cdac20b0;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;class=java.lang.IllegalStateException;chain=[{\"name\":\"IllegalStateException\",\"message\":\"Failed verification of audience\"},{\"name\":\"\",\"message\":\"\"}];callbackFaults=[{\"role\":\"checkAudience\",\"reason\":\"AUDIENCE_MISMATCH\"}];rule=NORM-PROC-11.2-4b"
+      },
+      {
+        "testId": "KB2-11",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=5b1feddd378cee1f4b10470c37b7f86ae207fe5eb4b03d0094616021c9e861e0;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;class=java.lang.IllegalStateException;chain=[{\"name\":\"IllegalStateException\",\"message\":\"Error validating KB body - sd_hash didn't match\"},{\"name\":\"\",\"message\":\"\"}];native=REJECT;rule=NORM-PROC-11.4"
+      },
+      {
+        "testId": "KB2-12",
+        "observed": "ERROR",
+        "detail": "stdoutSha256=3f0001b5a4c09f9bbb54ae86868e2e7c8a130c98f2b97fcfec01cce06a9faba5;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;class=java.lang.NullPointerException;chain=[{\"name\":\"NullPointerException\",\"message\":\"\"},{\"name\":\"\",\"message\":\"\"}];rule=NORM-PROC-11.2-5a"
+      },
+      {
+        "testId": "KB2-13",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=8d6e591dc0cdf395b219f3f37e8879364ba73e5ec97b1bf835af94c20ae597d0;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;class=java.lang.IllegalStateException;chain=[{\"name\":\"IllegalStateException\",\"message\":\"Error validating KB body - sd_hash didn't match\"},{\"name\":\"\",\"message\":\"\"}];native=REJECT;rule=NORM-PROC-11.4"
+      },
+      {
+        "testId": "KB2-14",
+        "observed": "ERROR",
+        "detail": "stdoutSha256=a08c484972ea3402077571c8a6ffd228e8184e9e160dda6698f6c31f6e245e18;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;class=java.lang.NullPointerException;chain=[{\"name\":\"NullPointerException\",\"message\":\"\"},{\"name\":\"\",\"message\":\"\"}];rule=NORM-PROC-11.2-5a"
+      },
+      {
+        "testId": "KB2-15",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=bf4429ce0343210c901fe281bcaafe22f6a7c341504f8a79520bf6a65ea2eafb;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;class=org.multipaz.crypto.SignatureVerificationException;chain=[{\"name\":\"SignatureVerificationException\",\"message\":\"Error validating KB signature\"},{\"name\":\"NullPointerException\",\"message\":\"\"}];native=REJECT;rule=NORM-PROC-11.4"
+      },
+      {
+        "testId": "KB2-16",
+        "observed": "NOT_SUPPORTED",
+        "detail": "stdoutSha256=7f880e3735650a44847031131b5b7857fc75bd9deb8bdd19be1cbf55a45208bd;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;native=ACCEPT;missing=check:KB_KEY_TYPE;rule=NORM-PROC-11.3-4a"
+      },
+      {
+        "testId": "KB2-17",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=ef7f0b477090cfe34c602939a89ca67721b91b54c3e3f63b47a7ba60c4d4ba90;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;class=org.multipaz.crypto.SignatureVerificationException;chain=[{\"name\":\"SignatureVerificationException\",\"message\":\"Error validating KB signature\"},{\"name\":\"NullPointerException\",\"message\":\"\"}];native=REJECT;rule=NORM-PROC-11.4"
+      }
+    ],
+    "outputHash": "2ef7665775965c9be19c4ab489d86a00ef719434a47eb9821300b2d70a629472"
+  },
+  "judgeVerdict": {
+    "schema": "BB-JUDGE-1",
+    "planHash": "1c1f3393934898c844a1118faad39c5e45a81ac12f1b76f6e34e90110a684082",
+    "recorderOutputHash": "2ef7665775965c9be19c4ab489d86a00ef719434a47eb9821300b2d70a629472",
+    "results": [
+      {
+        "testId": "KB2-C01",
+        "expected": "ACCEPT",
+        "observed": "ACCEPT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "KB2-C02",
+        "expected": "ACCEPT",
+        "observed": "ACCEPT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "KB2-C03",
+        "expected": "ACCEPT",
+        "observed": "ACCEPT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "KB2-C04",
+        "expected": "ACCEPT",
+        "observed": "ACCEPT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "KB2-C05",
+        "expected": "ACCEPT",
+        "observed": "ACCEPT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "KB2-01",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "KB2-02",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "KB2-03",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "KB2-04",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "KB2-05",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "KB2-06",
+        "expected": "REJECT",
+        "observed": "NOT_SUPPORTED",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "KB2-07",
+        "expected": "REJECT",
+        "observed": "NOT_SUPPORTED",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "KB2-08",
+        "expected": "REJECT",
+        "observed": "NOT_SUPPORTED",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "KB2-09",
+        "expected": "REJECT",
+        "observed": "NOT_SUPPORTED",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "KB2-10",
+        "expected": "REJECT",
+        "observed": "NOT_SUPPORTED",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "KB2-11",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "KB2-12",
+        "expected": "REJECT",
+        "observed": "ERROR",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "KB2-13",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "KB2-14",
+        "expected": "REJECT",
+        "observed": "ERROR",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "KB2-15",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "KB2-16",
+        "expected": "REJECT",
+        "observed": "NOT_SUPPORTED",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "KB2-17",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      }
+    ],
+    "verdict": "MISMATCH",
+    "coverageStatus": "COMPLETE",
+    "coverageLimitationReason": null,
+    "verdictHash": "ae0b2fe0ef697a2333470853df07234682774ef6d6c53d600f5b68cf5b2f563d"
+  },
+  "checkerResult": {
+    "schema": "BB-CHECK-1",
+    "planHash": "1c1f3393934898c844a1118faad39c5e45a81ac12f1b76f6e34e90110a684082",
+    "judgeVerdictHash": "ae0b2fe0ef697a2333470853df07234682774ef6d6c53d600f5b68cf5b2f563d",
+    "result": "AGREE",
+    "reasons": []
+  }
+}

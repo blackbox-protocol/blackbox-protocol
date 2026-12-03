@@ -1,0 +1,133 @@
+{
+ "schema": "bb-corpus-expectations-1",
+ "corpusId": "BBP-MDOC-ISSUERAUTH-CORPUS-v2",
+ "profile": "CF15-MDOC-P2",
+ "specSources": "SOURCES.json",
+ "context": {
+  "currentTimestamp": "2026-06-01T00:00:00Z",
+  "expectedDocType": "org.iso.18013.5.1.mDL",
+  "trustAnchor": "TEST IACA (countryName ZZ)"
+ },
+ "cases": [
+  {
+   "caseId": "MD-C01",
+   "expected": "ACCEPT",
+   "kind": "positive control",
+   "basis": "valid IssuerAuth (ES256, DS under the TEST IACA, x5chain unprotected), MSO 1.0 SHA-256, signed 2026-05-01, validFrom 2026-05-01, validUntil 2027-05-01, one IssuerSignedItem family_name",
+   "source": "ISO18013-5 9.1.2.4, 9.1.2.5, 9.3.1 steps 1-5, 9.3.3"
+  },
+  {
+   "caseId": "MD-C02",
+   "expected": "ACCEPT",
+   "kind": "positive control (boundary)",
+   "basis": "as C01 with validFrom = current timestamp",
+   "source": "ISO18013-5 9.3.1 step 5 (current 'equal or later than the validFrom')"
+  },
+  {
+   "caseId": "MD-C03",
+   "expected": "ACCEPT",
+   "kind": "positive control (boundary)",
+   "basis": "as C01 with validUntil = current timestamp",
+   "source": "ISO18013-5 9.3.1 step 5 ('validUntil ... equal or later than the current timestamp')"
+  },
+  {
+   "caseId": "MD-01",
+   "expected": "REJECT",
+   "kind": "spec",
+   "check": "CERT_PATH",
+   "basis": "DS certificate issued by an unregistered TEST CA",
+   "source": "ISO18013-5 9.3.1 step 1; 9.3.3 (RFC 5280 6.1 basic path validation to the trust anchor)"
+  },
+  {
+   "caseId": "MD-02",
+   "expected": "REJECT",
+   "kind": "spec",
+   "check": "IACA_COUNTRY",
+   "basis": "DS certificate under the TEST IACA with countryName ZY (IACA ZZ)",
+   "source": "ISO18013-5 9.3.3 (countryName equality)"
+  },
+  {
+   "caseId": "MD-03",
+   "expected": "REJECT",
+   "kind": "spec",
+   "check": "ISSUERAUTH_SIGNATURE",
+   "basis": "one IssuerAuth signature byte altered",
+   "source": "ISO18013-5 9.3.1 step 2"
+  },
+  {
+   "caseId": "MD-04",
+   "expected": "REJECT",
+   "kind": "spec",
+   "check": "VALUE_DIGEST",
+   "basis": "IssuerSignedItem elementValue changed after signing (its digest no longer equals the MSO valueDigests entry)",
+   "source": "ISO18013-5 9.3.1 step 3; 9.1.2.5"
+  },
+  {
+   "caseId": "MD-05",
+   "expected": "REJECT",
+   "kind": "spec",
+   "check": "DOCTYPE",
+   "basis": "MSO docType org.iso.18013.5.1.other vs expected org.iso.18013.5.1.mDL",
+   "source": "ISO18013-5 9.3.1 step 4"
+  },
+  {
+   "caseId": "MD-06",
+   "expected": "REJECT",
+   "kind": "spec",
+   "check": "VALID_FROM",
+   "basis": "validFrom one second after the current timestamp",
+   "source": "ISO18013-5 9.3.1 step 5"
+  },
+  {
+   "caseId": "MD-07",
+   "expected": "REJECT",
+   "kind": "spec",
+   "check": "VALID_UNTIL",
+   "basis": "validUntil one second before the current timestamp",
+   "source": "ISO18013-5 9.3.1 step 5"
+  },
+  {
+   "caseId": "MD-08",
+   "expected": "REJECT",
+   "kind": "spec",
+   "check": "SIGNED_IN_CERT_VALIDITY",
+   "basis": "signed 2025-12-31T00:00:00Z, before the DS certificate notBefore 2026-01-01 (validFrom and validUntil otherwise valid)",
+   "source": "ISO18013-5 9.3.1 step 5 ('signed' within the certificate validity)"
+  },
+  {
+   "caseId": "MD-09",
+   "expected": "REJECT",
+   "kind": "spec",
+   "check": "X5CHAIN_PRESENT",
+   "basis": "IssuerAuth without x5chain in the unprotected header (and nowhere else): step 1 cannot be performed",
+   "source": "ISO18013-5 9.1.2.4 (x5chain shall be included as an unprotected header element); 9.3.1 step 1"
+  },
+  {
+   "caseId": "MD-10",
+   "expected": "REJECT",
+   "kind": "spec",
+   "check": "IACA_STATE",
+   "basis": "IACA and DS both carry stateOrProvinceName, with different values",
+   "source": "ISO18013-5 9.3.3 (stateOrProvinceName equality when present in both)"
+  }
+ ],
+ "noCitableReaderRule": [
+  "digestAlgorithm outside Table 21",
+  "alg outside the 9.1.2.4 list",
+  "validFrom before signed",
+  "MSO version",
+  "extra protected header elements",
+  "random shorter than 16 bytes",
+  "DigestID >= 2^31",
+  "duplicate elementIdentifier"
+ ],
+ "notCovered": [
+  "mdoc authentication (9.1.3, SessionTranscript)",
+  "reader authentication",
+  "revocation",
+  "multi-level paths / constraints",
+  "9.3.2 JWS",
+  "ISO/IEC 18013-7 (BLOCKED)"
+ ],
+ "amends": "CF15-MDOC-P1: certificates carry the ISO/IEC 18013-5 Annex B extension sets; cases, checks and context unchanged"
+}

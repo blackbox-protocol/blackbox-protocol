@@ -1,0 +1,430 @@
+{
+ "schema": "bbp-sdjwt-corpus-2",
+ "corpusId": "BBP-SDJWT-KB-CORPUS-v1",
+ "protocol": "SD-JWT+KB presentation verification: holder binding (Key Binding JWT), RFC 9901 Sections 4.3 and 7.3",
+ "composition": {
+  "cases": 16
+ },
+ "readOnly": "Adapters read this corpus through loadFrozenCorpus() only. Any byte change fails closed.",
+ "signing": "Ephemeral Ed25519 test keys; only the public keys are kept (keys.public.json).",
+ "context": "context.json",
+ "profile": "PROFILE-CF3-KB-P1.json",
+ "cases": [
+  {
+   "caseId": "KB-C01",
+   "applicabilityClass": "SDJWT-CORE-KEY-BINDING",
+   "profileFamily": "RFC 9901 core SD-JWT plus TEST-PROFILE POLICY (CF3-KB-P1)",
+   "profile": {
+    "id": "CF3-KB-P1",
+    "file": "PROFILE-CF3-KB-P1.json",
+    "sha256": "f22d8016b58b0c25a49dab1c7df66a7de81f6192650c106bb1eab0a23c521ead"
+   },
+   "specEdition": "RFC 9901",
+   "specSection": "7.3",
+   "attribution": "NO-GROUND (ACCEPT)",
+   "requiredCapabilities": [
+    "PARSE",
+    "SIGNATURE",
+    "KEY-BINDING"
+   ],
+   "description": "Both Disclosures presented with a valid KB-JWT (control).",
+   "constructionNotes": [
+    "issuer JWT signed by the issuer key",
+    "KB-JWT iat 60 s before the reference time",
+    "ephemeral keys, private halves zeroized"
+   ],
+   "input": "inputs/KB-C01.txt",
+   "inputSha256": "689273570a7ed5e8122d5baca6702536a9614bea919aeebd2f7a0677c970afd5"
+  },
+  {
+   "caseId": "KB-C02",
+   "applicabilityClass": "SDJWT-CORE-KEY-BINDING",
+   "profileFamily": "RFC 9901 core SD-JWT plus TEST-PROFILE POLICY (CF3-KB-P1)",
+   "profile": {
+    "id": "CF3-KB-P1",
+    "file": "PROFILE-CF3-KB-P1.json",
+    "sha256": "f22d8016b58b0c25a49dab1c7df66a7de81f6192650c106bb1eab0a23c521ead"
+   },
+   "specEdition": "RFC 9901",
+   "specSection": "4.3.1",
+   "attribution": "NO-GROUND (ACCEPT)",
+   "requiredCapabilities": [
+    "PARSE",
+    "SIGNATURE",
+    "KEY-BINDING"
+   ],
+   "description": "Only given_name presented; sd_hash over exactly that presentation (control).",
+   "constructionNotes": [
+    "issuer JWT signed by the issuer key",
+    "selective presentation",
+    "ephemeral keys, private halves zeroized"
+   ],
+   "input": "inputs/KB-C02.txt",
+   "inputSha256": "6824b40c4dd232196b54c7b59f220ae8dbca7c2379321b5da6ed7a994d0e2526"
+  },
+  {
+   "caseId": "KB-01",
+   "applicabilityClass": "SDJWT-CORE-KEY-BINDING",
+   "profileFamily": "RFC 9901 core SD-JWT plus TEST-PROFILE POLICY (CF3-KB-P1)",
+   "profile": {
+    "id": "CF3-KB-P1",
+    "file": "PROFILE-CF3-KB-P1.json",
+    "sha256": "f22d8016b58b0c25a49dab1c7df66a7de81f6192650c106bb1eab0a23c521ead"
+   },
+   "specEdition": "RFC 9901",
+   "specSection": "7.3 step 2",
+   "attribution": "SINGLE-GROUND",
+   "requiredCapabilities": [
+    "PARSE",
+    "SIGNATURE",
+    "KEY-BINDING"
+   ],
+   "description": "SD-JWT presented without any KB-JWT.",
+   "constructionNotes": [
+    "issuer JWT signed by the issuer key",
+    "ends with ~, no KB-JWT",
+    "ephemeral keys, private halves zeroized"
+   ],
+   "input": "inputs/KB-01.txt",
+   "inputSha256": "402d6e140778b5cf45226a57ca5c50e868c81304cb34c29a632e01f1c25afa5b"
+  },
+  {
+   "caseId": "KB-02",
+   "applicabilityClass": "SDJWT-CORE-KEY-BINDING",
+   "profileFamily": "RFC 9901 core SD-JWT plus TEST-PROFILE POLICY (CF3-KB-P1)",
+   "profile": {
+    "id": "CF3-KB-P1",
+    "file": "PROFILE-CF3-KB-P1.json",
+    "sha256": "f22d8016b58b0c25a49dab1c7df66a7de81f6192650c106bb1eab0a23c521ead"
+   },
+   "specEdition": "RFC 9901",
+   "specSection": "7.3 step 5.a",
+   "attribution": "SINGLE-GROUND",
+   "requiredCapabilities": [
+    "PARSE",
+    "SIGNATURE",
+    "KEY-BINDING"
+   ],
+   "description": "Issuer-signed JWT without cnf; a KB-JWT signed by the holder key is attached.",
+   "constructionNotes": [
+    "issuer JWT signed by the issuer key",
+    "no cnf claim",
+    "ephemeral keys, private halves zeroized"
+   ],
+   "input": "inputs/KB-02.txt",
+   "inputSha256": "1c9a783feda8e2e66162778d71692301829f5fc508d8ad12d08f14b680cbc611"
+  },
+  {
+   "caseId": "KB-03",
+   "applicabilityClass": "SDJWT-CORE-KEY-BINDING",
+   "profileFamily": "RFC 9901 core SD-JWT plus TEST-PROFILE POLICY (CF3-KB-P1)",
+   "profile": {
+    "id": "CF3-KB-P1",
+    "file": "PROFILE-CF3-KB-P1.json",
+    "sha256": "f22d8016b58b0c25a49dab1c7df66a7de81f6192650c106bb1eab0a23c521ead"
+   },
+   "specEdition": "RFC 9901",
+   "specSection": "7.3 step 5.b",
+   "attribution": "OVERDETERMINED",
+   "requiredCapabilities": [
+    "PARSE",
+    "SIGNATURE",
+    "KEY-BINDING"
+   ],
+   "description": "KB-JWT with alg none and an empty signature.",
+   "constructionNotes": [
+    "issuer JWT signed by the issuer key",
+    "alg none",
+    "ephemeral keys, private halves zeroized"
+   ],
+   "input": "inputs/KB-03.txt",
+   "inputSha256": "07b1bbbb94f153380c0209ed647030b9480a2977c5db270c873f338c5be05ed0"
+  },
+  {
+   "caseId": "KB-04",
+   "applicabilityClass": "SDJWT-CORE-KEY-BINDING",
+   "profileFamily": "RFC 9901 core SD-JWT plus TEST-PROFILE POLICY (CF3-KB-P1)",
+   "profile": {
+    "id": "CF3-KB-P1",
+    "file": "PROFILE-CF3-KB-P1.json",
+    "sha256": "f22d8016b58b0c25a49dab1c7df66a7de81f6192650c106bb1eab0a23c521ead"
+   },
+   "specEdition": "RFC 9901",
+   "specSection": "7.3 step 5.c",
+   "attribution": "SINGLE-GROUND",
+   "requiredCapabilities": [
+    "PARSE",
+    "SIGNATURE",
+    "KEY-BINDING"
+   ],
+   "description": "KB-JWT signed by a key that is not the cnf key.",
+   "constructionNotes": [
+    "issuer JWT signed by the issuer key",
+    "third ephemeral key",
+    "ephemeral keys, private halves zeroized"
+   ],
+   "input": "inputs/KB-04.txt",
+   "inputSha256": "874403bc5615efe09fc7880a9610b1be924e4fc875e76a6dc9b2ddc90ccb15b8"
+  },
+  {
+   "caseId": "KB-05",
+   "applicabilityClass": "SDJWT-CORE-KEY-BINDING",
+   "profileFamily": "RFC 9901 core SD-JWT plus TEST-PROFILE POLICY (CF3-KB-P1)",
+   "profile": {
+    "id": "CF3-KB-P1",
+    "file": "PROFILE-CF3-KB-P1.json",
+    "sha256": "f22d8016b58b0c25a49dab1c7df66a7de81f6192650c106bb1eab0a23c521ead"
+   },
+   "specEdition": "RFC 9901",
+   "specSection": "7.3 step 5.c",
+   "attribution": "SINGLE-GROUND",
+   "requiredCapabilities": [
+    "PARSE",
+    "SIGNATURE",
+    "KEY-BINDING"
+   ],
+   "description": "KB-JWT signature with its first byte flipped.",
+   "constructionNotes": [
+    "issuer JWT signed by the issuer key",
+    "signature altered",
+    "ephemeral keys, private halves zeroized"
+   ],
+   "input": "inputs/KB-05.txt",
+   "inputSha256": "0e5a0556eaf2701dc1eb2e0ef366146ec5f3e9fdefc4db9881e9dfee1169a44c"
+  },
+  {
+   "caseId": "KB-06",
+   "applicabilityClass": "SDJWT-CORE-KEY-BINDING",
+   "profileFamily": "RFC 9901 core SD-JWT plus TEST-PROFILE POLICY (CF3-KB-P1)",
+   "profile": {
+    "id": "CF3-KB-P1",
+    "file": "PROFILE-CF3-KB-P1.json",
+    "sha256": "f22d8016b58b0c25a49dab1c7df66a7de81f6192650c106bb1eab0a23c521ead"
+   },
+   "specEdition": "RFC 9901",
+   "specSection": "7.3 step 5.d",
+   "attribution": "OVERDETERMINED",
+   "requiredCapabilities": [
+    "PARSE",
+    "SIGNATURE",
+    "KEY-BINDING"
+   ],
+   "description": "KB-JWT header without typ.",
+   "constructionNotes": [
+    "issuer JWT signed by the issuer key",
+    "no typ",
+    "ephemeral keys, private halves zeroized"
+   ],
+   "input": "inputs/KB-06.txt",
+   "inputSha256": "20d2ea1ada6f5aa099f5a4ef2d43509a88a860f19b8c0080c05c4db2fc7412f8"
+  },
+  {
+   "caseId": "KB-07",
+   "applicabilityClass": "SDJWT-CORE-KEY-BINDING",
+   "profileFamily": "RFC 9901 core SD-JWT plus TEST-PROFILE POLICY (CF3-KB-P1)",
+   "profile": {
+    "id": "CF3-KB-P1",
+    "file": "PROFILE-CF3-KB-P1.json",
+    "sha256": "f22d8016b58b0c25a49dab1c7df66a7de81f6192650c106bb1eab0a23c521ead"
+   },
+   "specEdition": "RFC 9901",
+   "specSection": "7.3 step 5.e",
+   "attribution": "SINGLE-GROUND",
+   "requiredCapabilities": [
+    "PARSE",
+    "SIGNATURE",
+    "KEY-BINDING"
+   ],
+   "description": "KB-JWT iat 3600 s before the reference time.",
+   "constructionNotes": [
+    "issuer JWT signed by the issuer key",
+    "outside 300 s window",
+    "ephemeral keys, private halves zeroized"
+   ],
+   "input": "inputs/KB-07.txt",
+   "inputSha256": "f254873c53c2bdd2e6bf0a128e783e7e826e7747060ae470d1b906ec1ae4d339"
+  },
+  {
+   "caseId": "KB-08",
+   "applicabilityClass": "SDJWT-CORE-KEY-BINDING",
+   "profileFamily": "RFC 9901 core SD-JWT plus TEST-PROFILE POLICY (CF3-KB-P1)",
+   "profile": {
+    "id": "CF3-KB-P1",
+    "file": "PROFILE-CF3-KB-P1.json",
+    "sha256": "f22d8016b58b0c25a49dab1c7df66a7de81f6192650c106bb1eab0a23c521ead"
+   },
+   "specEdition": "RFC 9901",
+   "specSection": "7.3 step 5.e",
+   "attribution": "SINGLE-GROUND",
+   "requiredCapabilities": [
+    "PARSE",
+    "SIGNATURE",
+    "KEY-BINDING"
+   ],
+   "description": "KB-JWT iat 3600 s after the reference time.",
+   "constructionNotes": [
+    "issuer JWT signed by the issuer key",
+    "future iat",
+    "ephemeral keys, private halves zeroized"
+   ],
+   "input": "inputs/KB-08.txt",
+   "inputSha256": "4363f4a81725402c106c14453e24b998acd2bf53eb877ff766ecbbbe7b3abadf"
+  },
+  {
+   "caseId": "KB-09",
+   "applicabilityClass": "SDJWT-CORE-KEY-BINDING",
+   "profileFamily": "RFC 9901 core SD-JWT plus TEST-PROFILE POLICY (CF3-KB-P1)",
+   "profile": {
+    "id": "CF3-KB-P1",
+    "file": "PROFILE-CF3-KB-P1.json",
+    "sha256": "f22d8016b58b0c25a49dab1c7df66a7de81f6192650c106bb1eab0a23c521ead"
+   },
+   "specEdition": "RFC 9901",
+   "specSection": "7.3 step 5.f",
+   "attribution": "SINGLE-GROUND",
+   "requiredCapabilities": [
+    "PARSE",
+    "SIGNATURE",
+    "KEY-BINDING"
+   ],
+   "description": "KB-JWT nonce differs from the expected nonce.",
+   "constructionNotes": [
+    "issuer JWT signed by the issuer key",
+    "nonce",
+    "ephemeral keys, private halves zeroized"
+   ],
+   "input": "inputs/KB-09.txt",
+   "inputSha256": "2adfd1723bf953328e3d9b0d22460d1e96da66aae47b0a3fd2e4fae2199760a1"
+  },
+  {
+   "caseId": "KB-10",
+   "applicabilityClass": "SDJWT-CORE-KEY-BINDING",
+   "profileFamily": "RFC 9901 core SD-JWT plus TEST-PROFILE POLICY (CF3-KB-P1)",
+   "profile": {
+    "id": "CF3-KB-P1",
+    "file": "PROFILE-CF3-KB-P1.json",
+    "sha256": "f22d8016b58b0c25a49dab1c7df66a7de81f6192650c106bb1eab0a23c521ead"
+   },
+   "specEdition": "RFC 9901",
+   "specSection": "7.3 step 5.f",
+   "attribution": "SINGLE-GROUND",
+   "requiredCapabilities": [
+    "PARSE",
+    "SIGNATURE",
+    "KEY-BINDING"
+   ],
+   "description": "KB-JWT aud differs from the expected audience.",
+   "constructionNotes": [
+    "issuer JWT signed by the issuer key",
+    "aud",
+    "ephemeral keys, private halves zeroized"
+   ],
+   "input": "inputs/KB-10.txt",
+   "inputSha256": "a95e2e7ad72a1b2886cfb0a56a09d6610f8d755b8a7d57ddd29f43f8370b49f5"
+  },
+  {
+   "caseId": "KB-11",
+   "applicabilityClass": "SDJWT-CORE-KEY-BINDING",
+   "profileFamily": "RFC 9901 core SD-JWT plus TEST-PROFILE POLICY (CF3-KB-P1)",
+   "profile": {
+    "id": "CF3-KB-P1",
+    "file": "PROFILE-CF3-KB-P1.json",
+    "sha256": "f22d8016b58b0c25a49dab1c7df66a7de81f6192650c106bb1eab0a23c521ead"
+   },
+   "specEdition": "RFC 9901",
+   "specSection": "7.3 step 5.g",
+   "attribution": "SINGLE-GROUND",
+   "requiredCapabilities": [
+    "PARSE",
+    "SIGNATURE",
+    "KEY-BINDING"
+   ],
+   "description": "Only given_name presented, but sd_hash was computed over both Disclosures.",
+   "constructionNotes": [
+    "issuer JWT signed by the issuer key",
+    "sd_hash over another selection",
+    "ephemeral keys, private halves zeroized"
+   ],
+   "input": "inputs/KB-11.txt",
+   "inputSha256": "cebaca076d5daf9e1e18c01ff93213ded8cb9a964cb90daa1df35d19bc02e606"
+  },
+  {
+   "caseId": "KB-12",
+   "applicabilityClass": "SDJWT-CORE-KEY-BINDING",
+   "profileFamily": "RFC 9901 core SD-JWT plus TEST-PROFILE POLICY (CF3-KB-P1)",
+   "profile": {
+    "id": "CF3-KB-P1",
+    "file": "PROFILE-CF3-KB-P1.json",
+    "sha256": "f22d8016b58b0c25a49dab1c7df66a7de81f6192650c106bb1eab0a23c521ead"
+   },
+   "specEdition": "RFC 9901",
+   "specSection": "7.3 step 5.g",
+   "attribution": "OVERDETERMINED",
+   "requiredCapabilities": [
+    "PARSE",
+    "SIGNATURE",
+    "KEY-BINDING"
+   ],
+   "description": "KB-JWT payload without sd_hash.",
+   "constructionNotes": [
+    "issuer JWT signed by the issuer key",
+    "no sd_hash",
+    "ephemeral keys, private halves zeroized"
+   ],
+   "input": "inputs/KB-12.txt",
+   "inputSha256": "cb691eb8f0bac7fe7139fa32cdd9a60bd87a7d6060c65129f0d62cf540a6cf9c"
+  },
+  {
+   "caseId": "KB-13",
+   "applicabilityClass": "SDJWT-CORE-KEY-BINDING",
+   "profileFamily": "RFC 9901 core SD-JWT plus TEST-PROFILE POLICY (CF3-KB-P1)",
+   "profile": {
+    "id": "CF3-KB-P1",
+    "file": "PROFILE-CF3-KB-P1.json",
+    "sha256": "f22d8016b58b0c25a49dab1c7df66a7de81f6192650c106bb1eab0a23c521ead"
+   },
+   "specEdition": "RFC 9901",
+   "specSection": "7.3 step 5.g",
+   "attribution": "SINGLE-GROUND",
+   "requiredCapabilities": [
+    "PARSE",
+    "SIGNATURE",
+    "KEY-BINDING"
+   ],
+   "description": "KB-JWT made over the given_name presentation; the birthdate Disclosure was inserted afterwards.",
+   "constructionNotes": [
+    "issuer JWT signed by the issuer key",
+    "Disclosure added after binding",
+    "ephemeral keys, private halves zeroized"
+   ],
+   "input": "inputs/KB-13.txt",
+   "inputSha256": "2b9ef26af2283b778a447bd74d8c0b970faf4b5429e1e1a3d0954c151e2f8cc8"
+  },
+  {
+   "caseId": "KB-14",
+   "applicabilityClass": "SDJWT-CORE-KEY-BINDING",
+   "profileFamily": "RFC 9901 core SD-JWT plus TEST-PROFILE POLICY (CF3-KB-P1)",
+   "profile": {
+    "id": "CF3-KB-P1",
+    "file": "PROFILE-CF3-KB-P1.json",
+    "sha256": "f22d8016b58b0c25a49dab1c7df66a7de81f6192650c106bb1eab0a23c521ead"
+   },
+   "specEdition": "RFC 9901",
+   "specSection": "4.3",
+   "attribution": "OVERDETERMINED",
+   "requiredCapabilities": [
+    "PARSE",
+    "SIGNATURE",
+    "KEY-BINDING"
+   ],
+   "description": "KB-JWT payload without nonce.",
+   "constructionNotes": [
+    "issuer JWT signed by the issuer key",
+    "no nonce",
+    "ephemeral keys, private halves zeroized"
+   ],
+   "input": "inputs/KB-14.txt",
+   "inputSha256": "69cb1383890aee9ca2cfff3d6311dad6a40457e8e869af9dd771f3b15c311c88"
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "CTRL-GOOD",
+    "want": "ACCEPT",
+    "got": "ACCEPT",
+    "detail": "stdoutSha256=dd95905e96bcb08825d3989743caa7598a73178e87afd182ad75c470cca6e595;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;ms=49;npmIntegrity=sha512-/FeuQjzQFtnxDsHF64Bw+3uixVogNkXlMGBo1CKWrxB/OLNqtGXQZplKBRZMJWgnOJEqDwD6750wrOxsVly6mg==;lockSha256=e1e4fc170773ea402efe69141d4904a91549eb65a6b604ae00320684f1f6ca81;node=v22.23.5;configSha256=d568ea53c7f76ce6a4686f6ed10ab01148db334438ee91a8a031400a3cef337f;native=ACCEPT;rule=NORM-PROC-1.4"
+  },
+  {
+    "id": "CTRL-BAD-PARSE",
+    "want": "REJECT",
+    "got": "REJECT",
+    "detail": "stdoutSha256=745a650610afeba1e279254d8e24b327206adefdaa2f32d32adc1fd52ca8c70d;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;ms=48;npmIntegrity=sha512-/FeuQjzQFtnxDsHF64Bw+3uixVogNkXlMGBo1CKWrxB/OLNqtGXQZplKBRZMJWgnOJEqDwD6750wrOxsVly6mg==;lockSha256=e1e4fc170773ea402efe69141d4904a91549eb65a6b604ae00320684f1f6ca81;node=v22.23.5;configSha256=d568ea53c7f76ce6a4686f6ed10ab01148db334438ee91a8a031400a3cef337f;class=SyntaxError;native=REJECT;rule=NORM-PROC-1.5"
+  },
+  {
+    "id": "CTRL-BAD-SIG",
+    "want": "REJECT",
+    "got": "REJECT",
+    "detail": "stdoutSha256=b3f2575845c42db7f90cdcd3ec110ea43569ed4747c0ed4e27c734153e895c44;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;ms=49;npmIntegrity=sha512-/FeuQjzQFtnxDsHF64Bw+3uixVogNkXlMGBo1CKWrxB/OLNqtGXQZplKBRZMJWgnOJEqDwD6750wrOxsVly6mg==;lockSha256=e1e4fc170773ea402efe69141d4904a91549eb65a6b604ae00320684f1f6ca81;node=v22.23.5;configSha256=d568ea53c7f76ce6a4686f6ed10ab01148db334438ee91a8a031400a3cef337f;class=_SDJWTException;native=REJECT;rule=NORM-PROC-1.5"
+  },
+  {
+    "id": "CTRL-ADAPTER-FAULT",
+    "want": "ERROR(5b)",
+    "got": "ERROR(5b)",
+    "detail": "stdoutSha256=7235cd0d0f0a9890ee35e4d19d01045490ada2eed03e2293035c977cae1d7c47;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;ms=45;npmIntegrity=sha512-/FeuQjzQFtnxDsHF64Bw+3uixVogNkXlMGBo1CKWrxB/OLNqtGXQZplKBRZMJWgnOJEqDwD6750wrOxsVly6mg==;lockSha256=e1e4fc170773ea402efe69141d4904a91549eb65a6b604ae00320684f1f6ca81;node=v22.23.5;configSha256=d568ea53c7f76ce6a4686f6ed10ab01148db334438ee91a8a031400a3cef337f;class=_SDJWTException;native=REJECT;callbackFaults=[{\"role\":\"holder\",\"reason\":\"KEY_LOAD_FAILED\",\"detail\":\"Invalid JWK data\"}];rule=NORM-PROC-1.5b"
+  },
+  {
+    "id": "CTRL-KEY-OUTSIDE-PROFILE",
+    "want": "NOT_SUPPORTED(4b)",
+    "got": "NOT_SUPPORTED(4b)",
+    "detail": "stdoutSha256=b6c44a0e49a1685ef6a3324f3ce4aedeec5afcbc9ac0b18374948b2e4c6b1c41;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;ms=45;npmIntegrity=sha512-/FeuQjzQFtnxDsHF64Bw+3uixVogNkXlMGBo1CKWrxB/OLNqtGXQZplKBRZMJWgnOJEqDwD6750wrOxsVly6mg==;lockSha256=e1e4fc170773ea402efe69141d4904a91549eb65a6b604ae00320684f1f6ca81;node=v22.23.5;configSha256=d568ea53c7f76ce6a4686f6ed10ab01148db334438ee91a8a031400a3cef337f;class=_SDJWTException;native=REJECT;callbackFaults=[{\"role\":\"holder\",\"reason\":\"KEY_TYPE_OUTSIDE_PROFILE\",\"detail\":\"key type ec; this configuration verifies Ed25519 only\"}];rule=NORM-PROC-1.4b"
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "preregSha256": "ff163913c366aece7f8c19ad5e4943e2eb5db6971d1e617607850d55db5cdb18",
+  "caseChecksSha256": "2820f815b267e1c1243aab848537130a94a4e5831e89034482703f9e3f976321",
+  "adapterSha256": "ac3db7383fd27d06a1e25a44c5b26e113a1dc0a84852cf0afbbef20768fce8fb",
+  "lockSha256": "39d0fea3c0c943255f721476a75ba5d57045d6b5303d2c374a6846334bfe1488",
+  "libDists": {
+    "node_modules/@owf/token-status-list/dist/index.mjs": "8917c81acb65eff2f34d487d80001c5217a8fcfe1d5ef69661517ba031331802",
+    "node_modules/@owf/cose/dist/index.mjs": "f1f431a37df83e47d86dd4086f2d98e3c10849f1a4ba09bdfbaf9b3e8fa393a3",
+    "node_modules/@owf/identity-common/dist/index.mjs": "97762d0e2eec28451fdb37524133e0747276a3f14a533d8a3e50feb9765fd820"
+  }
+}

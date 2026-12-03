@@ -1,0 +1,7 @@
+{
+ "proofs": {
+  "jwt": [
+   "eyJhbGciOiJub25lIiwidHlwIjoib3BlbmlkNHZjaS1wcm9vZitqd3QiLCJqd2siOnsia3R5IjoiRUMiLCJ4IjoiSFBIUGxHLXZhWXRwTC1ReWF4VFpicHNIcnJlRTV4LXhmb1JaT0pkRmxLUSIsInkiOiJqLTVUbjd0azdSQWpyUHQ5aEZRV050UGVveF8zeXlvNG5oSUZMQXBpcU9JIiwiY3J2IjoiUC0yNTYifX0.eyJpc3MiOiJiYnAtd2FsbGV0LWNsaWVudCIsImF1ZCI6Imh0dHBzOi8vaXNzdWVyLmJicC12Y2kuZXhhbXBsZSIsImlhdCI6MTc4MDI3MTk3MCwibm9uY2UiOiJiYnAtdmNpLWMtbm9uY2UtMDAwMSJ9."
+  ]
+ }
+}

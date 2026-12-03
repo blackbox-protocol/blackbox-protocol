@@ -1,0 +1,28 @@
+{
+  "schema": "bb-lf2-annotations-2",
+  "note": "Amendment 3 (45 review). Observations, rules and receipts unchanged.",
+  "pythonCorrection": {
+    "runs": [
+      "python-sd-jwt-v2.3"
+    ],
+    "correctedNotSupported": [
+      "CF2-D01",
+      "CF2-D02",
+      "CF2-D03",
+      "CF2-D04",
+      "CF2-D05",
+      "CF2-D06",
+      "CF2-D07",
+      "CF2-H01",
+      "CF2-H02"
+    ],
+    "reason": "SDJWTVerifier constructor (the registered native operation) never calls _extract_sd_claims; digest, structure and _sd_alg checks are only reached through get_verified_payload(), which the adapter did not call (verifier.py 20-48, 124-131)",
+    "withdrawnStatement": "Python accepted six cases registered REJECT"
+  },
+  "h01h02Pairs": {
+    "sd-jwt-js-latest": "discriminates (H01 REJECT, H02 ACCEPT; source: getSdAlgAndPayload 337-345)",
+    "sd-jwt-js": "not shown (H01 ERROR from node:crypto, H02 ACCEPT; source: no library check, value handed to caller's hasher)",
+    "python-sd-jwt": "not graded (both NOT_SUPPORTED after C3-1)",
+    "a Rust SD-JWT library (held for disclosure)": "not graded (both NOT_SUPPORTED after F1)"
+  }
+}

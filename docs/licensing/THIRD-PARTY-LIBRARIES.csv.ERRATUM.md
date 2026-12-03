@@ -1,0 +1,3 @@
+# Erratum: THIRD-PARTY-LIBRARIES.csv
+
+**Erratum (published copy, Owner decisions 1 Dec 2026).** This file is a publication derivative, not a byte-identical copy of the original. In this published copy the names of evaluated SD-JWT libraries held for disclosure are replaced by "an SD-JWT library (held for disclosure)" or "a Rust SD-JWT library (held for disclosure)", and their identifying version and repository are removed, until disclosure to their maintainers. The original file is kept unchanged in the private repository; its SHA-256 is `2828d09771ae1484c5f894f8b2c31d58fc3bf3c472a8083a3c848bbd12fe0a07`. No receipt or evidence file is altered.

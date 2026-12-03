@@ -1,0 +1,7 @@
+{
+  "client_id": "x509_san_dns:verifier.bbp-oid4vp.example",
+  "nonce": "bbp-oid4vp-nonce-0001",
+  "state": "bbp-oid4vp-state-0001",
+  "response_mode": "direct_post",
+  "response_type": "vp_token"
+}

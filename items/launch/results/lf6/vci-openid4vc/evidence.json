@@ -1,0 +1,388 @@
+{
+  "plan": {
+    "schema": "BB-PLAN-2",
+    "planId": "TEST-LF6-vci-openid4vc-BBP-OID4VCI-PROOF-CORPUS-v1",
+    "tests": [
+      {
+        "id": "P-C01",
+        "target": "@openid4vc/openid4vci@0.11.0#BBP-OID4VCI-PROOF-CORPUS-v1/P-C01",
+        "expected": "ACCEPT"
+      },
+      {
+        "id": "P-C02",
+        "target": "@openid4vc/openid4vci@0.11.0#BBP-OID4VCI-PROOF-CORPUS-v1/P-C02",
+        "expected": "ACCEPT"
+      },
+      {
+        "id": "P-01",
+        "target": "@openid4vc/openid4vci@0.11.0#BBP-OID4VCI-PROOF-CORPUS-v1/P-01",
+        "expected": "REJECT"
+      },
+      {
+        "id": "P-02",
+        "target": "@openid4vc/openid4vci@0.11.0#BBP-OID4VCI-PROOF-CORPUS-v1/P-02",
+        "expected": "REJECT"
+      },
+      {
+        "id": "P-03",
+        "target": "@openid4vc/openid4vci@0.11.0#BBP-OID4VCI-PROOF-CORPUS-v1/P-03",
+        "expected": "REJECT"
+      },
+      {
+        "id": "P-04",
+        "target": "@openid4vc/openid4vci@0.11.0#BBP-OID4VCI-PROOF-CORPUS-v1/P-04",
+        "expected": "REJECT"
+      },
+      {
+        "id": "P-05",
+        "target": "@openid4vc/openid4vci@0.11.0#BBP-OID4VCI-PROOF-CORPUS-v1/P-05",
+        "expected": "REJECT"
+      },
+      {
+        "id": "P-06",
+        "target": "@openid4vc/openid4vci@0.11.0#BBP-OID4VCI-PROOF-CORPUS-v1/P-06",
+        "expected": "REJECT"
+      },
+      {
+        "id": "P-07",
+        "target": "@openid4vc/openid4vci@0.11.0#BBP-OID4VCI-PROOF-CORPUS-v1/P-07",
+        "expected": "REJECT"
+      },
+      {
+        "id": "P-08",
+        "target": "@openid4vc/openid4vci@0.11.0#BBP-OID4VCI-PROOF-CORPUS-v1/P-08",
+        "expected": "REJECT"
+      },
+      {
+        "id": "P-09",
+        "target": "@openid4vc/openid4vci@0.11.0#BBP-OID4VCI-PROOF-CORPUS-v1/P-09",
+        "expected": "REJECT"
+      },
+      {
+        "id": "P-10",
+        "target": "@openid4vc/openid4vci@0.11.0#BBP-OID4VCI-PROOF-CORPUS-v1/P-10",
+        "expected": "REJECT"
+      },
+      {
+        "id": "P-11",
+        "target": "@openid4vc/openid4vci@0.11.0#BBP-OID4VCI-PROOF-CORPUS-v1/P-11",
+        "expected": "REJECT"
+      },
+      {
+        "id": "P-12",
+        "target": "@openid4vc/openid4vci@0.11.0#BBP-OID4VCI-PROOF-CORPUS-v1/P-12",
+        "expected": "REJECT"
+      },
+      {
+        "id": "P-13",
+        "target": "@openid4vc/openid4vci@0.11.0#BBP-OID4VCI-PROOF-CORPUS-v1/P-13",
+        "expected": "REJECT"
+      },
+      {
+        "id": "P-14",
+        "target": "@openid4vc/openid4vci@0.11.0#BBP-OID4VCI-PROOF-CORPUS-v1/P-14",
+        "expected": "REJECT"
+      },
+      {
+        "id": "P-15",
+        "target": "@openid4vc/openid4vci@0.11.0#BBP-OID4VCI-PROOF-CORPUS-v1/P-15",
+        "expected": "REJECT"
+      },
+      {
+        "id": "P-16",
+        "target": "@openid4vc/openid4vci@0.11.0#BBP-OID4VCI-PROOF-CORPUS-v1/P-16",
+        "expected": "REJECT"
+      },
+      {
+        "id": "P-17",
+        "target": "@openid4vc/openid4vci@0.11.0#BBP-OID4VCI-PROOF-CORPUS-v1/P-17",
+        "expected": "REJECT"
+      }
+    ],
+    "components": [
+      {
+        "logical_name": "vci-openid4vc:openid4vci\\vci-openid4vc-adapter.mjs",
+        "artifact_path": "openid4vci\\vci-openid4vc-adapter.mjs",
+        "artifact_sha256": "b24f2fce66d35af741718993f3e5e2cd5db22bfa68b891d6658b9b2e98089c5b",
+        "byte_length": 6583
+      },
+      {
+        "logical_name": "vci-openid4vc:openid4vci\\package-lock.json",
+        "artifact_path": "openid4vci\\package-lock.json",
+        "artifact_sha256": "cde06a820da868ac89ee8b1248e1a4af61bd961ff60a052640a484abf49368d5",
+        "byte_length": 2807
+      },
+      {
+        "logical_name": "vci-openid4vc:openid4vci\\node_modules\\@openid4vc\\openid4vci\\package.json",
+        "artifact_path": "openid4vci\\node_modules\\@openid4vc\\openid4vci\\package.json",
+        "artifact_sha256": "47a8be61916d27d4fcd10c9ae28f4b43b50bc6dcf95ff6df1be435fcdbf86fde",
+        "byte_length": 1197
+      },
+      {
+        "logical_name": "vci-openid4vc:openid4vci\\node_modules\\@openid4vc\\openid4vci\\dist\\index.mjs",
+        "artifact_path": "openid4vci\\node_modules\\@openid4vc\\openid4vci\\dist\\index.mjs",
+        "artifact_sha256": "7abdb89fe0652441c3c761a33fef43a9cce1f2621732809be1a62146cfb87678",
+        "byte_length": 160649
+      },
+      {
+        "logical_name": "vci-openid4vc:openid4vci\\node_modules\\@openid4vc\\oauth2\\dist\\index.mjs",
+        "artifact_path": "openid4vci\\node_modules\\@openid4vc\\oauth2\\dist\\index.mjs",
+        "artifact_sha256": "5f23debf62b0286f68a9586c511f7291533df81889a73d5f46d608755682a1dc",
+        "byte_length": 132569
+      },
+      {
+        "logical_name": "vci-openid4vc:openid4vci\\node_modules\\@openid4vc\\utils\\dist\\index.mjs",
+        "artifact_path": "openid4vci\\node_modules\\@openid4vc\\utils\\dist\\index.mjs",
+        "artifact_sha256": "9505b80719786ac19101e9c106d8f239a4ae73eaee5b7c461861a8ecb2b49284",
+        "byte_length": 12624
+      },
+      {
+        "logical_name": "vci-openid4vc:openid4vci\\node_modules\\@owf\\jose\\dist\\index.mjs",
+        "artifact_path": "openid4vci\\node_modules\\@owf\\jose\\dist\\index.mjs",
+        "artifact_sha256": "d75317e26bbc35861e31e9ae4d12ee47fbbe40f4f935bc7ee09293a104c06a23",
+        "byte_length": 79107
+      },
+      {
+        "logical_name": "vci-openid4vc:openid4vci\\node_modules\\@owf\\identity-common\\dist\\index.mjs",
+        "artifact_path": "openid4vci\\node_modules\\@owf\\identity-common\\dist\\index.mjs",
+        "artifact_sha256": "97762d0e2eec28451fdb37524133e0747276a3f14a533d8a3e50feb9765fd820",
+        "byte_length": 34434
+      }
+    ]
+  },
+  "pin": "1bfd0fdbc3f3c2c3b83e08cc2d633438788dc3fa574e27159471a9a5051c3c8d",
+  "recorderOutput": {
+    "schema": "BB-REC-1",
+    "planHash": "1bfd0fdbc3f3c2c3b83e08cc2d633438788dc3fa574e27159471a9a5051c3c8d",
+    "observations": [
+      {
+        "testId": "P-C01",
+        "observed": "ACCEPT",
+        "detail": "stdoutSha256=67cb04b710d59a0e83273e89d4a0c82721717575ea49ca1338638458120bfddb;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;npmIntegrity=sha512-R2LsjkCMTw0VipD4Ki3Hgb5+NM6BpjNmu71iZ7JhcwbfKk5aTRykD6h1OaJ0sPpsq8bchaZsUltTSTv35rd+Ww==;lockSha256=cde06a820da868ac89ee8b1248e1a4af61bd961ff60a052640a484abf49368d5;libDists=7abdb89fe0652441,5f23debf62b0286f,9505b80719786ac1,d75317e26bbc3586,97762d0e2eec2845;node=v22.22.2;configSha256=94905a5230484583a83909f0b60d9d2ef6d40375c37fdb35f0e93adb61100d62;native=ACCEPT;rule=NORM-PROC-6.4"
+      },
+      {
+        "testId": "P-C02",
+        "observed": "ACCEPT",
+        "detail": "stdoutSha256=ef37f44e9f3eb1b6bddbfc06b4955d2a4b5402189f7c708b424967f1019266eb;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;npmIntegrity=sha512-R2LsjkCMTw0VipD4Ki3Hgb5+NM6BpjNmu71iZ7JhcwbfKk5aTRykD6h1OaJ0sPpsq8bchaZsUltTSTv35rd+Ww==;lockSha256=cde06a820da868ac89ee8b1248e1a4af61bd961ff60a052640a484abf49368d5;libDists=7abdb89fe0652441,5f23debf62b0286f,9505b80719786ac1,d75317e26bbc3586,97762d0e2eec2845;node=v22.22.2;configSha256=94905a5230484583a83909f0b60d9d2ef6d40375c37fdb35f0e93adb61100d62;native=ACCEPT;rule=NORM-PROC-6.4"
+      },
+      {
+        "testId": "P-01",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=56b29a92ae6a256fe003c9d7b85915675ac4a37716396ba8c15b0fd057c55773;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;npmIntegrity=sha512-R2LsjkCMTw0VipD4Ki3Hgb5+NM6BpjNmu71iZ7JhcwbfKk5aTRykD6h1OaJ0sPpsq8bchaZsUltTSTv35rd+Ww==;lockSha256=cde06a820da868ac89ee8b1248e1a4af61bd961ff60a052640a484abf49368d5;libDists=7abdb89fe0652441,5f23debf62b0286f,9505b80719786ac1,d75317e26bbc3586,97762d0e2eec2845;node=v22.22.2;configSha256=94905a5230484583a83909f0b60d9d2ef6d40375c37fdb35f0e93adb61100d62;class=Oauth2ServerErrorResponseError;chain=[\"Oauth2ServerErrorResponseError\",\"ValidationError\"];native=REJECT;rule=NORM-PROC-6.5"
+      },
+      {
+        "testId": "P-02",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=ad2e991a3fd204458bdc0da3c84a369220c7946f52ca19742b3f93ee247ad225;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;npmIntegrity=sha512-R2LsjkCMTw0VipD4Ki3Hgb5+NM6BpjNmu71iZ7JhcwbfKk5aTRykD6h1OaJ0sPpsq8bchaZsUltTSTv35rd+Ww==;lockSha256=cde06a820da868ac89ee8b1248e1a4af61bd961ff60a052640a484abf49368d5;libDists=7abdb89fe0652441,5f23debf62b0286f,9505b80719786ac1,d75317e26bbc3586,97762d0e2eec2845;node=v22.22.2;configSha256=94905a5230484583a83909f0b60d9d2ef6d40375c37fdb35f0e93adb61100d62;class=Oauth2ServerErrorResponseError;chain=[\"Oauth2ServerErrorResponseError\",\"JoseAlgorithmNotAllowedError\"];native=REJECT;rule=NORM-PROC-6.5"
+      },
+      {
+        "testId": "P-03",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=891dc559d7014f730804c9c1458385d35011f07e191beb242309f52f44dca9ea;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;npmIntegrity=sha512-R2LsjkCMTw0VipD4Ki3Hgb5+NM6BpjNmu71iZ7JhcwbfKk5aTRykD6h1OaJ0sPpsq8bchaZsUltTSTv35rd+Ww==;lockSha256=cde06a820da868ac89ee8b1248e1a4af61bd961ff60a052640a484abf49368d5;libDists=7abdb89fe0652441,5f23debf62b0286f,9505b80719786ac1,d75317e26bbc3586,97762d0e2eec2845;node=v22.22.2;configSha256=94905a5230484583a83909f0b60d9d2ef6d40375c37fdb35f0e93adb61100d62;class=Oauth2ServerErrorResponseError;chain=[\"Oauth2ServerErrorResponseError\",\"JoseValidationError\"];native=REJECT;rule=NORM-PROC-6.5"
+      },
+      {
+        "testId": "P-04",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=8e9f48fac10a97fdc106c9207b909a3a61eeb26fa2f3cca9b999ee5949ce59f9;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;npmIntegrity=sha512-R2LsjkCMTw0VipD4Ki3Hgb5+NM6BpjNmu71iZ7JhcwbfKk5aTRykD6h1OaJ0sPpsq8bchaZsUltTSTv35rd+Ww==;lockSha256=cde06a820da868ac89ee8b1248e1a4af61bd961ff60a052640a484abf49368d5;libDists=7abdb89fe0652441,5f23debf62b0286f,9505b80719786ac1,d75317e26bbc3586,97762d0e2eec2845;node=v22.22.2;configSha256=94905a5230484583a83909f0b60d9d2ef6d40375c37fdb35f0e93adb61100d62;class=Oauth2ServerErrorResponseError;chain=[\"Oauth2ServerErrorResponseError\",\"JoseValidationError\"];native=REJECT;rule=NORM-PROC-6.5"
+      },
+      {
+        "testId": "P-05",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=7636069110e0ab049fdcc435983559d8ede842d24d1efb86ad138a59abbdc08f;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;npmIntegrity=sha512-R2LsjkCMTw0VipD4Ki3Hgb5+NM6BpjNmu71iZ7JhcwbfKk5aTRykD6h1OaJ0sPpsq8bchaZsUltTSTv35rd+Ww==;lockSha256=cde06a820da868ac89ee8b1248e1a4af61bd961ff60a052640a484abf49368d5;libDists=7abdb89fe0652441,5f23debf62b0286f,9505b80719786ac1,d75317e26bbc3586,97762d0e2eec2845;node=v22.22.2;configSha256=94905a5230484583a83909f0b60d9d2ef6d40375c37fdb35f0e93adb61100d62;class=Oauth2ServerErrorResponseError;chain=[\"Oauth2ServerErrorResponseError\",\"JoseSignerError\"];native=REJECT;rule=NORM-PROC-6.5"
+      },
+      {
+        "testId": "P-06",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=ec73b40027dde352f85d1c8d76e44765ffc16efe4caa3d74a90aed4b1f7c540e;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;npmIntegrity=sha512-R2LsjkCMTw0VipD4Ki3Hgb5+NM6BpjNmu71iZ7JhcwbfKk5aTRykD6h1OaJ0sPpsq8bchaZsUltTSTv35rd+Ww==;lockSha256=cde06a820da868ac89ee8b1248e1a4af61bd961ff60a052640a484abf49368d5;libDists=7abdb89fe0652441,5f23debf62b0286f,9505b80719786ac1,d75317e26bbc3586,97762d0e2eec2845;node=v22.22.2;configSha256=94905a5230484583a83909f0b60d9d2ef6d40375c37fdb35f0e93adb61100d62;class=Oauth2ServerErrorResponseError;chain=[\"Oauth2ServerErrorResponseError\",\"JoseValidationError\"];native=REJECT;rule=NORM-PROC-6.5"
+      },
+      {
+        "testId": "P-07",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=0974aea6f04aef6df67acd8fae155786cee0c3d11d1b70421909bff094208659;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;npmIntegrity=sha512-R2LsjkCMTw0VipD4Ki3Hgb5+NM6BpjNmu71iZ7JhcwbfKk5aTRykD6h1OaJ0sPpsq8bchaZsUltTSTv35rd+Ww==;lockSha256=cde06a820da868ac89ee8b1248e1a4af61bd961ff60a052640a484abf49368d5;libDists=7abdb89fe0652441,5f23debf62b0286f,9505b80719786ac1,d75317e26bbc3586,97762d0e2eec2845;node=v22.22.2;configSha256=94905a5230484583a83909f0b60d9d2ef6d40375c37fdb35f0e93adb61100d62;class=Oauth2ServerErrorResponseError;chain=[\"Oauth2ServerErrorResponseError\",\"JoseValidationError\"];native=REJECT;rule=NORM-PROC-6.5"
+      },
+      {
+        "testId": "P-08",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=36ec70d148abb747a3a69a97de4b0f406bf83ca93ebb14f9601bb329fc522e10;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;npmIntegrity=sha512-R2LsjkCMTw0VipD4Ki3Hgb5+NM6BpjNmu71iZ7JhcwbfKk5aTRykD6h1OaJ0sPpsq8bchaZsUltTSTv35rd+Ww==;lockSha256=cde06a820da868ac89ee8b1248e1a4af61bd961ff60a052640a484abf49368d5;libDists=7abdb89fe0652441,5f23debf62b0286f,9505b80719786ac1,d75317e26bbc3586,97762d0e2eec2845;node=v22.22.2;configSha256=94905a5230484583a83909f0b60d9d2ef6d40375c37fdb35f0e93adb61100d62;class=Oauth2ServerErrorResponseError;chain=[\"Oauth2ServerErrorResponseError\",\"JoseValidationError\"];native=REJECT;rule=NORM-PROC-6.5"
+      },
+      {
+        "testId": "P-09",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=9977cca86e7ecabfab859ed1cc1ad38511953374026d5b0d6df3901d5c8d6db7;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;npmIntegrity=sha512-R2LsjkCMTw0VipD4Ki3Hgb5+NM6BpjNmu71iZ7JhcwbfKk5aTRykD6h1OaJ0sPpsq8bchaZsUltTSTv35rd+Ww==;lockSha256=cde06a820da868ac89ee8b1248e1a4af61bd961ff60a052640a484abf49368d5;libDists=7abdb89fe0652441,5f23debf62b0286f,9505b80719786ac1,d75317e26bbc3586,97762d0e2eec2845;node=v22.22.2;configSha256=94905a5230484583a83909f0b60d9d2ef6d40375c37fdb35f0e93adb61100d62;class=Oauth2ServerErrorResponseError;chain=[\"Oauth2ServerErrorResponseError\",\"JoseValidationError\"];native=REJECT;rule=NORM-PROC-6.5"
+      },
+      {
+        "testId": "P-10",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=0b54905782d940d09e60dcdd5511cdd991b9dbfe021ea04f7193a746120c59b7;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;npmIntegrity=sha512-R2LsjkCMTw0VipD4Ki3Hgb5+NM6BpjNmu71iZ7JhcwbfKk5aTRykD6h1OaJ0sPpsq8bchaZsUltTSTv35rd+Ww==;lockSha256=cde06a820da868ac89ee8b1248e1a4af61bd961ff60a052640a484abf49368d5;libDists=7abdb89fe0652441,5f23debf62b0286f,9505b80719786ac1,d75317e26bbc3586,97762d0e2eec2845;node=v22.22.2;configSha256=94905a5230484583a83909f0b60d9d2ef6d40375c37fdb35f0e93adb61100d62;class=Oauth2ServerErrorResponseError;chain=[\"Oauth2ServerErrorResponseError\",\"JoseValidationError\"];native=REJECT;rule=NORM-PROC-6.5"
+      },
+      {
+        "testId": "P-11",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=91486ea9ceb78c87ba208436859e9306e3802c778b639cb8e20a05c933643426;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;npmIntegrity=sha512-R2LsjkCMTw0VipD4Ki3Hgb5+NM6BpjNmu71iZ7JhcwbfKk5aTRykD6h1OaJ0sPpsq8bchaZsUltTSTv35rd+Ww==;lockSha256=cde06a820da868ac89ee8b1248e1a4af61bd961ff60a052640a484abf49368d5;libDists=7abdb89fe0652441,5f23debf62b0286f,9505b80719786ac1,d75317e26bbc3586,97762d0e2eec2845;node=v22.22.2;configSha256=94905a5230484583a83909f0b60d9d2ef6d40375c37fdb35f0e93adb61100d62;class=Oauth2ServerErrorResponseError;chain=[\"Oauth2ServerErrorResponseError\",\"JoseSignatureVerificationError\"];native=REJECT;rule=NORM-PROC-6.5"
+      },
+      {
+        "testId": "P-12",
+        "observed": "NOT_SUPPORTED",
+        "detail": "stdoutSha256=d03bbdfd265b5734fcfb9a54b13a14b8b11daa798fca78e1b69c599124a4a4d5;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;npmIntegrity=sha512-R2LsjkCMTw0VipD4Ki3Hgb5+NM6BpjNmu71iZ7JhcwbfKk5aTRykD6h1OaJ0sPpsq8bchaZsUltTSTv35rd+Ww==;lockSha256=cde06a820da868ac89ee8b1248e1a4af61bd961ff60a052640a484abf49368d5;libDists=7abdb89fe0652441,5f23debf62b0286f,9505b80719786ac1,d75317e26bbc3586,97762d0e2eec2845;node=v22.22.2;configSha256=94905a5230484583a83909f0b60d9d2ef6d40375c37fdb35f0e93adb61100d62;native=ACCEPT;missing=check:ALG_IN_ISSUER_LIST;rule=NORM-PROC-6.4a"
+      },
+      {
+        "testId": "P-13",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=b6f18c87bc18a596863a8f13698c131941835c25e0a6c5a6e8d4f0d24710d20f;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;npmIntegrity=sha512-R2LsjkCMTw0VipD4Ki3Hgb5+NM6BpjNmu71iZ7JhcwbfKk5aTRykD6h1OaJ0sPpsq8bchaZsUltTSTv35rd+Ww==;lockSha256=cde06a820da868ac89ee8b1248e1a4af61bd961ff60a052640a484abf49368d5;libDists=7abdb89fe0652441,5f23debf62b0286f,9505b80719786ac1,d75317e26bbc3586,97762d0e2eec2845;node=v22.22.2;configSha256=94905a5230484583a83909f0b60d9d2ef6d40375c37fdb35f0e93adb61100d62;class=Oauth2ServerErrorResponseError;chain=[\"Oauth2ServerErrorResponseError\",\"JoseValidationError\"];native=REJECT;rule=NORM-PROC-6.5"
+      },
+      {
+        "testId": "P-14",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=69fb6ed3d0406d09598e6117919e0b8ccd5e2601f55ba5d9705a03f659118e22;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;npmIntegrity=sha512-R2LsjkCMTw0VipD4Ki3Hgb5+NM6BpjNmu71iZ7JhcwbfKk5aTRykD6h1OaJ0sPpsq8bchaZsUltTSTv35rd+Ww==;lockSha256=cde06a820da868ac89ee8b1248e1a4af61bd961ff60a052640a484abf49368d5;libDists=7abdb89fe0652441,5f23debf62b0286f,9505b80719786ac1,d75317e26bbc3586,97762d0e2eec2845;node=v22.22.2;configSha256=94905a5230484583a83909f0b60d9d2ef6d40375c37fdb35f0e93adb61100d62;class=Oauth2ServerErrorResponseError;chain=[\"Oauth2ServerErrorResponseError\",\"ValidationError\"];native=REJECT;rule=NORM-PROC-6.5"
+      },
+      {
+        "testId": "P-15",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=4fdd31345351b68b9e3afd7c3a738157898e8e9f203c85fc495383555b9e9dae;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;npmIntegrity=sha512-R2LsjkCMTw0VipD4Ki3Hgb5+NM6BpjNmu71iZ7JhcwbfKk5aTRykD6h1OaJ0sPpsq8bchaZsUltTSTv35rd+Ww==;lockSha256=cde06a820da868ac89ee8b1248e1a4af61bd961ff60a052640a484abf49368d5;libDists=7abdb89fe0652441,5f23debf62b0286f,9505b80719786ac1,d75317e26bbc3586,97762d0e2eec2845;node=v22.22.2;configSha256=94905a5230484583a83909f0b60d9d2ef6d40375c37fdb35f0e93adb61100d62;class=Oauth2ServerErrorResponseError;chain=[\"Oauth2ServerErrorResponseError\",\"ValidationError\"];native=REJECT;rule=NORM-PROC-6.5"
+      },
+      {
+        "testId": "P-16",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=59376e0085ef8d8062694f8b7ac9dff768b9a176a1d15212ed6345679925c58b;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;npmIntegrity=sha512-R2LsjkCMTw0VipD4Ki3Hgb5+NM6BpjNmu71iZ7JhcwbfKk5aTRykD6h1OaJ0sPpsq8bchaZsUltTSTv35rd+Ww==;lockSha256=cde06a820da868ac89ee8b1248e1a4af61bd961ff60a052640a484abf49368d5;libDists=7abdb89fe0652441,5f23debf62b0286f,9505b80719786ac1,d75317e26bbc3586,97762d0e2eec2845;node=v22.22.2;configSha256=94905a5230484583a83909f0b60d9d2ef6d40375c37fdb35f0e93adb61100d62;class=Oauth2ServerErrorResponseError;chain=[\"Oauth2ServerErrorResponseError\",\"JoseValidationError\"];native=REJECT;rule=NORM-PROC-6.5"
+      },
+      {
+        "testId": "P-17",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=95bda757c68e4e7e334ead28e2eccc45764e4416348ea463ef658207e182f264;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;npmIntegrity=sha512-R2LsjkCMTw0VipD4Ki3Hgb5+NM6BpjNmu71iZ7JhcwbfKk5aTRykD6h1OaJ0sPpsq8bchaZsUltTSTv35rd+Ww==;lockSha256=cde06a820da868ac89ee8b1248e1a4af61bd961ff60a052640a484abf49368d5;libDists=7abdb89fe0652441,5f23debf62b0286f,9505b80719786ac1,d75317e26bbc3586,97762d0e2eec2845;node=v22.22.2;configSha256=94905a5230484583a83909f0b60d9d2ef6d40375c37fdb35f0e93adb61100d62;class=Oauth2ServerErrorResponseError;chain=[\"Oauth2ServerErrorResponseError\",\"JoseValidationError\"];native=REJECT;rule=NORM-PROC-6.5"
+      }
+    ],
+    "outputHash": "37f19dbf677ccaaa7cc3dbd9e2befcf2a132d37ce5596ed247d8836111ae61f9"
+  },
+  "judgeVerdict": {
+    "schema": "BB-JUDGE-1",
+    "planHash": "1bfd0fdbc3f3c2c3b83e08cc2d633438788dc3fa574e27159471a9a5051c3c8d",
+    "recorderOutputHash": "37f19dbf677ccaaa7cc3dbd9e2befcf2a132d37ce5596ed247d8836111ae61f9",
+    "results": [
+      {
+        "testId": "P-C01",
+        "expected": "ACCEPT",
+        "observed": "ACCEPT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "P-C02",
+        "expected": "ACCEPT",
+        "observed": "ACCEPT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "P-01",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "P-02",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "P-03",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "P-04",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "P-05",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "P-06",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "P-07",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "P-08",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "P-09",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "P-10",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "P-11",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "P-12",
+        "expected": "REJECT",
+        "observed": "NOT_SUPPORTED",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "P-13",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "P-14",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "P-15",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "P-16",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "P-17",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      }
+    ],
+    "verdict": "MISMATCH",
+    "coverageStatus": "COMPLETE",
+    "coverageLimitationReason": null,
+    "verdictHash": "b7a066175d8c0869dd71f8b1c087e99937bde946682bd52be54b7f5416f85e83"
+  },
+  "checkerResult": {
+    "schema": "BB-CHECK-1",
+    "planHash": "1bfd0fdbc3f3c2c3b83e08cc2d633438788dc3fa574e27159471a9a5051c3c8d",
+    "judgeVerdictHash": "b7a066175d8c0869dd71f8b1c087e99937bde946682bd52be54b7f5416f85e83",
+    "result": "AGREE",
+    "reasons": []
+  }
+}

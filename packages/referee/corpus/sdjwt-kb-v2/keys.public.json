@@ -1,0 +1,26 @@
+{
+  "note": "Ephemeral TEST keys, in memory only at generation. 'other' signs KB2-04; 'holder384' is the cnf key of KB2-16.",
+  "issuer": {
+    "crv": "Ed25519",
+    "x": "rROIAlGbRLGFUvFTaK8Ylc3jqFklb9D3Ono-O82apWA",
+    "kty": "OKP"
+  },
+  "holder": {
+    "kty": "EC",
+    "x": "-dxmZjNjhnEbPd-tvjUyzOWzq9OPOgVWUFe3bCuB5cA",
+    "y": "maNwYmQ932rVaLfSd_jJzKxkwBJCE9EMu3TEbER2puw",
+    "crv": "P-256"
+  },
+  "other": {
+    "kty": "EC",
+    "x": "QuCVhrNXiJ1ZPsdGqmfWKqXei5K9M-goWFaf-sb_qIE",
+    "y": "ZfPjRiy2lTy_03446JlLrRIut5qtCifZMunEtbrBw1k",
+    "crv": "P-256"
+  },
+  "holder384": {
+    "kty": "EC",
+    "x": "-qN7gFcKRyQdkUj7fU7XUIOcddai_Ps2pi_jNl0Vr507HhUmPSu2TBEzNk0HZm8M",
+    "y": "d0tiaaGNE4gNwpDZg8D5vbPvzKrWZWZYMeHXxO6K2UHYl_N3BkBajxgoIihDfn5M",
+    "crv": "P-384"
+  }
+}

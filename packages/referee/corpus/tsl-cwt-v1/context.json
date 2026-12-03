@@ -1,0 +1,5 @@
+{
+  "iss": "https://issuer.tsl2.example",
+  "statusIss": "https://status.tsl2.example",
+  "referenceTimeUtc": "2026-01-02T00:00:00Z"
+}

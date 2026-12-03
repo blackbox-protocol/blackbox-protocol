@@ -1,0 +1,8 @@
+{
+  "schema": "bb-withheld-links-1",
+  "streamId": "bb-referee-eu-runs-v1",
+  "withheldCounters": [
+    "2"
+  ],
+  "statement": "One receipt in the published execution sequence is withheld pending maintainer disclosure. Available chain links can be checked, but complete chain continuity cannot currently be established publicly. The withheld link establishes neither successful validation nor evidence tampering."
+}

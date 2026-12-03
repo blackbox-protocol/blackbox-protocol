@@ -1,0 +1,9 @@
+{
+ "referenceTimeUtc": "2026-06-01T00:00:00Z",
+ "issuerPublicJwk": {
+  "kty": "EC",
+  "x": "obmn0RK0sRqsFElrH4v3-WzMYaQF3oghSEQonNp_WMA",
+  "y": "ZgFgQiCsJpG8h2vwZeOiuAs78ctPoEgisY5XmcJuoC8",
+  "crv": "P-256"
+ }
+}

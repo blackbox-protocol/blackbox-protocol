@@ -1,0 +1,13 @@
+{
+  "bundleVersion": 1,
+  "authorizedIssuers": [
+    {
+      "issuerId": "07b07cc4d6cfe2026f2ae20f7547461a882d8875ce4a9fddec4f37accfcdd525",
+      "keyVersion": 0
+    }
+  ],
+  "publicKeysByKeyId": {
+    "07b07cc4d6cfe2026f2ae20f7547461a882d8875ce4a9fddec4f37accfcdd525:0": "8c3dcfed376dc910409454a94a46278c5296c61d211c9f1de01be5f07b080e70"
+  },
+  "revokedKeyIds": []
+}

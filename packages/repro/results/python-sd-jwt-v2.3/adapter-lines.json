@@ -1,0 +1,369 @@
+[
+  {
+    "schema": "bb-eu-adapter-result-2",
+    "adapterId": "python-sd-jwt",
+    "library": {
+      "name": "sd-jwt",
+      "version": "0.10.4"
+    },
+    "corpusId": "BBP-SDJWT-CORPUS-v2.3",
+    "caseId": "CF2-D01",
+    "inputSha256": "d3049f61854321452693cdef03b7914612ad3e58af7b3d7f82c2674f4d64d4c0",
+    "verdict": "ACCEPT",
+    "rejection": null,
+    "configuration": {
+      "enforced": [
+        "issuer signature with keys.public.json issuer (cb_get_issuer_key)",
+        "Disclosure parsing and digest matching"
+      ],
+      "notEnforced": [
+        "key binding (amendment A4: the library's KB-JWT verification supports ES256 only through its public constructor and every corpus KB-JWT is EdDSA, so expected_aud/expected_nonce are NOT passed and the library does not verify the KB-JWT)",
+        "current time / KB-JWT iat window (no library option)",
+        "accepted JWS algorithms (no option)",
+        "issuer typ (no option)",
+        "trusted iss value (not checked)"
+      ],
+      "passed": {
+        "cb_get_issuer_key": "keys.public.json issuer (JWK)",
+        "serialization_format": "compact"
+      }
+    }
+  },
+  {
+    "schema": "bb-eu-adapter-result-2",
+    "adapterId": "python-sd-jwt",
+    "library": {
+      "name": "sd-jwt",
+      "version": "0.10.4"
+    },
+    "corpusId": "BBP-SDJWT-CORPUS-v2.3",
+    "caseId": "CF2-D02",
+    "inputSha256": "991e297f6b9aea856c4d855fe087896ed86df24339ece8f4381d3a20b004385b",
+    "verdict": "ACCEPT",
+    "rejection": null,
+    "configuration": {
+      "enforced": [
+        "issuer signature with keys.public.json issuer (cb_get_issuer_key)",
+        "Disclosure parsing and digest matching"
+      ],
+      "notEnforced": [
+        "key binding (amendment A4: the library's KB-JWT verification supports ES256 only through its public constructor and every corpus KB-JWT is EdDSA, so expected_aud/expected_nonce are NOT passed and the library does not verify the KB-JWT)",
+        "current time / KB-JWT iat window (no library option)",
+        "accepted JWS algorithms (no option)",
+        "issuer typ (no option)",
+        "trusted iss value (not checked)"
+      ],
+      "passed": {
+        "cb_get_issuer_key": "keys.public.json issuer (JWK)",
+        "serialization_format": "compact"
+      }
+    }
+  },
+  {
+    "schema": "bb-eu-adapter-result-2",
+    "adapterId": "python-sd-jwt",
+    "library": {
+      "name": "sd-jwt",
+      "version": "0.10.4"
+    },
+    "corpusId": "BBP-SDJWT-CORPUS-v2.3",
+    "caseId": "CF2-D03",
+    "inputSha256": "f62466fc1e36a88adc5a993f38e217393214780ec853329be680d2619bdff289",
+    "verdict": "ACCEPT",
+    "rejection": null,
+    "configuration": {
+      "enforced": [
+        "issuer signature with keys.public.json issuer (cb_get_issuer_key)",
+        "Disclosure parsing and digest matching"
+      ],
+      "notEnforced": [
+        "key binding (amendment A4: the library's KB-JWT verification supports ES256 only through its public constructor and every corpus KB-JWT is EdDSA, so expected_aud/expected_nonce are NOT passed and the library does not verify the KB-JWT)",
+        "current time / KB-JWT iat window (no library option)",
+        "accepted JWS algorithms (no option)",
+        "issuer typ (no option)",
+        "trusted iss value (not checked)"
+      ],
+      "passed": {
+        "cb_get_issuer_key": "keys.public.json issuer (JWK)",
+        "serialization_format": "compact"
+      }
+    }
+  },
+  {
+    "schema": "bb-eu-adapter-result-2",
+    "adapterId": "python-sd-jwt",
+    "library": {
+      "name": "sd-jwt",
+      "version": "0.10.4"
+    },
+    "corpusId": "BBP-SDJWT-CORPUS-v2.3",
+    "caseId": "CF2-D04",
+    "inputSha256": "d2c140413533b2bcd03b17c3c2801d646c559624cef39d7d2011b4a383f5b4e6",
+    "verdict": "ACCEPT",
+    "rejection": null,
+    "configuration": {
+      "enforced": [
+        "issuer signature with keys.public.json issuer (cb_get_issuer_key)",
+        "Disclosure parsing and digest matching"
+      ],
+      "notEnforced": [
+        "key binding (amendment A4: the library's KB-JWT verification supports ES256 only through its public constructor and every corpus KB-JWT is EdDSA, so expected_aud/expected_nonce are NOT passed and the library does not verify the KB-JWT)",
+        "current time / KB-JWT iat window (no library option)",
+        "accepted JWS algorithms (no option)",
+        "issuer typ (no option)",
+        "trusted iss value (not checked)"
+      ],
+      "passed": {
+        "cb_get_issuer_key": "keys.public.json issuer (JWK)",
+        "serialization_format": "compact"
+      }
+    }
+  },
+  {
+    "schema": "bb-eu-adapter-result-2",
+    "adapterId": "python-sd-jwt",
+    "library": {
+      "name": "sd-jwt",
+      "version": "0.10.4"
+    },
+    "corpusId": "BBP-SDJWT-CORPUS-v2.3",
+    "caseId": "CF2-D05",
+    "inputSha256": "05d970cf10223f1b5f27508478204c9525342fd34302799776329f3e094fe12f",
+    "verdict": "ACCEPT",
+    "rejection": null,
+    "configuration": {
+      "enforced": [
+        "issuer signature with keys.public.json issuer (cb_get_issuer_key)",
+        "Disclosure parsing and digest matching"
+      ],
+      "notEnforced": [
+        "key binding (amendment A4: the library's KB-JWT verification supports ES256 only through its public constructor and every corpus KB-JWT is EdDSA, so expected_aud/expected_nonce are NOT passed and the library does not verify the KB-JWT)",
+        "current time / KB-JWT iat window (no library option)",
+        "accepted JWS algorithms (no option)",
+        "issuer typ (no option)",
+        "trusted iss value (not checked)"
+      ],
+      "passed": {
+        "cb_get_issuer_key": "keys.public.json issuer (JWK)",
+        "serialization_format": "compact"
+      }
+    }
+  },
+  {
+    "schema": "bb-eu-adapter-result-2",
+    "adapterId": "python-sd-jwt",
+    "library": {
+      "name": "sd-jwt",
+      "version": "0.10.4"
+    },
+    "corpusId": "BBP-SDJWT-CORPUS-v2.3",
+    "caseId": "CF2-D06",
+    "inputSha256": "368e73b496fa59aff4565493352c8c9e25816cc75fe8e30d877b52f30379fad4",
+    "verdict": "ACCEPT",
+    "rejection": null,
+    "configuration": {
+      "enforced": [
+        "issuer signature with keys.public.json issuer (cb_get_issuer_key)",
+        "Disclosure parsing and digest matching"
+      ],
+      "notEnforced": [
+        "key binding (amendment A4: the library's KB-JWT verification supports ES256 only through its public constructor and every corpus KB-JWT is EdDSA, so expected_aud/expected_nonce are NOT passed and the library does not verify the KB-JWT)",
+        "current time / KB-JWT iat window (no library option)",
+        "accepted JWS algorithms (no option)",
+        "issuer typ (no option)",
+        "trusted iss value (not checked)"
+      ],
+      "passed": {
+        "cb_get_issuer_key": "keys.public.json issuer (JWK)",
+        "serialization_format": "compact"
+      }
+    }
+  },
+  {
+    "schema": "bb-eu-adapter-result-2",
+    "adapterId": "python-sd-jwt",
+    "library": {
+      "name": "sd-jwt",
+      "version": "0.10.4"
+    },
+    "corpusId": "BBP-SDJWT-CORPUS-v2.3",
+    "caseId": "CF2-D07",
+    "inputSha256": "06369c7234a75f19302f76e6a4397ec0b5279eb19c34c01b8ba35f5a2620c3b4",
+    "verdict": "ACCEPT",
+    "rejection": null,
+    "configuration": {
+      "enforced": [
+        "issuer signature with keys.public.json issuer (cb_get_issuer_key)",
+        "Disclosure parsing and digest matching"
+      ],
+      "notEnforced": [
+        "key binding (amendment A4: the library's KB-JWT verification supports ES256 only through its public constructor and every corpus KB-JWT is EdDSA, so expected_aud/expected_nonce are NOT passed and the library does not verify the KB-JWT)",
+        "current time / KB-JWT iat window (no library option)",
+        "accepted JWS algorithms (no option)",
+        "issuer typ (no option)",
+        "trusted iss value (not checked)"
+      ],
+      "passed": {
+        "cb_get_issuer_key": "keys.public.json issuer (JWK)",
+        "serialization_format": "compact"
+      }
+    }
+  },
+  {
+    "schema": "bb-eu-adapter-result-2",
+    "adapterId": "python-sd-jwt",
+    "library": {
+      "name": "sd-jwt",
+      "version": "0.10.4"
+    },
+    "corpusId": "BBP-SDJWT-CORPUS-v2.3",
+    "caseId": "CF2-H01",
+    "inputSha256": "8439a108d30c27a9d7b7acee889d8617c44a80e80832fdeb0a690ae6b0ecf439",
+    "verdict": "ACCEPT",
+    "rejection": null,
+    "configuration": {
+      "enforced": [
+        "issuer signature with keys.public.json issuer (cb_get_issuer_key)",
+        "Disclosure parsing and digest matching"
+      ],
+      "notEnforced": [
+        "key binding (amendment A4: the library's KB-JWT verification supports ES256 only through its public constructor and every corpus KB-JWT is EdDSA, so expected_aud/expected_nonce are NOT passed and the library does not verify the KB-JWT)",
+        "current time / KB-JWT iat window (no library option)",
+        "accepted JWS algorithms (no option)",
+        "issuer typ (no option)",
+        "trusted iss value (not checked)"
+      ],
+      "passed": {
+        "cb_get_issuer_key": "keys.public.json issuer (JWK)",
+        "serialization_format": "compact"
+      }
+    }
+  },
+  {
+    "schema": "bb-eu-adapter-result-2",
+    "adapterId": "python-sd-jwt",
+    "library": {
+      "name": "sd-jwt",
+      "version": "0.10.4"
+    },
+    "corpusId": "BBP-SDJWT-CORPUS-v2.3",
+    "caseId": "CF2-H02",
+    "inputSha256": "7622e63fab013ec4112bbc03b5d9ab6ac3d7632a5a34cc4136c8e523bb461332",
+    "verdict": "ACCEPT",
+    "rejection": null,
+    "configuration": {
+      "enforced": [
+        "issuer signature with keys.public.json issuer (cb_get_issuer_key)",
+        "Disclosure parsing and digest matching"
+      ],
+      "notEnforced": [
+        "key binding (amendment A4: the library's KB-JWT verification supports ES256 only through its public constructor and every corpus KB-JWT is EdDSA, so expected_aud/expected_nonce are NOT passed and the library does not verify the KB-JWT)",
+        "current time / KB-JWT iat window (no library option)",
+        "accepted JWS algorithms (no option)",
+        "issuer typ (no option)",
+        "trusted iss value (not checked)"
+      ],
+      "passed": {
+        "cb_get_issuer_key": "keys.public.json issuer (JWK)",
+        "serialization_format": "compact"
+      }
+    }
+  },
+  {
+    "schema": "bb-eu-adapter-result-2",
+    "adapterId": "python-sd-jwt",
+    "library": {
+      "name": "sd-jwt",
+      "version": "0.10.4"
+    },
+    "corpusId": "BBP-SDJWT-CORPUS-v2.3",
+    "caseId": "CF2-J01",
+    "inputSha256": "30f8c4ada524e57d011cac62459ee093f87f3458eb2686d6d39eb3bb1d2d8ad6",
+    "verdict": "REJECT",
+    "rejection": {
+      "errorClass": "jwcrypto.jws.InvalidJWSSignature",
+      "raisingModule": "jwcrypto",
+      "isValueError": false,
+      "isJWException": true,
+      "throughLibrary": true,
+      "message": "Verification failed for all signatures[\"Failed: [InvalidJWSOperation('Algorithm not allowed')]\"]"
+    },
+    "configuration": {
+      "enforced": [
+        "issuer signature with keys.public.json issuer (cb_get_issuer_key)",
+        "Disclosure parsing and digest matching"
+      ],
+      "notEnforced": [
+        "key binding (amendment A4: the library's KB-JWT verification supports ES256 only through its public constructor and every corpus KB-JWT is EdDSA, so expected_aud/expected_nonce are NOT passed and the library does not verify the KB-JWT)",
+        "current time / KB-JWT iat window (no library option)",
+        "accepted JWS algorithms (no option)",
+        "issuer typ (no option)",
+        "trusted iss value (not checked)"
+      ],
+      "passed": {
+        "cb_get_issuer_key": "keys.public.json issuer (JWK)",
+        "serialization_format": "compact"
+      }
+    }
+  },
+  {
+    "schema": "bb-eu-adapter-result-2",
+    "adapterId": "python-sd-jwt",
+    "library": {
+      "name": "sd-jwt",
+      "version": "0.10.4"
+    },
+    "corpusId": "BBP-SDJWT-CORPUS-v2.3",
+    "caseId": "CF2-K01",
+    "inputSha256": "35d7e6fd2fa638355c158d7efadedc205b8148a09d5563555cbba90c3bd98db4",
+    "verdict": "ACCEPT",
+    "rejection": null,
+    "configuration": {
+      "enforced": [
+        "issuer signature with keys.public.json issuer (cb_get_issuer_key)",
+        "Disclosure parsing and digest matching"
+      ],
+      "notEnforced": [
+        "key binding (amendment A4: the library's KB-JWT verification supports ES256 only through its public constructor and every corpus KB-JWT is EdDSA, so expected_aud/expected_nonce are NOT passed and the library does not verify the KB-JWT)",
+        "current time / KB-JWT iat window (no library option)",
+        "accepted JWS algorithms (no option)",
+        "issuer typ (no option)",
+        "trusted iss value (not checked)"
+      ],
+      "passed": {
+        "cb_get_issuer_key": "keys.public.json issuer (JWK)",
+        "serialization_format": "compact"
+      }
+    }
+  },
+  {
+    "schema": "bb-eu-adapter-result-2",
+    "adapterId": "python-sd-jwt",
+    "library": {
+      "name": "sd-jwt",
+      "version": "0.10.4"
+    },
+    "corpusId": "BBP-SDJWT-CORPUS-v2.3",
+    "caseId": "CF2-V01",
+    "inputSha256": "2d378da01c28e6a74fb4f72a649f470c119dead95591d525e2791307f84db582",
+    "verdict": "ACCEPT",
+    "rejection": null,
+    "configuration": {
+      "enforced": [
+        "issuer signature with keys.public.json issuer (cb_get_issuer_key)",
+        "Disclosure parsing and digest matching"
+      ],
+      "notEnforced": [
+        "key binding (amendment A4: the library's KB-JWT verification supports ES256 only through its public constructor and every corpus KB-JWT is EdDSA, so expected_aud/expected_nonce are NOT passed and the library does not verify the KB-JWT)",
+        "current time / KB-JWT iat window (no library option)",
+        "accepted JWS algorithms (no option)",
+        "issuer typ (no option)",
+        "trusted iss value (not checked)"
+      ],
+      "passed": {
+        "cb_get_issuer_key": "keys.public.json issuer (JWK)",
+        "serialization_format": "compact"
+      }
+    }
+  }
+]

@@ -1,0 +1,262 @@
+{
+  "plan": {
+    "schema": "BB-PLAN-2",
+    "planId": "TEST-LF8-isomdl-BBP-MDOC-ISSUERAUTH-CORPUS-v1",
+    "tests": [
+      {
+        "id": "MD-C01",
+        "target": "isomdl@0.2.0#BBP-MDOC-ISSUERAUTH-CORPUS-v1/MD-C01",
+        "expected": "ACCEPT"
+      },
+      {
+        "id": "MD-C02",
+        "target": "isomdl@0.2.0#BBP-MDOC-ISSUERAUTH-CORPUS-v1/MD-C02",
+        "expected": "ACCEPT"
+      },
+      {
+        "id": "MD-C03",
+        "target": "isomdl@0.2.0#BBP-MDOC-ISSUERAUTH-CORPUS-v1/MD-C03",
+        "expected": "ACCEPT"
+      },
+      {
+        "id": "MD-01",
+        "target": "isomdl@0.2.0#BBP-MDOC-ISSUERAUTH-CORPUS-v1/MD-01",
+        "expected": "REJECT"
+      },
+      {
+        "id": "MD-02",
+        "target": "isomdl@0.2.0#BBP-MDOC-ISSUERAUTH-CORPUS-v1/MD-02",
+        "expected": "REJECT"
+      },
+      {
+        "id": "MD-03",
+        "target": "isomdl@0.2.0#BBP-MDOC-ISSUERAUTH-CORPUS-v1/MD-03",
+        "expected": "REJECT"
+      },
+      {
+        "id": "MD-04",
+        "target": "isomdl@0.2.0#BBP-MDOC-ISSUERAUTH-CORPUS-v1/MD-04",
+        "expected": "REJECT"
+      },
+      {
+        "id": "MD-05",
+        "target": "isomdl@0.2.0#BBP-MDOC-ISSUERAUTH-CORPUS-v1/MD-05",
+        "expected": "REJECT"
+      },
+      {
+        "id": "MD-06",
+        "target": "isomdl@0.2.0#BBP-MDOC-ISSUERAUTH-CORPUS-v1/MD-06",
+        "expected": "REJECT"
+      },
+      {
+        "id": "MD-07",
+        "target": "isomdl@0.2.0#BBP-MDOC-ISSUERAUTH-CORPUS-v1/MD-07",
+        "expected": "REJECT"
+      },
+      {
+        "id": "MD-08",
+        "target": "isomdl@0.2.0#BBP-MDOC-ISSUERAUTH-CORPUS-v1/MD-08",
+        "expected": "REJECT"
+      },
+      {
+        "id": "MD-09",
+        "target": "isomdl@0.2.0#BBP-MDOC-ISSUERAUTH-CORPUS-v1/MD-09",
+        "expected": "REJECT"
+      },
+      {
+        "id": "MD-10",
+        "target": "isomdl@0.2.0#BBP-MDOC-ISSUERAUTH-CORPUS-v1/MD-10",
+        "expected": "REJECT"
+      }
+    ],
+    "components": [
+      {
+        "logical_name": "isomdl:rs/src/main.rs",
+        "artifact_path": "rs/src/main.rs",
+        "artifact_sha256": "eebc9055b3253cacaaff6af266b69edca9d237d8996cb6ba6e76befed3a34af7",
+        "byte_length": 4293
+      },
+      {
+        "logical_name": "isomdl:rs/Cargo.toml",
+        "artifact_path": "rs/Cargo.toml",
+        "artifact_sha256": "09a2188c9efb8fd5ace1fe76d9cb3507d9b4feaf52ee4e27304c8bd8e645fbda",
+        "byte_length": 243
+      },
+      {
+        "logical_name": "isomdl:rs/Cargo.lock",
+        "artifact_path": "rs/Cargo.lock",
+        "artifact_sha256": "88d00b4601f92977cf85c322b1d0d62cfc3f9a9b73bb275514382e4a4aa37edc",
+        "byte_length": 76554
+      }
+    ]
+  },
+  "pin": "cd23b399aabe0add43ee09290a800d54ef0e551fea9078fffa22ac55dc50d01b",
+  "recorderOutput": {
+    "schema": "BB-REC-1",
+    "planHash": "cd23b399aabe0add43ee09290a800d54ef0e551fea9078fffa22ac55dc50d01b",
+    "observations": [
+      {
+        "testId": "MD-C01",
+        "observed": "NOT_SUPPORTED",
+        "detail": "stdoutSha256=7585d281ff8d22f214ff9745ad4ab1315fd5d3410156794ff0c5f5e9ac2abb90;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;configSha256=6fbf421abc1fb174489ebd8f930674d41ab3cad259a0c688e84dd2f5250e526c;class=ValidationOutcome;chain=[{\"message\":\"DS certificate error: contains unknown critical extension: 2.5.29.19 | DS certificate error: ExtendedKeyUsage: required extension not found | DS certificate error: CrlDistributionPoints: required extension not found | DS certificate error: IssuerAlternativeName: required extension not found | IACA c\",\"name\":\"ValidationOutcome\"}];native=REJECT;missing=check:VALUE_DIGEST;rule=NORM-PROC-8.4a"
+      },
+      {
+        "testId": "MD-C02",
+        "observed": "NOT_SUPPORTED",
+        "detail": "stdoutSha256=f4332d07e3fc67a0c0153c12ba97beea8dae5e6399bdc4ad7c65abbe7f458679;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;configSha256=6fbf421abc1fb174489ebd8f930674d41ab3cad259a0c688e84dd2f5250e526c;class=ValidationOutcome;chain=[{\"message\":\"DS certificate error: contains unknown critical extension: 2.5.29.19 | DS certificate error: ExtendedKeyUsage: required extension not found | DS certificate error: CrlDistributionPoints: required extension not found | DS certificate error: IssuerAlternativeName: required extension not found | IACA c\",\"name\":\"ValidationOutcome\"}];native=REJECT;missing=check:VALUE_DIGEST+check:VALID_FROM;rule=NORM-PROC-8.4a"
+      },
+      {
+        "testId": "MD-C03",
+        "observed": "NOT_SUPPORTED",
+        "detail": "stdoutSha256=a69a044fedf29d83657331a120a19ce995365ec8ab99ebb5cc5fbabed9d60bec;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;configSha256=6fbf421abc1fb174489ebd8f930674d41ab3cad259a0c688e84dd2f5250e526c;class=ValidationOutcome;chain=[{\"message\":\"DS certificate error: contains unknown critical extension: 2.5.29.19 | DS certificate error: ExtendedKeyUsage: required extension not found | DS certificate error: CrlDistributionPoints: required extension not found | DS certificate error: IssuerAlternativeName: required extension not found | IACA c\",\"name\":\"ValidationOutcome\"}];native=REJECT;missing=check:VALUE_DIGEST+check:VALID_UNTIL;rule=NORM-PROC-8.4a"
+      },
+      {
+        "testId": "MD-01",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=9de15127ecd14462cbd90a6734fa0ec5dd499a8b2f5345e168f1cfe2d8763de1;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;configSha256=6fbf421abc1fb174489ebd8f930674d41ab3cad259a0c688e84dd2f5250e526c;class=ValidationOutcome;chain=[{\"message\":\"DS certificate error: contains unknown critical extension: 2.5.29.19 | DS certificate error: ExtendedKeyUsage: required extension not found | DS certificate error: CrlDistributionPoints: required extension not found | DS certificate error: IssuerAlternativeName: required extension not found | IACA c\",\"name\":\"ValidationOutcome\"}];native=REJECT;rule=NORM-PROC-8.5"
+      },
+      {
+        "testId": "MD-02",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=ce4cd149ec5e2f793e79c8434dce239c58257b4e22896f3f055ac37866724d5d;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;configSha256=6fbf421abc1fb174489ebd8f930674d41ab3cad259a0c688e84dd2f5250e526c;class=ValidationOutcome;chain=[{\"message\":\"DS certificate error: contains unknown critical extension: 2.5.29.19 | DS certificate error: ExtendedKeyUsage: required extension not found | DS certificate error: CrlDistributionPoints: required extension not found | DS certificate error: IssuerAlternativeName: required extension not found | Compar\",\"name\":\"ValidationOutcome\"}];native=REJECT;rule=NORM-PROC-8.5"
+      },
+      {
+        "testId": "MD-03",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=d89a5cb79afe3f6026a0d63e29216b08d65f0c70d8e0786b5872636ee0e6ddce;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;configSha256=6fbf421abc1fb174489ebd8f930674d41ab3cad259a0c688e84dd2f5250e526c;class=ValidationOutcome;chain=[{\"message\":\"DS certificate error: contains unknown critical extension: 2.5.29.19 | DS certificate error: ExtendedKeyUsage: required extension not found | DS certificate error: CrlDistributionPoints: required extension not found | DS certificate error: IssuerAlternativeName: required extension not found | IACA c\",\"name\":\"ValidationOutcome\"}];native=REJECT;rule=NORM-PROC-8.5"
+      },
+      {
+        "testId": "MD-04",
+        "observed": "NOT_SUPPORTED",
+        "detail": "stdoutSha256=a0b2762d38690b9eb55a8adb6c666913683331f75022ba16071f86fb9b40b1e3;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;configSha256=6fbf421abc1fb174489ebd8f930674d41ab3cad259a0c688e84dd2f5250e526c;class=ValidationOutcome;chain=[{\"message\":\"DS certificate error: contains unknown critical extension: 2.5.29.19 | DS certificate error: ExtendedKeyUsage: required extension not found | DS certificate error: CrlDistributionPoints: required extension not found | DS certificate error: IssuerAlternativeName: required extension not found | IACA c\",\"name\":\"ValidationOutcome\"}];native=REJECT;missing=check:VALUE_DIGEST;rule=NORM-PROC-8.4a"
+      },
+      {
+        "testId": "MD-05",
+        "observed": "NOT_SUPPORTED",
+        "detail": "stdoutSha256=cf0f0457c4514335a69320f7758cc0c42fccf17b9c3d8e80504bb5361e26457e;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;configSha256=6fbf421abc1fb174489ebd8f930674d41ab3cad259a0c688e84dd2f5250e526c;class=ValidationOutcome;chain=[{\"message\":\"DS certificate error: contains unknown critical extension: 2.5.29.19 | DS certificate error: ExtendedKeyUsage: required extension not found | DS certificate error: CrlDistributionPoints: required extension not found | DS certificate error: IssuerAlternativeName: required extension not found | IACA c\",\"name\":\"ValidationOutcome\"}];native=REJECT;missing=check:DOCTYPE;rule=NORM-PROC-8.4a"
+      },
+      {
+        "testId": "MD-06",
+        "observed": "NOT_SUPPORTED",
+        "detail": "stdoutSha256=33ccd5b84efa66aedf69705b41f7674ecbc053755cc98bf670f2ebe7d710e665;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;configSha256=6fbf421abc1fb174489ebd8f930674d41ab3cad259a0c688e84dd2f5250e526c;class=ValidationOutcome;chain=[{\"message\":\"DS certificate error: contains unknown critical extension: 2.5.29.19 | DS certificate error: ExtendedKeyUsage: required extension not found | DS certificate error: CrlDistributionPoints: required extension not found | DS certificate error: IssuerAlternativeName: required extension not found | IACA c\",\"name\":\"ValidationOutcome\"}];native=REJECT;missing=check:VALID_FROM;rule=NORM-PROC-8.4a"
+      },
+      {
+        "testId": "MD-07",
+        "observed": "NOT_SUPPORTED",
+        "detail": "stdoutSha256=75b9910d687a51163f58500ed84c5f4d7c79f1f65d8028077eed9c76dd4cdacf;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;configSha256=6fbf421abc1fb174489ebd8f930674d41ab3cad259a0c688e84dd2f5250e526c;class=ValidationOutcome;chain=[{\"message\":\"DS certificate error: contains unknown critical extension: 2.5.29.19 | DS certificate error: ExtendedKeyUsage: required extension not found | DS certificate error: CrlDistributionPoints: required extension not found | DS certificate error: IssuerAlternativeName: required extension not found | IACA c\",\"name\":\"ValidationOutcome\"}];native=REJECT;missing=check:VALID_UNTIL;rule=NORM-PROC-8.4a"
+      },
+      {
+        "testId": "MD-08",
+        "observed": "NOT_SUPPORTED",
+        "detail": "stdoutSha256=d46a4d2ef65153fbed00eb189105ae4833e6940ee20b9956281febe4c950527a;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;configSha256=6fbf421abc1fb174489ebd8f930674d41ab3cad259a0c688e84dd2f5250e526c;class=ValidationOutcome;chain=[{\"message\":\"DS certificate error: contains unknown critical extension: 2.5.29.19 | DS certificate error: ExtendedKeyUsage: required extension not found | DS certificate error: CrlDistributionPoints: required extension not found | DS certificate error: IssuerAlternativeName: required extension not found | IACA c\",\"name\":\"ValidationOutcome\"}];native=REJECT;missing=check:SIGNED_IN_CERT_VALIDITY;rule=NORM-PROC-8.4a"
+      },
+      {
+        "testId": "MD-09",
+        "observed": "ERROR",
+        "detail": "stdoutSha256=aefa1a3ed6891e7ecd87607e36173fb9118ebb7f4108752a6883533bdf913f36;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;configSha256=6fbf421abc1fb174489ebd8f930674d41ab3cad259a0c688e84dd2f5250e526c;class=X5ChainNotLocated;chain=[{\"message\":\"adapter found no label 33 in the unprotected header\",\"name\":\"X5ChainNotLocated\"}];rule=NORM-PROC-8.3-5a"
+      },
+      {
+        "testId": "MD-10",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=72ad2df5aeaa6d4054ebec8ad5da3a58f9a06015db1128c4cdbf12969654a068;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;configSha256=6fbf421abc1fb174489ebd8f930674d41ab3cad259a0c688e84dd2f5250e526c;class=ValidationOutcome;chain=[{\"message\":\"DS certificate error: contains unknown critical extension: 2.5.29.19 | DS certificate error: ExtendedKeyUsage: required extension not found | DS certificate error: CrlDistributionPoints: required extension not found | DS certificate error: IssuerAlternativeName: required extension not found | IACA c\",\"name\":\"ValidationOutcome\"}];native=REJECT;rule=NORM-PROC-8.5"
+      }
+    ],
+    "outputHash": "505c1e3bdad1e6c169017a2f3c80f66d03a78372d37a0c2d48bf8f7190007375"
+  },
+  "judgeVerdict": {
+    "schema": "BB-JUDGE-1",
+    "planHash": "cd23b399aabe0add43ee09290a800d54ef0e551fea9078fffa22ac55dc50d01b",
+    "recorderOutputHash": "505c1e3bdad1e6c169017a2f3c80f66d03a78372d37a0c2d48bf8f7190007375",
+    "results": [
+      {
+        "testId": "MD-C01",
+        "expected": "ACCEPT",
+        "observed": "NOT_SUPPORTED",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "MD-C02",
+        "expected": "ACCEPT",
+        "observed": "NOT_SUPPORTED",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "MD-C03",
+        "expected": "ACCEPT",
+        "observed": "NOT_SUPPORTED",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "MD-01",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "MD-02",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "MD-03",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "MD-04",
+        "expected": "REJECT",
+        "observed": "NOT_SUPPORTED",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "MD-05",
+        "expected": "REJECT",
+        "observed": "NOT_SUPPORTED",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "MD-06",
+        "expected": "REJECT",
+        "observed": "NOT_SUPPORTED",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "MD-07",
+        "expected": "REJECT",
+        "observed": "NOT_SUPPORTED",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "MD-08",
+        "expected": "REJECT",
+        "observed": "NOT_SUPPORTED",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "MD-09",
+        "expected": "REJECT",
+        "observed": "ERROR",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "MD-10",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      }
+    ],
+    "verdict": "MISMATCH",
+    "coverageStatus": "COMPLETE",
+    "coverageLimitationReason": null,
+    "verdictHash": "573a25fc11f7be7450e530382b07189ba559ac286873c288a09c04dc06e29ecd"
+  },
+  "checkerResult": {
+    "schema": "BB-CHECK-1",
+    "planHash": "cd23b399aabe0add43ee09290a800d54ef0e551fea9078fffa22ac55dc50d01b",
+    "judgeVerdictHash": "573a25fc11f7be7450e530382b07189ba559ac286873c288a09c04dc06e29ecd",
+    "result": "AGREE",
+    "reasons": []
+  }
+}

@@ -1,0 +1,261 @@
+{
+  "schema": "bb-native-outcomes-1",
+  "note": "native = the library's own outcome through the pinned adapter, as printed by src/native-runner.ts; graded = the signed result after the registered reporting rules. They are different reporting methods; no score is derived from either here.",
+  "runs": [
+    {
+      "run": "sd-jwt-js-v2.1",
+      "config": "sd-jwt-js",
+      "corpusId": "BBP-SDJWT-CORPUS-v2.1",
+      "status": "RATIFIED (LF2, Chair + 45)",
+      "cases": [
+        {
+          "caseId": "CF2-V02",
+          "native": "REJECT:_SDJWTException faults=HOLDER_KEY_ABSENT",
+          "graded": "ERROR"
+        },
+        {
+          "caseId": "CF2-V03",
+          "native": "REJECT:_SDJWTException faults=HOLDER_KEY_ABSENT",
+          "graded": "ERROR"
+        },
+        {
+          "caseId": "CF2-V04",
+          "native": "REJECT:_SDJWTException faults=HOLDER_KEY_ABSENT",
+          "graded": "ERROR"
+        }
+      ]
+    },
+    {
+      "run": "sd-jwt-js-v2.3",
+      "config": "sd-jwt-js",
+      "corpusId": "BBP-SDJWT-CORPUS-v2.3",
+      "status": "RATIFIED (LF2, Chair + 45)",
+      "cases": [
+        {
+          "caseId": "CF2-D01",
+          "native": "ACCEPT",
+          "graded": "ACCEPT"
+        },
+        {
+          "caseId": "CF2-D02",
+          "native": "ACCEPT",
+          "graded": "ACCEPT"
+        },
+        {
+          "caseId": "CF2-D03",
+          "native": "ACCEPT",
+          "graded": "ACCEPT"
+        },
+        {
+          "caseId": "CF2-D04",
+          "native": "ACCEPT",
+          "graded": "ACCEPT"
+        },
+        {
+          "caseId": "CF2-D05",
+          "native": "ACCEPT",
+          "graded": "ACCEPT"
+        },
+        {
+          "caseId": "CF2-D06",
+          "native": "REJECT:_SDJWTException",
+          "graded": "REJECT"
+        },
+        {
+          "caseId": "CF2-D07",
+          "native": "ACCEPT",
+          "graded": "ACCEPT"
+        },
+        {
+          "caseId": "CF2-H01",
+          "native": "REJECT:Error",
+          "graded": "ERROR"
+        },
+        {
+          "caseId": "CF2-H02",
+          "native": "ACCEPT",
+          "graded": "ACCEPT"
+        },
+        {
+          "caseId": "CF2-J01",
+          "native": "REJECT:_SDJWTException",
+          "graded": "REJECT"
+        },
+        {
+          "caseId": "CF2-K01",
+          "native": "REJECT:_SDJWTException",
+          "graded": "REJECT"
+        },
+        {
+          "caseId": "CF2-V01",
+          "native": "ACCEPT",
+          "graded": "NOT_SUPPORTED"
+        }
+      ]
+    },
+    {
+      "run": "python-sd-jwt-v2.1",
+      "config": "python-sd-jwt",
+      "corpusId": "BBP-SDJWT-CORPUS-v2.1",
+      "status": "RATIFIED (LF2, Chair + 45)",
+      "cases": [
+        {
+          "caseId": "CF2-V02",
+          "native": "ERROR(no adapter line)",
+          "graded": "ERROR"
+        },
+        {
+          "caseId": "CF2-V03",
+          "native": "ERROR(no adapter line)",
+          "graded": "ERROR"
+        },
+        {
+          "caseId": "CF2-V04",
+          "native": "ERROR(no adapter line)",
+          "graded": "ERROR"
+        }
+      ]
+    },
+    {
+      "run": "python-sd-jwt-v2.3",
+      "config": "python-sd-jwt",
+      "corpusId": "BBP-SDJWT-CORPUS-v2.3",
+      "status": "RATIFIED (LF2, Chair + 45)",
+      "cases": [
+        {
+          "caseId": "CF2-D01",
+          "native": "ACCEPT",
+          "graded": "ACCEPT"
+        },
+        {
+          "caseId": "CF2-D02",
+          "native": "ACCEPT",
+          "graded": "ACCEPT"
+        },
+        {
+          "caseId": "CF2-D03",
+          "native": "ACCEPT",
+          "graded": "ACCEPT"
+        },
+        {
+          "caseId": "CF2-D04",
+          "native": "ACCEPT",
+          "graded": "ACCEPT"
+        },
+        {
+          "caseId": "CF2-D05",
+          "native": "ACCEPT",
+          "graded": "ACCEPT"
+        },
+        {
+          "caseId": "CF2-D06",
+          "native": "ACCEPT",
+          "graded": "ACCEPT"
+        },
+        {
+          "caseId": "CF2-D07",
+          "native": "ACCEPT",
+          "graded": "ACCEPT"
+        },
+        {
+          "caseId": "CF2-H01",
+          "native": "ACCEPT",
+          "graded": "ACCEPT"
+        },
+        {
+          "caseId": "CF2-H02",
+          "native": "ACCEPT",
+          "graded": "ACCEPT"
+        },
+        {
+          "caseId": "CF2-J01",
+          "native": "REJECT:jwcrypto.jws.InvalidJWSSignature",
+          "graded": "REJECT"
+        },
+        {
+          "caseId": "CF2-K01",
+          "native": "ACCEPT",
+          "graded": "NOT_SUPPORTED"
+        },
+        {
+          "caseId": "CF2-V01",
+          "native": "ACCEPT",
+          "graded": "NOT_SUPPORTED"
+        }
+      ]
+    },
+    {
+      "run": "auth0-mdl-run-2",
+      "config": "auth0-mdl",
+      "corpusId": "BBP-MDOC-ISSUERAUTH-CORPUS-v1",
+      "status": "NOT RATIFIED (LF8; awaiting the Chair)",
+      "cases": [
+        {
+          "caseId": "MD-C01",
+          "native": "ACCEPT",
+          "graded": "ACCEPT"
+        },
+        {
+          "caseId": "MD-C02",
+          "native": "ACCEPT",
+          "graded": "ACCEPT"
+        },
+        {
+          "caseId": "MD-C03",
+          "native": "ACCEPT",
+          "graded": "ACCEPT"
+        },
+        {
+          "caseId": "MD-01",
+          "native": "REJECT:ISSUER_CERTIFICATE_VALIDITY",
+          "graded": "REJECT"
+        },
+        {
+          "caseId": "MD-02",
+          "native": "ACCEPT",
+          "graded": "NOT_SUPPORTED"
+        },
+        {
+          "caseId": "MD-03",
+          "native": "REJECT:ISSUER_SIGNATURE_VALIDITY",
+          "graded": "REJECT"
+        },
+        {
+          "caseId": "MD-04",
+          "native": "REJECT:ATTRIBUTE_DIGEST_MATCH",
+          "graded": "REJECT"
+        },
+        {
+          "caseId": "MD-05",
+          "native": "REJECT:MDLParseError",
+          "graded": "REJECT"
+        },
+        {
+          "caseId": "MD-06",
+          "native": "REJECT:MSO_VALIDITY_AT_VERIFICATION_TIME",
+          "graded": "REJECT"
+        },
+        {
+          "caseId": "MD-07",
+          "native": "REJECT:MSO_VALIDITY_AT_VERIFICATION_TIME",
+          "graded": "REJECT"
+        },
+        {
+          "caseId": "MD-08",
+          "native": "REJECT:MSO_SIGNED_DATE_WITHIN_CERTIFICATE_VALIDITY",
+          "graded": "REJECT"
+        },
+        {
+          "caseId": "MD-09",
+          "native": "REJECT:ISSUER_CERTIFICATE_VALIDITY",
+          "graded": "REJECT"
+        },
+        {
+          "caseId": "MD-10",
+          "native": "ACCEPT",
+          "graded": "NOT_SUPPORTED"
+        }
+      ]
+    }
+  ]
+}

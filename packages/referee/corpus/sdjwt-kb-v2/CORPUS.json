@@ -1,0 +1,124 @@
+{
+ "schema": "bbp-sdjwt-corpus-2",
+ "corpusId": "BBP-SDJWT-KB-CORPUS-v2",
+ "protocol": "SD-JWT+KB holder binding, ES256 arm (RFC 9901 4.3, 7.3; CF3-KB-P2)",
+ "composition": {
+  "cases": 22
+ },
+ "readOnly": "Read through loadFrozenCorpus() only. Any byte change fails closed.",
+ "signing": "Ephemeral Ed25519 issuer and EC holder TEST keys; only public keys kept.",
+ "context": "context.json",
+ "profile": "PROFILE-CF3-KB-P2.md",
+ "cases": [
+  {
+   "caseId": "KB2-C01",
+   "input": "inputs/KB2-C01.txt",
+   "inputSha256": "a0e143fc519bcf1174edbbeb2c8f330966aa0c4f23572296059a4fd70a432ac7"
+  },
+  {
+   "caseId": "KB2-C02",
+   "input": "inputs/KB2-C02.txt",
+   "inputSha256": "26871706d11599b28cbbe7d41a0deea6b41c64bfc2074ddfbae73fab337bd37e"
+  },
+  {
+   "caseId": "KB2-C03",
+   "input": "inputs/KB2-C03.txt",
+   "inputSha256": "c84da80b15e919c4c95bb22c46c0ed2864d416ad4bb2cfddeb4963c24c2e4b1f"
+  },
+  {
+   "caseId": "KB2-C04",
+   "input": "inputs/KB2-C04.txt",
+   "inputSha256": "ce764aa834ebe018cf86b6140bcc4ae9387b19aac4864a8dcd6b8fa76f57ce8b"
+  },
+  {
+   "caseId": "KB2-C05",
+   "input": "inputs/KB2-C05.txt",
+   "inputSha256": "816d4c82e3c6307cd7bc884587a18943af6eae043e5d3caa18b86331a6aa0a64"
+  },
+  {
+   "caseId": "KB2-01",
+   "input": "inputs/KB2-01.txt",
+   "inputSha256": "328dfa9afb4194d21b83e2397a631d69434b03a8c4cb712a3a17d6b626663719"
+  },
+  {
+   "caseId": "KB2-02",
+   "input": "inputs/KB2-02.txt",
+   "inputSha256": "97bb9d4c1e6bcbd57f9e4132f70843496226ce51a341961c8a01a253c65216cf"
+  },
+  {
+   "caseId": "KB2-03",
+   "input": "inputs/KB2-03.txt",
+   "inputSha256": "77b6cb0de26cde970c2155f35e8c359d7ec0a98a5713c3e4b0b0c47f9dd14b63"
+  },
+  {
+   "caseId": "KB2-04",
+   "input": "inputs/KB2-04.txt",
+   "inputSha256": "57bda8dcef4f2fd609498429715dc6e8f1dc96cd16c6aac8be8a394d8ea38fad"
+  },
+  {
+   "caseId": "KB2-05",
+   "input": "inputs/KB2-05.txt",
+   "inputSha256": "5998381da3c3ccc0da3e4cc8b05a2d091ba870b7a7c0914bb87f4f84104e4b14"
+  },
+  {
+   "caseId": "KB2-06",
+   "input": "inputs/KB2-06.txt",
+   "inputSha256": "3818286b50a1c9fd6367ab6ad94068faebdcc60bffee845740e610db6ba37d47"
+  },
+  {
+   "caseId": "KB2-07",
+   "input": "inputs/KB2-07.txt",
+   "inputSha256": "2b92b2cebf12061e24f2b4e953960b5814997b1c5f7ae3d93ee08d2259f99d61"
+  },
+  {
+   "caseId": "KB2-08",
+   "input": "inputs/KB2-08.txt",
+   "inputSha256": "1105c962961fe009dfe8ec8a9f5441ef2ae01a9a211157df62d4583ef4560e02"
+  },
+  {
+   "caseId": "KB2-09",
+   "input": "inputs/KB2-09.txt",
+   "inputSha256": "66e14eb57af2abe8617f40ee59e6d1de71f7e1e04f4e2b9d0166e1b9348ea1de"
+  },
+  {
+   "caseId": "KB2-10",
+   "input": "inputs/KB2-10.txt",
+   "inputSha256": "21b664b74914804af881c9f4102cc2b8d358d062c5756245853d1bd9ead56354"
+  },
+  {
+   "caseId": "KB2-11",
+   "input": "inputs/KB2-11.txt",
+   "inputSha256": "ca10710010880fd69adf0f20d87b3072adfbfbd35e563e125686e331a7662915"
+  },
+  {
+   "caseId": "KB2-12",
+   "input": "inputs/KB2-12.txt",
+   "inputSha256": "cb33479e0c63ba2a483e9674d2353e2d1ad1011100bf79ea4d1909467376d3e8"
+  },
+  {
+   "caseId": "KB2-13",
+   "input": "inputs/KB2-13.txt",
+   "inputSha256": "787311dc4ff46ae22081b67e53d53bb51e20524c95380c24ebd80237e9294a72"
+  },
+  {
+   "caseId": "KB2-14",
+   "input": "inputs/KB2-14.txt",
+   "inputSha256": "2aa6ec6e0056178032f86e355b1a37579158cf924d0a6ff6defb436cfe8e1dba"
+  },
+  {
+   "caseId": "KB2-15",
+   "input": "inputs/KB2-15.txt",
+   "inputSha256": "828aee365a43fb21c8fcdb9fd36410123283d93880b46e7c69123200aa587bca"
+  },
+  {
+   "caseId": "KB2-16",
+   "input": "inputs/KB2-16.txt",
+   "inputSha256": "6040125b91d94fa04f6406bb6faa2bb4f6b0f8fa93347f5be28bc1e17e206376"
+  },
+  {
+   "caseId": "KB2-17",
+   "input": "inputs/KB2-17.txt",
+   "inputSha256": "8f006233292d8d8e61b072ff3208d26d6037d9ac376d52ad7f05d338d9ad7ceb"
+  }
+ ]
+}

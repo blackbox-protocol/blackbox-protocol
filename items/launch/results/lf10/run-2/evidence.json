@@ -1,0 +1,438 @@
+{
+  "plan": {
+    "schema": "BB-PLAN-2",
+    "planId": "TEST-LF10-vck-BBP-SDJWT-KB-CORPUS-v4",
+    "tests": [
+      {
+        "id": "KB4-C01",
+        "target": "at.asitplus.wallet:vck-jvm@9.0.0#BBP-SDJWT-KB-CORPUS-v4/KB4-C01",
+        "expected": "ACCEPT"
+      },
+      {
+        "id": "KB4-C02",
+        "target": "at.asitplus.wallet:vck-jvm@9.0.0#BBP-SDJWT-KB-CORPUS-v4/KB4-C02",
+        "expected": "ACCEPT"
+      },
+      {
+        "id": "KB4-C03",
+        "target": "at.asitplus.wallet:vck-jvm@9.0.0#BBP-SDJWT-KB-CORPUS-v4/KB4-C03",
+        "expected": "ACCEPT"
+      },
+      {
+        "id": "KB4-C04",
+        "target": "at.asitplus.wallet:vck-jvm@9.0.0#BBP-SDJWT-KB-CORPUS-v4/KB4-C04",
+        "expected": "ACCEPT"
+      },
+      {
+        "id": "KB4-C05",
+        "target": "at.asitplus.wallet:vck-jvm@9.0.0#BBP-SDJWT-KB-CORPUS-v4/KB4-C05",
+        "expected": "ACCEPT"
+      },
+      {
+        "id": "KB4-01",
+        "target": "at.asitplus.wallet:vck-jvm@9.0.0#BBP-SDJWT-KB-CORPUS-v4/KB4-01",
+        "expected": "REJECT"
+      },
+      {
+        "id": "KB4-02",
+        "target": "at.asitplus.wallet:vck-jvm@9.0.0#BBP-SDJWT-KB-CORPUS-v4/KB4-02",
+        "expected": "REJECT"
+      },
+      {
+        "id": "KB4-03",
+        "target": "at.asitplus.wallet:vck-jvm@9.0.0#BBP-SDJWT-KB-CORPUS-v4/KB4-03",
+        "expected": "REJECT"
+      },
+      {
+        "id": "KB4-04",
+        "target": "at.asitplus.wallet:vck-jvm@9.0.0#BBP-SDJWT-KB-CORPUS-v4/KB4-04",
+        "expected": "REJECT"
+      },
+      {
+        "id": "KB4-05",
+        "target": "at.asitplus.wallet:vck-jvm@9.0.0#BBP-SDJWT-KB-CORPUS-v4/KB4-05",
+        "expected": "REJECT"
+      },
+      {
+        "id": "KB4-06",
+        "target": "at.asitplus.wallet:vck-jvm@9.0.0#BBP-SDJWT-KB-CORPUS-v4/KB4-06",
+        "expected": "REJECT"
+      },
+      {
+        "id": "KB4-07",
+        "target": "at.asitplus.wallet:vck-jvm@9.0.0#BBP-SDJWT-KB-CORPUS-v4/KB4-07",
+        "expected": "REJECT"
+      },
+      {
+        "id": "KB4-08",
+        "target": "at.asitplus.wallet:vck-jvm@9.0.0#BBP-SDJWT-KB-CORPUS-v4/KB4-08",
+        "expected": "REJECT"
+      },
+      {
+        "id": "KB4-09",
+        "target": "at.asitplus.wallet:vck-jvm@9.0.0#BBP-SDJWT-KB-CORPUS-v4/KB4-09",
+        "expected": "REJECT"
+      },
+      {
+        "id": "KB4-10",
+        "target": "at.asitplus.wallet:vck-jvm@9.0.0#BBP-SDJWT-KB-CORPUS-v4/KB4-10",
+        "expected": "REJECT"
+      },
+      {
+        "id": "KB4-11",
+        "target": "at.asitplus.wallet:vck-jvm@9.0.0#BBP-SDJWT-KB-CORPUS-v4/KB4-11",
+        "expected": "REJECT"
+      },
+      {
+        "id": "KB4-12",
+        "target": "at.asitplus.wallet:vck-jvm@9.0.0#BBP-SDJWT-KB-CORPUS-v4/KB4-12",
+        "expected": "REJECT"
+      },
+      {
+        "id": "KB4-13",
+        "target": "at.asitplus.wallet:vck-jvm@9.0.0#BBP-SDJWT-KB-CORPUS-v4/KB4-13",
+        "expected": "REJECT"
+      },
+      {
+        "id": "KB4-14",
+        "target": "at.asitplus.wallet:vck-jvm@9.0.0#BBP-SDJWT-KB-CORPUS-v4/KB4-14",
+        "expected": "REJECT"
+      },
+      {
+        "id": "KB4-15",
+        "target": "at.asitplus.wallet:vck-jvm@9.0.0#BBP-SDJWT-KB-CORPUS-v4/KB4-15",
+        "expected": "REJECT"
+      },
+      {
+        "id": "KB4-16",
+        "target": "at.asitplus.wallet:vck-jvm@9.0.0#BBP-SDJWT-KB-CORPUS-v4/KB4-16",
+        "expected": "REJECT"
+      },
+      {
+        "id": "KB4-17",
+        "target": "at.asitplus.wallet:vck-jvm@9.0.0#BBP-SDJWT-KB-CORPUS-v4/KB4-17",
+        "expected": "REJECT"
+      },
+      {
+        "id": "KB4-18",
+        "target": "at.asitplus.wallet:vck-jvm@9.0.0#BBP-SDJWT-KB-CORPUS-v4/KB4-18",
+        "expected": "REJECT"
+      },
+      {
+        "id": "KB4-19",
+        "target": "at.asitplus.wallet:vck-jvm@9.0.0#BBP-SDJWT-KB-CORPUS-v4/KB4-19",
+        "expected": "REJECT"
+      }
+    ],
+    "components": [
+      {
+        "logical_name": "vck:pom.xml",
+        "artifact_path": "pom.xml",
+        "artifact_sha256": "38068f505c10881256edc3088aa0996b36e9e245e0ad3ec147830993e6aa72b6",
+        "byte_length": 2499
+      },
+      {
+        "logical_name": "vck:src/main/kotlin/VckAdapter.kt",
+        "artifact_path": "src/main/kotlin/VckAdapter.kt",
+        "artifact_sha256": "0e7214c56144bde0f1ba4941cd047e87e00f7f55492e03b4710b02ac61434e5c",
+        "byte_length": 3656
+      },
+      {
+        "logical_name": "vck:target/classes/VckAdapterKt.class",
+        "artifact_path": "target/classes/VckAdapterKt.class",
+        "artifact_sha256": "8a39ef030b81c5a6be572af191e4637fe482135464d6feef90ad02239fad8dde",
+        "byte_length": 11193
+      }
+    ]
+  },
+  "pin": "3908448bbb3aa2ce76d60756b421926687015233a0dbb049727a9c0045367787",
+  "recorderOutput": {
+    "schema": "BB-REC-1",
+    "planHash": "3908448bbb3aa2ce76d60756b421926687015233a0dbb049727a9c0045367787",
+    "observations": [
+      {
+        "testId": "KB4-C01",
+        "observed": "ACCEPT",
+        "detail": "stdoutSha256=f65ce572c93013441f1375982c791daccb6b120c572e86c42ff53960198e93bc;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;native=ACCEPT;rule=NORM-PROC-10.4"
+      },
+      {
+        "testId": "KB4-C02",
+        "observed": "ACCEPT",
+        "detail": "stdoutSha256=7c37cb6c71a38ad4791d291e038cc6b9ad13806b6e38056ca8903a95504b50d3;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;native=ACCEPT;rule=NORM-PROC-10.4"
+      },
+      {
+        "testId": "KB4-C03",
+        "observed": "ACCEPT",
+        "detail": "stdoutSha256=7bea360b0fb05515c65cef6496c0ecbc58f9ede200aa68721aea7d773dd5d184;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;native=ACCEPT;rule=NORM-PROC-10.4"
+      },
+      {
+        "testId": "KB4-C04",
+        "observed": "ACCEPT",
+        "detail": "stdoutSha256=b99febe0b1a9a66d5affb8cb0e1bf3d12fb46a813ca61c2cb6b99dd6f285ed81;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;native=ACCEPT;rule=NORM-PROC-10.4"
+      },
+      {
+        "testId": "KB4-C05",
+        "observed": "ACCEPT",
+        "detail": "stdoutSha256=ed71a71750ba60951c71969e4b8780d3467bca1b010b24476a088b62e5358e20;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;native=ACCEPT;rule=NORM-PROC-10.4"
+      },
+      {
+        "testId": "KB4-01",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=f6c885bd66cd3fed6b718e09eea6066ce8b4046e2ff24d0c1f69d1bda32af71c;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;class=kotlin.Throwable;chain=[{\"name\":\"Throwable\",\"message\":\"No key binding JWT\"},{\"name\":\"\",\"message\":\"\"}];native=REJECT;rule=NORM-PROC-10.4"
+      },
+      {
+        "testId": "KB4-02",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=6d919ca5a20ac4f0ddbb52ac08b3859b6935935d15c48892c215d75293eeaf9a;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;class=kotlin.Throwable;chain=[{\"name\":\"Throwable\",\"message\":\"No cnf in SD-JWT to verify the key binding JWT against\"},{\"name\":\"\",\"message\":\"\"}];native=REJECT;rule=NORM-PROC-10.4"
+      },
+      {
+        "testId": "KB4-03",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=d67982489326bec0f289d6b518c95bbe8d7d8136edd42232e5184e7f1e7f22fb;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;class=kotlinx.serialization.SerializationException;chain=[{\"name\":\"SerializationException\",\"message\":\"Invalid base64url content in JWS compact serialization\"},{\"name\":\"NoSuchElementException\",\"message\":\"Collection contains no element matching the predicate.\"}];native=REJECT;rule=NORM-PROC-10.4"
+      },
+      {
+        "testId": "KB4-04",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=4c983e45ee2e358b159448ba7a29b8c27cb543bdb1245ec2a073e3a559fb019d;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;class=kotlin.Throwable;chain=[{\"name\":\"Throwable\",\"message\":\"Key binding JWT not verified (from cnf)\"},{\"name\":\"\",\"message\":\"\"}];native=REJECT;rule=NORM-PROC-10.4"
+      },
+      {
+        "testId": "KB4-05",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=7a3a6324d0d9b242009b59faba00237901df0b63689d3d0b9cb5ef0b48ec3a2a;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;class=kotlin.Throwable;chain=[{\"name\":\"Throwable\",\"message\":\"Key binding JWT not verified (from cnf)\"},{\"name\":\"\",\"message\":\"\"}];native=REJECT;rule=NORM-PROC-10.4"
+      },
+      {
+        "testId": "KB4-06",
+        "observed": "NOT_SUPPORTED",
+        "detail": "stdoutSha256=ae591398b203dc1199961a29874bf17b0dec05713c0f37ce43f414be952fb92f;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;native=ACCEPT;missing=check:KB_TYP;rule=NORM-PROC-10.3-4a"
+      },
+      {
+        "testId": "KB4-07",
+        "observed": "NOT_SUPPORTED",
+        "detail": "stdoutSha256=696896a766a2564e1bfb9e30c9ee3622f212719c70b1636f31d0123912f18e04;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;native=ACCEPT;missing=check:KB_IAT_WINDOW;rule=NORM-PROC-10.3-4a"
+      },
+      {
+        "testId": "KB4-08",
+        "observed": "NOT_SUPPORTED",
+        "detail": "stdoutSha256=07a322233cad454f98549ecdb7fa34b2c54980516cb3f999a10f387304c53249;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;native=ACCEPT;missing=check:KB_IAT_WINDOW;rule=NORM-PROC-10.3-4a"
+      },
+      {
+        "testId": "KB4-09",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=6d2a81d967dae2a424adb0788f68597ea90d7c152a3cb97451c74f79754024a6;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;class=java.lang.IllegalArgumentException;chain=[{\"name\":\"IllegalArgumentException\",\"message\":\"Challenge not correct: kb4-nonce-OTHER\"},{\"name\":\"\",\"message\":\"\"}];native=REJECT;rule=NORM-PROC-10.4"
+      },
+      {
+        "testId": "KB4-10",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=9a0edec94577e267ad3dcbe2f13ab0659d708e2376dd097d5f66d181d7843c5b;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;class=java.lang.IllegalArgumentException;chain=[{\"name\":\"IllegalArgumentException\",\"message\":\"Audience not correct: https://other-verifier.kb4.example\"},{\"name\":\"\",\"message\":\"\"}];native=REJECT;rule=NORM-PROC-10.4"
+      },
+      {
+        "testId": "KB4-11",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=e08bedfd915b18d4123059f1384e9ce015ff0750d48ba1656ea3010ba1ddefc9;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;class=kotlin.Throwable;chain=[{\"name\":\"Throwable\",\"message\":\"KB-JWT does not contain correct sd_hash\"},{\"name\":\"\",\"message\":\"\"}];native=REJECT;rule=NORM-PROC-10.4"
+      },
+      {
+        "testId": "KB4-12",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=f16618124d3b4bab7835814b515cdd89172887cecf285b9cd522e48fc6aad127;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;class=kotlinx.serialization.MissingFieldException;chain=[{\"name\":\"MissingFieldException\",\"message\":\"Field 'sd_hash' is required for type with serial name 'at.asitplus.wallet.lib.data.KeyBindingJws', but it was missing at path: $\"},{\"name\":\"MissingFieldException\",\"message\":\"Field 'sd_hash' is required for type with serial name 'at.asitplus.wallet.lib.data.KeyBindingJws', but it was missing\"}];native=REJECT;rule=NORM-PROC-10.4"
+      },
+      {
+        "testId": "KB4-13",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=c1880e1ac68a82f91b3246ce87b8cec2c8a324c8ce85ee5c270ef6d62422a7c9;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;class=kotlin.Throwable;chain=[{\"name\":\"Throwable\",\"message\":\"KB-JWT does not contain correct sd_hash\"},{\"name\":\"\",\"message\":\"\"}];native=REJECT;rule=NORM-PROC-10.4"
+      },
+      {
+        "testId": "KB4-14",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=552fdfe7eefbadc98bfc5fdef29cb11e3a92c351260a9a39bde78eed4cc2bf37;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;class=kotlinx.serialization.MissingFieldException;chain=[{\"name\":\"MissingFieldException\",\"message\":\"Field 'nonce' is required for type with serial name 'at.asitplus.wallet.lib.data.KeyBindingJws', but it was missing at path: $\"},{\"name\":\"MissingFieldException\",\"message\":\"Field 'nonce' is required for type with serial name 'at.asitplus.wallet.lib.data.KeyBindingJws', but it was missing\"}];native=REJECT;rule=NORM-PROC-10.4"
+      },
+      {
+        "testId": "KB4-15",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=b508af09c3fdec014e13dea5ccd8100be1f56ce3555441938c80c3150bdcbb99;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;class=kotlin.Throwable;chain=[{\"name\":\"Throwable\",\"message\":\"Key binding JWT not verified (from cnf)\"},{\"name\":\"\",\"message\":\"\"}];native=REJECT;rule=NORM-PROC-10.4"
+      },
+      {
+        "testId": "KB4-16",
+        "observed": "NOT_SUPPORTED",
+        "detail": "stdoutSha256=24aff8181e069e320a83d675ca073309fea28ec998194f712d076732ce81a6b3;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;native=ACCEPT;missing=check:KB_KEY_TYPE;rule=NORM-PROC-10.3-4a"
+      },
+      {
+        "testId": "KB4-17",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=d2cead07e2ac50efc5fb6767c3602b940c0f8adfe44ce986387510d82e55a4f7;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;class=kotlin.Throwable;chain=[{\"name\":\"Throwable\",\"message\":\"Key binding JWT not verified (from cnf)\"},{\"name\":\"\",\"message\":\"\"}];native=REJECT;rule=NORM-PROC-10.4"
+      },
+      {
+        "testId": "KB4-18",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=3b572b2d0de7833359661732c7be1ecdeaeb7fd25904bcb2f76c8913d5cc8912;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;class=java.lang.IllegalArgumentException;chain=[{\"name\":\"IllegalArgumentException\",\"message\":\"Invalid Signature\"},{\"name\":\"\",\"message\":\"\"}];native=REJECT;rule=NORM-PROC-10.4"
+      },
+      {
+        "testId": "KB4-19",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=7f7a1dd654159143898db4bf89d7e956899c24f7672c51fd9a5a6566f6c32b1a;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;class=java.lang.IllegalArgumentException;chain=[{\"name\":\"IllegalArgumentException\",\"message\":\"Invalid Signature\"},{\"name\":\"\",\"message\":\"\"}];native=REJECT;rule=NORM-PROC-10.4"
+      }
+    ],
+    "outputHash": "33a7f9275b833c7570db23ed315976ad17edab1e8d991e9af2b1b9b3b65ebe8a"
+  },
+  "judgeVerdict": {
+    "schema": "BB-JUDGE-1",
+    "planHash": "3908448bbb3aa2ce76d60756b421926687015233a0dbb049727a9c0045367787",
+    "recorderOutputHash": "33a7f9275b833c7570db23ed315976ad17edab1e8d991e9af2b1b9b3b65ebe8a",
+    "results": [
+      {
+        "testId": "KB4-C01",
+        "expected": "ACCEPT",
+        "observed": "ACCEPT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "KB4-C02",
+        "expected": "ACCEPT",
+        "observed": "ACCEPT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "KB4-C03",
+        "expected": "ACCEPT",
+        "observed": "ACCEPT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "KB4-C04",
+        "expected": "ACCEPT",
+        "observed": "ACCEPT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "KB4-C05",
+        "expected": "ACCEPT",
+        "observed": "ACCEPT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "KB4-01",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "KB4-02",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "KB4-03",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "KB4-04",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "KB4-05",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "KB4-06",
+        "expected": "REJECT",
+        "observed": "NOT_SUPPORTED",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "KB4-07",
+        "expected": "REJECT",
+        "observed": "NOT_SUPPORTED",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "KB4-08",
+        "expected": "REJECT",
+        "observed": "NOT_SUPPORTED",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "KB4-09",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "KB4-10",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "KB4-11",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "KB4-12",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "KB4-13",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "KB4-14",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "KB4-15",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "KB4-16",
+        "expected": "REJECT",
+        "observed": "NOT_SUPPORTED",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "KB4-17",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "KB4-18",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "KB4-19",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      }
+    ],
+    "verdict": "MISMATCH",
+    "coverageStatus": "COMPLETE",
+    "coverageLimitationReason": null,
+    "verdictHash": "42ef50d62ec07294864189e03968bc739a02f4daf67ad718c8a9f8080c420ff4"
+  },
+  "checkerResult": {
+    "schema": "BB-CHECK-1",
+    "planHash": "3908448bbb3aa2ce76d60756b421926687015233a0dbb049727a9c0045367787",
+    "judgeVerdictHash": "42ef50d62ec07294864189e03968bc739a02f4daf67ad718c8a9f8080c420ff4",
+    "result": "AGREE",
+    "reasons": []
+  }
+}

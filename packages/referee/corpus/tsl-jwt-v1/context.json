@@ -1,0 +1,6 @@
+{
+  "iss": "https://issuer.tsl1.example",
+  "statusIss": "https://status.tsl1.example",
+  "referenceTimeUtc": "2026-01-02T00:00:00Z",
+  "vct": "https://credentials.tsl1.example/test-vc"
+}

@@ -1,0 +1,10 @@
+{
+  "name": "bb-lf8-mdoc-js-adapters",
+  "private": true,
+  "version": "0.0.0",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@auth0/mdl": "3.0.1",
+    "@owf/mdoc": "0.11.0"
+  }
+}

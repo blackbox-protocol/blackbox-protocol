@@ -1,0 +1,361 @@
+{
+  "schema": "bbp-corpus-expectations-1",
+  "corpusId": "BBP-OID4VCI-PROOF-CORPUS-v1",
+  "preRegistration": "Written on 2026-11-29 BEFORE any input exists; profile hashed first, expectations second, committed; then generator with ephemeral TEST keys; frozen. No library has been run.",
+  "specSourcesPresent": [
+    {
+      "id": "OID4VCI-1.0",
+      "document": "OpenID for Verifiable Credential Issuance 1.0 (final)",
+      "edition": "tag 1.0-final, commit 423354bffcd6a01e1cbda2ab2050ae4d67e0830c of github.com/openid/OpenID4VCI",
+      "path": "items/launch/specs/openid4vci-1_0-final-423354b.md",
+      "url": "https://raw.githubusercontent.com/openid/OpenID4VCI/423354bffcd6a01e1cbda2ab2050ae4d67e0830c/openid-4-verifiable-credential-issuance-1_0.md",
+      "sha256": "892f906148cf008eb05a1eb08814954a8dc4ce30c2138cd31d76c4eac782cd5b",
+      "note": "Authors' markdown source at the final tag; line numbers refer to this file; every quote checked mechanically against the cited lines."
+    }
+  ],
+  "verificationProfile": {
+    "id": "CF7-VCI-P1",
+    "file": "PROFILE-CF7-VCI-P1.json",
+    "sha256": "f87232c6debae06857fbb57c3b7c5d17deee815fcaf1f4422c9dd59f507c605f"
+  },
+  "checks": {
+    "PROOFS_SHAPE": "proofs has exactly one proof type and a non-empty jwt array",
+    "PROOF_ALG": "alg is an asymmetric signature algorithm, not none or MAC",
+    "PROOF_TYP": "typ is openid4vci-proof+jwt",
+    "PROOF_KEY_HEADER": "exactly one of kid, jwk, x5c",
+    "PROOF_SIGNATURE": "signature verifies under the key named in the header",
+    "PROOF_AUD": "aud present and equals the Credential Issuer Identifier",
+    "PROOF_IAT": "iat present (number) and inside the profile window",
+    "PROOF_NONCE": "nonce present and equals the issued c_nonce",
+    "PROOF_ISS": "iss, if present, equals client_id",
+    "PROOF_ALG_METADATA": "alg is in proof_signing_alg_values_supported"
+  },
+  "cases": [
+    {
+      "caseId": "P-C01",
+      "expected": "ACCEPT",
+      "requiredChecks": [
+        "PROOF_ALG",
+        "PROOF_TYP",
+        "PROOF_KEY_HEADER",
+        "PROOF_SIGNATURE",
+        "PROOF_AUD",
+        "PROOF_IAT",
+        "PROOF_NONCE",
+        "PROOF_ISS",
+        "PROOF_ALG_METADATA"
+      ],
+      "basis": "one jwt key proof: alg ES256, typ openid4vci-proof+jwt, jwk; aud = Credential Issuer Identifier; iat inside the profile window; nonce = the issued c_nonce; iss = client_id; signed by the jwk key (control)",
+      "specSource": "OID4VCI-1.0",
+      "specReference": {
+        "sections": "jwt Proof Type",
+        "lines": "2623-2647",
+        "quote": null
+      },
+      "derivation": "VERIFIER-STEP",
+      "attribution": "Derived by the Operator from the pinned text before any input exists; reviewed by 45 and the Chair."
+    },
+    {
+      "caseId": "P-C02",
+      "expected": "ACCEPT",
+      "requiredChecks": [
+        "PROOFS_SHAPE",
+        "PROOF_SIGNATURE",
+        "PROOF_NONCE"
+      ],
+      "basis": "two valid jwt key proofs for two different keys in proofs.jwt",
+      "specSource": "OID4VCI-1.0",
+      "specReference": {
+        "sections": "Credential Request: proofs; Proof Types",
+        "lines": "852,2610",
+        "quote": "a non-empty array of JWTs"
+      },
+      "derivation": "VERIFIER-STEP",
+      "attribution": "Derived by the Operator from the pinned text before any input exists; reviewed by 45 and the Chair."
+    },
+    {
+      "caseId": "P-01",
+      "expected": "REJECT",
+      "requiredChecks": [
+        "PROOF_ALG"
+      ],
+      "basis": "header alg none",
+      "specSource": "OID4VCI-1.0",
+      "specReference": {
+        "sections": "jwt Proof Type: alg",
+        "lines": "2628",
+        "quote": "It MUST NOT be `none` or an identifier for a symmetric algorithm (MAC)"
+      },
+      "derivation": "VERIFIER-STEP",
+      "attribution": "Derived by the Operator from the pinned text before any input exists; reviewed by 45 and the Chair."
+    },
+    {
+      "caseId": "P-02",
+      "expected": "REJECT",
+      "requiredChecks": [
+        "PROOF_ALG"
+      ],
+      "basis": "header alg HS256 (MAC), HMAC over the JWT with an arbitrary secret",
+      "specSource": "OID4VCI-1.0",
+      "specReference": {
+        "sections": "jwt Proof Type: alg",
+        "lines": "2628",
+        "quote": "It MUST NOT be `none` or an identifier for a symmetric algorithm (MAC)"
+      },
+      "derivation": "VERIFIER-STEP",
+      "attribution": "Derived by the Operator from the pinned text before any input exists; reviewed by 45 and the Chair."
+    },
+    {
+      "caseId": "P-03",
+      "expected": "REJECT",
+      "requiredChecks": [
+        "PROOF_TYP"
+      ],
+      "basis": "header typ JWT",
+      "specSource": "OID4VCI-1.0",
+      "specReference": {
+        "sections": "jwt Proof Type: typ",
+        "lines": "2629",
+        "quote": "MUST be `openid4vci-proof+jwt`"
+      },
+      "derivation": "VERIFIER-STEP",
+      "attribution": "Derived by the Operator from the pinned text before any input exists; reviewed by 45 and the Chair."
+    },
+    {
+      "caseId": "P-04",
+      "expected": "REJECT",
+      "requiredChecks": [
+        "PROOF_KEY_HEADER"
+      ],
+      "basis": "header carries both kid and jwk",
+      "specSource": "OID4VCI-1.0",
+      "specReference": {
+        "sections": "jwt Proof Type: kid",
+        "lines": "2630",
+        "quote": "It MUST NOT be present if `jwk` or `x5c` is present"
+      },
+      "derivation": "VERIFIER-STEP",
+      "attribution": "Derived by the Operator from the pinned text before any input exists; reviewed by 45 and the Chair."
+    },
+    {
+      "caseId": "P-05",
+      "expected": "REJECT",
+      "requiredChecks": [
+        "PROOF_KEY_HEADER"
+      ],
+      "basis": "header carries both jwk and x5c (self-signed certificate for the same key)",
+      "specSource": "OID4VCI-1.0",
+      "specReference": {
+        "sections": "jwt Proof Type: jwk",
+        "lines": "2631",
+        "quote": "It MUST NOT be present if `kid` or `x5c` is present"
+      },
+      "derivation": "VERIFIER-STEP",
+      "attribution": "Derived by the Operator from the pinned text before any input exists; reviewed by 45 and the Chair."
+    },
+    {
+      "caseId": "P-06",
+      "expected": "REJECT",
+      "requiredChecks": [
+        "PROOF_AUD"
+      ],
+      "basis": "payload has no aud",
+      "specSource": "OID4VCI-1.0",
+      "specReference": {
+        "sections": "jwt Proof Type: aud",
+        "lines": "2638",
+        "quote": "REQUIRED (string). The value of this claim MUST be the Credential Issuer Identifier"
+      },
+      "derivation": "VERIFIER-STEP",
+      "attribution": "Derived by the Operator from the pinned text before any input exists; reviewed by 45 and the Chair."
+    },
+    {
+      "caseId": "P-07",
+      "expected": "REJECT",
+      "requiredChecks": [
+        "PROOF_AUD"
+      ],
+      "basis": "aud is another issuer's identifier",
+      "specSource": "OID4VCI-1.0",
+      "specReference": {
+        "sections": "jwt Proof Type: aud",
+        "lines": "2638",
+        "quote": "The value of this claim MUST be the Credential Issuer Identifier"
+      },
+      "derivation": "VERIFIER-STEP",
+      "attribution": "Derived by the Operator from the pinned text before any input exists; reviewed by 45 and the Chair."
+    },
+    {
+      "caseId": "P-08",
+      "expected": "REJECT",
+      "requiredChecks": [
+        "PROOF_IAT"
+      ],
+      "basis": "payload has no iat",
+      "specSource": "OID4VCI-1.0",
+      "specReference": {
+        "sections": "jwt Proof Type: iat",
+        "lines": "2639",
+        "quote": "`iat`: REQUIRED (number)"
+      },
+      "derivation": "VERIFIER-STEP",
+      "attribution": "Derived by the Operator from the pinned text before any input exists; reviewed by 45 and the Chair."
+    },
+    {
+      "caseId": "P-09",
+      "expected": "REJECT",
+      "requiredChecks": [
+        "PROOF_NONCE"
+      ],
+      "basis": "payload has no nonce while the issuer has a Nonce Endpoint",
+      "specSource": "OID4VCI-1.0",
+      "specReference": {
+        "sections": "jwt Proof Type: nonce; Credential Error Response",
+        "lines": "2640,1049",
+        "quote": "It MUST be present when the issuer has a Nonce Endpoint"
+      },
+      "derivation": "VERIFIER-STEP",
+      "attribution": "Derived by the Operator from the pinned text before any input exists; reviewed by 45 and the Chair."
+    },
+    {
+      "caseId": "P-10",
+      "expected": "REJECT",
+      "requiredChecks": [
+        "PROOF_NONCE"
+      ],
+      "basis": "nonce is not the issued c_nonce",
+      "specSource": "OID4VCI-1.0",
+      "specReference": {
+        "sections": "jwt Proof Type: nonce; invalid_nonce",
+        "lines": "2640,1050",
+        "quote": "at least one of the key proofs contains an invalid `c_nonce` value"
+      },
+      "derivation": "VERIFIER-STEP",
+      "attribution": "Derived by the Operator from the pinned text before any input exists; reviewed by 45 and the Chair."
+    },
+    {
+      "caseId": "P-11",
+      "expected": "REJECT",
+      "requiredChecks": [
+        "PROOF_SIGNATURE"
+      ],
+      "basis": "signed by a key other than the one in the jwk header",
+      "specSource": "OID4VCI-1.0",
+      "specReference": {
+        "sections": "jwt Proof Type",
+        "lines": "2642",
+        "quote": "MUST validate that the JWT used as a proof is actually signed by a key identified in the JOSE Header"
+      },
+      "derivation": "VERIFIER-STEP",
+      "attribution": "Derived by the Operator from the pinned text before any input exists; reviewed by 45 and the Chair."
+    },
+    {
+      "caseId": "P-12",
+      "expected": "REJECT",
+      "requiredChecks": [
+        "PROOF_ALG_METADATA"
+      ],
+      "basis": "alg ES384 (correctly signed with a P-384 key) while proof_signing_alg_values_supported is [ES256]",
+      "specSource": "OID4VCI-1.0",
+      "specReference": {
+        "sections": "jwt Proof Type",
+        "lines": "2647",
+        "quote": "MUST match one of the values listed in the `proof_signing_alg_values_supported` metadata parameter"
+      },
+      "derivation": "VERIFIER-STEP",
+      "attribution": "Derived by the Operator from the pinned text before any input exists; reviewed by 45 and the Chair."
+    },
+    {
+      "caseId": "P-13",
+      "expected": "REJECT",
+      "requiredChecks": [
+        "PROOF_ISS"
+      ],
+      "basis": "iss is present and is not the client_id of the Client",
+      "specSource": "OID4VCI-1.0",
+      "specReference": {
+        "sections": "jwt Proof Type: iss",
+        "lines": "2637",
+        "quote": "The value of this claim MUST be the `client_id` of the Client making the Credential request"
+      },
+      "derivation": "VERIFIER-STEP",
+      "attribution": "Derived by the Operator from the pinned text before any input exists; reviewed by 45 and the Chair."
+    },
+    {
+      "caseId": "P-14",
+      "expected": "REJECT",
+      "requiredChecks": [
+        "PROOFS_SHAPE"
+      ],
+      "basis": "proofs.jwt is an empty array",
+      "specSource": "OID4VCI-1.0",
+      "specReference": {
+        "sections": "Credential Request: proofs",
+        "lines": "852",
+        "quote": "the value set for this parameter is a non-empty array"
+      },
+      "derivation": "VERIFIER-STEP",
+      "attribution": "Derived by the Operator from the pinned text before any input exists; reviewed by 45 and the Chair."
+    },
+    {
+      "caseId": "P-15",
+      "expected": "REJECT",
+      "requiredChecks": [
+        "PROOFS_SHAPE"
+      ],
+      "basis": "proofs carries two proof types (jwt and attestation)",
+      "specSource": "OID4VCI-1.0",
+      "specReference": {
+        "sections": "Credential Request: proofs",
+        "lines": "852",
+        "quote": "contains exactly one parameter named as the proof type"
+      },
+      "derivation": "VERIFIER-STEP",
+      "attribution": "Derived by the Operator from the pinned text before any input exists; reviewed by 45 and the Chair."
+    },
+    {
+      "caseId": "P-16",
+      "expected": "REJECT",
+      "requiredChecks": [
+        "PROOF_NONCE"
+      ],
+      "basis": "two jwt proofs; the first valid, the second with a wrong nonce",
+      "specSource": "OID4VCI-1.0",
+      "specReference": {
+        "sections": "Credential Error Response: invalid_nonce",
+        "lines": "1050",
+        "quote": "at least one of the key proofs contains an invalid `c_nonce` value"
+      },
+      "derivation": "VERIFIER-STEP",
+      "attribution": "Derived by the Operator from the pinned text before any input exists; reviewed by 45 and the Chair."
+    },
+    {
+      "caseId": "P-17",
+      "expected": "REJECT",
+      "requiredChecks": [
+        "PROOF_IAT"
+      ],
+      "basis": "iat 3600 s after the reference time (outside the profile's 60 s future tolerance)",
+      "specSource": "CF7-VCI-P1",
+      "specReference": {
+        "sections": "Proof replay (MAY accept near-future iat); TEST-PROFILE POLICY",
+        "lines": "1518",
+        "quote": "MAY accept proofs that carry an `iat` time in the reasonably near future"
+      },
+      "derivation": "TEST-PROFILE-POLICY",
+      "attribution": "Derived by the Operator from the pinned text before any input exists; reviewed by 45 and the Chair."
+    }
+  ],
+  "pairs": [
+    {
+      "accept": "P-C01",
+      "reject": "P-10",
+      "field": "nonce"
+    },
+    {
+      "accept": "P-C02",
+      "reject": "P-16",
+      "field": "multiple proofs, nonce"
+    }
+  ]
+}

@@ -1,0 +1,670 @@
+{
+ "schema": "bbp-sdjwt-corpus-2",
+ "corpusId": "BBP-LOTE-PID-CORPUS-v2",
+ "protocol": "ETSI TS 119 602 V1.1.1 Lists of Trusted Entities, EU PID providers list profile (Annex D), JSON + compact JAdES-B-B (TS 119 182-1 V1.2.1 subset); relying-party AUTHORIZE decision; narrower profile CF6-LOTE-P2",
+ "composition": {
+  "cases": 24
+ },
+ "readOnly": "Read through loadFrozenCorpus() only. Any byte change fails closed.",
+ "signing": "Ephemeral P-256 TEST keys; private halves deleted with the temporary directory; only certificates are kept.",
+ "context": "context.json",
+ "profile": "PROFILE-CF6-LOTE-P2.json",
+ "cases": [
+  {
+   "caseId": "L2-C01",
+   "applicabilityClass": "LOTE-PID-AUTHORIZE",
+   "profileFamily": "ETSI TS 119 602 V1.1.1 Annex D (narrower profile CF6-LOTE-P2)",
+   "profile": {
+    "id": "CF6-LOTE-P2",
+    "file": "PROFILE-CF6-LOTE-P2.json",
+    "sha256": "127440aafac61a67a05c44a09b89b482bc0ca6d948df4ae908429e256cb463f7"
+   },
+   "specEdition": "ETSI TS 119 602 V1.1.1 (2025-11)",
+   "specSection": "D.1-D.4; 119 182-1 6.3",
+   "attribution": "Expected result derived by the Operator from the pinned texts before any input exists; ETSI PDF quotes to be checked by Black against the pinned bytes before clearance; reviewed by 45 and the Chair.",
+   "requiredCapabilities": [
+    "LOTE"
+   ],
+   "requiredChecks": [
+    "SCHEMA",
+    "JADES_BB",
+    "LIST_SIGNATURE",
+    "LIST_SIGNER_TRUST",
+    "SIGNER_SUBJECT_MATCH",
+    "NEXT_UPDATE",
+    "LOTE_TYPE",
+    "SERVICE_MATCH",
+    "PROVIDER_IDENTITY"
+   ],
+   "description": "control: schema-valid list, JAdES-B-B header, candidate pidA under PID/Issuance with matching TEName/TETradeName",
+   "constructionNotes": [
+    "ephemeral P-256 TEST keys via OpenSSL, temporary directory deleted",
+    "certificates valid 2026-01-01..2030-12-31",
+    "JWS ES256, JAdES-B-B header {alg, typ, iat, x5c, x5t#S256} unless the case says otherwise"
+   ],
+   "input": "inputs/L2-C01.json",
+   "inputSha256": "0b61668c621f74310879f5b8db693ed2421d978474c8a000bf91bbfbf4f9a5dd"
+  },
+  {
+   "caseId": "L2-01",
+   "applicabilityClass": "LOTE-PID-AUTHORIZE",
+   "profileFamily": "ETSI TS 119 602 V1.1.1 Annex D (narrower profile CF6-LOTE-P2)",
+   "profile": {
+    "id": "CF6-LOTE-P2",
+    "file": "PROFILE-CF6-LOTE-P2.json",
+    "sha256": "127440aafac61a67a05c44a09b89b482bc0ca6d948df4ae908429e256cb463f7"
+   },
+   "specEdition": "ETSI TS 119 602 V1.1.1 (2025-11)",
+   "specSection": "D.3",
+   "attribution": "Expected result derived by the Operator from the pinned texts before any input exists; ETSI PDF quotes to be checked by Black against the pinned bytes before clearance; reviewed by 45 and the Chair.",
+   "requiredCapabilities": [
+    "LOTE"
+   ],
+   "requiredChecks": [
+    "SERVICE_MATCH"
+   ],
+   "description": "candidate pidB is not listed",
+   "constructionNotes": [
+    "ephemeral P-256 TEST keys via OpenSSL, temporary directory deleted",
+    "certificates valid 2026-01-01..2030-12-31",
+    "JWS ES256, JAdES-B-B header {alg, typ, iat, x5c, x5t#S256} unless the case says otherwise"
+   ],
+   "input": "inputs/L2-01.json",
+   "inputSha256": "e4cd19b7d728a405c6a6badd1678c9cfea90e0072cb42120bdd5e0668e164ba9"
+  },
+  {
+   "caseId": "L2-02",
+   "applicabilityClass": "LOTE-PID-AUTHORIZE",
+   "profileFamily": "ETSI TS 119 602 V1.1.1 Annex D (narrower profile CF6-LOTE-P2)",
+   "profile": {
+    "id": "CF6-LOTE-P2",
+    "file": "PROFILE-CF6-LOTE-P2.json",
+    "sha256": "127440aafac61a67a05c44a09b89b482bc0ca6d948df4ae908429e256cb463f7"
+   },
+   "specEdition": "ETSI TS 119 602 V1.1.1 (2025-11)",
+   "specSection": "D.3",
+   "attribution": "Expected result derived by the Operator from the pinned texts before any input exists; ETSI PDF quotes to be checked by Black against the pinned bytes before clearance; reviewed by 45 and the Chair.",
+   "requiredCapabilities": [
+    "LOTE"
+   ],
+   "requiredChecks": [
+    "SERVICE_MATCH"
+   ],
+   "description": "candidate pidR listed only under PID/Revocation",
+   "constructionNotes": [
+    "ephemeral P-256 TEST keys via OpenSSL, temporary directory deleted",
+    "certificates valid 2026-01-01..2030-12-31",
+    "JWS ES256, JAdES-B-B header {alg, typ, iat, x5c, x5t#S256} unless the case says otherwise"
+   ],
+   "input": "inputs/L2-02.json",
+   "inputSha256": "007b928b32e59054bbe747070cfc6ac91a85f5608bd6bb08521ec50ad1d65d71"
+  },
+  {
+   "caseId": "L2-03",
+   "applicabilityClass": "LOTE-PID-AUTHORIZE",
+   "profileFamily": "ETSI TS 119 602 V1.1.1 Annex D (narrower profile CF6-LOTE-P2)",
+   "profile": {
+    "id": "CF6-LOTE-P2",
+    "file": "PROFILE-CF6-LOTE-P2.json",
+    "sha256": "127440aafac61a67a05c44a09b89b482bc0ca6d948df4ae908429e256cb463f7"
+   },
+   "specEdition": "ETSI TS 119 602 V1.1.1 (2025-11)",
+   "specSection": "6.3.15",
+   "attribution": "Expected result derived by the Operator from the pinned texts before any input exists; ETSI PDF quotes to be checked by Black against the pinned bytes before clearance; reviewed by 45 and the Chair.",
+   "requiredCapabilities": [
+    "LOTE"
+   ],
+   "requiredChecks": [
+    "NEXT_UPDATE"
+   ],
+   "description": "NextUpdate 2026-05-01 before the reference time",
+   "constructionNotes": [
+    "ephemeral P-256 TEST keys via OpenSSL, temporary directory deleted",
+    "certificates valid 2026-01-01..2030-12-31",
+    "JWS ES256, JAdES-B-B header {alg, typ, iat, x5c, x5t#S256} unless the case says otherwise"
+   ],
+   "input": "inputs/L2-03.json",
+   "inputSha256": "c556853255625f2f2e74ebaa1e5f0ae443072b6c4eb9ce0f64b63be01c9a2c9f"
+  },
+  {
+   "caseId": "L2-04",
+   "applicabilityClass": "LOTE-PID-AUTHORIZE",
+   "profileFamily": "ETSI TS 119 602 V1.1.1 Annex D (narrower profile CF6-LOTE-P2)",
+   "profile": {
+    "id": "CF6-LOTE-P2",
+    "file": "PROFILE-CF6-LOTE-P2.json",
+    "sha256": "127440aafac61a67a05c44a09b89b482bc0ca6d948df4ae908429e256cb463f7"
+   },
+   "specEdition": "ETSI TS 119 602 V1.1.1 (2025-11)",
+   "specSection": "6.8.0; D.4",
+   "attribution": "Expected result derived by the Operator from the pinned texts before any input exists; ETSI PDF quotes to be checked by Black against the pinned bytes before clearance; reviewed by 45 and the Chair.",
+   "requiredCapabilities": [
+    "LOTE"
+   ],
+   "requiredChecks": [
+    "LIST_SIGNATURE"
+   ],
+   "description": "signature first byte flipped",
+   "constructionNotes": [
+    "ephemeral P-256 TEST keys via OpenSSL, temporary directory deleted",
+    "certificates valid 2026-01-01..2030-12-31",
+    "JWS ES256, JAdES-B-B header {alg, typ, iat, x5c, x5t#S256} unless the case says otherwise"
+   ],
+   "input": "inputs/L2-04.json",
+   "inputSha256": "7bb73e441a11b5da108614887c19163dc4eeaf6e815dbe4e516c4de0a27e4076"
+  },
+  {
+   "caseId": "L2-05",
+   "applicabilityClass": "LOTE-PID-AUTHORIZE",
+   "profileFamily": "ETSI TS 119 602 V1.1.1 Annex D (narrower profile CF6-LOTE-P2)",
+   "profile": {
+    "id": "CF6-LOTE-P2",
+    "file": "PROFILE-CF6-LOTE-P2.json",
+    "sha256": "127440aafac61a67a05c44a09b89b482bc0ca6d948df4ae908429e256cb463f7"
+   },
+   "specEdition": "ETSI TS 119 602 V1.1.1 (2025-11)",
+   "specSection": "6.8.0; profile",
+   "attribution": "Expected result derived by the Operator from the pinned texts before any input exists; ETSI PDF quotes to be checked by Black against the pinned bytes before clearance; reviewed by 45 and the Chair.",
+   "requiredCapabilities": [
+    "LOTE"
+   ],
+   "requiredChecks": [
+    "LIST_SIGNER_TRUST"
+   ],
+   "description": "signed by a certificate from the untrusted CA",
+   "constructionNotes": [
+    "ephemeral P-256 TEST keys via OpenSSL, temporary directory deleted",
+    "certificates valid 2026-01-01..2030-12-31",
+    "JWS ES256, JAdES-B-B header {alg, typ, iat, x5c, x5t#S256} unless the case says otherwise"
+   ],
+   "input": "inputs/L2-05.json",
+   "inputSha256": "4e1130e8b21dc2ea2495c6f96f7395dcf69f5780eb303faf916cb25bcb539b11"
+  },
+  {
+   "caseId": "L2-06",
+   "applicabilityClass": "LOTE-PID-AUTHORIZE",
+   "profileFamily": "ETSI TS 119 602 V1.1.1 Annex D (narrower profile CF6-LOTE-P2)",
+   "profile": {
+    "id": "CF6-LOTE-P2",
+    "file": "PROFILE-CF6-LOTE-P2.json",
+    "sha256": "127440aafac61a67a05c44a09b89b482bc0ca6d948df4ae908429e256cb463f7"
+   },
+   "specEdition": "ETSI TS 119 602 V1.1.1 (2025-11)",
+   "specSection": "6.8.0",
+   "attribution": "Expected result derived by the Operator from the pinned texts before any input exists; ETSI PDF quotes to be checked by Black against the pinned bytes before clearance; reviewed by 45 and the Chair.",
+   "requiredCapabilities": [
+    "LOTE"
+   ],
+   "requiredChecks": [
+    "SIGNER_SUBJECT_MATCH"
+   ],
+   "description": "signer O matches no SchemeOperatorName",
+   "constructionNotes": [
+    "ephemeral P-256 TEST keys via OpenSSL, temporary directory deleted",
+    "certificates valid 2026-01-01..2030-12-31",
+    "JWS ES256, JAdES-B-B header {alg, typ, iat, x5c, x5t#S256} unless the case says otherwise"
+   ],
+   "input": "inputs/L2-06.json",
+   "inputSha256": "f568d8479514b4a7778243fd0fc9bf90bbc48a35de914c0e9e1ed604b0e59e5c"
+  },
+  {
+   "caseId": "L2-07",
+   "applicabilityClass": "LOTE-PID-AUTHORIZE",
+   "profileFamily": "ETSI TS 119 602 V1.1.1 Annex D (narrower profile CF6-LOTE-P2)",
+   "profile": {
+    "id": "CF6-LOTE-P2",
+    "file": "PROFILE-CF6-LOTE-P2.json",
+    "sha256": "127440aafac61a67a05c44a09b89b482bc0ca6d948df4ae908429e256cb463f7"
+   },
+   "specEdition": "ETSI TS 119 602 V1.1.1 (2025-11)",
+   "specSection": "6.8.0",
+   "attribution": "Expected result derived by the Operator from the pinned texts before any input exists; ETSI PDF quotes to be checked by Black against the pinned bytes before clearance; reviewed by 45 and the Chair.",
+   "requiredCapabilities": [
+    "LOTE"
+   ],
+   "requiredChecks": [
+    "SIGNER_SUBJECT_MATCH"
+   ],
+   "description": "signer C=BE, SchemeTerritory EU",
+   "constructionNotes": [
+    "ephemeral P-256 TEST keys via OpenSSL, temporary directory deleted",
+    "certificates valid 2026-01-01..2030-12-31",
+    "JWS ES256, JAdES-B-B header {alg, typ, iat, x5c, x5t#S256} unless the case says otherwise"
+   ],
+   "input": "inputs/L2-07.json",
+   "inputSha256": "283d014bd4ca7e37f360f8e123b9be4d6e1c15beec7b57dea9de1dd49678d990"
+  },
+  {
+   "caseId": "L2-08",
+   "applicabilityClass": "LOTE-PID-AUTHORIZE",
+   "profileFamily": "ETSI TS 119 602 V1.1.1 Annex D (narrower profile CF6-LOTE-P2)",
+   "profile": {
+    "id": "CF6-LOTE-P2",
+    "file": "PROFILE-CF6-LOTE-P2.json",
+    "sha256": "127440aafac61a67a05c44a09b89b482bc0ca6d948df4ae908429e256cb463f7"
+   },
+   "specEdition": "ETSI TS 119 602 V1.1.1 (2025-11)",
+   "specSection": "D.2",
+   "attribution": "Expected result derived by the Operator from the pinned texts before any input exists; ETSI PDF quotes to be checked by Black against the pinned bytes before clearance; reviewed by 45 and the Chair.",
+   "requiredCapabilities": [
+    "LOTE"
+   ],
+   "requiredChecks": [
+    "LOTE_TYPE"
+   ],
+   "description": "LoTEType EUWalletProvidersList",
+   "constructionNotes": [
+    "ephemeral P-256 TEST keys via OpenSSL, temporary directory deleted",
+    "certificates valid 2026-01-01..2030-12-31",
+    "JWS ES256, JAdES-B-B header {alg, typ, iat, x5c, x5t#S256} unless the case says otherwise"
+   ],
+   "input": "inputs/L2-08.json",
+   "inputSha256": "bfff4131c6192f41c29f3bddb1daa1439c952c7cc2adb7b4462caba7d32202f7"
+  },
+  {
+   "caseId": "L2-09",
+   "applicabilityClass": "LOTE-PID-AUTHORIZE",
+   "profileFamily": "ETSI TS 119 602 V1.1.1 Annex D (narrower profile CF6-LOTE-P2)",
+   "profile": {
+    "id": "CF6-LOTE-P2",
+    "file": "PROFILE-CF6-LOTE-P2.json",
+    "sha256": "127440aafac61a67a05c44a09b89b482bc0ca6d948df4ae908429e256cb463f7"
+   },
+   "specEdition": "ETSI TS 119 602 V1.1.1 (2025-11)",
+   "specSection": "6.3.2",
+   "attribution": "Expected result derived by the Operator from the pinned texts before any input exists; ETSI PDF quotes to be checked by Black against the pinned bytes before clearance; reviewed by 45 and the Chair.",
+   "requiredCapabilities": [
+    "LOTE"
+   ],
+   "requiredChecks": [
+    "SEQUENCE_ROLLBACK"
+   ],
+   "description": "sequence 4; relying party holds 5",
+   "constructionNotes": [
+    "ephemeral P-256 TEST keys via OpenSSL, temporary directory deleted",
+    "certificates valid 2026-01-01..2030-12-31",
+    "JWS ES256, JAdES-B-B header {alg, typ, iat, x5c, x5t#S256} unless the case says otherwise"
+   ],
+   "input": "inputs/L2-09.json",
+   "inputSha256": "61bb7b01294d460849d71c49435af024ed8522739eb5ab9a698e7307daa4d3a1"
+  },
+  {
+   "caseId": "L2-10",
+   "applicabilityClass": "LOTE-PID-AUTHORIZE",
+   "profileFamily": "ETSI TS 119 602 V1.1.1 Annex D (narrower profile CF6-LOTE-P2)",
+   "profile": {
+    "id": "CF6-LOTE-P2",
+    "file": "PROFILE-CF6-LOTE-P2.json",
+    "sha256": "127440aafac61a67a05c44a09b89b482bc0ca6d948df4ae908429e256cb463f7"
+   },
+   "specEdition": "ETSI TS 119 602 V1.1.1 (2025-11)",
+   "specSection": "D.2",
+   "attribution": "Expected result derived by the Operator from the pinned texts before any input exists; ETSI PDF quotes to be checked by Black against the pinned bytes before clearance; reviewed by 45 and the Chair.",
+   "requiredCapabilities": [
+    "LOTE"
+   ],
+   "requiredChecks": [
+    "PROFILE_NEXT_UPDATE_MAX"
+   ],
+   "description": "NextUpdate 7 months after issue",
+   "constructionNotes": [
+    "ephemeral P-256 TEST keys via OpenSSL, temporary directory deleted",
+    "certificates valid 2026-01-01..2030-12-31",
+    "JWS ES256, JAdES-B-B header {alg, typ, iat, x5c, x5t#S256} unless the case says otherwise"
+   ],
+   "input": "inputs/L2-10.json",
+   "inputSha256": "2a3eb307f0324110d13decfc5a5e15923ae23c3c9e40f75c9be774cd08329fd6"
+  },
+  {
+   "caseId": "L2-11",
+   "applicabilityClass": "LOTE-PID-AUTHORIZE",
+   "profileFamily": "ETSI TS 119 602 V1.1.1 Annex D (narrower profile CF6-LOTE-P2)",
+   "profile": {
+    "id": "CF6-LOTE-P2",
+    "file": "PROFILE-CF6-LOTE-P2.json",
+    "sha256": "127440aafac61a67a05c44a09b89b482bc0ca6d948df4ae908429e256cb463f7"
+   },
+   "specEdition": "ETSI TS 119 602 V1.1.1 (2025-11)",
+   "specSection": "D.3",
+   "attribution": "Expected result derived by the Operator from the pinned texts before any input exists; ETSI PDF quotes to be checked by Black against the pinned bytes before clearance; reviewed by 45 and the Chair.",
+   "requiredCapabilities": [
+    "LOTE"
+   ],
+   "requiredChecks": [
+    "PROFILE_SERVICE_FIELDS"
+   ],
+   "description": "PID/Issuance service carries ServiceStatus and StatusStartingTime",
+   "constructionNotes": [
+    "ephemeral P-256 TEST keys via OpenSSL, temporary directory deleted",
+    "certificates valid 2026-01-01..2030-12-31",
+    "JWS ES256, JAdES-B-B header {alg, typ, iat, x5c, x5t#S256} unless the case says otherwise"
+   ],
+   "input": "inputs/L2-11.json",
+   "inputSha256": "01c52911eb54c174daaf1a46258b3e6654f5e17e91454a90ca05ec70212f9ba0"
+  },
+  {
+   "caseId": "L2-12",
+   "applicabilityClass": "LOTE-PID-AUTHORIZE",
+   "profileFamily": "ETSI TS 119 602 V1.1.1 Annex D (narrower profile CF6-LOTE-P2)",
+   "profile": {
+    "id": "CF6-LOTE-P2",
+    "file": "PROFILE-CF6-LOTE-P2.json",
+    "sha256": "127440aafac61a67a05c44a09b89b482bc0ca6d948df4ae908429e256cb463f7"
+   },
+   "specEdition": "ETSI TS 119 602 V1.1.1 (2025-11)",
+   "specSection": "D.3",
+   "attribution": "Expected result derived by the Operator from the pinned texts before any input exists; ETSI PDF quotes to be checked by Black against the pinned bytes before clearance; reviewed by 45 and the Chair.",
+   "requiredCapabilities": [
+    "LOTE"
+   ],
+   "requiredChecks": [
+    "PROFILE_SERVICE_TYPES"
+   ],
+   "description": "extra WalletSolution/Issuance service",
+   "constructionNotes": [
+    "ephemeral P-256 TEST keys via OpenSSL, temporary directory deleted",
+    "certificates valid 2026-01-01..2030-12-31",
+    "JWS ES256, JAdES-B-B header {alg, typ, iat, x5c, x5t#S256} unless the case says otherwise"
+   ],
+   "input": "inputs/L2-12.json",
+   "inputSha256": "08762b3ac03892d4adfb4dc3c74a2fe0eb29e2603fc0747fd75c22ea4a126d65"
+  },
+  {
+   "caseId": "L2-13",
+   "applicabilityClass": "LOTE-PID-AUTHORIZE",
+   "profileFamily": "ETSI TS 119 602 V1.1.1 Annex D (narrower profile CF6-LOTE-P2)",
+   "profile": {
+    "id": "CF6-LOTE-P2",
+    "file": "PROFILE-CF6-LOTE-P2.json",
+    "sha256": "127440aafac61a67a05c44a09b89b482bc0ca6d948df4ae908429e256cb463f7"
+   },
+   "specEdition": "ETSI TS 119 602 V1.1.1 (2025-11)",
+   "specSection": "6.1.3",
+   "attribution": "Expected result derived by the Operator from the pinned texts before any input exists; ETSI PDF quotes to be checked by Black against the pinned bytes before clearance; reviewed by 45 and the Chair.",
+   "requiredCapabilities": [
+    "LOTE"
+   ],
+   "requiredChecks": [
+    "DATE_TIME_FORMAT"
+   ],
+   "description": "ListIssueDateTime with fraction and offset",
+   "constructionNotes": [
+    "ephemeral P-256 TEST keys via OpenSSL, temporary directory deleted",
+    "certificates valid 2026-01-01..2030-12-31",
+    "JWS ES256, JAdES-B-B header {alg, typ, iat, x5c, x5t#S256} unless the case says otherwise"
+   ],
+   "input": "inputs/L2-13.json",
+   "inputSha256": "21a05b70d905594e17076b33a04d397b5835b93f2ce840d23ffa0f4cb3ced9a5"
+  },
+  {
+   "caseId": "L2-14",
+   "applicabilityClass": "LOTE-PID-AUTHORIZE",
+   "profileFamily": "ETSI TS 119 602 V1.1.1 Annex D (narrower profile CF6-LOTE-P2)",
+   "profile": {
+    "id": "CF6-LOTE-P2",
+    "file": "PROFILE-CF6-LOTE-P2.json",
+    "sha256": "127440aafac61a67a05c44a09b89b482bc0ca6d948df4ae908429e256cb463f7"
+   },
+   "specEdition": "ETSI TS 119 602 V1.1.1 (2025-11)",
+   "specSection": "D.4",
+   "attribution": "Expected result derived by the Operator from the pinned texts before any input exists; ETSI PDF quotes to be checked by Black against the pinned bytes before clearance; reviewed by 45 and the Chair.",
+   "requiredCapabilities": [
+    "LOTE"
+   ],
+   "requiredChecks": [
+    "LIST_SIGNATURE"
+   ],
+   "description": "unsecured JWS (alg none)",
+   "constructionNotes": [
+    "ephemeral P-256 TEST keys via OpenSSL, temporary directory deleted",
+    "certificates valid 2026-01-01..2030-12-31",
+    "JWS ES256, JAdES-B-B header {alg, typ, iat, x5c, x5t#S256} unless the case says otherwise"
+   ],
+   "input": "inputs/L2-14.json",
+   "inputSha256": "487c04bed6569cf79692ef31ad96e5d57ff5010c2bab884bc8a7e0886be2aa93"
+  },
+  {
+   "caseId": "L2-15",
+   "applicabilityClass": "LOTE-PID-AUTHORIZE",
+   "profileFamily": "ETSI TS 119 602 V1.1.1 Annex D (narrower profile CF6-LOTE-P2)",
+   "profile": {
+    "id": "CF6-LOTE-P2",
+    "file": "PROFILE-CF6-LOTE-P2.json",
+    "sha256": "127440aafac61a67a05c44a09b89b482bc0ca6d948df4ae908429e256cb463f7"
+   },
+   "specEdition": "ETSI TS 119 602 V1.1.1 (2025-11)",
+   "specSection": "D.2",
+   "attribution": "Expected result derived by the Operator from the pinned texts before any input exists; ETSI PDF quotes to be checked by Black against the pinned bytes before clearance; reviewed by 45 and the Chair.",
+   "requiredCapabilities": [
+    "LOTE"
+   ],
+   "requiredChecks": [
+    "PROFILE_SCHEME_TERRITORY"
+   ],
+   "description": "SchemeTerritory DE, signer C=DE",
+   "constructionNotes": [
+    "ephemeral P-256 TEST keys via OpenSSL, temporary directory deleted",
+    "certificates valid 2026-01-01..2030-12-31",
+    "JWS ES256, JAdES-B-B header {alg, typ, iat, x5c, x5t#S256} unless the case says otherwise"
+   ],
+   "input": "inputs/L2-15.json",
+   "inputSha256": "89d3c728afd2626d4819808cc29f1a91e2cab58bc873233b8db6d95b8549cd85"
+  },
+  {
+   "caseId": "L2-16",
+   "applicabilityClass": "LOTE-PID-AUTHORIZE",
+   "profileFamily": "ETSI TS 119 602 V1.1.1 Annex D (narrower profile CF6-LOTE-P2)",
+   "profile": {
+    "id": "CF6-LOTE-P2",
+    "file": "PROFILE-CF6-LOTE-P2.json",
+    "sha256": "127440aafac61a67a05c44a09b89b482bc0ca6d948df4ae908429e256cb463f7"
+   },
+   "specEdition": "ETSI TS 119 602 V1.1.1 (2025-11)",
+   "specSection": "D.2",
+   "attribution": "Expected result derived by the Operator from the pinned texts before any input exists; ETSI PDF quotes to be checked by Black against the pinned bytes before clearance; reviewed by 45 and the Chair.",
+   "requiredCapabilities": [
+    "LOTE"
+   ],
+   "requiredChecks": [
+    "PROFILE_VERSION"
+   ],
+   "description": "LoTEVersionIdentifier 2",
+   "constructionNotes": [
+    "ephemeral P-256 TEST keys via OpenSSL, temporary directory deleted",
+    "certificates valid 2026-01-01..2030-12-31",
+    "JWS ES256, JAdES-B-B header {alg, typ, iat, x5c, x5t#S256} unless the case says otherwise"
+   ],
+   "input": "inputs/L2-16.json",
+   "inputSha256": "953c1aad0e184b3fac6827b0a9d99a58da3bf409d81addcb6452ab7a70fd67da"
+  },
+  {
+   "caseId": "L2-17",
+   "applicabilityClass": "LOTE-PID-AUTHORIZE",
+   "profileFamily": "ETSI TS 119 602 V1.1.1 Annex D (narrower profile CF6-LOTE-P2)",
+   "profile": {
+    "id": "CF6-LOTE-P2",
+    "file": "PROFILE-CF6-LOTE-P2.json",
+    "sha256": "127440aafac61a67a05c44a09b89b482bc0ca6d948df4ae908429e256cb463f7"
+   },
+   "specEdition": "ETSI TS 119 602 V1.1.1 (2025-11)",
+   "specSection": "119 182-1 5.1.11, 5.2.1, 6.3 add. req. a",
+   "attribution": "Expected result derived by the Operator from the pinned texts before any input exists; ETSI PDF quotes to be checked by Black against the pinned bytes before clearance; reviewed by 45 and the Chair.",
+   "requiredCapabilities": [
+    "LOTE"
+   ],
+   "requiredChecks": [
+    "JADES_BB"
+   ],
+   "description": "header sigT, no iat",
+   "constructionNotes": [
+    "ephemeral P-256 TEST keys via OpenSSL, temporary directory deleted",
+    "certificates valid 2026-01-01..2030-12-31",
+    "JWS ES256, JAdES-B-B header {alg, typ, iat, x5c, x5t#S256} unless the case says otherwise"
+   ],
+   "input": "inputs/L2-17.json",
+   "inputSha256": "de0164b68e4e9bc4ef3f766f9c4713f5eabecac03ce84072a6d1166bf09b0f75"
+  },
+  {
+   "caseId": "L2-18",
+   "applicabilityClass": "LOTE-PID-AUTHORIZE",
+   "profileFamily": "ETSI TS 119 602 V1.1.1 Annex D (narrower profile CF6-LOTE-P2)",
+   "profile": {
+    "id": "CF6-LOTE-P2",
+    "file": "PROFILE-CF6-LOTE-P2.json",
+    "sha256": "127440aafac61a67a05c44a09b89b482bc0ca6d948df4ae908429e256cb463f7"
+   },
+   "specEdition": "ETSI TS 119 602 V1.1.1 (2025-11)",
+   "specSection": "119 182-1 5.1.7",
+   "attribution": "Expected result derived by the Operator from the pinned texts before any input exists; ETSI PDF quotes to be checked by Black against the pinned bytes before clearance; reviewed by 45 and the Chair.",
+   "requiredCapabilities": [
+    "LOTE"
+   ],
+   "requiredChecks": [
+    "JADES_BB"
+   ],
+   "description": "x5t#S256 is the hash of another certificate",
+   "constructionNotes": [
+    "ephemeral P-256 TEST keys via OpenSSL, temporary directory deleted",
+    "certificates valid 2026-01-01..2030-12-31",
+    "JWS ES256, JAdES-B-B header {alg, typ, iat, x5c, x5t#S256} unless the case says otherwise"
+   ],
+   "input": "inputs/L2-18.json",
+   "inputSha256": "46c66d2f99ac6221d76dcd0018ee0f0cf1d2f24185209b636b8ead99bb3d99b7"
+  },
+  {
+   "caseId": "L2-19",
+   "applicabilityClass": "LOTE-PID-AUTHORIZE",
+   "profileFamily": "ETSI TS 119 602 V1.1.1 Annex D (narrower profile CF6-LOTE-P2)",
+   "profile": {
+    "id": "CF6-LOTE-P2",
+    "file": "PROFILE-CF6-LOTE-P2.json",
+    "sha256": "127440aafac61a67a05c44a09b89b482bc0ca6d948df4ae908429e256cb463f7"
+   },
+   "specEdition": "ETSI TS 119 602 V1.1.1 (2025-11)",
+   "specSection": "119 182-1 5.1.6",
+   "attribution": "Expected result derived by the Operator from the pinned texts before any input exists; ETSI PDF quotes to be checked by Black against the pinned bytes before clearance; reviewed by 45 and the Chair.",
+   "requiredCapabilities": [
+    "LOTE"
+   ],
+   "requiredChecks": [
+    "JADES_BB"
+   ],
+   "description": "header also carries x5t",
+   "constructionNotes": [
+    "ephemeral P-256 TEST keys via OpenSSL, temporary directory deleted",
+    "certificates valid 2026-01-01..2030-12-31",
+    "JWS ES256, JAdES-B-B header {alg, typ, iat, x5c, x5t#S256} unless the case says otherwise"
+   ],
+   "input": "inputs/L2-19.json",
+   "inputSha256": "8329c395f1374572ad9f457e8ba4a7ae853290f6f206aa6e8a21446f8f6d8dfa"
+  },
+  {
+   "caseId": "L2-20",
+   "applicabilityClass": "LOTE-PID-AUTHORIZE",
+   "profileFamily": "ETSI TS 119 602 V1.1.1 Annex D (narrower profile CF6-LOTE-P2)",
+   "profile": {
+    "id": "CF6-LOTE-P2",
+    "file": "PROFILE-CF6-LOTE-P2.json",
+    "sha256": "127440aafac61a67a05c44a09b89b482bc0ca6d948df4ae908429e256cb463f7"
+   },
+   "specEdition": "ETSI TS 119 602 V1.1.1 (2025-11)",
+   "specSection": "D.3 ServiceDigitalIdentity",
+   "attribution": "Expected result derived by the Operator from the pinned texts before any input exists; ETSI PDF quotes to be checked by Black against the pinned bytes before clearance; reviewed by 45 and the Chair.",
+   "requiredCapabilities": [
+    "LOTE"
+   ],
+   "requiredChecks": [
+    "PROVIDER_IDENTITY"
+   ],
+   "description": "listed candidate subject O differs from TEName",
+   "constructionNotes": [
+    "ephemeral P-256 TEST keys via OpenSSL, temporary directory deleted",
+    "certificates valid 2026-01-01..2030-12-31",
+    "JWS ES256, JAdES-B-B header {alg, typ, iat, x5c, x5t#S256} unless the case says otherwise"
+   ],
+   "input": "inputs/L2-20.json",
+   "inputSha256": "6c9b9c53f364a6b5810ca2d3482708a2b56a3f86c27585ba4afc76433f34d6d9"
+  },
+  {
+   "caseId": "L2-21",
+   "applicabilityClass": "LOTE-PID-AUTHORIZE",
+   "profileFamily": "ETSI TS 119 602 V1.1.1 Annex D (narrower profile CF6-LOTE-P2)",
+   "profile": {
+    "id": "CF6-LOTE-P2",
+    "file": "PROFILE-CF6-LOTE-P2.json",
+    "sha256": "127440aafac61a67a05c44a09b89b482bc0ca6d948df4ae908429e256cb463f7"
+   },
+   "specEdition": "ETSI TS 119 602 V1.1.1 (2025-11)",
+   "specSection": "D.3; D.2 TETradeName",
+   "attribution": "Expected result derived by the Operator from the pinned texts before any input exists; ETSI PDF quotes to be checked by Black against the pinned bytes before clearance; reviewed by 45 and the Chair.",
+   "requiredCapabilities": [
+    "LOTE"
+   ],
+   "requiredChecks": [
+    "PROVIDER_IDENTITY"
+   ],
+   "description": "listed candidate organizationIdentifier differs from TETradeName",
+   "constructionNotes": [
+    "ephemeral P-256 TEST keys via OpenSSL, temporary directory deleted",
+    "certificates valid 2026-01-01..2030-12-31",
+    "JWS ES256, JAdES-B-B header {alg, typ, iat, x5c, x5t#S256} unless the case says otherwise"
+   ],
+   "input": "inputs/L2-21.json",
+   "inputSha256": "770e75226dc50d3d397574950444e0ef453d777f9066c2270a7948787b215da0"
+  },
+  {
+   "caseId": "L2-22",
+   "applicabilityClass": "LOTE-PID-AUTHORIZE",
+   "profileFamily": "ETSI TS 119 602 V1.1.1 Annex D (narrower profile CF6-LOTE-P2)",
+   "profile": {
+    "id": "CF6-LOTE-P2",
+    "file": "PROFILE-CF6-LOTE-P2.json",
+    "sha256": "127440aafac61a67a05c44a09b89b482bc0ca6d948df4ae908429e256cb463f7"
+   },
+   "specEdition": "ETSI TS 119 602 V1.1.1 (2025-11)",
+   "specSection": "D.1; Annex A.1 schema",
+   "attribution": "Expected result derived by the Operator from the pinned texts before any input exists; ETSI PDF quotes to be checked by Black against the pinned bytes before clearance; reviewed by 45 and the Chair.",
+   "requiredCapabilities": [
+    "LOTE"
+   ],
+   "requiredChecks": [
+    "SCHEMA"
+   ],
+   "description": "LoTELegalNotice as an array of objects (schema: string)",
+   "constructionNotes": [
+    "ephemeral P-256 TEST keys via OpenSSL, temporary directory deleted",
+    "certificates valid 2026-01-01..2030-12-31",
+    "JWS ES256, JAdES-B-B header {alg, typ, iat, x5c, x5t#S256} unless the case says otherwise"
+   ],
+   "input": "inputs/L2-22.json",
+   "inputSha256": "37f62ea5f6001882ac55fe8e13e4bcd6b3abddae5a82611d24d67238af8b4590"
+  },
+  {
+   "caseId": "L2-23",
+   "applicabilityClass": "LOTE-PID-AUTHORIZE",
+   "profileFamily": "ETSI TS 119 602 V1.1.1 Annex D (narrower profile CF6-LOTE-P2)",
+   "profile": {
+    "id": "CF6-LOTE-P2",
+    "file": "PROFILE-CF6-LOTE-P2.json",
+    "sha256": "127440aafac61a67a05c44a09b89b482bc0ca6d948df4ae908429e256cb463f7"
+   },
+   "specEdition": "ETSI TS 119 602 V1.1.1 (2025-11)",
+   "specSection": "D.1; 6.3.2; schema LoTESequenceNumber {type: integer}",
+   "attribution": "Expected result derived by the Operator from the pinned texts before any input exists; ETSI PDF quotes to be checked by Black against the pinned bytes before clearance; reviewed by 45 and the Chair.",
+   "requiredCapabilities": [
+    "LOTE"
+   ],
+   "requiredChecks": [
+    "SCHEMA"
+   ],
+   "description": "LoTESequenceNumber as the string 6 (schema: integer)",
+   "constructionNotes": [
+    "ephemeral P-256 TEST keys via OpenSSL, temporary directory deleted",
+    "certificates valid 2026-01-01..2030-12-31",
+    "JWS ES256, JAdES-B-B header {alg, typ, iat, x5c, x5t#S256} unless the case says otherwise"
+   ],
+   "input": "inputs/L2-23.json",
+   "inputSha256": "d4b7c2fe56fa2d017a3ab5abc295285fa6aa02dc34a0204c78793b44e601c9b7"
+  }
+ ]
+}

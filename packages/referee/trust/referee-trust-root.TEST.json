@@ -1,0 +1,11 @@
+{
+  "schema": "bb-referee-trust-root-1",
+  "note": "TEST material derived from a public label: NOT a secret, NOT the Owner's key, no authenticated publisher identity.",
+  "rootLabel": "blackbox-referee-TEST-trust-root-not-a-secret-v1",
+  "trustedRootPublicKeyHex": "2a2daa39360a1228fa6e873125dbefc10dc0345d48e4ba8fd8296ade47032121",
+  "expectedRootKeyId": "b4cd11893f5f1326ad6b0eccca68cbfde222381e0290d7b9433bf0d193356ab7",
+  "minBundleVersion": 1,
+  "policyId": "bb-ed25519-two-tier-1",
+  "signedBundleFile": "referee-trust-bundle.TEST.cbor",
+  "signedBundleSha256": "6733f8d10a85a6e412ac9d79315ff8aaf89806941f9e8d1df6ddd80fe6dbd111"
+}

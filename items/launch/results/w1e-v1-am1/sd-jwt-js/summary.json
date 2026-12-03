@@ -1,0 +1,71 @@
+{
+  "amendment": "LF2 A12",
+  "adapterId": "sd-jwt-js",
+  "corpusId": "W1e-SDJWT-CORPUS-v1",
+  "invocations": 14,
+  "graded": 13,
+  "matching": 11,
+  "notSupported": [
+    "W1E-N7"
+  ],
+  "inconclusive": [],
+  "configuredAllowLists": "no allow-list option; the verify callback accepts Ed25519 or P-256 keys",
+  "notes": [
+    "ACCEPT cases carry no standalone enforcement credit; no pairs (A10-01)",
+    "a matching REJECT shows the library rejected, not that it rejected for the registered reason"
+  ],
+  "runExit": {
+    "schema": "bb-eu-run-exit-1",
+    "valid": true,
+    "chained": true,
+    "streamId": "bb-referee-eu-runs-v1",
+    "counter": "6",
+    "timestamp": "2026-12-01T21:15:41Z",
+    "signerKeyId": "07b07cc4d6cfe2026f2ae20f7547461a882d8875ce4a9fddec4f37accfcdd525",
+    "prevReceiptContentHash": "f2d91d5b4e4837c3fdef5ff65782d789f2b6be749fd329fc7eaf608cb8f43015",
+    "receiptContentHash": "da4880ace09ff7a20a58222d70b2a001240956126d366be781990e7c7a843007",
+    "receiptSha256": "4bf1b21aab8b9806fad59ab6dafe96cb1529bd2287d7577c20e13b7602a6dc1b",
+    "trustBundleSha256": "6733f8d10a85a6e412ac9d79315ff8aaf89806941f9e8d1df6ddd80fe6dbd111",
+    "trustBundleVersion": 1,
+    "rootKeyId": "b4cd11893f5f1326ad6b0eccca68cbfde222381e0290d7b9433bf0d193356ab7",
+    "axes": {
+      "cryptographic": true,
+      "semantic": true,
+      "authorization": true,
+      "temporal": true,
+      "revocation": true,
+      "replay": true,
+      "chain": true
+    },
+    "trust": {
+      "ok": true,
+      "code": "ACCEPT",
+      "detail": "signer authorized by the accepted bundle"
+    },
+    "replay": {
+      "required": true,
+      "status": "REPLAY-FIRST-USE",
+      "code": null
+    },
+    "chain": {
+      "mode": "strict",
+      "ok": true,
+      "errors": []
+    },
+    "referee": {
+      "valid": true,
+      "bindingsVerified": true,
+      "reasons": []
+    },
+    "ownerSignedPlan": {
+      "planSha256": "4edc9da466b3561d54e027aacfe4d3a9044ff0adbc36860b6dd23ef95b24d2db",
+      "kidHex": "167e3972726f54c920e685732b5bdfd8"
+    },
+    "rosterSha256": "a0760a2fce70951c1a9823e75d4296e944e3ca7f48f603a06c667055b061e927",
+    "limits": [
+      "TEST signing key and TEST trust root from public labels: no authenticated publisher identity (receipt debt R1)",
+      "replay: this receipt's nonce had not been recorded in this state file before; not an authorization",
+      "chain: linked by prev_hash to the previous chained receipt of this repository; not a timestamp, not an outside witness"
+    ]
+  }
+}

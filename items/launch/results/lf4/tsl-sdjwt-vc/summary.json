@@ -1,0 +1,211 @@
+{
+  "scopeNotes": [
+    "status-list validation, not retrieval: statuslists/INDEX.json maps each uri to a local file; no HTTP, no Accept negotiation, no caching or ttl (TSL clearance, 45)",
+    "signature computation for the Referenced Token and the Status List Token is the adapter's (node:crypto Ed25519) with configured keys; the library calls the verifier and rejects on false",
+    "profile-policy cases (TSL-02, TSL-10, TSL-12, TSL-14) test Black Box's profile CF4-TSL-P1, not a draft requirement",
+    "a matching REJECT is not shown to be for the registered reason",
+    "corpus written by Black Box; no third-party corpus has been run",
+    "TEST signing key, not the Owner's results key",
+    "R3: DELEGATED_TO_CALLER appears as NOT_SUPPORTED in the receipt; the signed detail carries rule=NORM-PROC-4.4c",
+    "one library's combined path (@sd-jwt/sd-jwt-vc calling @owf/token-status-list), not a comparison between libraries (LF4 A1, 45 note 3)",
+    "an outcome on a profile-policy case is a disagreement with Black Box's profile, never counted as a defect; mismatches against the draft are listed apart and lead (LF4 A1, 45 note 4)"
+  ],
+  "provenance": {
+    "preregSha256": "1f1f3d5a7aa45d0348fc0c198c57cb4492beec86594c6aa512090fccf24a7868",
+    "caseChecksSha256": "66bf931d57c937dd2342f3761a7d371827fea930195129f544ff7d91b2142c5a",
+    "adapterFiles": [
+      {
+        "artifact": "sdjwt-vc/tsl-sdjwt-vc-adapter.mjs",
+        "sha256": "4de34f3324ca8086d8a2e71cc9462fce42240765d682c3ddde13b87ee185d1f6"
+      },
+      {
+        "artifact": "sdjwt-vc/package.json",
+        "sha256": "4250a92e99526e792ed9f9a7c3501be8a3f01adb6dbec43f92211b2385da1b34"
+      },
+      {
+        "artifact": "sdjwt-vc/package-lock.json",
+        "sha256": "63a2d39716697d8e0d7ef1b04045495248657f4d9ea801788e7fe614e994e6a3"
+      }
+    ]
+  },
+  "installIdentityBefore": "npmIntegrity=sha512-TePcayzx3yIioJn03hQBRR0Ju5mWqRK1TJXF5Nxuiguvl3xIiAcOX9Nwp+wN4NOCj8JbJIWJODlWohQlW3Mg/Q==;lockSha256=63a2d39716697d8e0d7ef1b04045495248657f4d9ea801788e7fe614e994e6a3;libDists=ffe76148779c5649,2b359bbdcaa484e3,8917c81acb65eff2,d75317e26bbc3586;node=v22.23.5",
+  "installIdentityAfter": "npmIntegrity=sha512-TePcayzx3yIioJn03hQBRR0Ju5mWqRK1TJXF5Nxuiguvl3xIiAcOX9Nwp+wN4NOCj8JbJIWJODlWohQlW3Mg/Q==;lockSha256=63a2d39716697d8e0d7ef1b04045495248657f4d9ea801788e7fe614e994e6a3;libDists=ffe76148779c5649,2b359bbdcaa484e3,8917c81acb65eff2,d75317e26bbc3586;node=v22.23.5",
+  "nativeOperation": "SdJwtVcInstance.verify(token, { currentDate }) incl. verifyStatus; statusValidator = library default",
+  "runStatus": "COMPLETE",
+  "inconclusiveCount": 0,
+  "inconclusive": [],
+  "notSupportedCount": 1,
+  "notSupported": [
+    "TSL-12"
+  ],
+  "delegatedToCallerCount": 1,
+  "delegatedToCaller": [
+    "TSL-13"
+  ],
+  "gradedCount": 15,
+  "gradedMatchingExpectation": 15,
+  "adapterId": "tsl-sdjwt-vc",
+  "library": "@sd-jwt/sd-jwt-vc@0.25.1",
+  "corpusId": "BBP-TSL-JWT-CORPUS-v1",
+  "planId": "TEST-LF4-tsl-sdjwt-vc-BBP-TSL-JWT-CORPUS-v1",
+  "pin": "320b6de3e7d820f8855177c3cb8e2cbc7e0013b39b09f98598d73afc3f12dd12",
+  "receiptSha256": "c7d651855927d6b2434be4fda883dd6326b7acd231ccf99ff0b5b2a4813628e1",
+  "testSignerPublicKey": "8c3dcfed376dc910409454a94a46278c5296c61d211c9f1de01be5f07b080e70",
+  "recheckValid": true,
+  "recheckReasons": [],
+  "cases": [
+    {
+      "caseId": "TSL-C01",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT",
+      "receiptObserved": "ACCEPT",
+      "profilePolicy": null,
+      "native": "ACCEPT",
+      "rule": "NORM-PROC-4.4"
+    },
+    {
+      "caseId": "TSL-C02",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT",
+      "receiptObserved": "ACCEPT",
+      "profilePolicy": null,
+      "native": "ACCEPT",
+      "rule": "NORM-PROC-4.4"
+    },
+    {
+      "caseId": "TSL-01",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "receiptObserved": "REJECT",
+      "profilePolicy": null,
+      "native": "REJECT",
+      "rule": "NORM-PROC-4.5"
+    },
+    {
+      "caseId": "TSL-02",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "receiptObserved": "REJECT",
+      "profilePolicy": "only 0x00 accepted (0x02 SUSPENDED)",
+      "native": "REJECT",
+      "rule": "NORM-PROC-4.5"
+    },
+    {
+      "caseId": "TSL-03",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "receiptObserved": "REJECT",
+      "profilePolicy": null,
+      "native": "REJECT",
+      "rule": "NORM-PROC-4.5"
+    },
+    {
+      "caseId": "TSL-04",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "receiptObserved": "REJECT",
+      "profilePolicy": null,
+      "native": "REJECT",
+      "rule": "NORM-PROC-4.5"
+    },
+    {
+      "caseId": "TSL-05",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "receiptObserved": "REJECT",
+      "profilePolicy": null,
+      "native": "REJECT",
+      "rule": "NORM-PROC-4.5"
+    },
+    {
+      "caseId": "TSL-06",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "receiptObserved": "REJECT",
+      "profilePolicy": null,
+      "native": "REJECT",
+      "rule": "NORM-PROC-4.5"
+    },
+    {
+      "caseId": "TSL-07",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "receiptObserved": "REJECT",
+      "profilePolicy": null,
+      "native": "REJECT",
+      "rule": "NORM-PROC-4.5"
+    },
+    {
+      "caseId": "TSL-08",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "receiptObserved": "REJECT",
+      "profilePolicy": null,
+      "native": "REJECT",
+      "rule": "NORM-PROC-4.5"
+    },
+    {
+      "caseId": "TSL-09",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "receiptObserved": "REJECT",
+      "profilePolicy": null,
+      "native": "REJECT",
+      "rule": "NORM-PROC-4.5"
+    },
+    {
+      "caseId": "TSL-10",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "receiptObserved": "REJECT",
+      "profilePolicy": "configured status-issuer trust",
+      "native": "REJECT",
+      "rule": "NORM-PROC-4.5"
+    },
+    {
+      "caseId": "TSL-11",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "receiptObserved": "REJECT",
+      "profilePolicy": null,
+      "native": "REJECT",
+      "rule": "NORM-PROC-4.5"
+    },
+    {
+      "caseId": "TSL-12",
+      "expected": "REJECT",
+      "observed": "NOT_SUPPORTED",
+      "receiptObserved": "NOT_SUPPORTED",
+      "profilePolicy": "status claim required",
+      "native": "ACCEPT",
+      "rule": "NORM-PROC-4.4a"
+    },
+    {
+      "caseId": "TSL-13",
+      "expected": "REJECT",
+      "observed": "DELEGATED_TO_CALLER",
+      "receiptObserved": "NOT_SUPPORTED",
+      "profilePolicy": null,
+      "native": "ERROR",
+      "rule": "NORM-PROC-4.4c"
+    },
+    {
+      "caseId": "TSL-14",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "receiptObserved": "REJECT",
+      "profilePolicy": "only 0x00 accepted (0x03 application-specific)",
+      "native": "REJECT",
+      "rule": "NORM-PROC-4.5"
+    },
+    {
+      "caseId": "TSL-15",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "receiptObserved": "REJECT",
+      "profilePolicy": null,
+      "native": "REJECT",
+      "rule": "NORM-PROC-4.5"
+    }
+  ]
+}

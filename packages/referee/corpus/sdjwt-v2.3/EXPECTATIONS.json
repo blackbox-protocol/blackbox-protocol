@@ -1,0 +1,440 @@
+{
+  "schema": "bbp-corpus-expectations-1",
+  "corpusId": "BBP-SDJWT-CORPUS-v2.3",
+  "preRegistration": "Written on 2026-11-14 (V23 round, Chair 71) BEFORE the v2.3 inputs were generated. Order: PROFILE-CF2-P3.json (one word reworded) was written and hashed first; these expectations were hashed second; tools/cf23-generate.ts ran afterwards and copied both files in byte for byte; the corpus was frozen with tools/cf-freeze.ts only. Case designs and expected results are those of v2.2, unchanged. No library was run. Clearance for grading is recorded in ../VERSIONS.md, not in this file.",
+  "specSourcesPresent": [
+    {
+      "id": "RFC9901",
+      "document": "RFC 9901, Selective Disclosure for JSON Web Tokens",
+      "edition": "RFC 9901 (November 2025)",
+      "url": "https://www.rfc-editor.org/rfc/rfc9901.txt",
+      "bytes": 177316,
+      "sha256": "fd4cb79184162fa7ef95f4f63abab8ee6d03c9a04c19b8f83758946464b284eb"
+    },
+    {
+      "id": "SDJWT-VC-26",
+      "document": "SD-JWT-based Verifiable Digital Credentials (SD-JWT VC)",
+      "edition": "draft-ietf-oauth-sd-jwt-vc-26",
+      "url": "https://www.ietf.org/archive/id/draft-ietf-oauth-sd-jwt-vc-26.txt",
+      "bytes": 168061,
+      "sha256": "9d492e0aaf9ccaa256fc8608712a3312f67b3da95ea2bf6288d8aaa12d652f30"
+    }
+  ],
+  "verificationProfile": {
+    "id": "CF2-P3",
+    "file": "PROFILE-CF2-P3.json",
+    "sha256": "28e9f6114215342420fa841a149f0f2797834180c2d8b6ca195e8938d3bb6e65",
+    "summary": "CF2-P3 as frozen in v2.2 (8eaa5bb8e194e082a430478c7f2cf88e795bdd13d9782f77fa2940d5ed2d79e0) with one restricted word in the trustedIssuer reason reworded; every value, the id and the file name are unchanged. Its appliesTo and provenance texts still name v2.2; they are copied unchanged."
+  },
+  "gradingSetIfCleared": [
+    "W1e-SDJWT-CORPUS-v1",
+    "BBP-SDJWT-CORPUS-v2.3",
+    "BBP-SDJWT-CORPUS-v2.1"
+  ],
+  "v1": {
+    "corpusId": "W1e-SDJWT-CORPUS-v1",
+    "expectations": "unchanged; registered in W1e-SDJWT-CORPUS-v1",
+    "corpusJsonSha256": "588437f4004205e99dcf6c449d17d699708c5386bf0e65a62a3b1a2a98de603f",
+    "pinnedBy": "sdjwt-v2/V1-PIN.json (referenced by hash; not copied into v2.2)",
+    "v1PinSha256": "af79c9711f5a0fb118ddbf9b671e1c095b3ed7a4f5d3928ea7eca7ce5a62739b"
+  },
+  "supersedes": {
+    "corpusId": "BBP-SDJWT-CORPUS-v2.2",
+    "commit": "2eb6d911a652e546da4395c825c46fc6c0c1ef0d",
+    "inputRoot": "226e896b2483a71f3996323d80661dee72b6b496265f2f31e67efd674332d1d6",
+    "expectationsSha256": "6cf015f5e826c000dcd86f9c17d26a15ace1175af36ea77b711ffecc5273cd37",
+    "freezeRoot": "d4422b5ec4a2f900ea5d657567a24ae935b4b20b3f074c0178a2c48610b59c9e",
+    "status": "SUPERSEDED by v2.3; its bytes are kept unchanged",
+    "reason": "v2.2 is reissued as v2.3 (Chair 71): the restricted word in the CF2-P3 trustedIssuer reason is reworded, the v2.2 supersedes.reason slip is corrected below, and the three multi-ground cases (CF2-D01, CF2-J01, CF2-V01) are labelled OVERDETERMINED with a declared primary ground. Case designs and expected results are unchanged."
+  },
+  "corrections": [
+    {
+      "of": "BBP-SDJWT-CORPUS-v2.2 EXPECTATIONS.json, field supersedes.reason",
+      "expectationsSha256": "6cf015f5e826c000dcd86f9c17d26a15ace1175af36ea77b711ffecc5273cd37",
+      "ruling": "Chair 69 (B2)",
+      "v22Text": "every v2 input carries a KB-JWT iat 24 h before the reference time. Under a 300 s window the 3 ACCEPT cases would fail and each of the 9 REJECT cases would gain a second rejection ground, so all 12 are affected.",
+      "correctedText": "every v2 input carries a KB-JWT iat 24 h before the reference time. Under a 300 s window the 3 ACCEPT cases would fail and each of the 9 REJECT cases would gain one further rejection ground (RFC 9901 Section 7.3 step 5.e), so all 12 are affected. 'A second rejection ground' was wrong for CF2-V01, which already had two recorded grounds, and, after the V22-CLOSE review, for CF2-D01 and CF2-J01."
+    }
+  ],
+  "v2": {
+    "corpusId": "BBP-SDJWT-CORPUS-v2",
+    "freezeRoot": "ad215b459e8816442a7f417a7ae3b083c2111e9ac13e541f065aa270aaa74234",
+    "status": "SUPERSEDED (by v2.2, which is in turn superseded by v2.3); bytes unchanged"
+  },
+  "v21": {
+    "corpusId": "BBP-SDJWT-CORPUS-v2.1",
+    "inputRoot": "8322665418bd0afa1a8ce95c738401f2eb7102b67044a5924abc4f0ce38c0d54",
+    "freezeRoot": "d68216f7a8f4871f7cfb217c954f7baad65ccdf00a5e1b7e2d075f0ad6c034ec",
+    "status": "unchanged; in the grading set; its KB-JWT iat (60 s before the reference time) already fits a 300 s window"
+  },
+  "changeFromV22": "Each v2.3 input is built exactly as its v2.2 case (tools/cf23-generate.ts repeats the tools/cf22-generate.ts construction) with the same salts, claims, headers, Disclosures and context.json, including the KB-JWT iat 1767311940. Only fresh ephemeral issuer and holder keys differ, so cnf.jwk, the signatures and sd_hash differ.",
+  "groundsReview": {
+    "document": "V22-CLOSE task 2 expectation review (CLOSE-02-EXPECTATION-REVIEW.md, held outside the repository)",
+    "sha256": "d556701bcb037a5d3cfcaca9d7f5b1f9aa64bf6f59a228367ba3135ab91dfc1c",
+    "rule": "A ground is a check in RFC 9901 Section 7.1 or 7.3, or in draft-ietf-oauth-sd-jwt-vc-26, that the input fails on its own. A later check that fails only because of the same field is a dependent consequence, not a ground."
+  },
+  "attributionLabels": {
+    "OVERDETERMINED": "more than one independent ground; REJECT cannot show which check fired. primaryGround is the registered specSource section; otherGrounds lists the rest.",
+    "SINGLE-GROUND": "exactly one independent ground (dependent consequences listed where they exist)",
+    "NO-GROUND (ACCEPT)": "no failing check was found"
+  },
+  "cases": [
+    {
+      "caseId": "CF2-D01",
+      "expected": "REJECT",
+      "profile": "CF2-P3",
+      "supersedesV22InputSha256": "1739515936418ea7653f6199819be423cf31b3e12dbcc2f0b11bccfe8f1de15f",
+      "specSource": {
+        "document": "RFC 9901, Selective Disclosure for JSON Web Tokens",
+        "edition": "RFC 9901",
+        "section": "7.1 step 3.c.ii.2",
+        "sha256": "fd4cb79184162fa7ef95f4f63abab8ee6d03c9a04c19b8f83758946464b284eb"
+      },
+      "supportingSections": [],
+      "derivation": "VERIFIER-STEP",
+      "basis": "claim name in an object-property Disclosure is _sd",
+      "specReference": "RFC 9901 Section 7.1 step 3.c.ii.2",
+      "attribution": "OVERDETERMINED",
+      "primaryGround": {
+        "document": "RFC 9901, Selective Disclosure for JSON Web Tokens",
+        "edition": "RFC 9901",
+        "section": "7.1 step 3.c.ii.2",
+        "sha256": "fd4cb79184162fa7ef95f4f63abab8ee6d03c9a04c19b8f83758946464b284eb"
+      },
+      "otherGrounds": [
+        {
+          "document": "RFC 9901, Selective Disclosure for JSON Web Tokens",
+          "edition": "RFC 9901",
+          "section": "7.1 step 3.c.ii.3",
+          "sha256": "fd4cb79184162fa7ef95f4f63abab8ee6d03c9a04c19b8f83758946464b284eb",
+          "basis": "under a literal reading: the disclosed claim name is _sd and the key _sd exists at that level by construction (whether _sd counts as a claim name that already exists is open for a Chair ruling)"
+        }
+      ]
+    },
+    {
+      "caseId": "CF2-D02",
+      "expected": "REJECT",
+      "profile": "CF2-P3",
+      "supersedesV22InputSha256": "668d714e717df0701554934463bef20eaada8d6d0293d4736e7f6cb4e28c473e",
+      "specSource": {
+        "document": "RFC 9901, Selective Disclosure for JSON Web Tokens",
+        "edition": "RFC 9901",
+        "section": "7.1 step 3.c.ii.2",
+        "sha256": "fd4cb79184162fa7ef95f4f63abab8ee6d03c9a04c19b8f83758946464b284eb"
+      },
+      "supportingSections": [],
+      "derivation": "VERIFIER-STEP",
+      "basis": "claim name in an object-property Disclosure is ...",
+      "specReference": "RFC 9901 Section 7.1 step 3.c.ii.2",
+      "attribution": "SINGLE-GROUND"
+    },
+    {
+      "caseId": "CF2-D03",
+      "expected": "ACCEPT",
+      "profile": "CF2-P3",
+      "supersedesV22InputSha256": "bdce25b465f8e35eaa6186d8bd3f3634a170969171b175bbcd8bfc1eb88995aa",
+      "specSource": {
+        "document": "RFC 9901, Selective Disclosure for JSON Web Tokens",
+        "edition": "RFC 9901",
+        "section": "7.1 step 3.c.iii",
+        "sha256": "fd4cb79184162fa7ef95f4f63abab8ee6d03c9a04c19b8f83758946464b284eb"
+      },
+      "supportingSections": [
+        {
+          "document": "RFC 9901, Selective Disclosure for JSON Web Tokens",
+          "edition": "RFC 9901",
+          "section": "4.2.2",
+          "sha256": "fd4cb79184162fa7ef95f4f63abab8ee6d03c9a04c19b8f83758946464b284eb"
+        },
+        {
+          "document": "RFC 9901, Selective Disclosure for JSON Web Tokens",
+          "edition": "RFC 9901",
+          "section": "4.2.4.2",
+          "sha256": "fd4cb79184162fa7ef95f4f63abab8ee6d03c9a04c19b8f83758946464b284eb"
+        },
+        {
+          "document": "RFC 9901, Selective Disclosure for JSON Web Tokens",
+          "edition": "RFC 9901",
+          "section": "7.3",
+          "sha256": "fd4cb79184162fa7ef95f4f63abab8ee6d03c9a04c19b8f83758946464b284eb"
+        }
+      ],
+      "derivation": "VERIFIER-STEP",
+      "basis": "two-element Disclosure referenced from an array element; all other checks pass under CF2-P3 (KB-JWT iat 60 s before the reference time)",
+      "specReference": "RFC 9901 Section 7.1 step 3.c.iii",
+      "attribution": "NO-GROUND (ACCEPT)"
+    },
+    {
+      "caseId": "CF2-D04",
+      "expected": "REJECT",
+      "profile": "CF2-P3",
+      "supersedesV22InputSha256": "ebc0708c3eed68e82c47461c22e5e14aa5344ebef6939cfe8af7ce89d6add30a",
+      "specSource": {
+        "document": "RFC 9901, Selective Disclosure for JSON Web Tokens",
+        "edition": "RFC 9901",
+        "section": "7.1 step 3.c.ii.1",
+        "sha256": "fd4cb79184162fa7ef95f4f63abab8ee6d03c9a04c19b8f83758946464b284eb"
+      },
+      "supportingSections": [],
+      "derivation": "VERIFIER-STEP",
+      "basis": "digest found in an object _sd array but the Disclosure is not a three-element array",
+      "specReference": "RFC 9901 Section 7.1 step 3.c.ii.1",
+      "attribution": "SINGLE-GROUND"
+    },
+    {
+      "caseId": "CF2-D05",
+      "expected": "ACCEPT",
+      "profile": "CF2-P3",
+      "supersedesV22InputSha256": "a06d72b78c771745e82cc80408c6bfc571a12a355b779e41e2f2b93bc82a2465",
+      "specSource": {
+        "document": "RFC 9901, Selective Disclosure for JSON Web Tokens",
+        "edition": "RFC 9901",
+        "section": "7.1 step 3.c.ii.5",
+        "sha256": "fd4cb79184162fa7ef95f4f63abab8ee6d03c9a04c19b8f83758946464b284eb"
+      },
+      "supportingSections": [
+        {
+          "document": "RFC 9901, Selective Disclosure for JSON Web Tokens",
+          "edition": "RFC 9901",
+          "section": "4.2.6",
+          "sha256": "fd4cb79184162fa7ef95f4f63abab8ee6d03c9a04c19b8f83758946464b284eb"
+        },
+        {
+          "document": "RFC 9901, Selective Disclosure for JSON Web Tokens",
+          "edition": "RFC 9901",
+          "section": "7.3",
+          "sha256": "fd4cb79184162fa7ef95f4f63abab8ee6d03c9a04c19b8f83758946464b284eb"
+        }
+      ],
+      "derivation": "VERIFIER-STEP",
+      "basis": "recursive Disclosure processed via the steps (*) and (**); all other checks pass under CF2-P3 (KB-JWT iat 60 s before the reference time)",
+      "specReference": "RFC 9901 Section 7.1 step 3.c.ii.5",
+      "attribution": "NO-GROUND (ACCEPT)"
+    },
+    {
+      "caseId": "CF2-D06",
+      "expected": "REJECT",
+      "profile": "CF2-P3",
+      "supersedesV22InputSha256": "675fdba0ad54364e4565070185766efebee25b0918e882756cfd0a07601c9e00",
+      "specSource": {
+        "document": "RFC 9901, Selective Disclosure for JSON Web Tokens",
+        "edition": "RFC 9901",
+        "section": "7.1 step 3.c.ii.1",
+        "sha256": "fd4cb79184162fa7ef95f4f63abab8ee6d03c9a04c19b8f83758946464b284eb"
+      },
+      "supportingSections": [],
+      "derivation": "VERIFIER-STEP",
+      "basis": "Disclosure referenced from an object _sd array is a four-element array",
+      "specReference": "RFC 9901 Section 7.1 step 3.c.ii.1",
+      "attribution": "SINGLE-GROUND"
+    },
+    {
+      "caseId": "CF2-D07",
+      "expected": "REJECT",
+      "profile": "CF2-P3",
+      "supersedesV22InputSha256": "165c1a900f38482f8759124eaedc0e6948b532f80cdd8e47f060f43613948af8",
+      "specSource": {
+        "document": "RFC 9901, Selective Disclosure for JSON Web Tokens",
+        "edition": "RFC 9901",
+        "section": "7.1 step 3.c.ii.3",
+        "sha256": "fd4cb79184162fa7ef95f4f63abab8ee6d03c9a04c19b8f83758946464b284eb"
+      },
+      "supportingSections": [
+        {
+          "document": "RFC 9901, Selective Disclosure for JSON Web Tokens",
+          "edition": "RFC 9901",
+          "section": "4.2.1",
+          "sha256": "fd4cb79184162fa7ef95f4f63abab8ee6d03c9a04c19b8f83758946464b284eb"
+        }
+      ],
+      "derivation": "VERIFIER-STEP",
+      "basis": "claim name already exists at the level of the _sd key",
+      "specReference": "RFC 9901 Section 7.1 step 3.c.ii.3",
+      "attribution": "SINGLE-GROUND"
+    },
+    {
+      "caseId": "CF2-H01",
+      "expected": "REJECT",
+      "profile": "CF2-P3",
+      "supersedesV22InputSha256": "6309c4b59d6de4e4036b8b01b0ee81f2363e900ebca889f4f1b65f36246ac6c1",
+      "specSource": {
+        "document": "RFC 9901, Selective Disclosure for JSON Web Tokens",
+        "edition": "RFC 9901",
+        "section": "7.1 step 2.d",
+        "sha256": "fd4cb79184162fa7ef95f4f63abab8ee6d03c9a04c19b8f83758946464b284eb"
+      },
+      "supportingSections": [
+        {
+          "document": "RFC 9901, Selective Disclosure for JSON Web Tokens",
+          "edition": "RFC 9901",
+          "section": "4.1.1",
+          "sha256": "fd4cb79184162fa7ef95f4f63abab8ee6d03c9a04c19b8f83758946464b284eb"
+        }
+      ],
+      "derivation": "VERIFIER-STEP",
+      "basis": "_sd_alg value is not understood (CF2-P3, as CF2-P1, understands sha-256 only)",
+      "specReference": "RFC 9901 Section 7.1 step 2.d",
+      "attribution": "SINGLE-GROUND",
+      "dependentConsequences": [
+        "RFC 9901 Section 7.1 step 3.a and step 5: no digest can be computed or matched with an unknown algorithm (follows from the same _sd_alg value)",
+        "RFC 9901 Section 7.3 step 5.g with Section 4.3.1: sd_hash uses the _sd_alg hash and cannot be computed (follows from the same _sd_alg value)"
+      ]
+    },
+    {
+      "caseId": "CF2-H02",
+      "expected": "ACCEPT",
+      "profile": "CF2-P3",
+      "supersedesV22InputSha256": "119871211361d12375e6abf7b01f686e377714f61cd95ccc11fb6c16f07613c4",
+      "specSource": {
+        "document": "RFC 9901, Selective Disclosure for JSON Web Tokens",
+        "edition": "RFC 9901",
+        "section": "4.1.1",
+        "sha256": "fd4cb79184162fa7ef95f4f63abab8ee6d03c9a04c19b8f83758946464b284eb"
+      },
+      "supportingSections": [
+        {
+          "document": "RFC 9901, Selective Disclosure for JSON Web Tokens",
+          "edition": "RFC 9901",
+          "section": "4.2.3",
+          "sha256": "fd4cb79184162fa7ef95f4f63abab8ee6d03c9a04c19b8f83758946464b284eb"
+        },
+        {
+          "document": "RFC 9901, Selective Disclosure for JSON Web Tokens",
+          "edition": "RFC 9901",
+          "section": "4.3.1",
+          "sha256": "fd4cb79184162fa7ef95f4f63abab8ee6d03c9a04c19b8f83758946464b284eb"
+        },
+        {
+          "document": "RFC 9901, Selective Disclosure for JSON Web Tokens",
+          "edition": "RFC 9901",
+          "section": "7.1",
+          "sha256": "fd4cb79184162fa7ef95f4f63abab8ee6d03c9a04c19b8f83758946464b284eb"
+        },
+        {
+          "document": "RFC 9901, Selective Disclosure for JSON Web Tokens",
+          "edition": "RFC 9901",
+          "section": "7.3",
+          "sha256": "fd4cb79184162fa7ef95f4f63abab8ee6d03c9a04c19b8f83758946464b284eb"
+        }
+      ],
+      "derivation": "VERIFIER-STEP",
+      "basis": "absent _sd_alg means the default sha-256; all other checks pass under CF2-P3 (KB-JWT iat 60 s before the reference time)",
+      "specReference": "RFC 9901 Section 4.1.1",
+      "attribution": "NO-GROUND (ACCEPT)"
+    },
+    {
+      "caseId": "CF2-J01",
+      "expected": "REJECT",
+      "profile": "CF2-P3",
+      "supersedesV22InputSha256": "41f159ab785d9048441d62545a03cea0eabe81a3679acfa326c46c9b48f4ddc1",
+      "specSource": {
+        "document": "RFC 9901, Selective Disclosure for JSON Web Tokens",
+        "edition": "RFC 9901",
+        "section": "7.1 step 2.a",
+        "sha256": "fd4cb79184162fa7ef95f4f63abab8ee6d03c9a04c19b8f83758946464b284eb"
+      },
+      "supportingSections": [
+        {
+          "document": "RFC 9901, Selective Disclosure for JSON Web Tokens",
+          "edition": "RFC 9901",
+          "section": "4.1",
+          "sha256": "fd4cb79184162fa7ef95f4f63abab8ee6d03c9a04c19b8f83758946464b284eb"
+        }
+      ],
+      "derivation": "VERIFIER-STEP",
+      "basis": "Issuer-signed JWT uses the none algorithm",
+      "specReference": "RFC 9901 Section 7.1 step 2.a",
+      "attribution": "OVERDETERMINED",
+      "primaryGround": {
+        "document": "RFC 9901, Selective Disclosure for JSON Web Tokens",
+        "edition": "RFC 9901",
+        "section": "7.1 step 2.a",
+        "sha256": "fd4cb79184162fa7ef95f4f63abab8ee6d03c9a04c19b8f83758946464b284eb"
+      },
+      "otherGrounds": [
+        {
+          "document": "RFC 9901, Selective Disclosure for JSON Web Tokens",
+          "edition": "RFC 9901",
+          "section": "7.1 step 2.b",
+          "sha256": "fd4cb79184162fa7ef95f4f63abab8ee6d03c9a04c19b8f83758946464b284eb",
+          "basis": "the signature part is empty, so no EdDSA signature by the configured issuer key exists"
+        }
+      ]
+    },
+    {
+      "caseId": "CF2-K01",
+      "expected": "REJECT",
+      "profile": "CF2-P3",
+      "supersedesV22InputSha256": "a988d0e0fe58e44ec27ab57e14c7e9efb2655585373751801f5e2f9c89f2f0ee",
+      "specSource": {
+        "document": "RFC 9901, Selective Disclosure for JSON Web Tokens",
+        "edition": "RFC 9901",
+        "section": "7.3 step 5.d",
+        "sha256": "fd4cb79184162fa7ef95f4f63abab8ee6d03c9a04c19b8f83758946464b284eb"
+      },
+      "supportingSections": [
+        {
+          "document": "RFC 9901, Selective Disclosure for JSON Web Tokens",
+          "edition": "RFC 9901",
+          "section": "4.3",
+          "sha256": "fd4cb79184162fa7ef95f4f63abab8ee6d03c9a04c19b8f83758946464b284eb"
+        }
+      ],
+      "derivation": "VERIFIER-STEP",
+      "basis": "KB-JWT typ is not kb+jwt (Key Binding required by CF2-P3); the KB-JWT iat is inside the window, so typ is the only KB-JWT defect",
+      "specReference": "RFC 9901 Section 7.3 step 5.d",
+      "attribution": "SINGLE-GROUND"
+    },
+    {
+      "caseId": "CF2-V01",
+      "expected": "REJECT",
+      "profile": "CF2-P3",
+      "supersedesV22InputSha256": "834bb3c0ebffec0855d901797552a317213a85a18efb195b6b4271a20d8bbd48",
+      "specSource": {
+        "document": "SD-JWT-based Verifiable Digital Credentials (SD-JWT VC)",
+        "edition": "draft-ietf-oauth-sd-jwt-vc-26",
+        "section": "2.2.2.3",
+        "sha256": "9d492e0aaf9ccaa256fc8608712a3312f67b3da95ea2bf6288d8aaa12d652f30"
+      },
+      "supportingSections": [
+        {
+          "document": "SD-JWT-based Verifiable Digital Credentials (SD-JWT VC)",
+          "edition": "draft-ietf-oauth-sd-jwt-vc-26",
+          "section": "2.2.1",
+          "sha256": "9d492e0aaf9ccaa256fc8608712a3312f67b3da95ea2bf6288d8aaa12d652f30"
+        },
+        {
+          "document": "SD-JWT-based Verifiable Digital Credentials (SD-JWT VC)",
+          "edition": "draft-ietf-oauth-sd-jwt-vc-26",
+          "section": "2.4",
+          "sha256": "9d492e0aaf9ccaa256fc8608712a3312f67b3da95ea2bf6288d8aaa12d652f30"
+        },
+        {
+          "document": "SD-JWT-based Verifiable Digital Credentials (SD-JWT VC)",
+          "edition": "draft-ietf-oauth-sd-jwt-vc-26",
+          "section": "2.5",
+          "sha256": "9d492e0aaf9ccaa256fc8608712a3312f67b3da95ea2bf6288d8aaa12d652f30"
+        }
+      ],
+      "derivation": "FORMAT-REQUIREMENT",
+      "basis": "vct is REQUIRED in an SD-JWT VC and is absent (Section 2.2.2.3; format requirement, flagged for review). Second ground, unchanged from CF2-P1: Section 2.5 requires rejection when the Issuer key is not validated by a permitted mechanism, and the configured key is neither mechanism defined there. The REJECT stays overdetermined; corpus v2.1 (CF2-V02 to V04) isolates each ground.",
+      "specReference": "draft-ietf-oauth-sd-jwt-vc-26 Section 2.2.2.3",
+      "attribution": "OVERDETERMINED",
+      "primaryGround": {
+        "document": "SD-JWT-based Verifiable Digital Credentials (SD-JWT VC)",
+        "edition": "draft-ietf-oauth-sd-jwt-vc-26",
+        "section": "2.2.2.3",
+        "sha256": "9d492e0aaf9ccaa256fc8608712a3312f67b3da95ea2bf6288d8aaa12d652f30"
+      },
+      "otherGrounds": [
+        {
+          "document": "SD-JWT-based Verifiable Digital Credentials (SD-JWT VC)",
+          "edition": "draft-ietf-oauth-sd-jwt-vc-26",
+          "section": "2.5",
+          "sha256": "9d492e0aaf9ccaa256fc8608712a3312f67b3da95ea2bf6288d8aaa12d652f30",
+          "basis": "the configured issuer key is not a key discovery mechanism permitted for this Issuer by policy (CF2-P3 vcIssuerKeyNote)"
+        }
+      ]
+    }
+  ]
+}

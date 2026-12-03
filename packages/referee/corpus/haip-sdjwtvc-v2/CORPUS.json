@@ -1,0 +1,69 @@
+{
+ "schema": "bbp-sdjwt-corpus-2",
+ "corpusId": "BBP-HAIP-SDJWTVC-CORPUS-v2",
+ "protocol": "HAIP 1.0 SD-JWT VC presentation validation by a Verifier (CF9-HAIP-P1)",
+ "composition": {
+  "cases": 11
+ },
+ "readOnly": "Read through loadFrozenCorpus() only. Any byte change fails closed.",
+ "signing": "Ephemeral P-256 TEST keys; only public material appears.",
+ "context": "context.json",
+ "profile": "PROFILE-CF9-HAIP-P1.md",
+ "cases": [
+  {
+   "caseId": "H-C01",
+   "input": "inputs/H-C01.txt",
+   "inputSha256": "33ab305ab7775542b95e44a9344998060a3da4d57050acbfce20f1b93eb1e4ea"
+  },
+  {
+   "caseId": "H-C02",
+   "input": "inputs/H-C02.txt",
+   "inputSha256": "c1512cceec85df07cae54ca35ae5b5d1575568d4d7f449241535d39c12631fb2"
+  },
+  {
+   "caseId": "H-01",
+   "input": "inputs/H-01.txt",
+   "inputSha256": "a16801aaacbd35ac78cbc6a209d61134815de721cf0cf5ad38c45abb47a2cb2c"
+  },
+  {
+   "caseId": "H-02",
+   "input": "inputs/H-02.txt",
+   "inputSha256": "e7831c3ace3217cfb1961f9f9131f7350ba16b40fa301a709f9e2286fe72b381"
+  },
+  {
+   "caseId": "H-03",
+   "input": "inputs/H-03.txt",
+   "inputSha256": "22e730391d5591d9585a7af46a296dfb3ec8b5dd2144bd27d9d5c32edaa06fef"
+  },
+  {
+   "caseId": "H-04",
+   "input": "inputs/H-04.txt",
+   "inputSha256": "08dbf6ee7cdc7ed308807f433612f327c09a8f45cdad7fabe1eddef6ac35a645"
+  },
+  {
+   "caseId": "H-05",
+   "input": "inputs/H-05.txt",
+   "inputSha256": "2e2b6f283a05f7bcd63f167a1dc9374c5ec7929c3345864cd242c70237772944"
+  },
+  {
+   "caseId": "H-06",
+   "input": "inputs/H-06.txt",
+   "inputSha256": "65d4bcd0cc893b6f96a449a80438be5d90a971dbfc36684551d9babcc9704e87"
+  },
+  {
+   "caseId": "H-07",
+   "input": "inputs/H-07.txt",
+   "inputSha256": "15357f33b4d5fe5c56c490838ed0c51755f6478761d963d4c0a49f4cad9a82d2"
+  },
+  {
+   "caseId": "H-08",
+   "input": "inputs/H-08.txt",
+   "inputSha256": "f8d86b35334191703e565506cb0766adb5f5a78e858de05f56f91a8614384be6"
+  },
+  {
+   "caseId": "H-09",
+   "input": "inputs/H-09.txt",
+   "inputSha256": "9904e2dbdc01398c0654cdcbeef085b7dbaa4555152d6784a74811b999bf8f0f"
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "schema": "bbp-sdjwt-corpus-2",
+ "corpusId": "BBP-MDOC-ISSUERAUTH-CORPUS-v2",
+ "protocol": "mdoc reader issuer data authentication (CF15-MDOC-P2, Annex B certificates; ISO/IEC 18013-5:2021 9.3.1 + 9.3.3)",
+ "composition": {
+  "cases": 13
+ },
+ "readOnly": "Read through loadFrozenCorpus() only. Any byte change fails closed.",
+ "signing": "OpenSSL P-256 TEST keys, never in the corpus.",
+ "context": "context.json",
+ "profile": "PROFILE-CF15-MDOC-P2.md",
+ "cases": [
+  {
+   "caseId": "MD-C01",
+   "input": "inputs/MD-C01.txt",
+   "inputSha256": "b170d8830e7f08fc89652901825b8388cb5287815b64e742dfa555078b336de6"
+  },
+  {
+   "caseId": "MD-C02",
+   "input": "inputs/MD-C02.txt",
+   "inputSha256": "e53c3ba14965d52dd9f9dc2b481b5efab3fc3ce699d8e4c9959a124f2984062d"
+  },
+  {
+   "caseId": "MD-C03",
+   "input": "inputs/MD-C03.txt",
+   "inputSha256": "e9fe7b0d786bc14e43856379c3d6ef8c6629d11d6f9b67cba88dba4dc577e838"
+  },
+  {
+   "caseId": "MD-01",
+   "input": "inputs/MD-01.txt",
+   "inputSha256": "28a20aa345da9b02b22be2256757365bf9eef8ac65dc8e50fffb827d7713031d"
+  },
+  {
+   "caseId": "MD-02",
+   "input": "inputs/MD-02.txt",
+   "inputSha256": "72e1601b51e16141d68edd687b972474716aee0039ff3732a888c20f888ecb75"
+  },
+  {
+   "caseId": "MD-03",
+   "input": "inputs/MD-03.txt",
+   "inputSha256": "6778e332963c9e96195bc091800ed6f3e3277628c0bac614d1224ebe62f3fdc1"
+  },
+  {
+   "caseId": "MD-04",
+   "input": "inputs/MD-04.txt",
+   "inputSha256": "6245f13bcb5ee01d02fd71dc702b35e0afeeadd695644ee7f267a0c0b81d621d"
+  },
+  {
+   "caseId": "MD-05",
+   "input": "inputs/MD-05.txt",
+   "inputSha256": "31bb7752d454f19b2d3af15ea06671092a7cbec0b7134e9e65b08a64d1b7226e"
+  },
+  {
+   "caseId": "MD-06",
+   "input": "inputs/MD-06.txt",
+   "inputSha256": "0c633401334114ec9ca2a0bd278a687d8c6051b2471e19f7dce6009dfa6b0573"
+  },
+  {
+   "caseId": "MD-07",
+   "input": "inputs/MD-07.txt",
+   "inputSha256": "bb1d9cda6c83868f870cd654588db99330214a4bda778023c46c0acb6b423423"
+  },
+  {
+   "caseId": "MD-08",
+   "input": "inputs/MD-08.txt",
+   "inputSha256": "d9c4a0b56f6a5d41e7cf08bb1bd29e3914a94459e867040347276e07e038331a"
+  },
+  {
+   "caseId": "MD-09",
+   "input": "inputs/MD-09.txt",
+   "inputSha256": "0af662d50656e4304cb55b4645d1eb1a149ccd1424256d9e1c72a0240f73ec87"
+  },
+  {
+   "caseId": "MD-10",
+   "input": "inputs/MD-10.txt",
+   "inputSha256": "7e27c0089ac7c0832902540dd3bde46f60ceaf05128db1552ccc5c0c8724ed60"
+  }
+ ]
+}

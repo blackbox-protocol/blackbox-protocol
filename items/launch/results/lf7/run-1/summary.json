@@ -1,0 +1,496 @@
+{
+ "registeredIn": "LF7-JVM-ADAPTERS-PREREG.md base + A1 + addendum + A2; Chair CLEAR FOR COMPARATOR EXECUTION",
+ "corpusId": "BBP-SDJWT-CORPUS-v2.3",
+ "armStopped": {},
+ "results": {
+  "jvm-eudi-kotlin": {
+   "status": "COMPLETE",
+   "artifactDrift": false,
+   "invoked": 12,
+   "notExecutable": [
+    {
+     "caseId": "CF2-V02",
+     "corpus": "BBP-SDJWT-CORPUS-v2.1",
+     "criterion": "LF7 A2 LF7-06: the registered configuration cannot supply the issuer key from issuer metadata; adapter not invoked; no native observation"
+    },
+    {
+     "caseId": "CF2-V03",
+     "corpus": "BBP-SDJWT-CORPUS-v2.1",
+     "criterion": "LF7 A2 LF7-06: the registered configuration cannot supply the issuer key from issuer metadata; adapter not invoked; no native observation"
+    },
+    {
+     "caseId": "CF2-V04",
+     "corpus": "BBP-SDJWT-CORPUS-v2.1",
+     "criterion": "LF7 A2 LF7-06: the registered configuration cannot supply the issuer key from issuer metadata; adapter not invoked; no native observation"
+    }
+   ],
+   "notSupported": [
+    {
+     "caseId": "CF2-V01",
+     "expected": "REJECT",
+     "observed": "NOT_SUPPORTED",
+     "native": "REJECT",
+     "rule": "LF7.4"
+    }
+   ],
+   "inconclusive": [],
+   "eligibleObservations": 11,
+   "observedAgreement": 8,
+   "ordinaryRejectGrading": {
+    "denominator": 8,
+    "matching": 8
+   },
+   "acceptCases": [
+    {
+     "caseId": "CF2-D03",
+     "observed": "REJECT",
+     "failure": true
+    },
+    {
+     "caseId": "CF2-D05",
+     "observed": "REJECT",
+     "failure": true
+    },
+    {
+     "caseId": "CF2-H02",
+     "observed": "REJECT",
+     "failure": true
+    }
+   ],
+   "pairH01H02": {
+    "h01": "REJECT",
+    "h02": "REJECT",
+    "discriminates": false
+   },
+   "j01Note": "LF7-04: a matching REJECT on CF2-J01 earns outcome credit only, never algorithm-policy enforcement credit",
+   "planId": "TEST-LF7-jvm-eudi-kotlin-BBP-SDJWT-CORPUS-v2.3",
+   "pin": "ef4deea57f7930e984d553587319227251cfb2bdaf07ae0cd5aa47142984e65c",
+   "receiptSha256": "49E53098DA7F6602551D7795C6767E75AB712777EA09141908FE3BF076806873",
+   "testSignerPublicKey": "8c3dcfed376dc910409454a94a46278c5296c61d211c9f1de01be5f07b080e70",
+   "recheckValid": true,
+   "recheckReasons": [],
+   "cases": [
+    {
+     "caseId": "CF2-D01",
+     "expected": "REJECT",
+     "observed": "REJECT",
+     "native": "REJECT",
+     "rule": "LF7.3"
+    },
+    {
+     "caseId": "CF2-D02",
+     "expected": "REJECT",
+     "observed": "REJECT",
+     "native": "REJECT",
+     "rule": "LF7.3"
+    },
+    {
+     "caseId": "CF2-D03",
+     "expected": "ACCEPT",
+     "observed": "REJECT",
+     "native": "REJECT",
+     "rule": "LF7.3"
+    },
+    {
+     "caseId": "CF2-D04",
+     "expected": "REJECT",
+     "observed": "REJECT",
+     "native": "REJECT",
+     "rule": "LF7.3"
+    },
+    {
+     "caseId": "CF2-D05",
+     "expected": "ACCEPT",
+     "observed": "REJECT",
+     "native": "REJECT",
+     "rule": "LF7.3"
+    },
+    {
+     "caseId": "CF2-D06",
+     "expected": "REJECT",
+     "observed": "REJECT",
+     "native": "REJECT",
+     "rule": "LF7.3"
+    },
+    {
+     "caseId": "CF2-D07",
+     "expected": "REJECT",
+     "observed": "REJECT",
+     "native": "REJECT",
+     "rule": "LF7.3"
+    },
+    {
+     "caseId": "CF2-H01",
+     "expected": "REJECT",
+     "observed": "REJECT",
+     "native": "REJECT",
+     "rule": "LF7.3"
+    },
+    {
+     "caseId": "CF2-H02",
+     "expected": "ACCEPT",
+     "observed": "REJECT",
+     "native": "REJECT",
+     "rule": "LF7.3"
+    },
+    {
+     "caseId": "CF2-J01",
+     "expected": "REJECT",
+     "observed": "REJECT",
+     "native": "REJECT",
+     "rule": "LF7.3"
+    },
+    {
+     "caseId": "CF2-K01",
+     "expected": "REJECT",
+     "observed": "REJECT",
+     "native": "REJECT",
+     "rule": "LF7.3"
+    },
+    {
+     "caseId": "CF2-V01",
+     "expected": "REJECT",
+     "observed": "NOT_SUPPORTED",
+     "native": "REJECT",
+     "rule": "LF7.4"
+    }
+   ]
+  },
+  "jvm-waltid": {
+   "status": "COMPLETE",
+   "artifactDrift": false,
+   "invoked": 12,
+   "notExecutable": [
+    {
+     "caseId": "CF2-V02",
+     "corpus": "BBP-SDJWT-CORPUS-v2.1",
+     "criterion": "LF7 A2 LF7-06: the registered configuration cannot supply the issuer key from issuer metadata; adapter not invoked; no native observation"
+    },
+    {
+     "caseId": "CF2-V03",
+     "corpus": "BBP-SDJWT-CORPUS-v2.1",
+     "criterion": "LF7 A2 LF7-06: the registered configuration cannot supply the issuer key from issuer metadata; adapter not invoked; no native observation"
+    },
+    {
+     "caseId": "CF2-V04",
+     "corpus": "BBP-SDJWT-CORPUS-v2.1",
+     "criterion": "LF7 A2 LF7-06: the registered configuration cannot supply the issuer key from issuer metadata; adapter not invoked; no native observation"
+    }
+   ],
+   "notSupported": [
+    {
+     "caseId": "CF2-K01",
+     "expected": "REJECT",
+     "observed": "NOT_SUPPORTED",
+     "native": "ACCEPT",
+     "rule": "LF7.4"
+    },
+    {
+     "caseId": "CF2-V01",
+     "expected": "REJECT",
+     "observed": "NOT_SUPPORTED",
+     "native": "ACCEPT",
+     "rule": "LF7.4"
+    }
+   ],
+   "inconclusive": [],
+   "eligibleObservations": 10,
+   "observedAgreement": 5,
+   "ordinaryRejectGrading": {
+    "denominator": 7,
+    "matching": 3
+   },
+   "acceptCases": [
+    {
+     "caseId": "CF2-D03",
+     "observed": "REJECT",
+     "failure": true
+    },
+    {
+     "caseId": "CF2-D05",
+     "observed": "ACCEPT",
+     "failure": false
+    },
+    {
+     "caseId": "CF2-H02",
+     "observed": "ACCEPT",
+     "failure": false
+    }
+   ],
+   "pairH01H02": {
+    "h01": "ACCEPT",
+    "h02": "ACCEPT",
+    "discriminates": false
+   },
+   "j01Note": "LF7-04: a matching REJECT on CF2-J01 earns outcome credit only, never algorithm-policy enforcement credit",
+   "planId": "TEST-LF7-jvm-waltid-BBP-SDJWT-CORPUS-v2.3",
+   "pin": "810ac6651d953791378ee3c5a629b01c2c5bc60fb98885e0dde6de0e7c234a5e",
+   "receiptSha256": "EC729B868C745EF5FE3995D0677D100FC29101157BBB532D071B5CE996F8BBA3",
+   "testSignerPublicKey": "8c3dcfed376dc910409454a94a46278c5296c61d211c9f1de01be5f07b080e70",
+   "recheckValid": true,
+   "recheckReasons": [],
+   "cases": [
+    {
+     "caseId": "CF2-D01",
+     "expected": "REJECT",
+     "observed": "ACCEPT",
+     "native": "ACCEPT",
+     "rule": "LF7.5"
+    },
+    {
+     "caseId": "CF2-D02",
+     "expected": "REJECT",
+     "observed": "ACCEPT",
+     "native": "ACCEPT",
+     "rule": "LF7.5"
+    },
+    {
+     "caseId": "CF2-D03",
+     "expected": "ACCEPT",
+     "observed": "REJECT",
+     "native": "REJECT",
+     "rule": "LF7.3"
+    },
+    {
+     "caseId": "CF2-D04",
+     "expected": "REJECT",
+     "observed": "REJECT",
+     "native": "REJECT",
+     "rule": "LF7.3"
+    },
+    {
+     "caseId": "CF2-D05",
+     "expected": "ACCEPT",
+     "observed": "ACCEPT",
+     "native": "ACCEPT",
+     "rule": "LF7.5"
+    },
+    {
+     "caseId": "CF2-D06",
+     "expected": "REJECT",
+     "observed": "REJECT",
+     "native": "REJECT",
+     "rule": "LF7.3"
+    },
+    {
+     "caseId": "CF2-D07",
+     "expected": "REJECT",
+     "observed": "ACCEPT",
+     "native": "ACCEPT",
+     "rule": "LF7.5"
+    },
+    {
+     "caseId": "CF2-H01",
+     "expected": "REJECT",
+     "observed": "ACCEPT",
+     "native": "ACCEPT",
+     "rule": "LF7.5"
+    },
+    {
+     "caseId": "CF2-H02",
+     "expected": "ACCEPT",
+     "observed": "ACCEPT",
+     "native": "ACCEPT",
+     "rule": "LF7.5"
+    },
+    {
+     "caseId": "CF2-J01",
+     "expected": "REJECT",
+     "observed": "REJECT",
+     "native": "REJECT",
+     "rule": "LF7.3"
+    },
+    {
+     "caseId": "CF2-K01",
+     "expected": "REJECT",
+     "observed": "NOT_SUPPORTED",
+     "native": "ACCEPT",
+     "rule": "LF7.4"
+    },
+    {
+     "caseId": "CF2-V01",
+     "expected": "REJECT",
+     "observed": "NOT_SUPPORTED",
+     "native": "ACCEPT",
+     "rule": "LF7.4"
+    }
+   ]
+  },
+  "jvm-an SD-JWT library (held for disclosure)": {
+   "status": "COMPLETE",
+   "artifactDrift": false,
+   "invoked": 12,
+   "notExecutable": [
+    {
+     "caseId": "CF2-V02",
+     "corpus": "BBP-SDJWT-CORPUS-v2.1",
+     "criterion": "LF7 A2 LF7-06: the registered configuration cannot supply the issuer key from issuer metadata; adapter not invoked; no native observation"
+    },
+    {
+     "caseId": "CF2-V03",
+     "corpus": "BBP-SDJWT-CORPUS-v2.1",
+     "criterion": "LF7 A2 LF7-06: the registered configuration cannot supply the issuer key from issuer metadata; adapter not invoked; no native observation"
+    },
+    {
+     "caseId": "CF2-V04",
+     "corpus": "BBP-SDJWT-CORPUS-v2.1",
+     "criterion": "LF7 A2 LF7-06: the registered configuration cannot supply the issuer key from issuer metadata; adapter not invoked; no native observation"
+    }
+   ],
+   "notSupported": [
+    {
+     "caseId": "CF2-J01",
+     "expected": "REJECT",
+     "observed": "NOT_SUPPORTED",
+     "native": "ACCEPT",
+     "rule": "LF7.4"
+    },
+    {
+     "caseId": "CF2-K01",
+     "expected": "REJECT",
+     "observed": "NOT_SUPPORTED",
+     "native": "ACCEPT",
+     "rule": "LF7.4"
+    },
+    {
+     "caseId": "CF2-V01",
+     "expected": "REJECT",
+     "observed": "NOT_SUPPORTED",
+     "native": "ACCEPT",
+     "rule": "LF7.4"
+    }
+   ],
+   "inconclusive": [],
+   "eligibleObservations": 9,
+   "observedAgreement": 8,
+   "ordinaryRejectGrading": {
+    "denominator": 6,
+    "matching": 5
+   },
+   "acceptCases": [
+    {
+     "caseId": "CF2-D03",
+     "observed": "ACCEPT",
+     "failure": false
+    },
+    {
+     "caseId": "CF2-D05",
+     "observed": "ACCEPT",
+     "failure": false
+    },
+    {
+     "caseId": "CF2-H02",
+     "observed": "ACCEPT",
+     "failure": false
+    }
+   ],
+   "pairH01H02": {
+    "h01": "REJECT",
+    "h02": "ACCEPT",
+    "discriminates": true
+   },
+   "j01Note": "LF7-04: a matching REJECT on CF2-J01 earns outcome credit only, never algorithm-policy enforcement credit",
+   "planId": "TEST-LF7-jvm-an SD-JWT library (held for disclosure)-BBP-SDJWT-CORPUS-v2.3",
+   "pin": "480ebab0ab2c35b744de7668f456cd18144bd5b624a924872118a09957a0e067",
+   "receiptSha256": "051692128BAC4A401B2BC01A1CB6B429A14FFD54A4E16E73C004C379C0360CE7",
+   "testSignerPublicKey": "8c3dcfed376dc910409454a94a46278c5296c61d211c9f1de01be5f07b080e70",
+   "recheckValid": true,
+   "recheckReasons": [],
+   "cases": [
+    {
+     "caseId": "CF2-D01",
+     "expected": "REJECT",
+     "observed": "REJECT",
+     "native": "REJECT",
+     "rule": "LF7.3"
+    },
+    {
+     "caseId": "CF2-D02",
+     "expected": "REJECT",
+     "observed": "REJECT",
+     "native": "REJECT",
+     "rule": "LF7.3"
+    },
+    {
+     "caseId": "CF2-D03",
+     "expected": "ACCEPT",
+     "observed": "ACCEPT",
+     "native": "ACCEPT",
+     "rule": "LF7.5"
+    },
+    {
+     "caseId": "CF2-D04",
+     "expected": "REJECT",
+     "observed": "REJECT",
+     "native": "REJECT",
+     "rule": "LF7.3"
+    },
+    {
+     "caseId": "CF2-D05",
+     "expected": "ACCEPT",
+     "observed": "ACCEPT",
+     "native": "ACCEPT",
+     "rule": "LF7.5"
+    },
+    {
+     "caseId": "CF2-D06",
+     "expected": "REJECT",
+     "observed": "REJECT",
+     "native": "REJECT",
+     "rule": "LF7.3"
+    },
+    {
+     "caseId": "CF2-D07",
+     "expected": "REJECT",
+     "observed": "ACCEPT",
+     "native": "ACCEPT",
+     "rule": "LF7.5"
+    },
+    {
+     "caseId": "CF2-H01",
+     "expected": "REJECT",
+     "observed": "REJECT",
+     "native": "REJECT",
+     "rule": "LF7.3"
+    },
+    {
+     "caseId": "CF2-H02",
+     "expected": "ACCEPT",
+     "observed": "ACCEPT",
+     "native": "ACCEPT",
+     "rule": "LF7.5"
+    },
+    {
+     "caseId": "CF2-J01",
+     "expected": "REJECT",
+     "observed": "NOT_SUPPORTED",
+     "native": "ACCEPT",
+     "rule": "LF7.4"
+    },
+    {
+     "caseId": "CF2-K01",
+     "expected": "REJECT",
+     "observed": "NOT_SUPPORTED",
+     "native": "ACCEPT",
+     "rule": "LF7.4"
+    },
+    {
+     "caseId": "CF2-V01",
+     "expected": "REJECT",
+     "observed": "NOT_SUPPORTED",
+     "native": "ACCEPT",
+     "rule": "LF7.4"
+    }
+   ]
+  }
+ },
+ "scopeNotes": [
+  "each arm is one library's path; not a comparison; no ranking",
+  "an SD-JWT library (held for disclosure): ACCEPT = parsed and decoded, never verified",
+  "waltid has no Key Binding and ignores _sd_alg (fixed SHA-256): H01 predicted ACCEPT",
+  "Kotlin uses its own system clock; no v2.x case is time-based",
+  "NOT_EXECUTABLE entries have no receipt entry (receipt debt R4); their classification lives in this record only",
+  "a matching REJECT is not shown to be for the registered reason",
+  "corpus written by Black Box; TEST keys; TEST receipt key"
+ ]
+}

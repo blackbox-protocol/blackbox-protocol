@@ -1,0 +1,59 @@
+{
+ "schema": "bbp-sdjwt-corpus-2",
+ "corpusId": "BBP-WRP-IDENTIFIER-CORPUS-v1",
+ "protocol": "WRP identifier validation (CF12-RP2-P1; ETSI TS 119 475 V1.2.1 Annex A, Tables 2 and 4, 6.1.3)",
+ "composition": {
+  "cases": 9
+ },
+ "readOnly": "Read through loadFrozenCorpus() only. Any byte change fails closed.",
+ "signing": "OpenSSL P-256 TEST keys, never in the corpus.",
+ "context": "context.json",
+ "profile": "PROFILE-CF12-RP2-P1.md",
+ "cases": [
+  {
+   "caseId": "ID-C01",
+   "input": "inputs/ID-C01.json",
+   "inputSha256": "2903028b7ba0317a5261ef959855b5aec5d73d25a6459118fda28bb4e8a30f34"
+  },
+  {
+   "caseId": "ID-C02",
+   "input": "inputs/ID-C02.json",
+   "inputSha256": "1d0e96b5424179706851fd97e55da40872894d536313fec1f198a085278800ef"
+  },
+  {
+   "caseId": "ID-C03",
+   "input": "inputs/ID-C03.json",
+   "inputSha256": "f001bcde05d8f15fc0c3151295ba918a66d6cba4f2bad64e5e3912cb8c850996"
+  },
+  {
+   "caseId": "ID-C04",
+   "input": "inputs/ID-C04.json",
+   "inputSha256": "cb8dc094a35e04f437f2981f615f1d22ea95e1091c97fc83a70552f37e7574bc"
+  },
+  {
+   "caseId": "ID-01",
+   "input": "inputs/ID-01.json",
+   "inputSha256": "1f010a5f4feb4ff53fdcfd451cec5ce65b054f77512831a21899b5748fd08ed1"
+  },
+  {
+   "caseId": "ID-02",
+   "input": "inputs/ID-02.json",
+   "inputSha256": "fd5d22491ea8d302107fa76628279939f53c3677eafb7cdc5ffeab033684d616"
+  },
+  {
+   "caseId": "ID-03",
+   "input": "inputs/ID-03.json",
+   "inputSha256": "5a7c49313575face2597b1bb6da890704d4d083ad2e1e6969219e0ed8fb7b40c"
+  },
+  {
+   "caseId": "ID-04",
+   "input": "inputs/ID-04.json",
+   "inputSha256": "35a828e21f071cb8658f29fbe972569a82a5341a995106eeeb21dc382f0aa847"
+  },
+  {
+   "caseId": "ID-05",
+   "input": "inputs/ID-05.json",
+   "inputSha256": "799dcd790cc9f082852d248aeeef40071406218f782b039f84ea7939cb0667cd"
+  }
+ ]
+}

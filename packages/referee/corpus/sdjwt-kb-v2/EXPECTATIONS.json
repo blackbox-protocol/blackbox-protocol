@@ -1,0 +1,32 @@
+{
+ "schema": "bb-corpus-expectations-1",
+ "corpusId": "BBP-SDJWT-KB-CORPUS-v2",
+ "profile": "CF3-KB-P2",
+ "specSource": { "document": "RFC 9901, Selective Disclosure for JSON Web Tokens", "sha256": "fd4cb79184162fa7ef95f4f63abab8ee6d03c9a04c19b8f83758946464b284eb" },
+ "context": "context.json: aud, nonce, referenceTimeUtc 2026-01-02T00:00:00Z (as KB-v1); keys.public.json: issuer (Ed25519), holder (P-256), other (P-256), holder384 (P-384)",
+ "cases": [
+  { "caseId": "KB2-C01", "expected": "ACCEPT", "checks": [], "section": "7.3", "basis": "both Disclosures presented, valid ES256 KB-JWT (control)" },
+  { "caseId": "KB2-C02", "expected": "ACCEPT", "checks": [], "section": "4.3.1", "basis": "one of two Disclosures presented; sd_hash over exactly that presentation (control)" },
+  { "caseId": "KB2-C03", "expected": "ACCEPT", "checks": [], "section": "7.3 step 5.e", "basis": "KB-JWT iat exactly 300 s before the reference time (inside the window boundary; control)" },
+  { "caseId": "KB2-C04", "expected": "ACCEPT", "checks": [], "section": "7.3 step 5.e", "basis": "KB-JWT iat exactly 300 s after the reference time (inside the window boundary; control)" },
+  { "caseId": "KB2-C05", "expected": "ACCEPT", "checks": [], "section": "4.3", "basis": "no Disclosure presented; sd_hash over the issuer JWT and '~' (control)" },
+  { "caseId": "KB2-01", "expected": "REJECT", "checks": ["KB_REQUIRED"], "section": "7.3 step 2", "basis": "SD-JWT without a KB-JWT" },
+  { "caseId": "KB2-02", "expected": "REJECT", "checks": ["KB_KEY_FROM_CNF"], "reason": "CNF_ABSENT", "section": "7.3 step 5.a", "basis": "issuer JWT without cnf; KB-JWT signed by the holder key" },
+  { "caseId": "KB2-03", "expected": "REJECT", "checks": ["KB_ALG_NONE"], "section": "7.3 step 5.b", "basis": "KB-JWT alg none, empty signature" },
+  { "caseId": "KB2-04", "expected": "REJECT", "checks": ["KB_SIGNATURE"], "section": "7.3 step 5.c", "basis": "KB-JWT signed by another P-256 key" },
+  { "caseId": "KB2-05", "expected": "REJECT", "checks": ["KB_SIGNATURE"], "section": "7.3 step 5.c", "basis": "KB-JWT signature first byte flipped" },
+  { "caseId": "KB2-06", "expected": "REJECT", "checks": ["KB_TYP"], "section": "7.3 step 5.d", "basis": "KB-JWT header without typ" },
+  { "caseId": "KB2-07", "expected": "REJECT", "checks": ["KB_IAT_WINDOW"], "section": "7.3 step 5.e", "basis": "KB-JWT iat 3600 s before the reference time" },
+  { "caseId": "KB2-08", "expected": "REJECT", "checks": ["KB_IAT_WINDOW"], "section": "7.3 step 5.e", "basis": "KB-JWT iat 3600 s after the reference time" },
+  { "caseId": "KB2-09", "expected": "REJECT", "checks": ["KB_NONCE"], "section": "7.3 step 5.f", "basis": "nonce differs from context" },
+  { "caseId": "KB2-10", "expected": "REJECT", "checks": ["KB_AUDIENCE"], "section": "7.3 step 5.f", "basis": "aud differs from context" },
+  { "caseId": "KB2-11", "expected": "REJECT", "checks": ["KB_SD_HASH"], "section": "7.3 step 5.g", "basis": "one Disclosure presented, sd_hash over both" },
+  { "caseId": "KB2-12", "expected": "REJECT", "checks": ["KB_SD_HASH"], "section": "7.3 step 5.g", "basis": "KB-JWT without sd_hash" },
+  { "caseId": "KB2-13", "expected": "REJECT", "checks": ["KB_SD_HASH"], "section": "7.3 step 5.g", "basis": "a Disclosure inserted after the KB-JWT was made" },
+  { "caseId": "KB2-14", "expected": "REJECT", "checks": ["KB_NONCE"], "section": "4.3", "basis": "KB-JWT without nonce" },
+  { "caseId": "KB2-15", "expected": "REJECT", "checks": ["KB_KEY_FROM_CNF"], "reason": "CNF_NO_JWK", "section": "7.3 step 5.a", "basis": "cnf has only kid (no jwk); the profile resolves no kid; KB-JWT validly signed by the holder key (45 note 1)" },
+  { "caseId": "KB2-16", "expected": "REJECT", "checks": ["KB_KEY_TYPE"], "class": "TEST-PROFILE POLICY", "section": "7.3 step 5.b", "basis": "cnf.jwk is a P-384 key and the KB-JWT is a valid ES384 signature under it: outside the profile's P-256 / ES256 (45 note 1)" },
+  { "caseId": "KB2-17", "expected": "REJECT", "checks": ["KB_KEY_FROM_CNF"], "reason": "CNF_MALFORMED", "section": "7.3 step 5.a", "basis": "cnf.jwk is kty EC crv P-256 without y: not a usable key (45 note 2; classification registered in PROFILE-CF3-KB-P2.md)" }
+ ],
+ "dependencyRule": "when KB_KEY_FROM_CNF fails, KB_SIGNATURE and KB_KEY_TYPE are not evaluated (no key)"
+}

@@ -1,0 +1,16 @@
+{
+  "preregSha256": "8e2daad44adae1083afb040b3ffdec9fe5eabf124ea083e037ae6dd65e75ebe7",
+  "caseChecksSha256": "29c4c45f3f2b6fbe4673b1c1405cc69d45bb16202234994ca6309b1a5ea360f4",
+  "adapterFiles": [
+    {
+      "artifact": "adapters/python-sd-jwt-adapter.py",
+      "committed": "packages/referee/adapters/lf2/py/python-sd-jwt-adapter.py",
+      "sha256": "31abe2b257895ea0162881dcd8cb7adb90d91c1a208e1ea34a11c6be77731dfb"
+    },
+    {
+      "artifact": "py/requirements.lock",
+      "committed": "packages/referee/adapters/lf2/py/requirements.lock",
+      "sha256": "ac50efeaf99480d25d1bb4c5f84feb92aae9a157d3a863a6b312c09fc04d0553"
+    }
+  ]
+}

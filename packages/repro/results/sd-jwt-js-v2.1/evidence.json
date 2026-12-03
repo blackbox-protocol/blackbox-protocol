@@ -1,0 +1,108 @@
+{
+  "plan": {
+    "schema": "BB-PLAN-2",
+    "planId": "TEST-LF2-sd-jwt-js-BBP-SDJWT-CORPUS-v2.1",
+    "tests": [
+      {
+        "id": "CF2-V02",
+        "target": "@sd-jwt/core@0.19.0#BBP-SDJWT-CORPUS-v2.1/CF2-V02",
+        "expected": "ACCEPT"
+      },
+      {
+        "id": "CF2-V03",
+        "target": "@sd-jwt/core@0.19.0#BBP-SDJWT-CORPUS-v2.1/CF2-V03",
+        "expected": "REJECT"
+      },
+      {
+        "id": "CF2-V04",
+        "target": "@sd-jwt/core@0.19.0#BBP-SDJWT-CORPUS-v2.1/CF2-V04",
+        "expected": "REJECT"
+      }
+    ],
+    "components": [
+      {
+        "logical_name": "sd-jwt-js:js/sd-jwt-js-adapter.mjs",
+        "artifact_path": "js/sd-jwt-js-adapter.mjs",
+        "artifact_sha256": "1c2e75178800532a430f6482a067cf65582a406568593b4b94223159b6039104",
+        "byte_length": 4654
+      },
+      {
+        "logical_name": "sd-jwt-js:js/package-lock.json",
+        "artifact_path": "js/package-lock.json",
+        "artifact_sha256": "e1e4fc170773ea402efe69141d4904a91549eb65a6b604ae00320684f1f6ca81",
+        "byte_length": 3634
+      },
+      {
+        "logical_name": "sd-jwt-js:js/node_modules/@sd-jwt/core/dist/index.mjs",
+        "artifact_path": "js/node_modules/@sd-jwt/core/dist/index.mjs",
+        "artifact_sha256": "307c93aec596932c60e58d1c9716a008b76d39eb00d664dc029c7b154d700dc2",
+        "byte_length": 39608
+      },
+      {
+        "logical_name": "sd-jwt-js:js/node_modules/@sd-jwt/core/package.json",
+        "artifact_path": "js/node_modules/@sd-jwt/core/package.json",
+        "artifact_sha256": "fd7b4e5229875766e77209863f833ecaaedb7bf7bca50f5fcdb21af255da3b2d",
+        "byte_length": 1593
+      }
+    ]
+  },
+  "pin": "550dca4162ccbe39e421a240a64c30e3e194a3a0a589d90a443a2fa186f40942",
+  "recorderOutput": {
+    "schema": "BB-REC-1",
+    "planHash": "550dca4162ccbe39e421a240a64c30e3e194a3a0a589d90a443a2fa186f40942",
+    "observations": [
+      {
+        "testId": "CF2-V02",
+        "observed": "ERROR",
+        "detail": "stdoutSha256=caa6160b79c5c27b76169fb08ac4ef253fbec0ca295681b8a6cb15b90dfdffe8;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;ms=44;npmIntegrity=sha512-/FeuQjzQFtnxDsHF64Bw+3uixVogNkXlMGBo1CKWrxB/OLNqtGXQZplKBRZMJWgnOJEqDwD6750wrOxsVly6mg==;lockSha256=e1e4fc170773ea402efe69141d4904a91549eb65a6b604ae00320684f1f6ca81;node=v22.23.5;configSha256=c2946b386c22f27d2d4def7c90930d131b5e5b4f83d996525c6a366f2ffb96dd;class=_SDJWTException;native=REJECT;callbackFaults=[{\"role\":\"issuer\",\"reason\":\"HOLDER_KEY_ABSENT\",\"detail\":\"jwk is undefined\"}];rule=NORM-PROC-1.5b"
+      },
+      {
+        "testId": "CF2-V03",
+        "observed": "ERROR",
+        "detail": "stdoutSha256=a96827a992afcc7e0b223da28388d85af27cb10519878edb7da555f7526ee7d9;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;ms=46;npmIntegrity=sha512-/FeuQjzQFtnxDsHF64Bw+3uixVogNkXlMGBo1CKWrxB/OLNqtGXQZplKBRZMJWgnOJEqDwD6750wrOxsVly6mg==;lockSha256=e1e4fc170773ea402efe69141d4904a91549eb65a6b604ae00320684f1f6ca81;node=v22.23.5;configSha256=c2946b386c22f27d2d4def7c90930d131b5e5b4f83d996525c6a366f2ffb96dd;class=_SDJWTException;native=REJECT;callbackFaults=[{\"role\":\"issuer\",\"reason\":\"HOLDER_KEY_ABSENT\",\"detail\":\"jwk is undefined\"}];rule=NORM-PROC-1.5b"
+      },
+      {
+        "testId": "CF2-V04",
+        "observed": "ERROR",
+        "detail": "stdoutSha256=7e645f3e1880f89ab2c069852c73f70b9c71d3d0bb8614d4a8e72b64fcad6de7;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;ms=45;npmIntegrity=sha512-/FeuQjzQFtnxDsHF64Bw+3uixVogNkXlMGBo1CKWrxB/OLNqtGXQZplKBRZMJWgnOJEqDwD6750wrOxsVly6mg==;lockSha256=e1e4fc170773ea402efe69141d4904a91549eb65a6b604ae00320684f1f6ca81;node=v22.23.5;configSha256=c2946b386c22f27d2d4def7c90930d131b5e5b4f83d996525c6a366f2ffb96dd;class=_SDJWTException;native=REJECT;callbackFaults=[{\"role\":\"issuer\",\"reason\":\"HOLDER_KEY_ABSENT\",\"detail\":\"jwk is undefined\"}];rule=NORM-PROC-1.5b"
+      }
+    ],
+    "outputHash": "09f918a9fcdeb4294882ff90f91adbe2ab3dd9c74a1caa89685cd37de0173f02"
+  },
+  "judgeVerdict": {
+    "schema": "BB-JUDGE-1",
+    "planHash": "550dca4162ccbe39e421a240a64c30e3e194a3a0a589d90a443a2fa186f40942",
+    "recorderOutputHash": "09f918a9fcdeb4294882ff90f91adbe2ab3dd9c74a1caa89685cd37de0173f02",
+    "results": [
+      {
+        "testId": "CF2-V02",
+        "expected": "ACCEPT",
+        "observed": "ERROR",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "CF2-V03",
+        "expected": "REJECT",
+        "observed": "ERROR",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "CF2-V04",
+        "expected": "REJECT",
+        "observed": "ERROR",
+        "match": "MISMATCH"
+      }
+    ],
+    "verdict": "MISMATCH",
+    "coverageStatus": "COMPLETE",
+    "coverageLimitationReason": null,
+    "verdictHash": "091c185b9748092428095c984aab9d0753d6817cd8b7f2bfd37b8323fd6d6d48"
+  },
+  "checkerResult": {
+    "schema": "BB-CHECK-1",
+    "planHash": "550dca4162ccbe39e421a240a64c30e3e194a3a0a589d90a443a2fa186f40942",
+    "judgeVerdictHash": "091c185b9748092428095c984aab9d0753d6817cd8b7f2bfd37b8323fd6d6d48",
+    "result": "AGREE",
+    "reasons": []
+  }
+}

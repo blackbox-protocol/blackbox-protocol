@@ -1,0 +1,3 @@
+# Erratum: summary.json
+
+**Erratum (published copy, Owner decisions 1 Dec 2026).** This file is a publication derivative, not a byte-identical copy of the original. In this published copy the names of evaluated SD-JWT libraries held for disclosure are replaced by "an SD-JWT library (held for disclosure)" or "a Rust SD-JWT library (held for disclosure)", and their identifying version and repository are removed, until disclosure to their maintainers. The original file is kept unchanged in the private repository; its SHA-256 is `231799da733d0ac443d8c79afecd7aa3e164567951c80c5e41024f4847b9552a`. No receipt or evidence file is altered.

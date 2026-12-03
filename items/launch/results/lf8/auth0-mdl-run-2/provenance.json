@@ -1,0 +1,16 @@
+{
+  "head": "4e5387985294bb7dccd6a09534fd9ea5ff7f5071",
+  "preregSha256": "1c9c512eaad338187dd25b0b1826424d0f357112a95221ad9ccf9875386bd6f1",
+  "caseChecksSha256": "56ea91bcdf2aa879f62646e63545c5c0dae8e0e03cd1dfcbe85c0a6fb5ef0a5c",
+  "components": {
+    "js/auth0-mdl-adapter.mjs": "f416e7e8c32dbd601fd37059b081cce1009001a07fd4ea1640531eb4f1fa183f",
+    "js/freeze-date.mjs": "a5c4175871aba898e9db5ad9725b199329b306b10c120cb957f040402bd5f710",
+    "js/lf8-common.mjs": "00f9d6c164156a6be5f646468866ace7d9119d17b6f9b548e6f8b3116fb04b0e",
+    "js/package.json": "64da1c68d0d5b5356cd68a9141c9e8f0e6645dcf4855ad03b28741b166f89c74",
+    "js/package-lock.json": "0a5510828633e1a8f71031734f800d8566cc3f1f0423dfb7ec0fd4df09b99684",
+    "js/node_modules/@auth0/mdl/package.json": "9fe19ff877dc26102d91fb0f018e9e818fc8c5764ef384d85638f07a80d5002f",
+    "js/node_modules/@auth0/mdl/lib/mdoc/Verifier.js": "c7da944e2f3d93d2b93423b491b6c11aa514de491e41d0af1d6dfe6a02d4171b",
+    "js/node_modules/@auth0/mdl/lib/mdoc/parser.js": "90fe1df1ed79c8f5a8afa980bb824a24752793d72a9f28afb8a41348e81e4b34",
+    "js/node_modules/@auth0/mdl/lib/mdoc/model/IssuerAuth.js": "a796d2f9708fe740a2f19a015056e68265db5cfc152617072a26facc34a71e5f"
+  }
+}

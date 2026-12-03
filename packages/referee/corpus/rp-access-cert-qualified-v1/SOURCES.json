@@ -1,0 +1,47 @@
+{
+ "specSources": [
+  {
+   "id": "TS119411-8",
+   "name": "ETSI TS 119 411-8 V1.1.1 (2025-10)",
+   "sha256": "2bbfffeca655b96b09e52d937a930744215c2c9e3ee7f41f14d990968c845fe3",
+   "used": "5.3 items 3-4 (QCP-n-eudiwrp 0.4.0.194118.1.3, QCP-l-eudiwrp 0.4.0.194118.1.4); 6.6.1 GEN-6.6.1-02 (EN 319 411-2 6.6.1 applies), -03, -05..-07 (legal persons)"
+  },
+  {
+   "id": "EN319411-2",
+   "name": "ETSI EN 319 411-2 V2.6.1 (2025-06)",
+   "url": "https://www.etsi.org/deliver/etsi_en/319400_319499/31941102/02.06.01_60/en_31941102v020601p.pdf",
+   "bytes": 194219,
+   "sha256": "480d0770414e3fa6adaa52fa5ebe0931186e8c43bf63836ad0bc166ba964989a",
+   "used": "6.6.1 GEN-6.6.1-02 (all appropriate qcStatements per EN 319 412-5), GEN-6.6.1-04 (no QcSSCD outside -qscd policies)"
+  },
+  {
+   "id": "EN319412-5",
+   "name": "ETSI EN 319 412-5 V2.6.1 (2026-05)",
+   "bytes": 122990,
+   "sha256": "98cd0d199ddbbfdf46f87d5b68d7aebcfea52e77cf4c671270817d2bc2ca5a9d",
+   "used": "QCS-5-01 Table 2; 4.2.1 QcCompliance; 4.2.2 QcSSCD (id-etsi-qcs 4); 4.2.3 QcType (one and only one purpose)"
+  },
+  {
+   "id": "EN319412-2",
+   "name": "ETSI EN 319 412-2 V2.5.1 (2026-08)",
+   "url": "https://www.etsi.org/deliver/etsi_en/319400_319499/31941202/02.05.01_60/en_31941202v020501p.pdf",
+   "bytes": 135107,
+   "sha256": "fea423866db395d8757e61d8bdc30e77600765506a5db4caa75a0b44c7e74361",
+   "used": "pinned (natural-person profile); no case cites it"
+  },
+  {
+   "id": "EN319412-3",
+   "name": "ETSI EN 319 412-3 V1.4.1 (2026-07)",
+   "url": "https://www.etsi.org/deliver/etsi_en/319400_319499/31941203/01.04.01_60/en_31941203v010401p.pdf",
+   "bytes": 76514,
+   "sha256": "2462904a18a68c8e369c92b6aaf65f873fb7256c122abde9097481e13cdd852a",
+   "used": "pinned (legal-person profile); no case cites it"
+  },
+  {
+   "id": "TS119475",
+   "sha256": "77bf8e71715c495494113da23ccba89c0af8bf6b457fe2da38b5a12738ace55f",
+   "used": "Table 3 / Table 4 (natural person subject attributes, TIN)"
+  }
+ ],
+ "testMaterial": "TEST Access CA made with OpenSSL; TEST qcStatements in EN 319 412-5 syntax; not a real QTSP, on no trusted list"
+}

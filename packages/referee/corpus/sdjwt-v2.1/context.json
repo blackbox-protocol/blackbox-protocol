@@ -1,0 +1,11 @@
+{
+  "iss": "https://vc-issuer.cf2.example",
+  "iat": 1767225600,
+  "exp": 4102444800,
+  "kbIat": 1767311940,
+  "aud": "https://verifier.cf2.example",
+  "nonce": "cf21-nonce-0001",
+  "referenceTimeUtc": "2026-01-02T00:00:00Z",
+  "vct": "https://credentials.cf2.example/test_credential",
+  "issuerMetadataUrl": "https://vc-issuer.cf2.example/.well-known/jwt-vc-issuer"
+}

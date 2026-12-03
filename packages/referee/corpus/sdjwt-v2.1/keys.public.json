@@ -1,0 +1,21 @@
+{
+  "note": "Ephemeral test keys. Private halves were never stored and are zeroized.",
+  "issuerMetadataKey": {
+    "kid": "cf21-vc-key-1",
+    "kty": "OKP",
+    "crv": "Ed25519",
+    "x": "o8ybd63-H_sHYLVX44p__YHNyCJL9gkgxajaX98eHjg"
+  },
+  "outOfBandKey": {
+    "kid": "cf21-vc-key-2",
+    "kty": "OKP",
+    "crv": "Ed25519",
+    "x": "rLKWOAT9X0b-YMiy3aAGpp4i2to89E4YoMwEsWYp_bE",
+    "note": "Not listed in the Issuer Metadata. Under CF2-P2 an out-of-band key is not a permitted key discovery mechanism."
+  },
+  "holder": {
+    "kty": "OKP",
+    "crv": "Ed25519",
+    "x": "vWR_wqpYiTT7k3at_MD2qflPWbaBpQ-wSCxn2y279WM"
+  }
+}

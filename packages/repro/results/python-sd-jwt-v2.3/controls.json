@@ -1,0 +1,20 @@
+[
+  {
+    "id": "CTRL-GOOD",
+    "want": "ACCEPT",
+    "got": "ACCEPT",
+    "detail": "stdoutSha256=50e13bdfc658a5c00d2940b2ce4112fe01c963e1cb84d19b52d857486e37abdc;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;ms=148;recordSha256=b86f3d338ada27237f19ba75d335529f861fb2a4883db9a5cacf4fc38c90246e;requirementsLockSha256=ac50efeaf99480d25d1bb4c5f84feb92aae9a157d3a863a6b312c09fc04d0553;python=3.13.18 CPython main|Oct 26 2026 14:08:19 Clang 23.1.3;configSha256=62d6800bdd4f66872bc7c575012e97c7d0540ce85ab82916467fe70fd901f700;native=ACCEPT;rule=NORM-PROC-1.4"
+  },
+  {
+    "id": "CTRL-BAD-PARSE",
+    "want": "REJECT",
+    "got": "REJECT",
+    "detail": "stdoutSha256=ec9d5001c58517d77c37c98b918a963bf160930fd0b6627fffe2352fa42e1017;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;ms=92;recordSha256=b86f3d338ada27237f19ba75d335529f861fb2a4883db9a5cacf4fc38c90246e;requirementsLockSha256=ac50efeaf99480d25d1bb4c5f84feb92aae9a157d3a863a6b312c09fc04d0553;python=3.13.18 CPython main|Oct 26 2026 14:08:19 Clang 23.1.3;configSha256=62d6800bdd4f66872bc7c575012e97c7d0540ce85ab82916467fe70fd901f700;class=json.decoder.JSONDecodeError;native=REJECT;rule=NORM-PROC-1.5"
+  },
+  {
+    "id": "CTRL-BAD-SIG",
+    "want": "REJECT",
+    "got": "REJECT",
+    "detail": "stdoutSha256=6cac695a282034ed192eb65c9e1804a9464437671b35e16ccddd22da4721e334;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;ms=104;recordSha256=b86f3d338ada27237f19ba75d335529f861fb2a4883db9a5cacf4fc38c90246e;requirementsLockSha256=ac50efeaf99480d25d1bb4c5f84feb92aae9a157d3a863a6b312c09fc04d0553;python=3.13.18 CPython main|Oct 26 2026 14:08:19 Clang 23.1.3;configSha256=62d6800bdd4f66872bc7c575012e97c7d0540ce85ab82916467fe70fd901f700;class=jwcrypto.jws.InvalidJWSSignature;native=REJECT;rule=NORM-PROC-1.5"
+  }
+]

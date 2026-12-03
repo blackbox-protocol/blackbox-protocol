@@ -1,0 +1,298 @@
+{
+  "plan": {
+    "schema": "BB-PLAN-2",
+    "planId": "TEST-LF8-auth0-mdl-BBP-MDOC-ISSUERAUTH-CORPUS-v1",
+    "tests": [
+      {
+        "id": "MD-C01",
+        "target": "@auth0/mdl@3.0.1#BBP-MDOC-ISSUERAUTH-CORPUS-v1/MD-C01",
+        "expected": "ACCEPT"
+      },
+      {
+        "id": "MD-C02",
+        "target": "@auth0/mdl@3.0.1#BBP-MDOC-ISSUERAUTH-CORPUS-v1/MD-C02",
+        "expected": "ACCEPT"
+      },
+      {
+        "id": "MD-C03",
+        "target": "@auth0/mdl@3.0.1#BBP-MDOC-ISSUERAUTH-CORPUS-v1/MD-C03",
+        "expected": "ACCEPT"
+      },
+      {
+        "id": "MD-01",
+        "target": "@auth0/mdl@3.0.1#BBP-MDOC-ISSUERAUTH-CORPUS-v1/MD-01",
+        "expected": "REJECT"
+      },
+      {
+        "id": "MD-02",
+        "target": "@auth0/mdl@3.0.1#BBP-MDOC-ISSUERAUTH-CORPUS-v1/MD-02",
+        "expected": "REJECT"
+      },
+      {
+        "id": "MD-03",
+        "target": "@auth0/mdl@3.0.1#BBP-MDOC-ISSUERAUTH-CORPUS-v1/MD-03",
+        "expected": "REJECT"
+      },
+      {
+        "id": "MD-04",
+        "target": "@auth0/mdl@3.0.1#BBP-MDOC-ISSUERAUTH-CORPUS-v1/MD-04",
+        "expected": "REJECT"
+      },
+      {
+        "id": "MD-05",
+        "target": "@auth0/mdl@3.0.1#BBP-MDOC-ISSUERAUTH-CORPUS-v1/MD-05",
+        "expected": "REJECT"
+      },
+      {
+        "id": "MD-06",
+        "target": "@auth0/mdl@3.0.1#BBP-MDOC-ISSUERAUTH-CORPUS-v1/MD-06",
+        "expected": "REJECT"
+      },
+      {
+        "id": "MD-07",
+        "target": "@auth0/mdl@3.0.1#BBP-MDOC-ISSUERAUTH-CORPUS-v1/MD-07",
+        "expected": "REJECT"
+      },
+      {
+        "id": "MD-08",
+        "target": "@auth0/mdl@3.0.1#BBP-MDOC-ISSUERAUTH-CORPUS-v1/MD-08",
+        "expected": "REJECT"
+      },
+      {
+        "id": "MD-09",
+        "target": "@auth0/mdl@3.0.1#BBP-MDOC-ISSUERAUTH-CORPUS-v1/MD-09",
+        "expected": "REJECT"
+      },
+      {
+        "id": "MD-10",
+        "target": "@auth0/mdl@3.0.1#BBP-MDOC-ISSUERAUTH-CORPUS-v1/MD-10",
+        "expected": "REJECT"
+      }
+    ],
+    "components": [
+      {
+        "logical_name": "auth0-mdl:js/auth0-mdl-adapter.mjs",
+        "artifact_path": "js/auth0-mdl-adapter.mjs",
+        "artifact_sha256": "f416e7e8c32dbd601fd37059b081cce1009001a07fd4ea1640531eb4f1fa183f",
+        "byte_length": 1931
+      },
+      {
+        "logical_name": "auth0-mdl:js/freeze-date.mjs",
+        "artifact_path": "js/freeze-date.mjs",
+        "artifact_sha256": "a5c4175871aba898e9db5ad9725b199329b306b10c120cb957f040402bd5f710",
+        "byte_length": 726
+      },
+      {
+        "logical_name": "auth0-mdl:js/lf8-common.mjs",
+        "artifact_path": "js/lf8-common.mjs",
+        "artifact_sha256": "00f9d6c164156a6be5f646468866ace7d9119d17b6f9b548e6f8b3116fb04b0e",
+        "byte_length": 2546
+      },
+      {
+        "logical_name": "auth0-mdl:js/package.json",
+        "artifact_path": "js/package.json",
+        "artifact_sha256": "64da1c68d0d5b5356cd68a9141c9e8f0e6645dcf4855ad03b28741b166f89c74",
+        "byte_length": 186
+      },
+      {
+        "logical_name": "auth0-mdl:js/package-lock.json",
+        "artifact_path": "js/package-lock.json",
+        "artifact_sha256": "0a5510828633e1a8f71031734f800d8566cc3f1f0423dfb7ec0fd4df09b99684",
+        "byte_length": 48103
+      },
+      {
+        "logical_name": "auth0-mdl:js/node_modules/@auth0/mdl/package.json",
+        "artifact_path": "js/node_modules/@auth0/mdl/package.json",
+        "artifact_sha256": "9fe19ff877dc26102d91fb0f018e9e818fc8c5764ef384d85638f07a80d5002f",
+        "byte_length": 2063
+      },
+      {
+        "logical_name": "auth0-mdl:js/node_modules/@auth0/mdl/lib/mdoc/Verifier.js",
+        "artifact_path": "js/node_modules/@auth0/mdl/lib/mdoc/Verifier.js",
+        "artifact_sha256": "c7da944e2f3d93d2b93423b491b6c11aa514de491e41d0af1d6dfe6a02d4171b",
+        "byte_length": 40610
+      },
+      {
+        "logical_name": "auth0-mdl:js/node_modules/@auth0/mdl/lib/mdoc/parser.js",
+        "artifact_path": "js/node_modules/@auth0/mdl/lib/mdoc/parser.js",
+        "artifact_sha256": "90fe1df1ed79c8f5a8afa980bb824a24752793d72a9f28afb8a41348e81e4b34",
+        "byte_length": 8023
+      },
+      {
+        "logical_name": "auth0-mdl:js/node_modules/@auth0/mdl/lib/mdoc/model/IssuerAuth.js",
+        "artifact_path": "js/node_modules/@auth0/mdl/lib/mdoc/model/IssuerAuth.js",
+        "artifact_sha256": "a796d2f9708fe740a2f19a015056e68265db5cfc152617072a26facc34a71e5f",
+        "byte_length": 6974
+      }
+    ]
+  },
+  "pin": "5de0b1c4761cc34080ad0238236957be5baf2db7906c0a55d0e9e3b9c9450eaf",
+  "recorderOutput": {
+    "schema": "BB-REC-1",
+    "planHash": "5de0b1c4761cc34080ad0238236957be5baf2db7906c0a55d0e9e3b9c9450eaf",
+    "observations": [
+      {
+        "testId": "MD-C01",
+        "observed": "ACCEPT",
+        "detail": "stdoutSha256=e09b86fd518d9f75e4ab3cec8a1db1472e00519d56fea6c02107435d814c1b88;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;configSha256=62f344d93be1c7f1b493f1390c7b461ab40c8da9430a5e4aa047fa2083380530;native=ACCEPT;rule=NORM-PROC-8.5"
+      },
+      {
+        "testId": "MD-C02",
+        "observed": "ACCEPT",
+        "detail": "stdoutSha256=0b10751c47bc0c038b76a6ca2ef8659332019d4a9a3fd05407910fd2111a12d0;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;configSha256=62f344d93be1c7f1b493f1390c7b461ab40c8da9430a5e4aa047fa2083380530;native=ACCEPT;rule=NORM-PROC-8.5"
+      },
+      {
+        "testId": "MD-C03",
+        "observed": "ACCEPT",
+        "detail": "stdoutSha256=40b056836a85c4229dd1869fe004f907f574db8e0a83f45b1148e42d08cb5d87;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;configSha256=62f344d93be1c7f1b493f1390c7b461ab40c8da9430a5e4aa047fa2083380530;native=ACCEPT;rule=NORM-PROC-8.5"
+      },
+      {
+        "testId": "MD-01",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=a7b8c4224524297b11308a74b7a843065c96457161de02283f5180ebedf71197;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;configSha256=62f344d93be1c7f1b493f1390c7b461ab40c8da9430a5e4aa047fa2083380530;class=MDLError;chain=[{\"name\":\"MDLError\",\"message\":\"No valid certificate paths found\",\"code\":\"ISSUER_CERTIFICATE_VALIDITY\"}];native=REJECT;rule=NORM-PROC-8.5"
+      },
+      {
+        "testId": "MD-02",
+        "observed": "NOT_SUPPORTED",
+        "detail": "stdoutSha256=0b3c91d4e16610b6987f6a79db4a305cdfbd7e22162817a6d219b89ade9b3670;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;configSha256=62f344d93be1c7f1b493f1390c7b461ab40c8da9430a5e4aa047fa2083380530;native=ACCEPT;missing=check:IACA_COUNTRY;rule=NORM-PROC-8.4a"
+      },
+      {
+        "testId": "MD-03",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=a87728b21100877afe223fb1a2d0c762f8574f9a6856290435611a5ed1ccdf9e;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;configSha256=62f344d93be1c7f1b493f1390c7b461ab40c8da9430a5e4aa047fa2083380530;class=MDLError;chain=[{\"name\":\"MDLError\",\"message\":\"Issuer signature must be valid\",\"code\":\"ISSUER_SIGNATURE_VALIDITY\"}];native=REJECT;rule=NORM-PROC-8.5"
+      },
+      {
+        "testId": "MD-04",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=910acd9b0750a990cb91514fa8a5a84991323ae8a3803561d64cfadf3ddb42d9;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;configSha256=62f344d93be1c7f1b493f1390c7b461ab40c8da9430a5e4aa047fa2083380530;class=MDLError;chain=[{\"name\":\"MDLError\",\"message\":\"The calculated digest for org.iso.18013.5.1/family_name attribute must match the digest in the issuerAuth element\",\"code\":\"ATTRIBUTE_DIGEST_MATCH\"}];native=REJECT;rule=NORM-PROC-8.5"
+      },
+      {
+        "testId": "MD-05",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=4c0bf13aaf47be01c1147523bd81ae65a541981f886762f96a0b3ed1cec143e4;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;configSha256=62f344d93be1c7f1b493f1390c7b461ab40c8da9430a5e4aa047fa2083380530;class=MDLParseError;chain=[{\"name\":\"MDLParseError\",\"message\":\"The issuerAuth docType must be org.iso.18013.5.1.mDL\",\"code\":null}];native=REJECT;rule=NORM-PROC-8.5"
+      },
+      {
+        "testId": "MD-06",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=14d0d60d3bca050d41161eec05ecdfec3feded1c5a4f1dfb4a6ad0f481611f9a;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;configSha256=62f344d93be1c7f1b493f1390c7b461ab40c8da9430a5e4aa047fa2083380530;class=MDLError;chain=[{\"name\":\"MDLError\",\"message\":\"The MSO must be valid at the time of verification (Mon, 01 Jun 2026 00:00:00 GMT)\",\"code\":\"MSO_VALIDITY_AT_VERIFICATION_TIME\"}];native=REJECT;rule=NORM-PROC-8.5"
+      },
+      {
+        "testId": "MD-07",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=0ec4528b20b648052e2193b0e7a570aa7a1f1d5408d4a3c6bee557c512cb5e06;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;configSha256=62f344d93be1c7f1b493f1390c7b461ab40c8da9430a5e4aa047fa2083380530;class=MDLError;chain=[{\"name\":\"MDLError\",\"message\":\"The MSO must be valid at the time of verification (Mon, 01 Jun 2026 00:00:00 GMT)\",\"code\":\"MSO_VALIDITY_AT_VERIFICATION_TIME\"}];native=REJECT;rule=NORM-PROC-8.5"
+      },
+      {
+        "testId": "MD-08",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=429892cdc0d88d4ea9587204122f736c46b43f2a52138baec35ee98627c22c45;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;configSha256=62f344d93be1c7f1b493f1390c7b461ab40c8da9430a5e4aa047fa2083380530;class=MDLError;chain=[{\"name\":\"MDLError\",\"message\":\"The MSO signed date (Wed, 31 Dec 2025 00:00:00 GMT) must be within the validity period of the certificate (Thu, 01 Jan 2026 00:00:00 GMT to Sat, 01 Jan 2028 00:00:00 GMT)\",\"code\":\"MSO_SIGNED_DATE_WITHIN_CERTIFICATE_VALIDITY\"}];native=REJECT;rule=NORM-PROC-8.5"
+      },
+      {
+        "testId": "MD-09",
+        "observed": "REJECT",
+        "detail": "stdoutSha256=f4845e0adf1f9b2a402ebba2c50af05192679191f034dfd8c7214aecb6c39433;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;configSha256=62f344d93be1c7f1b493f1390c7b461ab40c8da9430a5e4aa047fa2083380530;class=MDLError;chain=[{\"name\":\"MDLError\",\"message\":\"no applicable certificate found in the COSE headers\",\"code\":\"ISSUER_CERTIFICATE_VALIDITY\"}];native=REJECT;rule=NORM-PROC-8.5"
+      },
+      {
+        "testId": "MD-10",
+        "observed": "NOT_SUPPORTED",
+        "detail": "stdoutSha256=dc80207694011e5c7f53004b0220cb244eca87b3e5e812028f56d2b788883c10;stderrSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;exit=0;configSha256=62f344d93be1c7f1b493f1390c7b461ab40c8da9430a5e4aa047fa2083380530;native=ACCEPT;missing=check:IACA_STATE;rule=NORM-PROC-8.4a"
+      }
+    ],
+    "outputHash": "cfc4625eb2afa3ddda9ae9409b6d8e285d23e56cd9d15c9e8dd90ed3109ca0aa"
+  },
+  "judgeVerdict": {
+    "schema": "BB-JUDGE-1",
+    "planHash": "5de0b1c4761cc34080ad0238236957be5baf2db7906c0a55d0e9e3b9c9450eaf",
+    "recorderOutputHash": "cfc4625eb2afa3ddda9ae9409b6d8e285d23e56cd9d15c9e8dd90ed3109ca0aa",
+    "results": [
+      {
+        "testId": "MD-C01",
+        "expected": "ACCEPT",
+        "observed": "ACCEPT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "MD-C02",
+        "expected": "ACCEPT",
+        "observed": "ACCEPT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "MD-C03",
+        "expected": "ACCEPT",
+        "observed": "ACCEPT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "MD-01",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "MD-02",
+        "expected": "REJECT",
+        "observed": "NOT_SUPPORTED",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "MD-03",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "MD-04",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "MD-05",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "MD-06",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "MD-07",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "MD-08",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "MD-09",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "MD-10",
+        "expected": "REJECT",
+        "observed": "NOT_SUPPORTED",
+        "match": "MISMATCH"
+      }
+    ],
+    "verdict": "MISMATCH",
+    "coverageStatus": "COMPLETE",
+    "coverageLimitationReason": null,
+    "verdictHash": "2b7c6cb3fb4673a26170d3cdf359e224dc7688a239dd7c5362c7eefe3bd77399"
+  },
+  "checkerResult": {
+    "schema": "BB-CHECK-1",
+    "planHash": "5de0b1c4761cc34080ad0238236957be5baf2db7906c0a55d0e9e3b9c9450eaf",
+    "judgeVerdictHash": "2b7c6cb3fb4673a26170d3cdf359e224dc7688a239dd7c5362c7eefe3bd77399",
+    "result": "AGREE",
+    "reasons": []
+  }
+}

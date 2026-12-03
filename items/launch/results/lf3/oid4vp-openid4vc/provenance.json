@@ -1,0 +1,14 @@
+{
+  "preregSha256": "3ee8767a36af1dcfb76a0b15464e1c428beffe0ee8beeaabf08c766adb61b62e",
+  "caseChecksSha256": "66d90ab181984bb92d93bcf4776e809655da512567619c89bf049f94147e3653",
+  "adapterFiles": [
+    {
+      "artifact": "openid4vc/oid4vp-openid4vc-adapter.mjs",
+      "sha256": "19ae8f6bee40747acd2b7ecf22e3e395d41fc4bcd8b556c9e4295d2ef9a5db18"
+    },
+    {
+      "artifact": "openid4vc/package-lock.json",
+      "sha256": "3731f059e724d5060fef3b3decbfeb4025764fbe3dc1a6f4b3ec5a285194a5ec"
+    }
+  ]
+}

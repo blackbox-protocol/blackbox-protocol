@@ -1,0 +1,123 @@
+{
+  "schema": "bbp-corpus-expectations-1",
+  "corpusId": "BBP-SDJWT-CORPUS-v2.1",
+  "preRegistration": "Written on 2026-11-14 (CF-REVIEW round) BEFORE the v2.1 inputs were generated: the case designs, profile CF2-P2 and the expected results below were hashed into the round log first; the generator ran afterwards. Sources: the locally held, hashed texts listed in specSourcesPresent. No library was run. Independent review is still required before any grading.",
+  "specSourcesPresent": [
+    {
+      "id": "RFC9901",
+      "document": "RFC 9901, Selective Disclosure for JSON Web Tokens",
+      "edition": "RFC 9901 (November 2025)",
+      "url": "https://www.rfc-editor.org/rfc/rfc9901.txt",
+      "bytes": 177316,
+      "sha256": "fd4cb79184162fa7ef95f4f63abab8ee6d03c9a04c19b8f83758946464b284eb"
+    },
+    {
+      "id": "SDJWT-VC-26",
+      "document": "SD-JWT-based Verifiable Digital Credentials (SD-JWT VC)",
+      "edition": "draft-ietf-oauth-sd-jwt-vc-26",
+      "url": "https://www.ietf.org/archive/id/draft-ietf-oauth-sd-jwt-vc-26.txt",
+      "bytes": 168061,
+      "sha256": "9d492e0aaf9ccaa256fc8608712a3312f67b3da95ea2bf6288d8aaa12d652f30"
+    }
+  ],
+  "v2": {
+    "corpusId": "BBP-SDJWT-CORPUS-v2",
+    "commit": "22d4b1084461204bb16def5ab8d35b664c68596d",
+    "inputRoot": "3d52567c47539574b24a8df42190374dff2aced3292b7c6542afe880041a29be",
+    "expectationsSha256": "a9d9b5cab57509953f708e759ea5fceb8cc91abea0f7b0f74694d94083e40f3f",
+    "freezeRoot": "ad215b459e8816442a7f417a7ae3b083c2111e9ac13e541f065aa270aaa74234",
+    "status": "unchanged and still in force; restated by hash in V2-PIN.json",
+    "v01Note": "CF2-V01 keeps its v2 expectation (REJECT, attribution OVERDETERMINED). Its two grounds are isolated here: CF2-V03 (vct absent) and CF2-V04 (Issuer key not obtainable by the permitted mechanism), each one mutation away from the ACCEPT control CF2-V02."
+  },
+  "cases": [
+    {
+      "caseId": "CF2-V02",
+      "role": "POSITIVE-CONTROL",
+      "expected": "ACCEPT",
+      "profile": "CF2-P2",
+      "specSource": {
+        "document": "SD-JWT-based Verifiable Digital Credentials (SD-JWT VC)",
+        "edition": "draft-ietf-oauth-sd-jwt-vc-26",
+        "section": "2.5 (mechanism: JWT VC Issuer Metadata)",
+        "sha256": "9d492e0aaf9ccaa256fc8608712a3312f67b3da95ea2bf6288d8aaa12d652f30"
+      },
+      "supportingSections": [
+        { "document": "SD-JWT-based Verifiable Digital Credentials (SD-JWT VC)", "edition": "draft-ietf-oauth-sd-jwt-vc-26", "section": "2.2.1", "sha256": "9d492e0aaf9ccaa256fc8608712a3312f67b3da95ea2bf6288d8aaa12d652f30" },
+        { "document": "SD-JWT-based Verifiable Digital Credentials (SD-JWT VC)", "edition": "draft-ietf-oauth-sd-jwt-vc-26", "section": "2.2.2.3", "sha256": "9d492e0aaf9ccaa256fc8608712a3312f67b3da95ea2bf6288d8aaa12d652f30" },
+        { "document": "SD-JWT-based Verifiable Digital Credentials (SD-JWT VC)", "edition": "draft-ietf-oauth-sd-jwt-vc-26", "section": "2.4", "sha256": "9d492e0aaf9ccaa256fc8608712a3312f67b3da95ea2bf6288d8aaa12d652f30" },
+        { "document": "SD-JWT-based Verifiable Digital Credentials (SD-JWT VC)", "edition": "draft-ietf-oauth-sd-jwt-vc-26", "section": "4.2", "sha256": "9d492e0aaf9ccaa256fc8608712a3312f67b3da95ea2bf6288d8aaa12d652f30" },
+        { "document": "SD-JWT-based Verifiable Digital Credentials (SD-JWT VC)", "edition": "draft-ietf-oauth-sd-jwt-vc-26", "section": "4.3", "sha256": "9d492e0aaf9ccaa256fc8608712a3312f67b3da95ea2bf6288d8aaa12d652f30" },
+        { "document": "RFC 9901, Selective Disclosure for JSON Web Tokens", "edition": "RFC 9901", "section": "7.1", "sha256": "fd4cb79184162fa7ef95f4f63abab8ee6d03c9a04c19b8f83758946464b284eb" },
+        { "document": "RFC 9901, Selective Disclosure for JSON Web Tokens", "edition": "RFC 9901", "section": "7.3", "sha256": "fd4cb79184162fa7ef95f4f63abab8ee6d03c9a04c19b8f83758946464b284eb" }
+      ],
+      "derivation": "VERIFIER-STEP",
+      "basis": "typ dc+sd-jwt, vct present, iss is an HTTPS URI; the Issuer key is obtained from JWT VC Issuer Metadata (issuer identical to iss; key selected by kid from jwks); every RFC 9901 Section 7.1 and 7.3 check passes under CF2-P2.",
+      "specReference": "draft-ietf-oauth-sd-jwt-vc-26 Sections 2.4 and 2.5",
+      "attribution": "CONTROL"
+    },
+    {
+      "caseId": "CF2-V03",
+      "role": "SINGLE-CONDITION",
+      "expected": "REJECT",
+      "profile": "CF2-P2",
+      "mutationFromControl": "the vct claim is removed from the Issuer-signed JWT payload; header, other claims and Disclosures are unchanged",
+      "specSource": {
+        "document": "SD-JWT-based Verifiable Digital Credentials (SD-JWT VC)",
+        "edition": "draft-ietf-oauth-sd-jwt-vc-26",
+        "section": "2.2.2.3",
+        "sha256": "9d492e0aaf9ccaa256fc8608712a3312f67b3da95ea2bf6288d8aaa12d652f30"
+      },
+      "supportingSections": [
+        { "document": "SD-JWT-based Verifiable Digital Credentials (SD-JWT VC)", "edition": "draft-ietf-oauth-sd-jwt-vc-26", "section": "2.2.2.1", "sha256": "9d492e0aaf9ccaa256fc8608712a3312f67b3da95ea2bf6288d8aaa12d652f30" }
+      ],
+      "derivation": "FORMAT-REQUIREMENT",
+      "basis": "vct is REQUIRED in an SD-JWT VC (Section 2.2.2.3) and is absent. The draft states no separate verifier rejection step for a missing vct, so the REJECT rests on the format requirement (flagged for review). The Issuer key is obtained exactly as in the control, so this REJECT is attributable to the missing vct alone.",
+      "specReference": "draft-ietf-oauth-sd-jwt-vc-26 Section 2.2.2.3",
+      "attribution": "SINGLE-CONDITION"
+    },
+    {
+      "caseId": "CF2-V04",
+      "role": "SINGLE-CONDITION",
+      "expected": "REJECT",
+      "profile": "CF2-P2",
+      "mutationFromControl": "the Issuer-signed JWT is signed with a second test key whose kid is not in the Issuer Metadata jwks (that key is known only out of band, in keys.public.json); the payload and the Disclosures are unchanged",
+      "specSource": {
+        "document": "SD-JWT-based Verifiable Digital Credentials (SD-JWT VC)",
+        "edition": "draft-ietf-oauth-sd-jwt-vc-26",
+        "section": "2.5 (final paragraph)",
+        "sha256": "9d492e0aaf9ccaa256fc8608712a3312f67b3da95ea2bf6288d8aaa12d652f30"
+      },
+      "supportingSections": [
+        { "document": "SD-JWT-based Verifiable Digital Credentials (SD-JWT VC)", "edition": "draft-ietf-oauth-sd-jwt-vc-26", "section": "2.4", "sha256": "9d492e0aaf9ccaa256fc8608712a3312f67b3da95ea2bf6288d8aaa12d652f30" },
+        { "document": "RFC 9901, Selective Disclosure for JSON Web Tokens", "edition": "RFC 9901", "section": "7.1 step 2.c", "sha256": "fd4cb79184162fa7ef95f4f63abab8ee6d03c9a04c19b8f83758946464b284eb" }
+      ],
+      "derivation": "VERIFIER-STEP",
+      "basis": "The signing key cannot be validated as the Issuer's key by the mechanism CF2-P2 permits for this Issuer (JWT VC Issuer Metadata); Section 2.5 requires rejection. The signature itself is valid under the out-of-band key, so the only failing condition is key discovery. That CF2-P2 permits no other mechanism is profile policy (Section 2.5 allows other specifications to define more mechanisms).",
+      "specReference": "draft-ietf-oauth-sd-jwt-vc-26 Section 2.5",
+      "attribution": "SINGLE-CONDITION"
+    }
+  ],
+  "verificationProfile": {
+    "id": "CF2-P2",
+    "writtenBeforeInputs": true,
+    "appliesTo": "the three v2.1 cases (class SDJWT-VC-PROFILE) only; CF2-P1 is unchanged and still governs the v2 cases",
+    "parameters": [
+      { "name": "keyBindingRequired", "value": true, "class": "TEST-PROFILE POLICY", "reason": "RFC 9901 Section 7.3 step 1 leaves the decision to the Verifier's policy; required so the KB-JWT checks are exercised" },
+      { "name": "permittedIssuerKeyMechanism", "value": "JWT VC Issuer Metadata only (no inline x5c, no configured keys) for iss https://vc-issuer.cf2.example", "class": "TEST-PROFILE POLICY", "reason": "Section 2.5 makes the permitted mechanism a matter of recipient policy; Issuer Metadata is the mechanism fully defined in the held draft (Sections 2.5, 3, 4); x5c would rely on RFC 7515 and RFC 5280, which are not held" },
+      { "name": "issuerMetadataRetrieval", "value": "offline: the HTTPS GET of https://vc-issuer.cf2.example/.well-known/jwt-vc-issuer is answered by issuer-metadata.json (status 200, application/json)", "class": "TEST-PROFILE POLICY", "reason": "the test runs without network; Section 3 and 4.1 retrieval is replaced by a hash-frozen fixture" },
+      { "name": "issuerKeySelection", "value": "the JWK in metadata jwks whose kid equals the Issuer-signed JWT header kid", "class": "TEST-PROFILE POLICY", "reason": "Section 4.2 RECOMMENDS kid for key lookup; the lookup rule is ours" },
+      { "name": "metadataIssuerMatch", "value": "metadata issuer must be identical to iss", "class": "SPEC-NORMATIVE", "reason": "draft-ietf-oauth-sd-jwt-vc-26 Section 4.3" },
+      { "name": "issuerTyp", "value": "dc+sd-jwt", "class": "SPEC-NORMATIVE", "reason": "draft-ietf-oauth-sd-jwt-vc-26 Section 2.2.1" },
+      { "name": "vctRequired", "value": true, "class": "SPEC-NORMATIVE", "reason": "draft-ietf-oauth-sd-jwt-vc-26 Section 2.2.2.3 (format requirement; see CF2-V03)" },
+      { "name": "typeMetadataProcessing", "value": "not processed", "class": "TEST-PROFILE POLICY", "reason": "draft-ietf-oauth-sd-jwt-vc-26 Section 2.4 makes Type Metadata processing optional (MAY)" },
+      { "name": "acceptedJwsAlgorithms", "value": ["EdDSA"], "class": "TEST-PROFILE POLICY", "reason": "RFC 9901 Section 7.1 step 2.a and 7.3 step 5.b leave the algorithm set to the application; none is excluded by the RFC itself" },
+      { "name": "acceptedSdAlg", "value": ["sha-256"], "class": "TEST-PROFILE POLICY", "reason": "RFC 9901 Section 7.1 step 2.d (policy); sha-256 support is mandatory per Section 4.1.1" },
+      { "name": "kbTyp", "value": "kb+jwt", "class": "SPEC-NORMATIVE", "reason": "RFC 9901 Section 4.3 and Section 7.3 step 5.d" },
+      { "name": "expectedAudAndNonce", "value": "context.json aud and nonce", "class": "TEST-PROFILE POLICY", "reason": "RFC 9901 Section 7.3 step 5.f requires the check; the values are ours" },
+      { "name": "referenceTime", "value": "context.json referenceTimeUtc (2026-01-02T00:00:00Z)", "class": "TEST-PROFILE POLICY", "reason": "fixed clock so the result is reproducible" },
+      { "name": "kbIatWindow", "value": "iat not after the reference time and not more than 300 seconds before it", "class": "TEST-PROFILE POLICY", "reason": "RFC 9901 Section 7.3 step 5.e requires an acceptable window but does not size it; registered before the inputs were generated" },
+      { "name": "validityClaims", "value": "exp present and after the reference time; no other validity claim required", "class": "TEST-PROFILE POLICY", "reason": "RFC 9901 Section 7.1 step 6 checks claims if present; which claims are required is policy" },
+      { "name": "statusClaim", "value": "absent in every input; not checked", "class": "TEST-PROFILE POLICY", "reason": "draft-ietf-oauth-sd-jwt-vc-26 Section 2.4 (SHOULD when present)" }
+    ]
+  }
+}

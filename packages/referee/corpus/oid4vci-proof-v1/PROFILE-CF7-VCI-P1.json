@@ -1,0 +1,42 @@
+{
+  "schema": "bb-profile-1",
+  "id": "CF7-VCI-P1",
+  "appliesTo": "BBP-OID4VCI-PROOF-CORPUS-v1",
+  "role": "A Credential Issuer with a Nonce Endpoint validating the proofs parameter of a Credential Request (jwt proof type) before issuing.",
+  "operation": "VALIDATE_PROOFS: ACCEPT = every key proof in proofs is valid; REJECT = the request would get invalid_proof or invalid_nonce.",
+  "context": {
+    "credentialIssuerIdentifier": "https://issuer.bbp-vci.example",
+    "issuedCNonce": "bbp-vci-c-nonce-0001",
+    "clientId": "bbp-wallet-client",
+    "proofSigningAlgValuesSupported": [
+      "ES256"
+    ],
+    "referenceTimeUtc": "2026-06-01T00:00:00Z",
+    "flow": "authorization code (client_id known, so iss MAY be present and must equal client_id)"
+  },
+  "testProfilePolicy": "The spec leaves the iat window to the issuer (Proof replay, line 1518). This profile accepts iat from 300 s before to 60 s after the reference time. Only P-17 depends on this policy; it is labelled TEST-PROFILE-POLICY.",
+  "excluded": [
+    {
+      "topic": "di_vp and attestation proof types, key_attestation, trust_chain",
+      "reason": "not in this corpus"
+    },
+    {
+      "topic": "DID kid resolution",
+      "reason": "needs a DID resolver"
+    },
+    {
+      "topic": "x5c chain trust for the bound key",
+      "reason": "the spec does not require the issuer to trust the x5c chain for a key proof; not graded"
+    }
+  ],
+  "schemaControl": "OpenID4VCI 1.0 publishes no normative JSON schema for proofs; no schema validation is possible (amendment R4-3 recorded).",
+  "specSource": {
+    "id": "OID4VCI-1.0",
+    "document": "OpenID for Verifiable Credential Issuance 1.0 (final)",
+    "edition": "tag 1.0-final, commit 423354bffcd6a01e1cbda2ab2050ae4d67e0830c of github.com/openid/OpenID4VCI",
+    "path": "items/launch/specs/openid4vci-1_0-final-423354b.md",
+    "url": "https://raw.githubusercontent.com/openid/OpenID4VCI/423354bffcd6a01e1cbda2ab2050ae4d67e0830c/openid-4-verifiable-credential-issuance-1_0.md",
+    "sha256": "892f906148cf008eb05a1eb08814954a8dc4ce30c2138cd31d76c4eac782cd5b",
+    "note": "Authors' markdown source at the final tag; line numbers refer to this file; every quote checked mechanically against the cited lines."
+  }
+}

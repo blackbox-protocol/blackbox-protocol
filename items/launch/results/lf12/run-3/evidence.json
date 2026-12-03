@@ -1,0 +1,426 @@
+{
+  "plan": {
+    "schema": "BB-PLAN-2",
+    "planId": "TEST-LF12-procivis-BBP-SDJWT-KB-CORPUS-v4",
+    "tests": [
+      {
+        "id": "KB4-C01",
+        "target": "procivis/one-core@1.91.2#BBP-SDJWT-KB-CORPUS-v4/KB4-C01",
+        "expected": "ACCEPT"
+      },
+      {
+        "id": "KB4-C02",
+        "target": "procivis/one-core@1.91.2#BBP-SDJWT-KB-CORPUS-v4/KB4-C02",
+        "expected": "ACCEPT"
+      },
+      {
+        "id": "KB4-C03",
+        "target": "procivis/one-core@1.91.2#BBP-SDJWT-KB-CORPUS-v4/KB4-C03",
+        "expected": "ACCEPT"
+      },
+      {
+        "id": "KB4-C04",
+        "target": "procivis/one-core@1.91.2#BBP-SDJWT-KB-CORPUS-v4/KB4-C04",
+        "expected": "ACCEPT"
+      },
+      {
+        "id": "KB4-C05",
+        "target": "procivis/one-core@1.91.2#BBP-SDJWT-KB-CORPUS-v4/KB4-C05",
+        "expected": "ACCEPT"
+      },
+      {
+        "id": "KB4-01",
+        "target": "procivis/one-core@1.91.2#BBP-SDJWT-KB-CORPUS-v4/KB4-01",
+        "expected": "REJECT"
+      },
+      {
+        "id": "KB4-02",
+        "target": "procivis/one-core@1.91.2#BBP-SDJWT-KB-CORPUS-v4/KB4-02",
+        "expected": "REJECT"
+      },
+      {
+        "id": "KB4-03",
+        "target": "procivis/one-core@1.91.2#BBP-SDJWT-KB-CORPUS-v4/KB4-03",
+        "expected": "REJECT"
+      },
+      {
+        "id": "KB4-04",
+        "target": "procivis/one-core@1.91.2#BBP-SDJWT-KB-CORPUS-v4/KB4-04",
+        "expected": "REJECT"
+      },
+      {
+        "id": "KB4-05",
+        "target": "procivis/one-core@1.91.2#BBP-SDJWT-KB-CORPUS-v4/KB4-05",
+        "expected": "REJECT"
+      },
+      {
+        "id": "KB4-06",
+        "target": "procivis/one-core@1.91.2#BBP-SDJWT-KB-CORPUS-v4/KB4-06",
+        "expected": "REJECT"
+      },
+      {
+        "id": "KB4-07",
+        "target": "procivis/one-core@1.91.2#BBP-SDJWT-KB-CORPUS-v4/KB4-07",
+        "expected": "REJECT"
+      },
+      {
+        "id": "KB4-08",
+        "target": "procivis/one-core@1.91.2#BBP-SDJWT-KB-CORPUS-v4/KB4-08",
+        "expected": "REJECT"
+      },
+      {
+        "id": "KB4-09",
+        "target": "procivis/one-core@1.91.2#BBP-SDJWT-KB-CORPUS-v4/KB4-09",
+        "expected": "REJECT"
+      },
+      {
+        "id": "KB4-10",
+        "target": "procivis/one-core@1.91.2#BBP-SDJWT-KB-CORPUS-v4/KB4-10",
+        "expected": "REJECT"
+      },
+      {
+        "id": "KB4-11",
+        "target": "procivis/one-core@1.91.2#BBP-SDJWT-KB-CORPUS-v4/KB4-11",
+        "expected": "REJECT"
+      },
+      {
+        "id": "KB4-12",
+        "target": "procivis/one-core@1.91.2#BBP-SDJWT-KB-CORPUS-v4/KB4-12",
+        "expected": "REJECT"
+      },
+      {
+        "id": "KB4-13",
+        "target": "procivis/one-core@1.91.2#BBP-SDJWT-KB-CORPUS-v4/KB4-13",
+        "expected": "REJECT"
+      },
+      {
+        "id": "KB4-14",
+        "target": "procivis/one-core@1.91.2#BBP-SDJWT-KB-CORPUS-v4/KB4-14",
+        "expected": "REJECT"
+      },
+      {
+        "id": "KB4-15",
+        "target": "procivis/one-core@1.91.2#BBP-SDJWT-KB-CORPUS-v4/KB4-15",
+        "expected": "REJECT"
+      },
+      {
+        "id": "KB4-16",
+        "target": "procivis/one-core@1.91.2#BBP-SDJWT-KB-CORPUS-v4/KB4-16",
+        "expected": "REJECT"
+      },
+      {
+        "id": "KB4-17",
+        "target": "procivis/one-core@1.91.2#BBP-SDJWT-KB-CORPUS-v4/KB4-17",
+        "expected": "REJECT"
+      },
+      {
+        "id": "KB4-18",
+        "target": "procivis/one-core@1.91.2#BBP-SDJWT-KB-CORPUS-v4/KB4-18",
+        "expected": "REJECT"
+      },
+      {
+        "id": "KB4-19",
+        "target": "procivis/one-core@1.91.2#BBP-SDJWT-KB-CORPUS-v4/KB4-19",
+        "expected": "REJECT"
+      }
+    ],
+    "components": [
+      {
+        "logical_name": "procivis:bb_lf12_adapter.rs",
+        "artifact_path": "bb_lf12_adapter.rs",
+        "artifact_sha256": "00f6d457751435923c1d448f12ceb97c8f5e1d127a8a29576d83447f728f59f2",
+        "byte_length": 9860
+      }
+    ]
+  },
+  "pin": "9260686ecca9b0a772c84ccf22ec14113d0e8f860acd74a85f9aecc38d228e08",
+  "recorderOutput": {
+    "schema": "BB-REC-1",
+    "planHash": "9260686ecca9b0a772c84ccf22ec14113d0e8f860acd74a85f9aecc38d228e08",
+    "observations": [
+      {
+        "testId": "KB4-C01",
+        "observed": "ACCEPT",
+        "detail": ";native=ACCEPT;rule=NORM-PROC-12.4"
+      },
+      {
+        "testId": "KB4-C02",
+        "observed": "ACCEPT",
+        "detail": ";native=ACCEPT;rule=NORM-PROC-12.4"
+      },
+      {
+        "testId": "KB4-C03",
+        "observed": "NOT_SUPPORTED",
+        "detail": ";native=ACCEPT;missing=check:KB_IAT_WINDOW;rule=NORM-PROC-12.3-4a"
+      },
+      {
+        "testId": "KB4-C04",
+        "observed": "NOT_SUPPORTED",
+        "detail": ";class=FormatterError;chain=[{\"message\":\"FormatterError: Could not extract credentials: `Invalid iat claim in key binding token, token is issued in the future` | CouldNotExtractCredentials(\\\"Invalid iat claim in key binding token, token is issued in the future\\\")\",\"name\":\"FormatterError\"}];native=REJECT;missing=check:KB_IAT_WINDOW;rule=NORM-PROC-12.3-4a"
+      },
+      {
+        "testId": "KB4-C05",
+        "observed": "ACCEPT",
+        "detail": ";native=ACCEPT;rule=NORM-PROC-12.4"
+      },
+      {
+        "testId": "KB4-01",
+        "observed": "REJECT",
+        "detail": ";class=FormatterError;chain=[{\"message\":\"FormatterError: Could not extract credentials: `Missing key binding token` | CouldNotExtractCredentials(\\\"Missing key binding token\\\")\",\"name\":\"FormatterError\"}];native=REJECT;rule=NORM-PROC-12.4"
+      },
+      {
+        "testId": "KB4-02",
+        "observed": "REJECT",
+        "detail": ";class=FormatterError;chain=[{\"message\":\"FormatterError: Could not extract presentation: `Missing proof of key possession` | CouldNotExtractPresentation(\\\"Missing proof of key possession\\\")\",\"name\":\"FormatterError\"}];native=REJECT;rule=NORM-PROC-12.4"
+      },
+      {
+        "testId": "KB4-03",
+        "observed": "REJECT",
+        "detail": ";class=FormatterError;chain=[{\"message\":\"FormatterError: Error while verifying SD-JWT key binding token.\\nCaused by: Unknown JOSE algorithm `none` | Nested(NestedError { context: Some(\\\"verifying SD-JWT key binding token\\\"), source: MissingJOSEAlgorithm(\\\"none\\\") })\",\"name\":\"FormatterError\"}];native=REJECT;rule=NORM-PROC-12.4"
+      },
+      {
+        "testId": "KB4-04",
+        "observed": "REJECT",
+        "detail": ";class=FormatterError;chain=[{\"message\":\"FormatterError: Error while verifying SD-JWT key binding token.\\nCaused by: Error while verifying signature.\\nCaused by: Signer error: `Could not verify: `couldn't verify: signature error`` | Nested(NestedError { context: Some(\\\"verifying SD-JWT key binding token\\\"), source: Nested(NestedError { context: Some(\\\"verifying signature\\\"), source: SignerError(CouldNotVerify(\\\"couldn't veri;native=REJECT;rule=NORM-PROC-12.4"
+      },
+      {
+        "testId": "KB4-05",
+        "observed": "REJECT",
+        "detail": ";class=FormatterError;chain=[{\"message\":\"FormatterError: Error while verifying SD-JWT key binding token.\\nCaused by: Error while verifying signature.\\nCaused by: Signer error: `Could not verify: `couldn't verify: signature error`` | Nested(NestedError { context: Some(\\\"verifying SD-JWT key binding token\\\"), source: Nested(NestedError { context: Some(\\\"verifying signature\\\"), source: SignerError(CouldNotVerify(\\\"couldn't veri;native=REJECT;rule=NORM-PROC-12.4"
+      },
+      {
+        "testId": "KB4-06",
+        "observed": "NOT_SUPPORTED",
+        "detail": ";native=ACCEPT;missing=check:KB_TYP;rule=NORM-PROC-12.3-4a"
+      },
+      {
+        "testId": "KB4-07",
+        "observed": "NOT_SUPPORTED",
+        "detail": ";native=ACCEPT;missing=check:KB_IAT_WINDOW;rule=NORM-PROC-12.3-4a"
+      },
+      {
+        "testId": "KB4-08",
+        "observed": "NOT_SUPPORTED",
+        "detail": ";class=FormatterError;chain=[{\"message\":\"FormatterError: Could not extract credentials: `Invalid iat claim in key binding token, token is issued in the future` | CouldNotExtractCredentials(\\\"Invalid iat claim in key binding token, token is issued in the future\\\")\",\"name\":\"FormatterError\"}];native=REJECT;missing=check:KB_IAT_WINDOW;rule=NORM-PROC-12.3-4a"
+      },
+      {
+        "testId": "KB4-09",
+        "observed": "REJECT",
+        "detail": ";class=FormatterError;chain=[{\"message\":\"FormatterError: Could not extract credentials: `Invalid key binding token nonce: expected 'kb4-nonce-0001', got 'kb4-nonce-OTHER'` | CouldNotExtractCredentials(\\\"Invalid key binding token nonce: expected 'kb4-nonce-0001', got 'kb4-nonce-OTHER'\\\")\",\"name\":\"FormatterError\"}];native=REJECT;rule=NORM-PROC-12.4"
+      },
+      {
+        "testId": "KB4-10",
+        "observed": "REJECT",
+        "detail": ";class=FormatterError;chain=[{\"message\":\"FormatterError: Could not extract credentials: `Invalid key binding token aud: expected 'https://verifier.kb4.example' to be listed, got 'Some([\\\"https://other-verifier.kb4.example\\\"])'` | CouldNotExtractCredentials(\\\"Invalid key binding token aud: expected 'https://verifier.kb4.example' to be listed, got 'Some([\\\\\\\"https://other-verifier.kb4.example\\\\\\\"])'\\\")\",\"name\":\"FormatterError\";native=REJECT;rule=NORM-PROC-12.4"
+      },
+      {
+        "testId": "KB4-11",
+        "observed": "REJECT",
+        "detail": ";class=FormatterError;chain=[{\"message\":\"FormatterError: Could not extract credentials: `Invalid key binding token sd_hash: expected 'M48bCkn_O3pDNtAVlP_jWsd3s0_05bVSh-Sh90kVNHk', got 'ZyAVBJfM_htaBQIJwRnpKHUhKBn1mUo9bYe-f5AqQJA'` | CouldNotExtractCredentials(\\\"Invalid key binding token sd_hash: expected 'M48bCkn_O3pDNtAVlP_jWsd3s0_05bVSh-Sh90kVNHk', got 'ZyAVBJfM_htaBQIJwRnpKHUhKBn1mUo9bYe-f5AqQJA'\\\")\",\"name\":\"FormatterErro;native=REJECT;rule=NORM-PROC-12.4"
+      },
+      {
+        "testId": "KB4-12",
+        "observed": "REJECT",
+        "detail": ";class=FormatterError;chain=[{\"message\":\"FormatterError: Error while parsing SD-JWT key binding token.\\nCaused by: Serialization error: `missing field `sd_hash` at line 1 column 80` | Nested(NestedError { context: Some(\\\"parsing SD-JWT key binding token\\\"), source: SerializationError(Error(\\\"missing field `sd_hash`\\\", line: 1, column: 80)) })\",\"name\":\"FormatterError\"}];native=REJECT;rule=NORM-PROC-12.4"
+      },
+      {
+        "testId": "KB4-13",
+        "observed": "REJECT",
+        "detail": ";class=FormatterError;chain=[{\"message\":\"FormatterError: Could not extract credentials: `Invalid key binding token sd_hash: expected 'ZyAVBJfM_htaBQIJwRnpKHUhKBn1mUo9bYe-f5AqQJA', got 'M48bCkn_O3pDNtAVlP_jWsd3s0_05bVSh-Sh90kVNHk'` | CouldNotExtractCredentials(\\\"Invalid key binding token sd_hash: expected 'ZyAVBJfM_htaBQIJwRnpKHUhKBn1mUo9bYe-f5AqQJA', got 'M48bCkn_O3pDNtAVlP_jWsd3s0_05bVSh-Sh90kVNHk'\\\")\",\"name\":\"FormatterErro;native=REJECT;rule=NORM-PROC-12.4"
+      },
+      {
+        "testId": "KB4-14",
+        "observed": "REJECT",
+        "detail": ";class=FormatterError;chain=[{\"message\":\"FormatterError: Error while parsing SD-JWT key binding token.\\nCaused by: Serialization error: `missing field `nonce` at line 1 column 111` | Nested(NestedError { context: Some(\\\"parsing SD-JWT key binding token\\\"), source: SerializationError(Error(\\\"missing field `nonce`\\\", line: 1, column: 111)) })\",\"name\":\"FormatterError\"}];native=REJECT;rule=NORM-PROC-12.4"
+      },
+      {
+        "testId": "KB4-15",
+        "observed": "REJECT",
+        "detail": ";class=FormatterError;chain=[{\"message\":\"FormatterError: Error while parsing SD-JWT token.\\nCaused by: Serialization error: `data did not match any variant of untagged enum ProofOfPossessionJwk at line 1 column 124` | Nested(NestedError { context: Some(\\\"parsing SD-JWT token\\\"), source: SerializationError(Error(\\\"data did not match any variant of untagged enum ProofOfPossessionJwk\\\", line: 1, column: 124)) })\",\"name\":\"Format;native=REJECT;rule=NORM-PROC-12.4"
+      },
+      {
+        "testId": "KB4-16",
+        "observed": "NOT_SUPPORTED",
+        "detail": ";class=FormatterError;chain=[{\"message\":\"FormatterError: Error while verifying SD-JWT key binding token.\\nCaused by: Error while parsing JWK.\\nCaused by: Signer error: `Could not extract public key: `Couldn't initialize verifying key, invalid x length: 48`` | Nested(NestedError { context: Some(\\\"verifying SD-JWT key binding token\\\"), source: Nested(NestedError { context: Some(\\\"parsing JWK\\\"), source: SignerError(CouldNotExt;native=REJECT;missing=check:KB_KEY_TYPE;rule=NORM-PROC-12.3-4a"
+      },
+      {
+        "testId": "KB4-17",
+        "observed": "REJECT",
+        "detail": ";class=FormatterError;chain=[{\"message\":\"FormatterError: Error while verifying SD-JWT key binding token.\\nCaused by: Error while parsing JWK.\\nCaused by: Missing key parameter: `Y` | Nested(NestedError { context: Some(\\\"verifying SD-JWT key binding token\\\"), source: Nested(NestedError { context: Some(\\\"parsing JWK\\\"), source: MissingParameter(\\\"Y\\\") }) })\",\"name\":\"FormatterError\"}];native=REJECT;rule=NORM-PROC-12.4"
+      },
+      {
+        "testId": "KB4-18",
+        "observed": "REJECT",
+        "detail": ";class=FormatterError;chain=[{\"message\":\"FormatterError: Error while verifying SD-JWT token.\\nCaused by: Error while verifying signature.\\nCaused by: Signer error: `Could not verify: `couldn't verify: signature error`` | Nested(NestedError { context: Some(\\\"verifying SD-JWT token\\\"), source: Nested(NestedError { context: Some(\\\"verifying signature\\\"), source: SignerError(CouldNotVerify(\\\"couldn't verify: signature error\\\")) ;native=REJECT;rule=NORM-PROC-12.4"
+      },
+      {
+        "testId": "KB4-19",
+        "observed": "ACCEPT",
+        "detail": ";native=ACCEPT;rule=NORM-PROC-12.4"
+      }
+    ],
+    "outputHash": "a4e96f2f38232ca86c94d0450665f8a0ecb98d6d714598c5f356313d2c11bbf7"
+  },
+  "judgeVerdict": {
+    "schema": "BB-JUDGE-1",
+    "planHash": "9260686ecca9b0a772c84ccf22ec14113d0e8f860acd74a85f9aecc38d228e08",
+    "recorderOutputHash": "a4e96f2f38232ca86c94d0450665f8a0ecb98d6d714598c5f356313d2c11bbf7",
+    "results": [
+      {
+        "testId": "KB4-C01",
+        "expected": "ACCEPT",
+        "observed": "ACCEPT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "KB4-C02",
+        "expected": "ACCEPT",
+        "observed": "ACCEPT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "KB4-C03",
+        "expected": "ACCEPT",
+        "observed": "NOT_SUPPORTED",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "KB4-C04",
+        "expected": "ACCEPT",
+        "observed": "NOT_SUPPORTED",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "KB4-C05",
+        "expected": "ACCEPT",
+        "observed": "ACCEPT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "KB4-01",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "KB4-02",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "KB4-03",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "KB4-04",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "KB4-05",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "KB4-06",
+        "expected": "REJECT",
+        "observed": "NOT_SUPPORTED",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "KB4-07",
+        "expected": "REJECT",
+        "observed": "NOT_SUPPORTED",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "KB4-08",
+        "expected": "REJECT",
+        "observed": "NOT_SUPPORTED",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "KB4-09",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "KB4-10",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "KB4-11",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "KB4-12",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "KB4-13",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "KB4-14",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "KB4-15",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "KB4-16",
+        "expected": "REJECT",
+        "observed": "NOT_SUPPORTED",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "KB4-17",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "KB4-18",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "match": "MATCH"
+      },
+      {
+        "testId": "KB4-19",
+        "expected": "REJECT",
+        "observed": "ACCEPT",
+        "match": "MISMATCH"
+      }
+    ],
+    "verdict": "MISMATCH",
+    "coverageStatus": "COMPLETE",
+    "coverageLimitationReason": null,
+    "verdictHash": "b2e434c3db6839d022ed5fdb44f651f9a9f49b72482c80db5d4ed91113a56ce0"
+  },
+  "checkerResult": {
+    "schema": "BB-CHECK-1",
+    "planHash": "9260686ecca9b0a772c84ccf22ec14113d0e8f860acd74a85f9aecc38d228e08",
+    "judgeVerdictHash": "b2e434c3db6839d022ed5fdb44f651f9a9f49b72482c80db5d4ed91113a56ce0",
+    "result": "AGREE",
+    "reasons": []
+  }
+}

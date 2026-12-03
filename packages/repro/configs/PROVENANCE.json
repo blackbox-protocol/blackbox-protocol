@@ -1,0 +1,102 @@
+[
+  {
+    "config": "sd-jwt-js",
+    "path": "js/sd-jwt-js-adapter.mjs",
+    "from": "0070a5f:packages/referee/adapters/lf2/js/sd-jwt-js-adapter.mjs",
+    "sha256": "1c2e75178800532a430f6482a067cf65582a406568593b4b94223159b6039104",
+    "pinnedByReceipt": true
+  },
+  {
+    "config": "sd-jwt-js",
+    "path": "js/package-lock.json",
+    "from": "0070a5f:packages/referee/adapters/lf2/js/package-lock.json",
+    "sha256": "e1e4fc170773ea402efe69141d4904a91549eb65a6b604ae00320684f1f6ca81",
+    "pinnedByReceipt": true
+  },
+  {
+    "config": "sd-jwt-js",
+    "path": "js/package.json",
+    "from": "0070a5f:packages/referee/adapters/lf2/js/package.json",
+    "sha256": "80e7504c9dd75c8070338fe24cce818d0662896ae6af96335aa614936b14ab1d",
+    "pinnedByReceipt": false
+  },
+  {
+    "config": "sd-jwt-js",
+    "run": "lf2/sd-jwt-js-v2.1",
+    "copiedTo": "packages\\repro\\results\\sd-jwt-js-v2.1",
+    "files": 7
+  },
+  {
+    "config": "sd-jwt-js",
+    "run": "lf2/sd-jwt-js-v2.3",
+    "copiedTo": "packages\\repro\\results\\sd-jwt-js-v2.3",
+    "files": 7
+  },
+  {
+    "config": "python-sd-jwt",
+    "path": "adapters/python-sd-jwt-adapter.py",
+    "from": "fe54fc8:packages/referee/adapters/lf2/py/python-sd-jwt-adapter.py",
+    "sha256": "31abe2b257895ea0162881dcd8cb7adb90d91c1a208e1ea34a11c6be77731dfb",
+    "pinnedByReceipt": true
+  },
+  {
+    "config": "python-sd-jwt",
+    "path": "py/requirements.lock",
+    "from": "fe54fc8:packages/referee/adapters/lf2/py/requirements.lock",
+    "sha256": "ac50efeaf99480d25d1bb4c5f84feb92aae9a157d3a863a6b312c09fc04d0553",
+    "pinnedByReceipt": true
+  },
+  {
+    "config": "python-sd-jwt",
+    "run": "lf2/python-sd-jwt-v2.1",
+    "copiedTo": "packages\\repro\\results\\python-sd-jwt-v2.1",
+    "files": 7
+  },
+  {
+    "config": "python-sd-jwt",
+    "run": "lf2/python-sd-jwt-v2.3",
+    "copiedTo": "packages\\repro\\results\\python-sd-jwt-v2.3",
+    "files": 7
+  },
+  {
+    "config": "auth0-mdl",
+    "path": "js/auth0-mdl-adapter.mjs",
+    "from": "HEAD:packages/referee/adapters/lf8/js/auth0-mdl-adapter.mjs",
+    "sha256": "f416e7e8c32dbd601fd37059b081cce1009001a07fd4ea1640531eb4f1fa183f",
+    "pinnedByReceipt": true
+  },
+  {
+    "config": "auth0-mdl",
+    "path": "js/freeze-date.mjs",
+    "from": "HEAD:packages/referee/adapters/lf8/js/freeze-date.mjs",
+    "sha256": "a5c4175871aba898e9db5ad9725b199329b306b10c120cb957f040402bd5f710",
+    "pinnedByReceipt": true
+  },
+  {
+    "config": "auth0-mdl",
+    "path": "js/lf8-common.mjs",
+    "from": "HEAD:packages/referee/adapters/lf8/js/lf8-common.mjs",
+    "sha256": "00f9d6c164156a6be5f646468866ace7d9119d17b6f9b548e6f8b3116fb04b0e",
+    "pinnedByReceipt": true
+  },
+  {
+    "config": "auth0-mdl",
+    "path": "js/package.json",
+    "from": "HEAD:packages/referee/adapters/lf8/js/package.json",
+    "sha256": "64da1c68d0d5b5356cd68a9141c9e8f0e6645dcf4855ad03b28741b166f89c74",
+    "pinnedByReceipt": true
+  },
+  {
+    "config": "auth0-mdl",
+    "path": "js/package-lock.json",
+    "from": "HEAD:packages/referee/adapters/lf8/js/package-lock.json",
+    "sha256": "0a5510828633e1a8f71031734f800d8566cc3f1f0423dfb7ec0fd4df09b99684",
+    "pinnedByReceipt": true
+  },
+  {
+    "config": "auth0-mdl",
+    "run": "lf8/auth0-mdl-run-2",
+    "copiedTo": "packages\\repro\\results\\auth0-mdl-run-2",
+    "files": 6
+  }
+]

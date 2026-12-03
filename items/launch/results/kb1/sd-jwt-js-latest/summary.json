@@ -1,0 +1,187 @@
+{
+  "scopeNotes": [
+    "EdDSA holder keys and KB-JWTs only (A7 note 1)",
+    "a matching REJECT shows the library rejected, not that it rejected for the registered reason (A7)",
+    "corpus written by Black Box; no third-party corpus has been run (45-8)",
+    "TEST signing key, not the Owner's results key",
+    "the binding itself is not tested by the library: the holder key is taken from cnf.jwk by the adapter callback (A9); KB-v1 measures KB-JWT content validation (typ, alg, nonce, aud, iat window, sd_hash) and KB-JWT signature verification against a supplied key (45, KB-v1 clearance)",
+    "only two ACCEPT controls (KB-C01, KB-C02) guard against over-rejection (45)",
+    "R3: DELEGATED_TO_CALLER appears as NOT_SUPPORTED in the receipt; the signed detail carries rule=NORM-PROC-1.4c (RECEIPT-NEXT-VERSION-OWES.md)"
+  ],
+  "provenance": {
+    "preregSha256": "8e2daad44adae1083afb040b3ffdec9fe5eabf124ea083e037ae6dd65e75ebe7",
+    "caseChecksSha256": "29c4c45f3f2b6fbe4673b1c1405cc69d45bb16202234994ca6309b1a5ea360f4",
+    "adapterFiles": [
+      {
+        "artifact": "js-latest/sd-jwt-js-latest-adapter.mjs",
+        "committed": "packages/referee/adapters/lf2/js-latest/sd-jwt-js-latest-adapter.mjs",
+        "sha256": "b5652fe86ccc58f6ddb447e669389a17a432946e5759782d560d1233d84e9df0"
+      },
+      {
+        "artifact": "js-latest/package-lock.json",
+        "committed": "packages/referee/adapters/lf2/js-latest/package-lock.json",
+        "sha256": "e2e1dee4438219fcda7d56d0b4195540fb04dda889fca223aad6d27a63730109"
+      }
+    ]
+  },
+  "installIdentityBefore": "npmIntegrity=sha512-ko6P5MUZTOuxClj2v4gcWYQNBV5xfrjQ/OnQMx9/t64YxCjWJ/5eZ3nVrAOJyFddHu0BsVijvKO5j75IdnjLqg==;lockSha256=e2e1dee4438219fcda7d56d0b4195540fb04dda889fca223aad6d27a63730109;node=v22.23.5",
+  "installIdentityAfter": "npmIntegrity=sha512-ko6P5MUZTOuxClj2v4gcWYQNBV5xfrjQ/OnQMx9/t64YxCjWJ/5eZ3nVrAOJyFddHu0BsVijvKO5j75IdnjLqg==;lockSha256=e2e1dee4438219fcda7d56d0b4195540fb04dda889fca223aad6d27a63730109;node=v22.23.5",
+  "adapterClass": "VERIFIER",
+  "nativeOperation": "SdJwtInstance.verify",
+  "capabilities": [
+    "PARSE",
+    "DIGEST",
+    "SIGNATURE",
+    "KEY-BINDING"
+  ],
+  "runStatus": "COMPLETE",
+  "inconclusiveCount": 0,
+  "inconclusive": [],
+  "notSupportedCount": 0,
+  "notSupported": [],
+  "delegatedToCallerCount": 1,
+  "delegatedToCaller": [
+    "KB-02"
+  ],
+  "gradedCount": 15,
+  "gradedMatchingExpectation": 15,
+  "adapterId": "sd-jwt-js-latest",
+  "library": "@sd-jwt/core@0.25.1",
+  "corpusId": "BBP-SDJWT-KB-CORPUS-v1",
+  "planId": "TEST-LF2-sd-jwt-js-latest-BBP-SDJWT-KB-CORPUS-v1",
+  "pin": "f2954dc005be24ffc428739ef4e62fcc01bb429afeb066dcb23552ab5c4fad57",
+  "receiptSha256": "5e4abf753f0f0ab2cb7412ed9195e812806c7981c0371cf68bf5fa586d7f3d19",
+  "testSignerPublicKey": "8c3dcfed376dc910409454a94a46278c5296c61d211c9f1de01be5f07b080e70",
+  "recheckValid": true,
+  "recheckReasons": [],
+  "cases": [
+    {
+      "caseId": "KB-C01",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT",
+      "receiptObserved": "ACCEPT",
+      "native": "ACCEPT",
+      "rule": "NORM-PROC-1.4"
+    },
+    {
+      "caseId": "KB-C02",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT",
+      "receiptObserved": "ACCEPT",
+      "native": "ACCEPT",
+      "rule": "NORM-PROC-1.4"
+    },
+    {
+      "caseId": "KB-01",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "receiptObserved": "REJECT",
+      "native": "REJECT",
+      "rule": "NORM-PROC-1.5"
+    },
+    {
+      "caseId": "KB-02",
+      "expected": "REJECT",
+      "observed": "DELEGATED_TO_CALLER",
+      "receiptObserved": "NOT_SUPPORTED",
+      "native": "REJECT",
+      "rule": "NORM-PROC-1.4c"
+    },
+    {
+      "caseId": "KB-03",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "receiptObserved": "REJECT",
+      "native": "REJECT",
+      "rule": "NORM-PROC-1.5"
+    },
+    {
+      "caseId": "KB-04",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "receiptObserved": "REJECT",
+      "native": "REJECT",
+      "rule": "NORM-PROC-1.5"
+    },
+    {
+      "caseId": "KB-05",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "receiptObserved": "REJECT",
+      "native": "REJECT",
+      "rule": "NORM-PROC-1.5"
+    },
+    {
+      "caseId": "KB-06",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "receiptObserved": "REJECT",
+      "native": "REJECT",
+      "rule": "NORM-PROC-1.5"
+    },
+    {
+      "caseId": "KB-07",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "receiptObserved": "REJECT",
+      "native": "REJECT",
+      "rule": "NORM-PROC-1.5"
+    },
+    {
+      "caseId": "KB-08",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "receiptObserved": "REJECT",
+      "native": "REJECT",
+      "rule": "NORM-PROC-1.5"
+    },
+    {
+      "caseId": "KB-09",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "receiptObserved": "REJECT",
+      "native": "REJECT",
+      "rule": "NORM-PROC-1.5"
+    },
+    {
+      "caseId": "KB-10",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "receiptObserved": "REJECT",
+      "native": "REJECT",
+      "rule": "NORM-PROC-1.5"
+    },
+    {
+      "caseId": "KB-11",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "receiptObserved": "REJECT",
+      "native": "REJECT",
+      "rule": "NORM-PROC-1.5"
+    },
+    {
+      "caseId": "KB-12",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "receiptObserved": "REJECT",
+      "native": "REJECT",
+      "rule": "NORM-PROC-1.5"
+    },
+    {
+      "caseId": "KB-13",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "receiptObserved": "REJECT",
+      "native": "REJECT",
+      "rule": "NORM-PROC-1.5"
+    },
+    {
+      "caseId": "KB-14",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "receiptObserved": "REJECT",
+      "native": "REJECT",
+      "rule": "NORM-PROC-1.5"
+    }
+  ]
+}

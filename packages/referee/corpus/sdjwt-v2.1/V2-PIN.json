@@ -1,0 +1,10 @@
+{
+  "schema": "bbp-corpus-v2-pin-1",
+  "corpusId": "BBP-SDJWT-CORPUS-v2",
+  "commit": "22d4b1084461204bb16def5ab8d35b664c68596d",
+  "statement": "Corpus v2 is kept unchanged (bytes, expectations and profile CF2-P1). It was loaded with these pinned roots before v2.1 was generated.",
+  "inputRoot": "3d52567c47539574b24a8df42190374dff2aced3292b7c6542afe880041a29be",
+  "expectationsSha256": "a9d9b5cab57509953f708e759ea5fceb8cc91abea0f7b0f74694d94083e40f3f",
+  "freezeRoot": "ad215b459e8816442a7f417a7ae3b083c2111e9ac13e541f065aa270aaa74234",
+  "files": 16
+}

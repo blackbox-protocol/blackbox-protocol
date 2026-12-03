@@ -1,0 +1,102 @@
+{
+  "plan": {
+    "schema": "BB-PLAN-2",
+    "planId": "TEST-LF2-python-sd-jwt-BBP-SDJWT-CORPUS-v2.1",
+    "tests": [
+      {
+        "id": "CF2-V02",
+        "target": "sd-jwt@0.10.4#BBP-SDJWT-CORPUS-v2.1/CF2-V02",
+        "expected": "ACCEPT"
+      },
+      {
+        "id": "CF2-V03",
+        "target": "sd-jwt@0.10.4#BBP-SDJWT-CORPUS-v2.1/CF2-V03",
+        "expected": "REJECT"
+      },
+      {
+        "id": "CF2-V04",
+        "target": "sd-jwt@0.10.4#BBP-SDJWT-CORPUS-v2.1/CF2-V04",
+        "expected": "REJECT"
+      }
+    ],
+    "components": [
+      {
+        "logical_name": "python-sd-jwt:adapters/python-sd-jwt-adapter.py",
+        "artifact_path": "adapters/python-sd-jwt-adapter.py",
+        "artifact_sha256": "31abe2b257895ea0162881dcd8cb7adb90d91c1a208e1ea34a11c6be77731dfb",
+        "byte_length": 2779
+      },
+      {
+        "logical_name": "python-sd-jwt:py/requirements.lock",
+        "artifact_path": "py/requirements.lock",
+        "artifact_sha256": "ac50efeaf99480d25d1bb4c5f84feb92aae9a157d3a863a6b312c09fc04d0553",
+        "byte_length": 120
+      },
+      {
+        "logical_name": "python-sd-jwt:py/venv/lib/python3.13/site-packages/sd_jwt/verifier.py",
+        "artifact_path": "py/venv/lib/python3.13/site-packages/sd_jwt/verifier.py",
+        "artifact_sha256": "519605f659dac45dbda9269eebddc085f82ee9ad32d4263a1cb5ca5ccbff3cff",
+        "byte_length": 6993
+      }
+    ]
+  },
+  "pin": "037060a832961de557d231467f1ef0ae964174f0188f8c0abf4b6782797076df",
+  "recorderOutput": {
+    "schema": "BB-REC-1",
+    "planHash": "037060a832961de557d231467f1ef0ae964174f0188f8c0abf4b6782797076df",
+    "observations": [
+      {
+        "testId": "CF2-V02",
+        "observed": "ERROR",
+        "detail": "stdoutSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;stderrSha256=b50c24630b754fc2a7ae9b9c9aab12dc31d1f5fa56d2c5d77bcdb874caeb8b49;exit=1;ms=86;recordSha256=b86f3d338ada27237f19ba75d335529f861fb2a4883db9a5cacf4fc38c90246e;requirementsLockSha256=ac50efeaf99480d25d1bb4c5f84feb92aae9a157d3a863a6b312c09fc04d0553;python=3.13.18 CPython main|Oct 26 2026 14:08:19 Clang 23.1.3;rule=NORM-PROC-1.2"
+      },
+      {
+        "testId": "CF2-V03",
+        "observed": "ERROR",
+        "detail": "stdoutSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;stderrSha256=b50c24630b754fc2a7ae9b9c9aab12dc31d1f5fa56d2c5d77bcdb874caeb8b49;exit=1;ms=88;recordSha256=b86f3d338ada27237f19ba75d335529f861fb2a4883db9a5cacf4fc38c90246e;requirementsLockSha256=ac50efeaf99480d25d1bb4c5f84feb92aae9a157d3a863a6b312c09fc04d0553;python=3.13.18 CPython main|Oct 26 2026 14:08:19 Clang 23.1.3;rule=NORM-PROC-1.2"
+      },
+      {
+        "testId": "CF2-V04",
+        "observed": "ERROR",
+        "detail": "stdoutSha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;stderrSha256=b50c24630b754fc2a7ae9b9c9aab12dc31d1f5fa56d2c5d77bcdb874caeb8b49;exit=1;ms=87;recordSha256=b86f3d338ada27237f19ba75d335529f861fb2a4883db9a5cacf4fc38c90246e;requirementsLockSha256=ac50efeaf99480d25d1bb4c5f84feb92aae9a157d3a863a6b312c09fc04d0553;python=3.13.18 CPython main|Oct 26 2026 14:08:19 Clang 23.1.3;rule=NORM-PROC-1.2"
+      }
+    ],
+    "outputHash": "df08ffdb6a4b15336bb697d3eb4b873e2e2d206b143ae7a6973f912db809f9ac"
+  },
+  "judgeVerdict": {
+    "schema": "BB-JUDGE-1",
+    "planHash": "037060a832961de557d231467f1ef0ae964174f0188f8c0abf4b6782797076df",
+    "recorderOutputHash": "df08ffdb6a4b15336bb697d3eb4b873e2e2d206b143ae7a6973f912db809f9ac",
+    "results": [
+      {
+        "testId": "CF2-V02",
+        "expected": "ACCEPT",
+        "observed": "ERROR",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "CF2-V03",
+        "expected": "REJECT",
+        "observed": "ERROR",
+        "match": "MISMATCH"
+      },
+      {
+        "testId": "CF2-V04",
+        "expected": "REJECT",
+        "observed": "ERROR",
+        "match": "MISMATCH"
+      }
+    ],
+    "verdict": "MISMATCH",
+    "coverageStatus": "COMPLETE",
+    "coverageLimitationReason": null,
+    "verdictHash": "bd63899ea3a9ea87ac0d1f70615aa215acf8bfea19e7edf0b2f5f9a2b72a9b7d"
+  },
+  "checkerResult": {
+    "schema": "BB-CHECK-1",
+    "planHash": "037060a832961de557d231467f1ef0ae964174f0188f8c0abf4b6782797076df",
+    "judgeVerdictHash": "bd63899ea3a9ea87ac0d1f70615aa215acf8bfea19e7edf0b2f5f9a2b72a9b7d",
+    "result": "AGREE",
+    "reasons": []
+  }
+}

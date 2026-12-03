@@ -1,0 +1,220 @@
+; SPDX-License-Identifier: Apache-2.0
+;
+; SCHEMA.cddl
+;
+; CDDL specification for blackbox receipt artifacts.
+; Conforms to RFC 8610.
+;
+; Describes the wire format of attestation envelopes that the substrate emits
+; and verifies. Two envelope formats are supported:
+;
+;   - COSE_Sign1 (single-signer) per RFC 9052 section 4.
+;   - COSE_Sign  (multi-signer)   per RFC 9052 section 4.1.
+;
+; COSE_Encrypt0, COSE_Encrypt, COSE_Mac0, COSE_Mac, and the COSE
+; countersignature attribute per RFC 9338 are not supported by this substrate
+; and are not described here.
+;
+; Detached payload mode is not supported: the payload is always embedded in
+; the envelope.
+;
+; Signature algorithms: every signer, in a single-signer COSE_Sign1 receipt or in a
+; multi-signer COSE_Sign receipt, uses EdDSA per RFC 9053 (Ed25519 per RFC 8032,
+; alg -8), ES256 (alg -7) or ESP256 (alg -9), the latter two being ECDSA over P-256
+; with SHA-256 and a raw 64-byte r||s signature. In a multi-signer receipt each
+; signer states its own alg in its sign_protected map, and the body alg must equal
+; the body issuer's own signer alg. No other algorithm is supported.
+;
+; The substrate uses an empty CBOR map for every unprotected header position
+; (envelope-level and per-signer). Non-empty unprotected maps are rejected.
+;
+; Numeric and text representations follow deterministic CBOR per RFC 8949
+; section 4.2.1.
+;
+; -----------------------------------------------------------------------------
+; Top-level entry type.
+; -----------------------------------------------------------------------------
+
+; A receipt artifact is either a single-signer envelope or a multi-signer
+; envelope. A single-signer envelope may also carry the COSE_Sign1 CBOR tag 18
+; (RFC 9052 section 2); the issuer can emit both forms.
+receipt = cose-sign1-envelope / #6.18(cose-sign1-envelope) / cose-sign-envelope
+
+; -----------------------------------------------------------------------------
+; COSE_Sign1 single-signer envelope.
+; Per RFC 9052 section 4.
+; -----------------------------------------------------------------------------
+;
+; The single-signer envelope is a 4-element CBOR array:
+;
+;   [ protected, unprotected, payload, signature ]
+;
+; The protected element is a byte string containing a deterministically
+; encoded CBOR map of body protected headers (see body-protected-headers-map).
+; The unprotected element is an empty CBOR map. The payload element is a
+; byte string. The signature element is a 64-byte signature (Ed25519, or raw
+; r||s for ES256 / ESP256) over the single-signer Sig_structure per RFC 9052
+; section 4.4.
+
+cose-sign1-envelope = [
+  protected:   bstr .cbor body-protected-headers-map,
+  unprotected: empty-map,
+  payload:     bstr,
+  signature:   receipt-signature
+]
+
+; -----------------------------------------------------------------------------
+; COSE_Sign multi-signer envelope.
+; Per RFC 9052 section 4.1.
+; -----------------------------------------------------------------------------
+;
+; The multi-signer envelope is a 4-element CBOR array:
+;
+;   [ body_protected, body_unprotected, payload, signatures ]
+;
+; The signatures element is a CBOR array of one or more COSE_Signature
+; entries. A multi-signer envelope with exactly one signer is semantically
+; close to a single-signer envelope but is byte-distinct: the per-signer
+; Sig_structure uses context string "Signature" rather than "Signature1",
+; and the envelope carries a signatures array rather than a single signature
+; field.
+
+cose-sign-envelope = [
+  body-protected:   bstr .cbor body-protected-headers-map,
+  body-unprotected: empty-map,
+  payload:          bstr,
+  signatures:       [+ cose-signature-block]
+]
+
+; A single COSE_Signature entry is a 3-element CBOR array:
+;
+;   [ sign_protected, sign_unprotected, signature ]
+;
+; The sign_protected element is a byte string containing a deterministically
+; encoded CBOR map of per-signer protected headers. The sign_unprotected
+; element is an empty CBOR map. The signature element is a 64-byte signature
+; (Ed25519, or raw r||s for ES256 / ESP256) over the multi-signer Sig_structure
+; per RFC 9052 section 4.4 (context "Signature").
+
+cose-signature-block = [
+  sign-protected:   bstr .cbor signer-protected-headers-map,
+  sign-unprotected: empty-map,
+  signature:        receipt-signature
+]
+
+; -----------------------------------------------------------------------------
+; Body protected headers.
+; -----------------------------------------------------------------------------
+;
+; The body protected headers carry the body-issuer identity, replay-related
+; metadata (nonce, counter), the issuance timestamp, the trust anchor bundle
+; version, and three optional fields used by the replay and chain verdict
+; axes.
+;
+; Field labels are:
+;   - the COSE algorithm label is the integer 1 (per the IANA COSE
+;     parameters registry).
+;   - all other field labels are text strings.
+;
+; The optional fields stream_id, receipt_kind, and prev_hash are emitted
+; only by receipts produced after their respective verdict axes were added
+; to the substrate. Receipts that omit them are accepted by the envelope
+; layer; the optional fields affect only the replay and chain verdict axes.
+
+; In a cose-sign-envelope the body alg must equal the alg in the sign_protected
+; map of the signer that names the body issuer; the verifier reports a mismatch
+; on the semantic axis.
+body-protected-headers-map = {
+  1                      : -8 / -7 / -9,
+  "issuer_id"            : tstr,
+  "key_version"          : uint,
+  "nonce"                : nonce-bytes,
+  "counter"              : uint,
+  "timestamp"            : tstr,
+  "bundle_version"       : uint,
+  ? "stream_id"          : tstr,
+  ? "receipt_kind"       : tstr,
+  ? "prev_hash"          : prev-hash-link
+}
+
+; -----------------------------------------------------------------------------
+; Per-signer protected headers.
+; -----------------------------------------------------------------------------
+;
+; Per-signer protected headers carry only the algorithm and the signer's
+; identity (issuer id, key version). All other replay and chain metadata is
+; carried by the body protected headers and is shared across all signers in
+; a multi-signer envelope.
+
+signer-protected-headers-map = {
+  1             : -8 / -7 / -9,
+  "issuer_id"   : tstr,
+  "key_version" : uint
+}
+
+; -----------------------------------------------------------------------------
+; Field types.
+; -----------------------------------------------------------------------------
+
+; Algorithm label (integer 1 per the IANA COSE parameters registry) bound to
+; the EdDSA value (-8 per RFC 9053), or to the ES256 value (-7) or the ESP256
+; value (-9), is encoded inline as `1 : -8 / -7 / -9` in every protected-header
+; map definition above; no named rules are introduced for those constants
+; because the inline form is byte-precise and avoids any key/value-orientation
+; ambiguity at the validator layer.
+
+; The nonce field is exactly 16 bytes.
+nonce-bytes = bstr .size 16
+
+; A signature field is exactly 64 bytes: Ed25519 per RFC 8032, or raw r||s
+; for ES256 / ESP256 (RFC 9053 section 2.1).
+ed25519-signature = bstr .size 64
+receipt-signature = bstr .size 64
+
+; The chain predecessor link is either a 32-byte digest (the receipt-content
+; hash of the predecessor receipt) or explicit CBOR null (an explicit genesis
+; marker). The verifier treats absent prev_hash and explicit-null prev_hash
+; equivalently for chain-commitment hashing.
+prev-hash-link = bstr .size 32 / nil
+
+; Empty CBOR map. The substrate uses an empty map for every unprotected
+; header position.
+empty-map = { }
+
+; -----------------------------------------------------------------------------
+; Receipt payload shapes.
+; -----------------------------------------------------------------------------
+;
+; The COSE envelopes above carry an opaque payload byte string. The
+; envelope layer does not constrain the payload's interpretation. The
+; rules below describe payloads emitted by specific receipt kinds. A
+; validator that wishes to confirm that a payload conforms to a specific
+; kind should decode the envelope's payload byte string as CBOR and
+; validate the result against the corresponding rule below.
+;
+; The substrate currently defines a payload shape for gate decision
+; receipts; other receipt kinds carry opaque payloads at the envelope
+; layer and are not further constrained here.
+
+; A gate decision receipt payload is either an allow payload or a deny
+; payload.
+gate-decision-payload = gate-allow-payload / gate-deny-payload
+
+; Allow payload: a single-field CBOR map with decision = "allow".
+gate-allow-payload = {
+  "decision" : "allow"
+}
+
+; Deny payload: a CBOR map with decision = "deny" and a structured
+; denial_code identifying the rejection reason.
+gate-deny-payload = {
+  "decision"    : "deny",
+  "denial_code" : gate-denial-code
+}
+
+; Enumerated set of structured denial reasons. The set is closed at this
+; revision and contains exactly the four reasons below.
+gate-denial-code = "VERIFICATION_FAILED"
+                 / "POLICY_DENIED"
+                 / "ALLOW_POLICY_DENIED"
+                 / "REPLAY_TRACKER_UNAVAILABLE"

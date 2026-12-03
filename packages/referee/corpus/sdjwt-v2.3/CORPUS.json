@@ -1,0 +1,343 @@
+{
+  "schema": "bbp-sdjwt-corpus-2",
+  "corpusId": "BBP-SDJWT-CORPUS-v2.3",
+  "protocol": "SD-JWT presentation verification (issuer-signed JWT, disclosures, key binding), plus one SD-JWT VC profile case; the v2.2 cases reissued with fresh ephemeral keys",
+  "composition": {
+    "supersedes": "BBP-SDJWT-CORPUS-v2.2",
+    "v22Pin": "V22-PIN.json",
+    "cases": 12,
+    "v1": "pinned by hash in EXPECTATIONS.json (v1PinSha256); V1-PIN.json is not copied"
+  },
+  "perCaseRecord": "Each case row records its applicability class, profile family, profile identity (id, file, SHA-256), specification edition and section, and attribution label. MANIFEST.tsv keeps its fixed format (path, size, SHA-256).",
+  "readOnly": "Adapters read this corpus through loadFrozenCorpus() (@blackbox/referee/corpus) only. Any byte change fails closed.",
+  "signing": "Ephemeral Ed25519 test keys; only the public keys are kept (keys.public.json).",
+  "context": "context.json",
+  "profile": "PROFILE-CF2-P3.json",
+  "cases": [
+    {
+      "caseId": "CF2-D01",
+      "applicabilityClass": "SDJWT-CORE-DISCLOSURE",
+      "profileFamily": "RFC 9901 core SD-JWT plus TEST-PROFILE POLICY (CF2-P3); the SD-JWT VC draft is not applied",
+      "profile": {
+        "id": "CF2-P3",
+        "file": "PROFILE-CF2-P3.json",
+        "sha256": "28e9f6114215342420fa841a149f0f2797834180c2d8b6ca195e8938d3bb6e65"
+      },
+      "specEdition": "RFC 9901",
+      "specSection": "7.1 step 3.c.ii.2",
+      "attribution": "OVERDETERMINED",
+      "requiredCapabilities": [
+        "PARSE",
+        "DIGEST"
+      ],
+      "description": "An object-property disclosure whose claim name is the string \"_sd\"; its digest is listed in the top-level _sd array. A second, ordinary disclosure (given_name) is also presented.",
+      "constructionNotes": [
+        "issuer JWT signed by the issuer key",
+        "KB-JWT well formed and signed by the holder key",
+        "KB-JWT iat 60 s before the reference time (v2.2)",
+        "v2.3: the v2.2 construction with fresh ephemeral keys"
+      ],
+      "input": "inputs/CF2-D01.txt",
+      "inputSha256": "d3049f61854321452693cdef03b7914612ad3e58af7b3d7f82c2674f4d64d4c0",
+      "supersedesV22InputSha256": "1739515936418ea7653f6199819be423cf31b3e12dbcc2f0b11bccfe8f1de15f"
+    },
+    {
+      "caseId": "CF2-D02",
+      "applicabilityClass": "SDJWT-CORE-DISCLOSURE",
+      "profileFamily": "RFC 9901 core SD-JWT plus TEST-PROFILE POLICY (CF2-P3); the SD-JWT VC draft is not applied",
+      "profile": {
+        "id": "CF2-P3",
+        "file": "PROFILE-CF2-P3.json",
+        "sha256": "28e9f6114215342420fa841a149f0f2797834180c2d8b6ca195e8938d3bb6e65"
+      },
+      "specEdition": "RFC 9901",
+      "specSection": "7.1 step 3.c.ii.2",
+      "attribution": "SINGLE-GROUND",
+      "requiredCapabilities": [
+        "PARSE",
+        "DIGEST"
+      ],
+      "description": "An object-property disclosure whose claim name is the string \"...\"; its digest is listed in the top-level _sd array. A second, ordinary disclosure (given_name) is also presented.",
+      "constructionNotes": [
+        "issuer JWT signed by the issuer key",
+        "KB-JWT well formed and signed by the holder key",
+        "KB-JWT iat 60 s before the reference time (v2.2)",
+        "v2.3: the v2.2 construction with fresh ephemeral keys"
+      ],
+      "input": "inputs/CF2-D02.txt",
+      "inputSha256": "991e297f6b9aea856c4d855fe087896ed86df24339ece8f4381d3a20b004385b",
+      "supersedesV22InputSha256": "668d714e717df0701554934463bef20eaada8d6d0293d4736e7f6cb4e28c473e"
+    },
+    {
+      "caseId": "CF2-D03",
+      "applicabilityClass": "SDJWT-CORE-DISCLOSURE",
+      "profileFamily": "RFC 9901 core SD-JWT plus TEST-PROFILE POLICY (CF2-P3); the SD-JWT VC draft is not applied",
+      "profile": {
+        "id": "CF2-P3",
+        "file": "PROFILE-CF2-P3.json",
+        "sha256": "28e9f6114215342420fa841a149f0f2797834180c2d8b6ca195e8938d3bb6e65"
+      },
+      "specEdition": "RFC 9901",
+      "specSection": "7.1 step 3.c.iii",
+      "attribution": "NO-GROUND (ACCEPT)",
+      "requiredCapabilities": [
+        "PARSE",
+        "DIGEST"
+      ],
+      "description": "A two-element (array-element) disclosure whose digest is referenced by an array element of the form {\"...\": <digest>} inside the array claim \"nationalities\" (second element plaintext \"FR\"). An ordinary given_name disclosure is also presented.",
+      "constructionNotes": [
+        "issuer JWT signed by the issuer key",
+        "KB-JWT well formed",
+        "KB-JWT iat 60 s before the reference time (v2.2)",
+        "v2.3: the v2.2 construction with fresh ephemeral keys"
+      ],
+      "input": "inputs/CF2-D03.txt",
+      "inputSha256": "f62466fc1e36a88adc5a993f38e217393214780ec853329be680d2619bdff289",
+      "supersedesV22InputSha256": "bdce25b465f8e35eaa6186d8bd3f3634a170969171b175bbcd8bfc1eb88995aa"
+    },
+    {
+      "caseId": "CF2-D04",
+      "applicabilityClass": "SDJWT-CORE-DISCLOSURE",
+      "profileFamily": "RFC 9901 core SD-JWT plus TEST-PROFILE POLICY (CF2-P3); the SD-JWT VC draft is not applied",
+      "profile": {
+        "id": "CF2-P3",
+        "file": "PROFILE-CF2-P3.json",
+        "sha256": "28e9f6114215342420fa841a149f0f2797834180c2d8b6ca195e8938d3bb6e65"
+      },
+      "specEdition": "RFC 9901",
+      "specSection": "7.1 step 3.c.ii.1",
+      "attribution": "SINGLE-GROUND",
+      "requiredCapabilities": [
+        "PARSE",
+        "DIGEST"
+      ],
+      "description": "A two-element (array-element) disclosure whose digest is listed in the top-level object _sd array (not in an array element). An ordinary given_name disclosure is also presented.",
+      "constructionNotes": [
+        "issuer JWT signed by the issuer key",
+        "KB-JWT well formed",
+        "KB-JWT iat 60 s before the reference time (v2.2)",
+        "v2.3: the v2.2 construction with fresh ephemeral keys"
+      ],
+      "input": "inputs/CF2-D04.txt",
+      "inputSha256": "d2c140413533b2bcd03b17c3c2801d646c559624cef39d7d2011b4a383f5b4e6",
+      "supersedesV22InputSha256": "ebc0708c3eed68e82c47461c22e5e14aa5344ebef6939cfe8af7ce89d6add30a"
+    },
+    {
+      "caseId": "CF2-D05",
+      "applicabilityClass": "SDJWT-CORE-DISCLOSURE",
+      "profileFamily": "RFC 9901 core SD-JWT plus TEST-PROFILE POLICY (CF2-P3); the SD-JWT VC draft is not applied",
+      "profile": {
+        "id": "CF2-P3",
+        "file": "PROFILE-CF2-P3.json",
+        "sha256": "28e9f6114215342420fa841a149f0f2797834180c2d8b6ca195e8938d3bb6e65"
+      },
+      "specEdition": "RFC 9901",
+      "specSection": "7.1 step 3.c.ii.5",
+      "attribution": "NO-GROUND (ACCEPT)",
+      "requiredCapabilities": [
+        "PARSE",
+        "DIGEST"
+      ],
+      "description": "Recursive disclosure: the disclosed value of \"address\" is an object whose own _sd array holds the digest of a second presented disclosure (\"locality\"). Both disclosures are presented, outer first.",
+      "constructionNotes": [
+        "issuer JWT signed by the issuer key",
+        "KB-JWT well formed",
+        "KB-JWT iat 60 s before the reference time (v2.2)",
+        "v2.3: the v2.2 construction with fresh ephemeral keys"
+      ],
+      "input": "inputs/CF2-D05.txt",
+      "inputSha256": "05d970cf10223f1b5f27508478204c9525342fd34302799776329f3e094fe12f",
+      "supersedesV22InputSha256": "a06d72b78c771745e82cc80408c6bfc571a12a355b779e41e2f2b93bc82a2465"
+    },
+    {
+      "caseId": "CF2-D06",
+      "applicabilityClass": "SDJWT-CORE-DISCLOSURE",
+      "profileFamily": "RFC 9901 core SD-JWT plus TEST-PROFILE POLICY (CF2-P3); the SD-JWT VC draft is not applied",
+      "profile": {
+        "id": "CF2-P3",
+        "file": "PROFILE-CF2-P3.json",
+        "sha256": "28e9f6114215342420fa841a149f0f2797834180c2d8b6ca195e8938d3bb6e65"
+      },
+      "specEdition": "RFC 9901",
+      "specSection": "7.1 step 3.c.ii.1",
+      "attribution": "SINGLE-GROUND",
+      "requiredCapabilities": [
+        "PARSE"
+      ],
+      "description": "A disclosure that is a JSON array of four elements [salt, name, value, extra]; its digest is listed in the top-level _sd array.",
+      "constructionNotes": [
+        "issuer JWT signed by the issuer key",
+        "KB-JWT well formed",
+        "KB-JWT iat 60 s before the reference time (v2.2)",
+        "v2.3: the v2.2 construction with fresh ephemeral keys"
+      ],
+      "input": "inputs/CF2-D06.txt",
+      "inputSha256": "368e73b496fa59aff4565493352c8c9e25816cc75fe8e30d877b52f30379fad4",
+      "supersedesV22InputSha256": "675fdba0ad54364e4565070185766efebee25b0918e882756cfd0a07601c9e00"
+    },
+    {
+      "caseId": "CF2-D07",
+      "applicabilityClass": "SDJWT-CORE-DISCLOSURE",
+      "profileFamily": "RFC 9901 core SD-JWT plus TEST-PROFILE POLICY (CF2-P3); the SD-JWT VC draft is not applied",
+      "profile": {
+        "id": "CF2-P3",
+        "file": "PROFILE-CF2-P3.json",
+        "sha256": "28e9f6114215342420fa841a149f0f2797834180c2d8b6ca195e8938d3bb6e65"
+      },
+      "specEdition": "RFC 9901",
+      "specSection": "7.1 step 3.c.ii.3",
+      "attribution": "SINGLE-GROUND",
+      "requiredCapabilities": [
+        "PARSE",
+        "DIGEST"
+      ],
+      "description": "A disclosure for claim name \"family_name\" while the same object already carries a plaintext \"family_name\" claim.",
+      "constructionNotes": [
+        "issuer JWT signed by the issuer key",
+        "KB-JWT well formed",
+        "KB-JWT iat 60 s before the reference time (v2.2)",
+        "v2.3: the v2.2 construction with fresh ephemeral keys"
+      ],
+      "input": "inputs/CF2-D07.txt",
+      "inputSha256": "06369c7234a75f19302f76e6a4397ec0b5279eb19c34c01b8ba35f5a2620c3b4",
+      "supersedesV22InputSha256": "165c1a900f38482f8759124eaedc0e6948b532f80cdd8e47f060f43613948af8"
+    },
+    {
+      "caseId": "CF2-H01",
+      "applicabilityClass": "SDJWT-CORE-DIGEST-ALG",
+      "profileFamily": "RFC 9901 core SD-JWT plus TEST-PROFILE POLICY (CF2-P3); the SD-JWT VC draft is not applied",
+      "profile": {
+        "id": "CF2-P3",
+        "file": "PROFILE-CF2-P3.json",
+        "sha256": "28e9f6114215342420fa841a149f0f2797834180c2d8b6ca195e8938d3bb6e65"
+      },
+      "specEdition": "RFC 9901",
+      "specSection": "7.1 step 2.d",
+      "attribution": "SINGLE-GROUND",
+      "requiredCapabilities": [
+        "PARSE",
+        "DIGEST"
+      ],
+      "description": "_sd_alg is the unregistered string \"bbp-test-unknown-alg\"; the listed digests were computed with SHA-256.",
+      "constructionNotes": [
+        "issuer JWT signed by the issuer key",
+        "KB-JWT well formed",
+        "KB-JWT iat 60 s before the reference time (v2.2)",
+        "v2.3: the v2.2 construction with fresh ephemeral keys"
+      ],
+      "input": "inputs/CF2-H01.txt",
+      "inputSha256": "8439a108d30c27a9d7b7acee889d8617c44a80e80832fdeb0a690ae6b0ecf439",
+      "supersedesV22InputSha256": "6309c4b59d6de4e4036b8b01b0ee81f2363e900ebca889f4f1b65f36246ac6c1"
+    },
+    {
+      "caseId": "CF2-H02",
+      "applicabilityClass": "SDJWT-CORE-DIGEST-ALG",
+      "profileFamily": "RFC 9901 core SD-JWT plus TEST-PROFILE POLICY (CF2-P3); the SD-JWT VC draft is not applied",
+      "profile": {
+        "id": "CF2-P3",
+        "file": "PROFILE-CF2-P3.json",
+        "sha256": "28e9f6114215342420fa841a149f0f2797834180c2d8b6ca195e8938d3bb6e65"
+      },
+      "specEdition": "RFC 9901",
+      "specSection": "4.1.1",
+      "attribution": "NO-GROUND (ACCEPT)",
+      "requiredCapabilities": [
+        "PARSE",
+        "DIGEST"
+      ],
+      "description": "The issuer payload has no _sd_alg claim; the listed digests were computed with SHA-256.",
+      "constructionNotes": [
+        "issuer JWT signed by the issuer key",
+        "KB-JWT well formed",
+        "KB-JWT iat 60 s before the reference time (v2.2)",
+        "v2.3: the v2.2 construction with fresh ephemeral keys"
+      ],
+      "input": "inputs/CF2-H02.txt",
+      "inputSha256": "7622e63fab013ec4112bbc03b5d9ab6ac3d7632a5a34cc4136c8e523bb461332",
+      "supersedesV22InputSha256": "119871211361d12375e6abf7b01f686e377714f61cd95ccc11fb6c16f07613c4"
+    },
+    {
+      "caseId": "CF2-J01",
+      "applicabilityClass": "SDJWT-CORE-ISSUER-JWT",
+      "profileFamily": "RFC 9901 core SD-JWT plus TEST-PROFILE POLICY (CF2-P3); the SD-JWT VC draft is not applied",
+      "profile": {
+        "id": "CF2-P3",
+        "file": "PROFILE-CF2-P3.json",
+        "sha256": "28e9f6114215342420fa841a149f0f2797834180c2d8b6ca195e8938d3bb6e65"
+      },
+      "specEdition": "RFC 9901",
+      "specSection": "7.1 step 2.a",
+      "attribution": "OVERDETERMINED",
+      "requiredCapabilities": [
+        "PARSE",
+        "SIGNATURE"
+      ],
+      "description": "The issuer-signed JWT header has alg \"none\" and the signature part is empty. Disclosures and the KB-JWT are otherwise consistent.",
+      "constructionNotes": [
+        "issuer JWT NOT signed",
+        "KB-JWT well formed and signed by the holder key",
+        "KB-JWT iat 60 s before the reference time (v2.2)",
+        "v2.3: the v2.2 construction with fresh ephemeral keys"
+      ],
+      "input": "inputs/CF2-J01.txt",
+      "inputSha256": "30f8c4ada524e57d011cac62459ee093f87f3458eb2686d6d39eb3bb1d2d8ad6",
+      "supersedesV22InputSha256": "41f159ab785d9048441d62545a03cea0eabe81a3679acfa326c46c9b48f4ddc1"
+    },
+    {
+      "caseId": "CF2-K01",
+      "applicabilityClass": "SDJWT-CORE-KEY-BINDING",
+      "profileFamily": "RFC 9901 core SD-JWT plus TEST-PROFILE POLICY (CF2-P3); the SD-JWT VC draft is not applied",
+      "profile": {
+        "id": "CF2-P3",
+        "file": "PROFILE-CF2-P3.json",
+        "sha256": "28e9f6114215342420fa841a149f0f2797834180c2d8b6ca195e8938d3bb6e65"
+      },
+      "specEdition": "RFC 9901",
+      "specSection": "7.3 step 5.d",
+      "attribution": "SINGLE-GROUND",
+      "requiredCapabilities": [
+        "PARSE",
+        "SIGNATURE",
+        "KEY-BINDING"
+      ],
+      "description": "The KB-JWT header typ is \"JWT\" (every other case in this corpus uses \"kb+jwt\"). The KB-JWT is signed by the holder key; iat, aud, nonce and sd_hash are consistent.",
+      "constructionNotes": [
+        "issuer JWT signed by the issuer key",
+        "KB-JWT iat 60 s before the reference time (v2.2)",
+        "v2.3: the v2.2 construction with fresh ephemeral keys"
+      ],
+      "input": "inputs/CF2-K01.txt",
+      "inputSha256": "35d7e6fd2fa638355c158d7efadedc205b8148a09d5563555cbba90c3bd98db4",
+      "supersedesV22InputSha256": "a988d0e0fe58e44ec27ab57e14c7e9efb2655585373751801f5e2f9c89f2f0ee"
+    },
+    {
+      "caseId": "CF2-V01",
+      "applicabilityClass": "SDJWT-VC-PROFILE",
+      "profileFamily": "SD-JWT VC (draft-ietf-oauth-sd-jwt-vc-26) plus TEST-PROFILE POLICY (CF2-P3)",
+      "profile": {
+        "id": "CF2-P3",
+        "file": "PROFILE-CF2-P3.json",
+        "sha256": "28e9f6114215342420fa841a149f0f2797834180c2d8b6ca195e8938d3bb6e65"
+      },
+      "specEdition": "draft-ietf-oauth-sd-jwt-vc-26",
+      "specSection": "2.2.2.3",
+      "attribution": "OVERDETERMINED",
+      "requiredCapabilities": [
+        "PARSE",
+        "SIGNATURE",
+        "VC-PROFILE"
+      ],
+      "description": "Issuer JWT header typ \"dc+sd-jwt\" with no vct claim in the payload. Otherwise consistent.",
+      "constructionNotes": [
+        "issuer JWT signed by the issuer key",
+        "KB-JWT well formed",
+        "the typ value is an input choice of this corpus; which value an edition requires is part of the missing source",
+        "KB-JWT iat 60 s before the reference time (v2.2)",
+        "v2.3: the v2.2 construction with fresh ephemeral keys"
+      ],
+      "input": "inputs/CF2-V01.txt",
+      "inputSha256": "2d378da01c28e6a74fb4f72a649f470c119dead95591d525e2791307f84db582",
+      "supersedesV22InputSha256": "834bb3c0ebffec0855d901797552a317213a85a18efb195b6b4271a20d8bbd48"
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+ "schema": "bbp-sdjwt-corpus-2",
+ "corpusId": "BBP-SDJWT-KB-CORPUS-v4",
+ "protocol": "SD-JWT+KB holder binding, ES256 header-key SD-JWT VC profile (RFC 9901 4.3, 7.1, 7.3; CF3-KB-P4)",
+ "composition": {
+  "cases": 24
+ },
+ "readOnly": "Read through loadFrozenCorpus() only. Any byte change fails closed.",
+ "signing": "Ephemeral EC P-256 issuer (key in the jwk header, self-asserted) and EC holder TEST keys; only public keys kept.",
+ "context": "context.json",
+ "profile": "PROFILE-CF3-KB-P4.md",
+ "cases": [
+  {
+   "caseId": "KB4-C01",
+   "input": "inputs/KB4-C01.txt",
+   "inputSha256": "44331369c8f8db815a0c973d0b983bd74a6b522442e00feb86048a2d3a63a7d2"
+  },
+  {
+   "caseId": "KB4-C02",
+   "input": "inputs/KB4-C02.txt",
+   "inputSha256": "cb5d082cc241d0ca2451de7cc0f5d078d366fa9a399dadb1206e1c9ce33c287b"
+  },
+  {
+   "caseId": "KB4-C03",
+   "input": "inputs/KB4-C03.txt",
+   "inputSha256": "c8bbf28f022f261147c75e14af17e6c57c239bb20f55e40bedf76a78c2e1d055"
+  },
+  {
+   "caseId": "KB4-C04",
+   "input": "inputs/KB4-C04.txt",
+   "inputSha256": "8765de956647cedc7d76b432aa3dceebde603149c749375a4937a6b0c64f8b23"
+  },
+  {
+   "caseId": "KB4-C05",
+   "input": "inputs/KB4-C05.txt",
+   "inputSha256": "86076a4dfe75c4678f2214b179729cb9b750955447dd878fdfa7c4e1f9f47c82"
+  },
+  {
+   "caseId": "KB4-01",
+   "input": "inputs/KB4-01.txt",
+   "inputSha256": "2387aabbc59a6230419bb325c56ed4634800fb767da592eb5dc736475cbb4ce8"
+  },
+  {
+   "caseId": "KB4-02",
+   "input": "inputs/KB4-02.txt",
+   "inputSha256": "23c4c13688660fb844b7e43fea017e1bf093a7e936832de9ffee1fadd9832daf"
+  },
+  {
+   "caseId": "KB4-03",
+   "input": "inputs/KB4-03.txt",
+   "inputSha256": "92ca96352ef5b20c67ba0afe6cf507f11a8b2840c339496f8027374755b590ab"
+  },
+  {
+   "caseId": "KB4-04",
+   "input": "inputs/KB4-04.txt",
+   "inputSha256": "5b920c36f4bb6af02f82f6478483051cf4baa60796da0029db5986f6a02a9b7c"
+  },
+  {
+   "caseId": "KB4-05",
+   "input": "inputs/KB4-05.txt",
+   "inputSha256": "80ac380b42bdc4b752e657feddac6297f9326fb740891270eea85f7b112854aa"
+  },
+  {
+   "caseId": "KB4-06",
+   "input": "inputs/KB4-06.txt",
+   "inputSha256": "6dff589e806075a9bbc3100c227c1cf961fe34e7597f604c1aa35fcd63feb876"
+  },
+  {
+   "caseId": "KB4-07",
+   "input": "inputs/KB4-07.txt",
+   "inputSha256": "aa604bd7216a553cf199f1d888c3494ee427b89db126c18f62c6b98349accc4e"
+  },
+  {
+   "caseId": "KB4-08",
+   "input": "inputs/KB4-08.txt",
+   "inputSha256": "157ba6e7a64d9a3553fd2a6f0a5f1306f9a12c53993eb625ea1276cbe2dc191f"
+  },
+  {
+   "caseId": "KB4-09",
+   "input": "inputs/KB4-09.txt",
+   "inputSha256": "7eea20de73499acec0b62afde57f9e0c9e94c2957158e52f110f94e6f048eb4c"
+  },
+  {
+   "caseId": "KB4-10",
+   "input": "inputs/KB4-10.txt",
+   "inputSha256": "c428256e70bfee72593fc9fab9667edd495dbf9ae3f5b05034ed32873aa3aed9"
+  },
+  {
+   "caseId": "KB4-11",
+   "input": "inputs/KB4-11.txt",
+   "inputSha256": "031157462f5733daa187bb6d868d643e2cb017a2759e21fb70b32e1ce1a7d19e"
+  },
+  {
+   "caseId": "KB4-12",
+   "input": "inputs/KB4-12.txt",
+   "inputSha256": "d7a36fa053f43858809ecbbe3c4a3d2538212de01cc3d97b2e906ed284576d57"
+  },
+  {
+   "caseId": "KB4-13",
+   "input": "inputs/KB4-13.txt",
+   "inputSha256": "e5c85b94f42d92666ec603247376a88d415aff7386a703f36291edb07b4100f5"
+  },
+  {
+   "caseId": "KB4-14",
+   "input": "inputs/KB4-14.txt",
+   "inputSha256": "e449304e492c978514f51884af721e81d227b548f03a04bf3711081bbac7e2c0"
+  },
+  {
+   "caseId": "KB4-15",
+   "input": "inputs/KB4-15.txt",
+   "inputSha256": "1cec866f2c90f085cc88b5ff712ec0d36ac5f25c115cbda691feb322568cb1c7"
+  },
+  {
+   "caseId": "KB4-16",
+   "input": "inputs/KB4-16.txt",
+   "inputSha256": "d08fcd17fca594adb9bf5556e2bed36bb503b4ffedc100d7118cf7e0c1c8cdc1"
+  },
+  {
+   "caseId": "KB4-17",
+   "input": "inputs/KB4-17.txt",
+   "inputSha256": "accc57e476c7794fe6f4278b32d2ceb26620e777666ca627ced4fb58b37d8287"
+  },
+  {
+   "caseId": "KB4-18",
+   "input": "inputs/KB4-18.txt",
+   "inputSha256": "805455619784bbc4ff6c367112b26fa4c1479c261ccf1958bce1a4fdd749bcb6"
+  },
+  {
+   "caseId": "KB4-19",
+   "input": "inputs/KB4-19.txt",
+   "inputSha256": "578d1e388950194912697b21e1d23f495498cf2fc79883f901744cc97bd38692"
+  }
+ ]
+}

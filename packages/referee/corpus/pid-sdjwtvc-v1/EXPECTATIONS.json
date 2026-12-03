@@ -1,0 +1,29 @@
+{
+  "schema": "bb-corpus-expectations-1",
+  "corpusId": "BBP-PID-SDJWTVC-CORPUS-v1",
+  "profile": "CF10-PID-P1",
+  "credentialClass": "PID (credential class 1 of 4; QEAA, PuB-EAA and non-qualified EAA are not covered by v1: see notCovered)",
+  "specSources": [
+    { "id": "PID-RB", "name": "ARF Annex 3.01 PID Rulebook", "repo": "eu-digital-identity-wallet/eudi-doc-attestation-rulebooks-catalog", "commit": "36f8adcf914ac06cac18d685add04e0a8a06d685", "file": "rulebooks/pid/pid-rulebook.md", "sha256": "6251416f6f67fb6f9e5db1cddf5947d09d7bd46e4abf248d31f9f34f466b2c04" },
+    { "id": "ARF-A2", "name": "ARF Annex 2.02 HLRs by topic", "repo": "eu-digital-identity-wallet/eudi-doc-architecture-and-reference-framework", "commit": "f5789a77dfc6d5a85834c431465afbe543d0141a", "file": "docs/annexes/annex-2/annex-2.02-high-level-requirements-by-topic.md", "sha256": "9c54048375ddf11ff8b943233508352ed5382abd095768fe221cf13ad51441ce" }
+  ],
+  "role": "Relying Party checking that a verified SD-JWT VC is a well-formed PID (issuer signature valid; claims as disclosed)",
+  "cases": [
+    { "caseId": "PID-C01", "expected": "ACCEPT", "kind": "positive control", "basis": "vct urn:eudi:pid:1; every mandatory attribute and mandatory metadata claim present and correctly encoded; every claim selectively disclosable", "source": "PID-RB lines 101-105, 129-130, 289-293, 317-318; ARF-A2 PID_14, PID_21" },
+    { "caseId": "PID-C02", "expected": "ACCEPT", "kind": "positive control", "basis": "as PID-C01 with a domestic type vct urn:eudi:pid:de:1", "source": "PID-RB line 336; ARF-A2 PID_14 ('or a domestic type that extends it')" },
+    { "caseId": "PID-01", "expected": "REJECT", "kind": "spec", "check": "VCT_PID_NAMESPACE", "basis": "vct urn:example:pid:1, outside the urn:eudi:pid: namespace", "source": "ARF-A2 PID_14; PID-RB line 336" },
+    { "caseId": "PID-02", "expected": "REJECT", "kind": "spec", "check": "MANDATORY_FAMILY_NAME", "basis": "family_name absent", "source": "PID-RB lines 101, 289" },
+    { "caseId": "PID-03", "expected": "REJECT", "kind": "spec", "check": "MANDATORY_BIRTHDATE", "basis": "birthdate absent", "source": "PID-RB lines 103, 291" },
+    { "caseId": "PID-04", "expected": "REJECT", "kind": "spec", "check": "MANDATORY_NATIONALITIES", "basis": "nationalities absent", "source": "PID-RB lines 105, 293" },
+    { "caseId": "PID-05", "expected": "REJECT", "kind": "spec", "check": "MANDATORY_PLACE_OF_BIRTH", "basis": "place_of_birth absent", "source": "PID-RB lines 104, 292" },
+    { "caseId": "PID-06", "expected": "REJECT", "kind": "spec", "check": "PLACE_OF_BIRTH_MEMBER", "basis": "place_of_birth is {} (none of country, region, locality)", "source": "PID-RB line 292: 'At least one of the members (country, region or locality) SHALL be present'" },
+    { "caseId": "PID-07", "expected": "REJECT", "kind": "spec", "check": "BIRTHDATE_FORMAT", "basis": "birthdate '23-05-1980' (not YYYY-MM-DD)", "source": "PID-RB line 291" },
+    { "caseId": "PID-08", "expected": "REJECT", "kind": "spec", "check": "NATIONALITIES_ARRAY", "basis": "nationalities is the string 'FR', not an array of strings", "source": "PID-RB line 293" },
+    { "caseId": "PID-09", "expected": "REJECT", "kind": "spec", "check": "MANDATORY_ISSUING_AUTHORITY", "basis": "issuing_authority absent", "source": "PID-RB lines 129, 317" },
+    { "caseId": "PID-10", "expected": "REJECT", "kind": "spec", "check": "MANDATORY_ISSUING_COUNTRY", "basis": "issuing_country absent", "source": "PID-RB lines 130, 318" },
+    { "caseId": "PID-11", "expected": "REJECT", "kind": "spec", "check": "MANDATORY_GIVEN_NAME", "basis": "given_name absent", "source": "PID-RB lines 102, 290" },
+    { "caseId": "PID-12", "expected": "REJECT", "kind": "spec", "check": "SEX_NUMBER", "basis": "optional sex present as the string '1', not a number", "source": "PID-RB line 315 (encoding format number), line 121 (values)" },
+    { "caseId": "PID-13", "expected": "REJECT", "kind": "profile-policy", "check": "ALL_CLAIMS_SD", "basis": "family_name carried as a plain (not selectively disclosable) claim in the issuer-signed payload", "source": "ARF-A2 PID_21 (a PID Provider obligation; rejecting it is CF10-PID-P1 policy)" }
+  ],
+  "notCovered": ["QEAA, PuB-EAA and non-qualified EAA classes (need attestation-rulebook and Implementing Act text per class, and qualified-certificate material for QEAA)", "ISO/IEC 18013-5 PID encoding", "portrait (mandatory except on user opt-out; not testable from the credential alone)", "type metadata resolution"]
+}

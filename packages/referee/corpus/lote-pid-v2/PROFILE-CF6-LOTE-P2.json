@@ -1,0 +1,63 @@
+{
+  "schema": "bb-profile-1",
+  "id": "CF6-LOTE-P2",
+  "appliesTo": "BBP-LOTE-PID-CORPUS-v2",
+  "supersedes": {
+    "corpusId": "BBP-LOTE-PID-CORPUS-v1",
+    "reason": "Chair review: B1 control not JAdES-B-B; B2 control not checked against the normative JSON schema (and in fact fails it: LoTELegalNotice shape); B3 provider identity binding missing. v1 never cleared, never run."
+  },
+  "role": "A relying party deciding whether an X.509 certificate presented as the signing certificate of a PID is listed as an authorized PID provider (service type http://uri.etsi.org/19602/SvcType/PID/Issuance) in an EU PID providers list (ETSI TS 119 602 Annex D, JSON binding, compact JAdES-B-B), at a reference time, trusting the list signer through one configured trust-anchor certificate.",
+  "operation": "AUTHORIZE: ACCEPT = every check listed in this profile passes; REJECT = any fails.",
+  "whatIsEnforced": "This is a NARROWER profile, stated explicitly (Chair B2): (1) the list validates against the pinned ETSI JSON schema; (2) the checks named in the expectations' check list. A clause-6 or Annex D requirement that is neither schema-expressible nor in the check list is NOT tested, and no result here claims it.",
+  "jades": "JAdES-B-B as checked here (ETSI TS 119 182-1 V1.2.1): compact serialization; alg present and not none; iat present as an integer NumericDate (generator rule from 2025-07-15, clause 6.3 additional requirement a, 5.1.11) and sigT absent (5.2.1); at least one signing-certificate reference in the protected header (5.1.7), here x5c AND x5t#S256, and x5t#S256 must equal the SHA-256 of x5c[0]; x5t absent (5.1.6); signature valid under x5c[0]; x5c[0] issued by the trust anchor. Other TS 119 182-1 rules are not tested.",
+  "providerIdentity": "Annex D Table D.3: listed certificates' 'certified identity data include the name, and where applicable, the registration number as specified in the TEName and TETradeName components'. Operationalised here (stated, reviewable): subject organizationName equals a TEName value, and subject organizationIdentifier (2.5.4.97) equals a TETradeName value.",
+  "listedCertificateMeaning": "Candidate byte-identical to a listed certificate, or clearly not listed. No chain-to-listed-certificate case (Annex D silent).",
+  "listSignerTrust": "context.json carries the TEST trust-anchor certificate; x5c[0] must be issued by it.",
+  "context": {
+    "referenceTimeUtc": "2026-06-01T00:00:00Z",
+    "requiredServiceType": "http://uri.etsi.org/19602/SvcType/PID/Issuance",
+    "requiredLoTEType": "http://uri.etsi.org/19602/LoTEType/EUPIDProvidersList"
+  },
+  "excluded": [
+    {
+      "topic": "chain to a listed certificate",
+      "reason": "Annex D silent"
+    },
+    {
+      "topic": "TS 119 182-1 rules beyond the 'jades' list",
+      "reason": "not tested"
+    },
+    {
+      "topic": "real published lists",
+      "reason": "separate observational arm; facts recorded in v1's profile"
+    }
+  ],
+  "specSources": [
+    {
+      "id": "ETSI-TS-119602-V1.1.1",
+      "document": "ETSI TS 119 602 V1.1.1 (2025-11) Lists of trusted entities; Data model",
+      "url": "https://www.etsi.org/deliver/etsi_ts/119600_119699/119602/01.01.01_60/ts_119602v010101p.pdf",
+      "bytes": 412287,
+      "sha256": "27a00765a20661ecd04076a406b26a5be1123228a2f44a2dc74caeb3041155ec",
+      "howPinned": "SHA-256 computed in the Owner's Chrome; quotes read through a text extraction; Black checks hash and quotes on the PC before clearance."
+    },
+    {
+      "id": "ETSI-119602-JSON-SCHEMA-v1.1.1",
+      "document": "ETSI TS 119 602 Annex A.1 JSON schema (1960201_json_schema.json + rfcs/rfc7517.json)",
+      "path": "items/launch/specs/etsi-119602-json-v1.1.1/",
+      "sha256": {
+        "1960201_json_schema.json": "f16d60477359b936cefe0c74d5f1c598e3346daf84a6bad1846c712381ca36b4",
+        "rfcs/rfc7517.json": "02799ec31e4383eb39c93b86070e48022e665ac5996c14500a3da913a08c522c"
+      },
+      "howPinned": "Bytes in the repository; matched to ETSI forge tag v1.1.1 (hashes computed in the Owner's Chrome). See PIN.md."
+    },
+    {
+      "id": "ETSI-TS-119182-1-V1.2.1",
+      "document": "ETSI TS 119 182-1 V1.2.1 (2024-07) JAdES digital signatures; Part 1: Building blocks and JAdES baseline signatures",
+      "url": "https://etsi.org/deliver/etsi_TS/119100_119199/11918201/01.02.01_60/ts_11918201v010201p.pdf",
+      "bytes": 394938,
+      "sha256": "6af9bc5621c878b1ee7dfb64e2ba617368b351ddb91ece755879597c42368f9f",
+      "howPinned": "SHA-256 computed in the Owner's Chrome; quotes read through a text extraction; Black checks hash and quotes on the PC before clearance."
+    }
+  ]
+}

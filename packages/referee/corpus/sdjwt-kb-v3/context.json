@@ -1,0 +1,9 @@
+{
+  "iss": "https://issuer.kb3.example",
+  "iat": 1767225600,
+  "exp": 4102444800,
+  "kbIat": 1767311940,
+  "aud": "https://verifier.kb3.example",
+  "nonce": "kb3-nonce-0001",
+  "referenceTimeUtc": "2026-01-02T00:00:00Z"
+}

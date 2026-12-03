@@ -1,0 +1,163 @@
+{
+  "binding": "Normative expectations derived from the pinned public ISO PDF; equivalence with the ANSI IBR copy has not been independently confirmed.",
+  "scopeNotes": [
+    "one library's path at one version in one configuration; not a conformance rating",
+    "a matching REJECT is not shown to be for the registered reason",
+    "corpus written by Black Box; TEST IACA and TEST signers",
+    "TEST signing key, not the Owner's results key",
+    "receipt debts R1-R4 apply (RECEIPT-NEXT-VERSION-OWES.md)",
+    "NOT ratified: results are not final until the Chair ratifies them"
+  ],
+  "arm": "owf-mdoc",
+  "library": "@owf/mdoc@0.11.0",
+  "corpusId": "BBP-MDOC-ISSUERAUTH-CORPUS-v1",
+  "provenance": {
+    "head": "4463f321782ac576f2238fd4100dbd36e58c49cb",
+    "preregSha256": "1c9c512eaad338187dd25b0b1826424d0f357112a95221ad9ccf9875386bd6f1",
+    "caseChecksSha256": "56ea91bcdf2aa879f62646e63545c5c0dae8e0e03cd1dfcbe85c0a6fb5ef0a5c",
+    "components": {
+      "js/owf-mdoc-adapter.mjs": "4ff70c062b915b8d7cd08634f1733c56976554916e3438feb9953f3c124be2cc",
+      "js/lf8-common.mjs": "00f9d6c164156a6be5f646468866ace7d9119d17b6f9b548e6f8b3116fb04b0e",
+      "js/package.json": "64da1c68d0d5b5356cd68a9141c9e8f0e6645dcf4855ad03b28741b166f89c74",
+      "js/package-lock.json": "0a5510828633e1a8f71031734f800d8566cc3f1f0423dfb7ec0fd4df09b99684",
+      "js/node_modules/@owf/mdoc/package.json": "2eb453ec27c7c161f69a815cb5e94cfa381c8a65ba55fbff338db5ac8dda2ab0",
+      "js/node_modules/@owf/mdoc/dist/index.mjs": "a785af7565f0d96551002fdf5f6083d67beab1b0d3a6309762e7beba03988759",
+      "js/node_modules/@owf/cose/dist/index.mjs": "f1f431a37df83e47d86dd4086f2d98e3c10849f1a4ba09bdfbaf9b3e8fa393a3"
+    }
+  },
+  "controls": [
+    {
+      "control": "CTRL-OK",
+      "verdict": "ACCEPT",
+      "expected": "ACCEPT",
+      "match": true,
+      "rejection": null
+    },
+    {
+      "control": "CTRL-ECHO",
+      "trustAnchorSha256": "c3aba590d8b8628aa24fa65b2c06cc715d7a374e81a2fac0de9a1141f26caf1b",
+      "expected": "c3aba590d8b8628aa24fa65b2c06cc715d7a374e81a2fac0de9a1141f26caf1b",
+      "match": true
+    }
+  ],
+  "planId": "TEST-LF8-owf-mdoc-BBP-MDOC-ISSUERAUTH-CORPUS-v1",
+  "pin": "1866b838ae544cb1c2d9dee96e95359b4438df6bd82b8c4c9b23441ae0e5c8d0",
+  "receiptSha256": "dfdf5529e3f18b66ce598fd3ed0009cd660226695ed5faf5c887e67f47910dc6",
+  "testSignerPublicKey": "8c3dcfed376dc910409454a94a46278c5296c61d211c9f1de01be5f07b080e70",
+  "recheckValid": true,
+  "recheckReasons": [],
+  "runStatus": "COMPLETE",
+  "counts": {
+    "graded": 9,
+    "gradedMatching": 9,
+    "pairCreditedRejects": 6,
+    "notSupported": 4,
+    "error": 0
+  },
+  "cases": [
+    {
+      "caseId": "MD-C01",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT",
+      "rule": "NORM-PROC-8.5",
+      "pairCredited": null,
+      "message": ""
+    },
+    {
+      "caseId": "MD-C02",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT",
+      "rule": "NORM-PROC-8.5",
+      "pairCredited": null,
+      "message": ""
+    },
+    {
+      "caseId": "MD-C03",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT",
+      "rule": "NORM-PROC-8.5",
+      "pairCredited": null,
+      "message": ""
+    },
+    {
+      "caseId": "MD-01",
+      "expected": "REJECT",
+      "observed": "NOT_SUPPORTED",
+      "rule": "NORM-PROC-8.2-4b",
+      "pairCredited": null,
+      "message": "[{\"name\":\"VerificationError\",\"message\":\"adapter callback x509.verifyCertificateChain: NO_PATH_TO_TRUSTED_CERTIFICATE\",\"code\":null}]"
+    },
+    {
+      "caseId": "MD-02",
+      "expected": "REJECT",
+      "observed": "NOT_SUPPORTED",
+      "rule": "NORM-PROC-8.4a",
+      "pairCredited": null,
+      "message": ""
+    },
+    {
+      "caseId": "MD-03",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "rule": "NORM-PROC-8.5",
+      "pairCredited": true,
+      "message": "[{\"name\":\"VerificationError\",\"message\":\"Issuer auth signature is invalid\",\"code\":null}]"
+    },
+    {
+      "caseId": "MD-04",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "rule": "NORM-PROC-8.5",
+      "pairCredited": true,
+      "message": "[{\"name\":\"VerificationError\",\"message\":\"The calculated digest for org.iso.18013.5.1/family_name attribute must match the digest in the issuerAuth element\",\"code\":null}]"
+    },
+    {
+      "caseId": "MD-05",
+      "expected": "REJECT",
+      "observed": "NOT_SUPPORTED",
+      "rule": "NORM-PROC-8.4a",
+      "pairCredited": null,
+      "message": ""
+    },
+    {
+      "caseId": "MD-06",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "rule": "NORM-PROC-8.5",
+      "pairCredited": true,
+      "message": "[{\"name\":\"VerificationError\",\"message\":\"The MSO must be valid at the time of verification (Mon, 01 Jun 2026 00:00:00 GMT); its validity period is Mon, 01 Jun 2026 00:00:01 GMT to Sat, 01 May 2027 00:0"
+    },
+    {
+      "caseId": "MD-07",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "rule": "NORM-PROC-8.5",
+      "pairCredited": true,
+      "message": "[{\"name\":\"VerificationError\",\"message\":\"The MSO must be valid at the time of verification (Mon, 01 Jun 2026 00:00:00 GMT); its validity period is Fri, 01 May 2026 00:00:00 GMT to Sun, 31 May 2026 23:5"
+    },
+    {
+      "caseId": "MD-08",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "rule": "NORM-PROC-8.5",
+      "pairCredited": true,
+      "message": "[{\"name\":\"VerificationError\",\"message\":\"The MSO signed date (Wed, 31 Dec 2025 00:00:00 GMT) must be within the validity period of the certificate (Thu, 01 Jan 2026 00:00:00 GMT to Sat, 01 Jan 2028 00:"
+    },
+    {
+      "caseId": "MD-09",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "rule": "NORM-PROC-8.5",
+      "pairCredited": true,
+      "message": "[{\"name\":\"CoseCertificateNotFoundError\",\"message\":\"CoseCertificateNotFoundError\",\"code\":null}]"
+    },
+    {
+      "caseId": "MD-10",
+      "expected": "REJECT",
+      "observed": "NOT_SUPPORTED",
+      "rule": "NORM-PROC-8.4a",
+      "pairCredited": null,
+      "message": ""
+    }
+  ]
+}

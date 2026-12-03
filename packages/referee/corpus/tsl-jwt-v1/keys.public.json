@@ -1,0 +1,18 @@
+{
+  "note": "Ephemeral test keys. Private halves were never stored and are zeroized. 'other' signs case TSL-10 only.",
+  "issuer": {
+    "kty": "OKP",
+    "crv": "Ed25519",
+    "x": "qE86yHjy4R6HduYz9Dt-etRwTRit9-Oi0AdviKpVdGU"
+  },
+  "statusIssuer": {
+    "kty": "OKP",
+    "crv": "Ed25519",
+    "x": "zwnvlgIqiJULF3MYj3tZJrZZKISMMZn1U2nYW0EUQwE"
+  },
+  "other": {
+    "kty": "OKP",
+    "crv": "Ed25519",
+    "x": "o56sB2W8N0Hn0m54lF20WVSQCz_g7C7cwuVpIvBVznA"
+  }
+}

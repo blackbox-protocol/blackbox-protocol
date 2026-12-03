@@ -1,0 +1,49 @@
+{
+ "schema": "bbp-sdjwt-corpus-2",
+ "corpusId": "BBP-RP-ACCESS-CERT-QUALIFIED-CORPUS-v1",
+ "protocol": "Qualified RP access certificate checks by a Wallet Unit (CF14-QRPA-P1)",
+ "composition": {
+  "cases": 7
+ },
+ "readOnly": "Read through loadFrozenCorpus() only. Any byte change fails closed.",
+ "signing": "OpenSSL P-256 TEST keys, never in the corpus; TEST qcStatements.",
+ "context": "context.json",
+ "profile": "PROFILE-CF14-QRPA-P1.md",
+ "cases": [
+  {
+   "caseId": "QRP-C01",
+   "input": "inputs/QRP-C01.pem",
+   "inputSha256": "db455c6f4a4a5776ddeab5bdd5f8ee725790676a0656f71fd7c08cfc00596e4a"
+  },
+  {
+   "caseId": "QRP-C02",
+   "input": "inputs/QRP-C02.pem",
+   "inputSha256": "d831f66d366e66adbf35c2e7c6e8d838964e0208fb0984fc35c8b28368cfe74d"
+  },
+  {
+   "caseId": "QRP-01",
+   "input": "inputs/QRP-01.pem",
+   "inputSha256": "bcc3fd264ec4fb4e2b96eaf119f4d6dc7a82b6d7a4fb1119d38b64e93dfa2d07"
+  },
+  {
+   "caseId": "QRP-02",
+   "input": "inputs/QRP-02.pem",
+   "inputSha256": "05730d054a6df10df74cac39957f51b4c6dbb0a54f92b4604601ac8c2396937f"
+  },
+  {
+   "caseId": "QRP-03",
+   "input": "inputs/QRP-03.pem",
+   "inputSha256": "85fff17826eeacfdde07caf260a7b0d331d1ec675da69e76d0909ae297fb6ae5"
+  },
+  {
+   "caseId": "QRP-04",
+   "input": "inputs/QRP-04.pem",
+   "inputSha256": "cdc5cab592d167a28000c495185409006b89c43a041ad68dc820d95c8a64c813"
+  },
+  {
+   "caseId": "QRP-05",
+   "input": "inputs/QRP-05.pem",
+   "inputSha256": "8af796438c1337b8ebd2bba043bd7b63a1acb07d5d1bc0fbec93c249a5f0fb47"
+  }
+ ]
+}

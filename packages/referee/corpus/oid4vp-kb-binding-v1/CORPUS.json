@@ -1,0 +1,73 @@
+{
+ "schema": "bbp-sdjwt-corpus-2",
+ "corpusId": "BBP-OID4VP-KB-BINDING-CORPUS-v1",
+ "protocol": "OpenID4VP 1.0 Annex B.3 Key Binding JWT nonce/aud binding (CF16-VPKB-P1)",
+ "composition": {
+  "cases": 10
+ },
+ "readOnly": "Read through loadFrozenCorpus() only. Any byte change fails closed.",
+ "signing": "ES256 TEST keys, in memory at generation, never written.",
+ "profile": "PROFILE-CF16-VPKB-P1.md",
+ "cases": [
+  {
+   "caseId": "VP2-C01",
+   "input": "inputs/VP2-C01.txt",
+   "context": "contexts/VP2-C01.json",
+   "inputSha256": "e2178c708132168461cc034e91dfaea5bfcbea95272ed27bd269452e6140aebb"
+  },
+  {
+   "caseId": "VP2-C02",
+   "input": "inputs/VP2-C02.txt",
+   "context": "contexts/VP2-C02.json",
+   "inputSha256": "8121b68f3f944fe39a9679202c48ceca670189916cbbffb9b01ff6efba09a611"
+  },
+  {
+   "caseId": "VP2-C03",
+   "input": "inputs/VP2-C03.txt",
+   "context": "contexts/VP2-C03.json",
+   "inputSha256": "96bda742f7d780c1676b2d23e964aa9bf9f6775d202177dcab6804ec8598dd8e"
+  },
+  {
+   "caseId": "VP2-01",
+   "input": "inputs/VP2-01.txt",
+   "context": "contexts/VP2-01.json",
+   "inputSha256": "acbff4106b0b0f703fa315f4320ca7fca14d761a4d618c5624b41ef8c3f0ea20"
+  },
+  {
+   "caseId": "VP2-02",
+   "input": "inputs/VP2-02.txt",
+   "context": "contexts/VP2-02.json",
+   "inputSha256": "684056455dc2419b5af1e858b434bae1b13e55b40ad4cd862581eba3119c3e8f"
+  },
+  {
+   "caseId": "VP2-03",
+   "input": "inputs/VP2-03.txt",
+   "context": "contexts/VP2-03.json",
+   "inputSha256": "05003561141040226455bfcaff66c0454ca17aa5080509773a0808adfd12454c"
+  },
+  {
+   "caseId": "VP2-04",
+   "input": "inputs/VP2-04.txt",
+   "context": "contexts/VP2-04.json",
+   "inputSha256": "6208d9d016a9679cb6c0c7f0988ed6c15e3b12cf54a7b95a6fa24704aabfd259"
+  },
+  {
+   "caseId": "VP2-05",
+   "input": "inputs/VP2-05.txt",
+   "context": "contexts/VP2-05.json",
+   "inputSha256": "7c41569d5a2f7d88fbe310a4b8a2f03f194a9974ae74a44a460801d96a8583bd"
+  },
+  {
+   "caseId": "VP2-06",
+   "input": "inputs/VP2-06.txt",
+   "context": "contexts/VP2-06.json",
+   "inputSha256": "7e1d3de63526d74584f8ec3227a381fec091819e61627ab404d039ad8cfd8a49"
+  },
+  {
+   "caseId": "VP2-07",
+   "input": "inputs/VP2-07.txt",
+   "context": "contexts/VP2-07.json",
+   "inputSha256": "09ff3290e595f485b17c290b54801a3121a4131922d63853b24b1f3aa3a36d08"
+  }
+ ]
+}

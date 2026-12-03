@@ -1,0 +1,33 @@
+{
+  "name": "@blackbox/repro",
+  "version": "1.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "description": "Black Box Protocol public reproduction kit: three pinned reference adapters, native-outcome runner, published native outcomes. Single library at a time; no grading automation.",
+  "scripts": {
+    "build": "tsc --noEmit",
+    "kit:install": "node scripts/install-adapters.mjs",
+    "reproduce": "tsx src/native-runner.ts",
+    "native-outcomes": "tsx scripts/native-outcomes.ts",
+    "test": "node ../core/scripts/check-test-files.mjs package.json && tsx --test tests/repro.test.ts"
+  },
+  "dependencies": {
+    "@blackbox/verify": "workspace:*"
+  },
+  "devDependencies": {
+    "tsx": "4.23.15",
+    "typescript": "5.9.3"
+  },
+  "files": [
+    "src",
+    "scripts",
+    "tests",
+    "configs",
+    "!configs/**/node_modules",
+    "!configs/**/venv",
+    "results",
+    "NATIVE-OUTCOMES.json",
+    "REPRODUCTION.md"
+  ]
+}

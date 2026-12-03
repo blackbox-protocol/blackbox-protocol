@@ -1,0 +1,3 @@
+# Erratum: RECHECK-2.txt
+
+**Erratum (published copy, Owner decisions 1 Dec 2026).** This file is a publication derivative, not a byte-identical copy of the original. In this published copy the names of evaluated SD-JWT libraries held for disclosure are replaced by "an SD-JWT library (held for disclosure)" or "a Rust SD-JWT library (held for disclosure)", and their identifying version and repository are removed, until disclosure to their maintainers. The original file is kept unchanged in the private repository; its SHA-256 is `de40e712d5803c8b3a69e697da3715494212cd7a8f2d23cc640b17e801522027`. No receipt or evidence file is altered.

@@ -1,0 +1,28 @@
+{
+  "name": "blackbox",
+  "version": "1.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "bin": {
+    "blackbox": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "NOTICE",
+    "third-party-licenses"
+  ],
+  "scripts": {
+    "build": "node esbuild.config.mjs",
+    "start": "node dist/cli.js",
+    "type-check": "tsc --noEmit",
+    "test": "tsx --test tests/cli-smoke.test.ts tests/input-validation.test.ts tests/a1-bundle-loader.test.ts tests/r3-cli-parity.test.ts tests/a1-cli-tagged.test.ts tests/c8-closed-headers.test.ts tests/es256-cli.test.ts tests/pem-import.test.ts tests/ultra1-direct.test.ts tests/green10-request-only.test.ts tests/green11-bundle-fresh.test.ts tests/c7-verify-wording.test.ts tests/c7-s828-stream-required.test.ts tests/c16a-replay-not-evaluated.test.ts tests/notice-archive.test.ts"
+  },
+  "devDependencies": {
+    "@blackbox/core": "workspace:*",
+    "esbuild": "0.28.2",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3"
+  }
+}

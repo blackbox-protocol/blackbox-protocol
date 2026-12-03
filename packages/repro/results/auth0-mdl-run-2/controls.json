@@ -1,0 +1,23 @@
+[
+  {
+    "control": "CTRL-OK",
+    "verdict": "ACCEPT",
+    "expected": "ACCEPT",
+    "match": true,
+    "rejection": null
+  },
+  {
+    "control": "CTRL-ECHO",
+    "trustAnchorSha256": "c3aba590d8b8628aa24fa65b2c06cc715d7a374e81a2fac0de9a1141f26caf1b",
+    "expected": "c3aba590d8b8628aa24fa65b2c06cc715d7a374e81a2fac0de9a1141f26caf1b",
+    "match": true
+  },
+  {
+    "control": "CTRL-CLOCK-AUTH0",
+    "verdict": "REJECT",
+    "libraryCheckId": "MSO_VALIDITY_AT_VERIFICATION_TIME",
+    "clockSeen": "2026-11-30T00:51:16.743Z",
+    "expected": "REJECT MSO_VALIDITY_AT_VERIFICATION_TIME at the real host date",
+    "match": true
+  }
+]

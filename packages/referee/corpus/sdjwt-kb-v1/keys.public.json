@@ -1,0 +1,18 @@
+{
+  "note": "Ephemeral test keys. Private halves were never stored and are zeroized. 'other' signs case KB-04 only.",
+  "issuer": {
+    "kty": "OKP",
+    "crv": "Ed25519",
+    "x": "ZIULOLFpMsCUJ3BL24eYBPakLkmiUuzXZCvfUF4gohY"
+  },
+  "holder": {
+    "kty": "OKP",
+    "crv": "Ed25519",
+    "x": "MN6LduU5-BcKLMGHNIzTTBXZnDG9sKby6I7RYaiKJUQ"
+  },
+  "other": {
+    "kty": "OKP",
+    "crv": "Ed25519",
+    "x": "TFLKnsCfnsPRbDYkL3ZxMDfZaeifii8VdG8k0TEvmko"
+  }
+}

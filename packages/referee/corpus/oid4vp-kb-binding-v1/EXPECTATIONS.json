@@ -1,0 +1,22 @@
+{
+ "schema": "bb-corpus-expectations-1",
+ "corpusId": "BBP-OID4VP-KB-BINDING-CORPUS-v1",
+ "profile": "CF16-VPKB-P1",
+ "specSources": "SOURCES.json",
+ "role": "Verifier checking the Key Binding JWT of an SD-JWT VC presentation returned in OpenID4VP 1.0 (Annex B.3 presentation response): nonce and aud binding to the request",
+ "context": "per case: channel (redirect | dc_api), client_id of the request (full, including any Client Identifier Prefix), origin (dc_api only), nonce of the request, reference time 2026-06-01T00:00:00Z",
+ "cases": [
+  { "caseId": "VP2-C01", "expected": "ACCEPT", "kind": "positive control", "basis": "redirect channel; client_id x509_san_dns:verifier.example.org; KB-JWT aud = x509_san_dns:verifier.example.org; nonce = request nonce", "source": "OID4VP B.3 lines 3176-3179; 1909 (full Client Identifier including the prefix)" },
+  { "caseId": "VP2-C02", "expected": "ACCEPT", "kind": "positive control", "basis": "redirect channel; pre-registered client_id verifier-pre-reg-123 (no prefix); aud equal to it; nonce = request nonce", "source": "OID4VP B.3 lines 3178-3179" },
+  { "caseId": "VP2-C03", "expected": "ACCEPT", "kind": "positive control", "basis": "dc_api channel; origin https://verifier.example.org; aud = origin:https://verifier.example.org; nonce = request nonce", "source": "OID4VP B.3 line 3179; 2543" },
+  { "caseId": "VP2-01", "expected": "REJECT", "kind": "spec", "check": "AUD_FULL_CLIENT_ID", "basis": "redirect; client_id x509_san_dns:verifier.example.org; aud = verifier.example.org (prefix stripped)", "source": "OID4VP line 3179 (aud MUST be the value of the Client Identifier); line 1909 (full Client Identifier, including the prefix)" },
+  { "caseId": "VP2-02", "expected": "REJECT", "kind": "spec", "check": "AUD_FULL_CLIENT_ID", "basis": "redirect; aud = https://verifier.example.org/post (the response_uri, not the Client Identifier)", "source": "OID4VP line 3179" },
+  { "caseId": "VP2-03", "expected": "REJECT", "kind": "spec", "check": "AUD_FULL_CLIENT_ID", "basis": "redirect; aud = redirect_uri:verifier.example.org (another prefix) where client_id is x509_san_dns:verifier.example.org", "source": "OID4VP line 3179; line 1909" },
+  { "caseId": "VP2-04", "expected": "REJECT", "kind": "spec", "check": "AUD_FULL_CLIENT_ID", "basis": "redirect (not DC API); aud = origin:https://verifier.example.org", "source": "OID4VP line 3179 (origin: form only for requests over the DC API)" },
+  { "caseId": "VP2-05", "expected": "REJECT", "kind": "spec", "check": "AUD_ORIGIN_DC_API", "basis": "dc_api; aud = x509_san_dns:verifier.example.org (the Client Identifier instead of origin:...)", "source": "OID4VP line 2543 ('the Client Identifier is not used as the audience'); line 3179" },
+  { "caseId": "VP2-06", "expected": "REJECT", "kind": "spec", "check": "NONCE", "basis": "redirect; aud correct; nonce differs from the request nonce", "source": "OID4VP line 3178" },
+  { "caseId": "VP2-07", "expected": "REJECT", "kind": "spec", "check": "AUD_ORIGIN_DC_API", "basis": "dc_api; aud = https://verifier.example.org (origin without the origin: prefix)", "source": "OID4VP line 2543" }
+ ],
+ "noCitableRule": ["aud as a JSON array containing the Client Identifier (line 3179 says 'the value'; RFC 7519 allows arrays): no case", "trailing-slash or case variants of an origin: no case"],
+ "notCovered": ["request signing and Client Identifier Prefix authentication (x509_san_dns certificate checks)", "response encryption", "response_uri / redirect handling", "DCQL matching (LF3 corpus)", "issuer signature trust beyond the configured TEST issuer key"]
+}

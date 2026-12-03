@@ -1,0 +1,16 @@
+{
+  "preregSha256": "8e2daad44adae1083afb040b3ffdec9fe5eabf124ea083e037ae6dd65e75ebe7",
+  "caseChecksSha256": "29c4c45f3f2b6fbe4673b1c1405cc69d45bb16202234994ca6309b1a5ea360f4",
+  "adapterFiles": [
+    {
+      "artifact": "js-latest/sd-jwt-js-latest-adapter.mjs",
+      "committed": "packages/referee/adapters/lf2/js-latest/sd-jwt-js-latest-adapter.mjs",
+      "sha256": "b5652fe86ccc58f6ddb447e669389a17a432946e5759782d560d1233d84e9df0"
+    },
+    {
+      "artifact": "js-latest/package-lock.json",
+      "committed": "packages/referee/adapters/lf2/js-latest/package-lock.json",
+      "sha256": "e2e1dee4438219fcda7d56d0b4195540fb04dda889fca223aad6d27a63730109"
+    }
+  ]
+}

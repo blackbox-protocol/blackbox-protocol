@@ -1,0 +1,14 @@
+{
+  "preregSha256": "3ee8767a36af1dcfb76a0b15464e1c428beffe0ee8beeaabf08c766adb61b62e",
+  "caseChecksSha256": "66d90ab181984bb92d93bcf4776e809655da512567619c89bf049f94147e3653",
+  "adapterFiles": [
+    {
+      "artifact": "dcql/oid4vp-dcql-adapter.mjs",
+      "sha256": "acfdf4b676b7ee3517f5a43aa9e45bba9ff8496731a17cd724e565f3568036a1"
+    },
+    {
+      "artifact": "dcql/package-lock.json",
+      "sha256": "aa903ce06a32f3c9a2cef63cb94678334ddf1cb19379af4277586a52fd1240e2"
+    }
+  ]
+}
