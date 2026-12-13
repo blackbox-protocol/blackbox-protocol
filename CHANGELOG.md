@@ -1,12 +1,12 @@
 # Changelog
 
-> **Scope of this release (Black Box Protocol v1.0).** Shipped: `@blackbox/core`, the `blackbox` CLI, `@blackbox/verify`, `@blackbox/repro` and the MCP server (`@blackbox/mcp-server`) with four read-only tools: `inspect_receipt`, `verify_receipt`, `check_replay` and `check_chain`. **Not in this release:** the Gate (`@blackbox/gate`), the connectors (AI-agent, GitHub Actions and HTTP), the transparency-log package and the `evaluate_gate` tool. Sections below that describe those components document the wider codebase; they are not part of v1.0.
+> **Scope of this release (Black Box Protocol v1.0.1).** Shipped: `@blackbox/core`, the `blackbox` CLI, `@blackbox/verify`, `@blackbox/repro` and the MCP server (`@blackbox/mcp-server`) with four read-only tools: `inspect_receipt`, `verify_receipt`, `check_replay` and `check_chain`. **Not in this release:** the Gate (`@blackbox/gate`), the connectors (AI-agent, GitHub Actions and HTTP), the transparency-log package and the `evaluate_gate` tool. Sections below that describe those components document the wider codebase; they are not part of v1.0.1.
 
 All notable public changes to blackbox will be recorded in this file.
 
 blackbox follows semantic versioning for public API changes: patch versions are for compatible fixes, minor versions are for compatible additions, and major versions are for incompatible public API changes.
 
-## Unreleased
+## 1.0.0
 
 * @blackbox/core/experimental: the trust-anchor registry, the authority topology and the verification sessions are an experimental public subpath (documented and tested; not a stability promise).
 * @blackbox/mcp-server: in the repository as a preview package on the official MCP TypeScript SDK (not a stability promise).
@@ -48,7 +48,7 @@ Future security advisories should use the following format:
 * Credit:
 * References:
 
-## Unreleased
+## 1.0.0
 
 ### Added
 
@@ -77,3 +77,27 @@ Future security advisories should use the following format:
 ### Changed
 
 * CLI bundle build path preserves the SPDX license header.
+
+## 1.0.1 (release notes)
+
+### Added
+
+* Self-run runner (`@blackbox/repro`): `referee run` grades any adapter that follows `docs/ADAPTER-CONTRACT.md` against a corpus that has a published LF2 grading map — BBP-SDJWT-CORPUS-v2.3, BBP-SDJWT-CORPUS-v2.1 and BBP-SDJWT-KB-CORPUS-v1 (the per-corpus case counts are in `docs/ADAPTER-CONTRACT.md`); any other corpus is refused with `NO_GRADING_MAP` before anything runs. It writes a JSON report and a table, and labels every report SELF-RUN (produced by the party that ran it, not a Black Box Protocol result).
+* Adapter contract 1 (`docs/ADAPTER-CONTRACT.md`) with JSON Schemas for the adapter result line and the adapter declaration (`docs/schemas/`).
+* Negative controls that run before every self-run: an adapter that lies, crashes, times out or prints garbage is graded ERROR, never a pass, and the run is marked CONTROL-FAILED.
+* `bb-recheck`, an installable command of `@blackbox/verify`.
+* The Auth0 mDL reproduction refuses with one clear line when the withheld corpus files are absent.
+* The publication manifest now names the fingerprint of the key it is signed with, and `verify-publication` checks it.
+
+### Changed
+
+* `@blackbox/verify` and `bb-recheck` (output only): each receipt row names the verification axes that were not evaluated, next to the status: `run | status | not evaluated | reason`. The offline re-check passes no replay tracker and no chain context, so the column reads `replay,chain`; a PASS therefore does not show that a receipt was not used before. `receiptNotEvaluated()` names them for one receipt; `verifyReceipt` results are unchanged, field for field. Statuses, reasons, exit codes and receipt bytes are unchanged.
+* `blackbox verify` (text output only): the verdict line names the axes that were not evaluated, for example `composite: PASS (not evaluated: replay, chain)`. The exit code and the `--json` output are unchanged.
+
+### Known expected failures
+
+* The release qualification lists 9 registered entries, all rows of private packages that are not part of this release: 3 held features (the Gate tests, the `evaluate_gate` tests and the held trust-runtime test; target v1.1), 1 kept record of a fixed staging gap (stage K32; expected to pass), and 5 rows that cannot run in hosted CI (private history, platform limits, files that exist only on the Owner's host, a component that is not in the repository, and one row that is red by design). Each entry has an owner and a target release. The test suites of the public export have no expected failures, and no continuous-integration status is shown as a badge in this release's documents.
+
+### Fixed
+
+* `@blackbox/core`: `buildProtectedHeadersBytes` refuses a header without a stream ID with `IssuanceError` (before: `CoseSign1ParseError`), like every other issuance entrypoint; the message is unchanged and nothing is built. Receipt bytes, verification results and the builder's other errors are unchanged.

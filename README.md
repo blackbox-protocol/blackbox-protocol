@@ -1,4 +1,4 @@
-# Black Box Protocol v1.0
+# Black Box Protocol v1.0.1
 
 ## Overview
 
@@ -19,7 +19,7 @@ The commercial referee engine, multi-library orchestration, complete adapter fle
 
 ## Release identity
 
-Release version: 1.0.0 (release name "Black Box Protocol v1.0"; the version of every public package: @blackbox/core, @blackbox/verify, @blackbox/repro, the CLI and @blackbox/mcp-server)
+Release version: 1.0.1 (release name "Black Box Protocol v1.0.1"; the version of every public package: @blackbox/core, @blackbox/verify, @blackbox/repro, the CLI and @blackbox/mcp-server). v1.0.1 adds the self-run runner and adapter contract, the `bb-recheck` bin, the cross-check run instructions and a clean refusal message for the Auth0 reproduction; the research results, receipts and corpora are those of v1.0.0, unchanged.
 
 Release commit: the commit named in the signed publication manifest.
 
@@ -57,7 +57,7 @@ Corpus root hashes (the 25 corpora in this release; packages/referee/corpus/<dir
 
 Six of these corpora (mdoc-issuerauth-v2, oid4vp-kb-binding-v1, sdjwt-kb-v2, sdjwt-kb-v3, sdjwt-kb-v4 and sdjwtvc-x5c-v1) are published by the Owner's decision although their corpus clearance is not complete; their own README or VERSIONS.md says so.
 
-Publication manifest: `publication-manifest.json` with its detached signature, published next to the release. It names the release commit, the export manifest SHA-256 and the publication signing-key fingerprint.
+Publication manifest: `publication-manifest.json` with its detached signature, published next to the release. It names the release commit and the export manifest SHA-256. From v1.0.1 it also names the publication key fingerprint (`publicationKey.fingerprintSha256`), and `verify-publication` checks that field against `--fingerprint` and against the key. Correction (v1.0.1): earlier wording of this section said the manifest names the fingerprint; the v1.0.0 manifest does not. For v1.0.0, the fingerprint is checked only against the key and the separately published value.
 
 What the Owner's signature covers: exactly the bytes of `publication-manifest.json`. The publication key signs, with Ed25519, the ASCII string `BB-PUBLICATION-MANIFEST-SIG-1`, one zero byte, then those bytes. The manifest names the release commit, the SHA-256 of the export manifest (one line `<sha256>  ./<path>` per file of this repository, paths in byte order), the result receipts and the qualification evidence. To recompute the export-manifest SHA-256 from a clone, run from its root `find . -type f -not -path './.git/*' -print0 | LC_ALL=C sort -z | xargs -0 sha256sum -t | sha256sum` (on macOS use `shasum -a 256` for both `sha256sum` calls) and compare it with the value the manifest names.
 
@@ -86,6 +86,53 @@ packages/repro/NATIVE-OUTCOMES.json
 
 Full reproduction instructions: packages/repro/REPRODUCTION.md
 
+Corpus cross-checks (Python scripts that rebuild each corpus's registered expectations from its inputs) are listed with their hash-pinned dependencies and run commands in packages/referee/tools/CROSS-CHECKS.md.
+
+## Test your own implementation in 10 minutes
+
+From this release, you can run **your own** SD-JWT verifier against one of the three SD-JWT corpora that have a published grading map and grade it with the rules our published results use. You get a **self-run**: a report and a receipt signed with a TEST key that you create. A self-run is not a Black Box Protocol result. It is not reviewed by us and does not enter our register.
+
+**Install** the workspace and the reference kit (as above), then go to the runner:
+
+```
+cd packages/repro
+```
+
+**See which corpora can be self-run.** It lists BBP-SDJWT-CORPUS-v2.3, BBP-SDJWT-CORPUS-v2.1 and BBP-SDJWT-KB-CORPUS-v1, the corpora with a published grading map:
+
+```
+npm run referee -- list
+```
+
+**Run the worked example** (an adapter for @sd-jwt/core written the way a vendor would write one):
+
+```
+npm run referee -- run --corpus BBP-SDJWT-CORPUS-v2.3 --adapter "node examples/sd-jwt-core-adapter.mjs" --declaration examples/sd-jwt-core-adapter.declaration.json --out ../../my-self-run --new-test-key ../../my-TEST-key.pem
+```
+
+It prints the controls, the counts and one row per case. It writes these files to `my-self-run/`: `report.json`, `report.txt`, the raw adapter output and `receipt.SELF-RUN.cose`.
+
+**Prerequisite — install the reference kit first.** The worked example loads `@sd-jwt/core`, so run `npm run kit:install` in `packages/repro` before the command above; it fetches the reference adapters from the npm registry (and needs Python 3.13 for the Python reference adapter). Without the kit — for example offline — the adapter cannot load its library, so the controls are graded ERROR and the run stops at CONTROL-FAILED (exit 2) before any case runs. That is the control gate working as designed, not a fault in your own adapter.
+
+**Write your adapter.** Copy `examples/sd-jwt-core-adapter.mjs` into any language. The rules:
+
+- read `<corpusDir> <corpusId> <caseId> <inputRelPath>` from the command line;
+- call your library's verification **once**;
+- print **one JSON line**;
+- exit 0.
+
+Then copy the declaration and list what your configuration actually checks. Run the worked example again with your own `--adapter` and `--declaration`.
+
+The full contract, grading rules and exit codes are in [docs/ADAPTER-CONTRACT.md](docs/ADAPTER-CONTRACT.md); the JSON Schemas are in `docs/schemas/`.
+
+**What protects the result:**
+
+- **Controls run first.** An adapter that accepts or rejects everything stops at CONTROL-FAILED, and no case runs.
+- **Bad output earns no grade.** A crash, a timeout, a wrong input hash or garbage output is graded ERROR, never ACCEPT or REJECT.
+- **Undeclared checks earn no grade.** A case that needs a check your declaration does not list is NOT_SUPPORTED, whatever your library returned.
+
+**The same runner reproduces our published outcomes.** With the shipped reference declarations, it reproduces the published graded outcome of each of the 30 LF2 reference-adapter case executions (11 graded, 12 NOT_SUPPORTED, 7 ERROR): `npm run self-run-parity`. (`referee list` reports the per-corpus case counts of the three self-runnable corpora; the 30 here are the reference-adapter parity executions, a separate count.) The Python reference adapter's library-frame test reads POSIX paths, so run its part on Linux or macOS.
+
 ## Check a receipt
 
 After the workspace install, one command checks every published receipt (`packages/repro/results` and `items/launch/results`):
@@ -95,7 +142,11 @@ cd packages/verify
 node ../../node_modules/tsx/dist/cli.mjs src/recheck.ts
 ```
 
+The same command is available as the package's `bb-recheck` bin: `node packages/verify/bin/bb-recheck.mjs` from the repository root. It takes the same arguments.
+
 To check only some receipts, name a run folder or a directory (for example `src/recheck.ts ../repro/results/sd-jwt-js-v2.3`). This works for receipts outside a chain. The EU run receipts form one chain, so a single EU run folder on its own reports a chain FAIL (the earlier links are missing from what was named). For an EU run, check the whole EU results folder and read that run's row: `src/recheck.ts ../../items/launch/results` (exit 3: no FAIL; the chain row is one `WITHHELD_LINK`). Add `--chain` to print only the receipt-chain check. The command needs no private engine and no git history. The signers come from the published TEST trust material in `packages/referee/trust` (public keys and bundles only), and each corpus is found by its own identifier.
+
+**On Windows and macOS, INCOMPLETE is expected, not a failure.** Some receipts show INCOMPLETE rather than PASS because a pinned component built on Linux (for example the Python adapter's environment) is not present on the host; the receipt still verifies its signature and bindings, and INCOMPLETE always carries a registered reason. On Linux, with the reference environment installed, those component-dependent receipts reach PASS. Receipts that are INCOMPLETE for other registered reasons — a corpus not shipped in this release, or the EU receipt chain's single `WITHHELD_LINK` — stay INCOMPLETE on every platform. All of this is documented in [docs/RECHECK.md](docs/RECHECK.md); `recheck` reports exit 3 (no FAIL).
 
 It prints one row per receipt (`run | status | reason`) and one row per receipt chain:
 
@@ -207,6 +258,12 @@ These are capability and interoperability observations, not vulnerability findin
 
 walt.id (id.walt:waltid-sd-jwt, LF7 run-1): this run is not in the totals and no observation from it is published as a result. Its signed evidence pins the library's components by local file paths (local environment identifiers), so neither its receipt nor its evidence can be published unchanged, and its outcomes could not be verified from this release (Chair ruling, 2 Dec 2026). The historical LF7 results record (`items/launch/results/lf7/RESULTS.md`) is kept as written, with a note that the walt.id arm is outside the v1.0 totals.
 
+## Research corrections
+
+Research corrections, 3 December 2026 (apply to Black Box Protocol v1.0):
+
+- **LF9-F3, documentation reference.** The observed default issuer-trust behaviour is documented in the EUDI Verifier endpoint v0.9.2 README, "Configuring trust". It concerns the evaluated configuration and is not a vulnerability finding.
+
 ## Pinned specification revisions
 
 Each corpus pins the specification text it was written against. Corpora are frozen and are not re-pinned when a specification changes, so a newer revision may exist. No claim is made about later revisions.
@@ -231,7 +288,7 @@ SD-JWT VC appears at two draft revisions: the corpora written first pinned draft
 
 Corpora in this release without executed published results (inputs and expectations only; no counted run uses them): pid-sdjwtvc-v1 (PID), haip-sdjwtvc-v2 (HAIP), wrp-identifier-v1, wrprc-v1, rp-access-cert-qualified-v1, eaa-sdjwtvc-v1 (non-qualified EAA), sdjwt-kb-v3 and oid4vp-kb-binding-v1.
 
-There is no general vendor-testing harness in this release. The reproduction runner runs only the five named reference runs; it accepts no other adapter, corpus or expectations. A vendor cannot run their own implementation against these corpora with the published tools.
+The reproduction runner (`npm run reproduce`) runs only the five named reference runs. Since v1.0.1, the self-run runner (`npm run referee`, section "Test your own implementation in 10 minutes") accepts any adapter that follows docs/ADAPTER-CONTRACT.md. It works on the three SD-JWT corpora that have a published grading map (sdjwt-v2.1, sdjwt-v2.3, sdjwt-kb-v1); every other corpus is refused. Its results are self-runs, not Black Box Protocol results.
 
 ## Limitations
 

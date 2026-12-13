@@ -21,7 +21,7 @@ For every folder that holds `receipt.cbor` and `evidence.json`, the check (`pack
 
 **One corpus exception:** the original expectations of `rp-access-cert-v1` are withheld (local environment identifier), so the expectation comparison for that corpus prints "NOT SHOWN". A sanitized, unbound copy for reading is `docs/derivatives/rp-access-cert-v1.EXPECTATIONS.DERIVATIVE.json`.
 
-**Output:** one row per receipt (`run | status | reason`), then one row per receipt chain. INCOMPLETE always carries a registered reason (README "Check a receipt") and is never PASS. Exit codes:
+**Output:** one row per receipt (`run | status | not evaluated | reason`), then one row per receipt chain. The column next to the status names the verification axes that were NOT evaluated for that receipt: this offline check passes no replay tracker and no chain context, so it reads `replay,chain` (`-` when the receipt failed before the axes were known). A PASS therefore does not show that a receipt was not used before. The summary line ends with how many receipts had each axis not evaluated. INCOMPLETE always carries a registered reason (README "Check a receipt") and is never PASS. Exit codes:
 - 0: all PASS;
 - 3: no FAIL, some INCOMPLETE;
 - 1: any FAIL, or an INCOMPLETE without a registered reason.

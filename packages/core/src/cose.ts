@@ -35,6 +35,18 @@ export class CoseSign1ParseError extends Error {
   }
 }
 
+/**
+ * Error raised when issuance is refused (a public issuance entrypoint, or the exported protected-header builder asked to emit a
+ * header without stream_id). Defined here, not in issuer.ts, so that this module can throw it without an import cycle (issuer.ts
+ * imports cose.ts); issuer.ts re-exports it unchanged (rule R8-ROW11-FIX-1, Owner decision under ruling A1, 10 Dec 2026).
+ */
+export class IssuanceError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "IssuanceError";
+  }
+}
+
 // Protected-header label set per the attestation binding.
 // COSE-standard integer label `1` (alg) is reserved per IANA COSE registry.
 // Custom text-string labels are used for attestation metadata.
@@ -305,8 +317,10 @@ export function parseProtectedHeaders(protectedBytes: Uint8Array): ProtectedHead
   // surface landed.
   const streamIdRaw = map.get(LABEL_STREAM_ID);
   const streamId = streamIdRaw === undefined ? undefined : readText(streamIdRaw, "stream_id");
-  if (streamId !== undefined && streamId.length === 0) {
-    throw new CoseSign1ParseError("stream_id must be a non-empty text string when present");
+  // R-8 verifier half (Owner ruling A1, 5 Dec 2026): the verifier's "carries a stream_id" predicate matches the issuer's. A present
+  // stream_id that is empty OR whitespace-only is a schema failure (semantic axis), never a stream and never legacy.
+  if (streamId !== undefined && streamId.trim().length === 0) {
+    throw new CoseSign1ParseError("stream_id must be a non-empty text string that is not whitespace-only when present");
   }
   const receiptKindRaw = map.get(LABEL_RECEIPT_KIND);
   const receiptKind = receiptKindRaw === undefined ? undefined : readText(receiptKindRaw, "receipt_kind");
@@ -377,8 +391,10 @@ export function buildProtectedHeadersBytes(headers: ProtectedHeaders): Uint8Arra
   // value, as the permissive builder below already refuses an empty one. The S8-28 promise itself is enforced by the VERIFIER, not
   // by any builder: a receipt with no stream_id is legacy and is never a replay pass (verifier.ts :639 strict false, :647
   // not_evaluated), however it was built, including CBOR built by hand.
+  // R-8 row 11 (rule R8-ROW11-FIX-1, Owner decision under ruling A1, 10 Dec 2026): the refusal is an issuance refusal, like every
+  // other core issuance entrypoint. Same message; the other builder refusals below keep CoseSign1ParseError.
   if (typeof headers.streamId !== "string") {
-    throw new CoseSign1ParseError("stream_id is required on every new receipt (S8-28); the builder that can emit a legacy shape is internal");
+    throw new IssuanceError("stream_id is required on every new receipt (S8-28); the builder that can emit a legacy shape is internal");
   }
   return buildProtectedHeadersBytesPermissive(headers);
 }
@@ -409,8 +425,8 @@ export function buildProtectedHeadersBytesPermissive(headers: ProtectedHeaders):
   // Emit optional fields only when supplied; preserves byte-identical
   // legacy receipts for callers that omit them.
   if (headers.streamId !== undefined) {
-    if (headers.streamId.length === 0) {
-      throw new CoseSign1ParseError("stream_id must be a non-empty text string when present");
+    if (headers.streamId.trim().length === 0) { // R-8: the builder refuses what the parser refuses
+      throw new CoseSign1ParseError("stream_id must be a non-empty text string that is not whitespace-only when present");
     }
     map.set(LABEL_STREAM_ID, headers.streamId);
   }

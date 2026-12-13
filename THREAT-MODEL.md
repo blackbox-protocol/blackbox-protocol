@@ -1,6 +1,6 @@
 # Threat Model
 
-> **Scope of this release (Black Box Protocol v1.0).** Shipped: `@blackbox/core`, the `blackbox` CLI, `@blackbox/verify`, `@blackbox/repro` and the MCP server (`@blackbox/mcp-server`) with four read-only tools: `inspect_receipt`, `verify_receipt`, `check_replay` and `check_chain`. **Not in this release:** the Gate (`@blackbox/gate`), the connectors (AI-agent, GitHub Actions and HTTP), the transparency-log package and the `evaluate_gate` tool. Sections below that describe those components document the wider codebase; they are not part of v1.0.
+> **Scope of this release (Black Box Protocol v1.0.1).** Shipped: `@blackbox/core`, the `blackbox` CLI, `@blackbox/verify`, `@blackbox/repro` and the MCP server (`@blackbox/mcp-server`) with four read-only tools: `inspect_receipt`, `verify_receipt`, `check_replay` and `check_chain`. **Not in this release:** the Gate (`@blackbox/gate`), the connectors (AI-agent, GitHub Actions and HTTP), the transparency-log package and the `evaluate_gate` tool. Sections below that describe those components document the wider codebase; they are not part of v1.0.1.
 
 blackbox is a source-visible TypeScript / JavaScript substrate for issuing, verifying, inspecting, cosigning, chaining, replay-protecting, gating, and schema-validating tamper-evident receipts of structured software actions. This document describes what blackbox does and does not protect, the assumptions it makes about its environment, the threats it addresses inside the library boundary, and the responsibilities it leaves to the integrator.
 

@@ -1,0 +1,13 @@
+{
+  "schema": "bb-adapter-declaration-1",
+  "adapterId": "python-sd-jwt",
+  "library": { "name": "sd-jwt", "version": "0.10.4" },
+  "adapterClass": "VERIFIER",
+  "nativeOperation": "SDJWTVerifier(...) without expected_aud/expected_nonce",
+  "capabilities": ["PARSE", "DIGEST", "SIGNATURE"],
+  "availableChecks": ["DISCLOSURE_PARSE", "ISSUER_SIGNATURE", "ISSUER_ALG_NONE"],
+  "reportsCallbackFaults": false,
+  "faultMode": "A7",
+  "rejectionRule": { "kind": "lf2-python" },
+  "note": "Shipped reference adapter (configs/python-sd-jwt). availableChecks are the ratified set after LF2 results amendment 3 C3-1 (items/launch/results/lf2/RESULTS-AMENDMENT-3.md): the SDJWTVerifier constructor exercises DISCLOSURE_PARSE, ISSUER_SIGNATURE and ISSUER_ALG_NONE only. The python adapter's library-frame test matches POSIX paths, so its REJECT lines grade as ERROR on Windows and its controls fail there (run it on Linux or macOS)."
+}

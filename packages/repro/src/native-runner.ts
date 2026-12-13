@@ -15,7 +15,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFil
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { loadFrozenCorpus } from "../../verify/src/corpus.ts";
+import { loadFrozenCorpus, readWithheldList } from "../../verify/src/corpus.ts";
 
 const KIT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const CORPUS_ROOT = resolve(KIT, "../referee/corpus");
@@ -151,6 +151,15 @@ if (process.argv[1] !== undefined && resolve(process.argv[1]) === resolve(fileUR
   const flag = (n: string): string | undefined => { const i = a.indexOf(n); return i >= 0 ? a[i + 1] : undefined; };
   const runName = flag("--run");
   if (runName === undefined) { console.error(`usage: native-runner.ts --run <${Object.keys(RUNS).join("|")}> [--python <exe>]`); process.exit(1); }
+  // G15 (v1.0.1): a run whose frozen corpus has withheld artifacts cannot be re-executed from the public release; say so in one line
+  const def = RUNS[runName];
+  if (def !== undefined) {
+    const withheld = [...readWithheldList(CORPUS_ROOT).values()].filter((w) => w.path.startsWith(`${def.corpus.dir}/`) && !existsSync(join(CORPUS_ROOT, w.path)));
+    if (withheld.length > 0) {
+      console.error(`REFUSED: ${runName} cannot be re-executed from the public release: ${String(withheld.length)} artifact(s) of its frozen corpus ${def.corpus.dir} are withheld (${withheld.map((w) => w.path).join(", ")}; listed with their SHA-256 in packages/referee/corpus/WITHHELD-ARTIFACTS.tsv). Its published receipt can still be checked: cd packages/verify && node ../../node_modules/tsx/dist/cli.mjs src/recheck.ts ../repro/results/${runName}`);
+      process.exit(5);
+    }
+  }
   const r = runReproduction(runName, flag("--python") ?? defaultPython());
   console.log(`run ${runName}: controls`);
   for (const c of r.controls) console.log(`  ${c.ok ? "ok      " : "MISMATCH"} ${c.id}  want ${c.want}  got ${c.got}`);

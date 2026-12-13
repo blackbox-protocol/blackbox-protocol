@@ -15,16 +15,17 @@ const sha = (b: Uint8Array | string): string => createHash("sha256").update(b).d
 const canon = (v: unknown): string => Array.isArray(v) ? `[${v.map(canon).join(",")}]` : v !== null && typeof v === "object" ? `{${Object.keys(v as object).sort().map((k) => `${JSON.stringify(k)}:${canon((v as Record<string, unknown>)[k])}`).join(",")}}` : JSON.stringify(v);
 
 interface Fixture { exp: string; out: string; manifest: string; sig: string; pub: string; fingerprint: string; receipt: Uint8Array }
-function fixture(): Fixture {
+function fixture(namedFingerprint?: "own" | "other"): Fixture {
   const root = mkdtempSync(join(tmpdir(), "vp-"));
   const exp = join(root, "export"); const out = join(root, "pub");
   mkdirSync(join(exp, "results/run-a"), { recursive: true }); mkdirSync(out);
   writeFileSync(join(exp, "README.md"), "# release\n");
   const receipt = new Uint8Array([0xd2, 0x84, 1, 2, 3, 4]);
   writeFileSync(join(exp, "results/run-a/receipt.cbor"), receipt);
-  const manifest = Buffer.from(canon({ format: "bb-publication-manifest-1", release: { exportManifestSha256: sha(exportManifestText(exp)) }, results: [{ run: "run-a", receiptSha256: sha(receipt) }] }), "utf8");
   const { privateKey, publicKey } = generateKeyPairSync("ed25519");
   const raw = new Uint8Array(publicKey.export({ format: "der", type: "spki" })).slice(-32);
+  const named = namedFingerprint === undefined ? {} : { publicationKey: { algorithm: "Ed25519", fingerprintSha256: namedFingerprint === "own" ? sha(raw) : "0".repeat(64) } };
+  const manifest = Buffer.from(canon({ format: "bb-publication-manifest-1", release: { exportManifestSha256: sha(exportManifestText(exp)) }, ...named, results: [{ run: "run-a", receiptSha256: sha(receipt) }] }), "utf8");
   writeFileSync(join(out, "publication-manifest.json"), manifest);
   writeFileSync(join(out, "publication-manifest.sig"), sign(null, Buffer.from(publicationManifestTbs(new Uint8Array(manifest))), privateKey));
   writeFileSync(join(out, "publication-key.pub.hex"), Buffer.from(raw).toString("hex") + "\n");
@@ -63,6 +64,15 @@ test("VP-5 a substituted export file fails the export-manifest check (exit 1)", 
   const f = fixture(); writeFileSync(join(f.exp, "README.md"), "# release, edited\n");
   const r = run(f);
   assert.equal(r.code, 1); assert.ok(r.lines.some((l) => /^FAIL \| export manifest/.test(l)), r.lines.join("\n"));
+});
+
+test("VP-7 (v1.0.1) a manifest that names its key fingerprint: the right one passes, another one fails; a v1.0.0 manifest without it is reported, not failed", () => {
+  const ok = run(fixture("own"));
+  assert.equal(ok.code, 0, ok.lines.join("\n")); assert.ok(ok.lines.some((l) => /^PASS \| manifest key fingerprint/.test(l)));
+  const bad = run(fixture("other"));
+  assert.equal(bad.code, 1); assert.ok(bad.lines.some((l) => /^FAIL \| manifest key fingerprint/.test(l)), bad.lines.join("\n"));
+  const old = run(fixture());
+  assert.equal(old.code, 0); assert.ok(old.lines.some((l) => /^INFO \| manifest key fingerprint/.test(l)));
 });
 
 test("VP-6 a substituted receipt fails the receipt check (the listed receipt is no longer in the export) (exit 1)", () => {

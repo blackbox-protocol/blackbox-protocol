@@ -1,6 +1,6 @@
 {
   "name": "@blackbox/verify",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "license": "Apache-2.0",
   "type": "module",
@@ -11,18 +11,22 @@
     ".": "./src/index.ts"
   },
   "bin": {
-    "bb-recheck": "./src/recheck.ts"
+    "bb-recheck": "./bin/bb-recheck.mjs"
   },
+  "files": [
+    "bin",
+    "src"
+  ],
   "scripts": {
     "build": "tsc --noEmit",
     "type-check": "tsc --noEmit",
     "test": "node ../core/scripts/check-test-files.mjs package.json && tsx --test tests/public-verify.test.ts tests/withheld.test.ts tests/recheck-all.test.ts tests/verify-publication.test.ts"
   },
   "dependencies": {
-    "@blackbox/core": "workspace:*"
+    "@blackbox/core": "workspace:*",
+    "tsx": "4.23.15"
   },
   "devDependencies": {
-    "tsx": "4.23.15",
     "typescript": "5.9.3"
   }
 }

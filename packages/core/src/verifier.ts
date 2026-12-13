@@ -594,7 +594,12 @@ function evalRevocationAxis(
 }
 
 function defaultReplayMode(context: VerificationContext | undefined): ReplayVerificationMode {
-  return context?.replayMode ?? "legacy";
+  // R-8 verifier half (Owner ruling A1, 5 Dec 2026): a replayMode the verifier does not recognise (a mis-cased or padded "strict",
+  // a number) fails CLOSED as "strict" instead of falling through to the non-strict not_evaluated path. An absent replayMode
+  // keeps the documented default "legacy": whether that default changes is the Owner's pending architectural ruling.
+  const m: unknown = context?.replayMode;
+  if (m === undefined || m === null) return "legacy";
+  return m === "strict" || m === "inspect" || m === "legacy" ? m : "strict";
 }
 
 /**
@@ -680,6 +685,17 @@ function evalReplayAxis(
         "replay",
         "REPLAY_TRACKER_UNAVAILABLE",
         "no replay tracker supplied in VerificationContext under strict mode",
+      );
+      return false;
+    }
+    // R-8 verifier half (S8-28; Owner ruling A1, 5 Dec 2026): an EXPLICIT replayMode "legacy" is for receipts without stream_id.
+    // It may not wave through a receipt that carries one without replay evidence. Same code, no new public code.
+    if (context?.replayMode === "legacy") {
+      emitError(
+        errors,
+        "replay",
+        "REPLAY_TRACKER_UNAVAILABLE",
+        "explicit replayMode legacy cannot accept a receipt that carries stream_id without a replay tracker (S8-28)",
       );
       return false;
     }

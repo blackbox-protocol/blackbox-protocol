@@ -380,6 +380,12 @@ var CoseSign1ParseError = class extends Error {
     this.name = "CoseSign1ParseError";
   }
 };
+var IssuanceError = class extends Error {
+  constructor(message) {
+    super(message);
+    this.name = "IssuanceError";
+  }
+};
 var ALG_LABEL = 1;
 var EDDSA_ALG = -8;
 var ES256_ALG = -7;
@@ -517,8 +523,8 @@ function parseProtectedHeaders(protectedBytes) {
   const bundleVersion = readKeyVersion(map.get(LABEL_BUNDLE_VERSION), "bundle_version", CoseSign1ParseError);
   const streamIdRaw = map.get(LABEL_STREAM_ID);
   const streamId = streamIdRaw === void 0 ? void 0 : readText(streamIdRaw, "stream_id");
-  if (streamId !== void 0 && streamId.length === 0) {
-    throw new CoseSign1ParseError("stream_id must be a non-empty text string when present");
+  if (streamId !== void 0 && streamId.trim().length === 0) {
+    throw new CoseSign1ParseError("stream_id must be a non-empty text string that is not whitespace-only when present");
   }
   const receiptKindRaw = map.get(LABEL_RECEIPT_KIND);
   const receiptKind = receiptKindRaw === void 0 ? void 0 : readText(receiptKindRaw, "receipt_kind");
@@ -559,7 +565,7 @@ function parseProtectedHeaders(protectedBytes) {
 }
 function buildProtectedHeadersBytes(headers) {
   if (typeof headers.streamId !== "string") {
-    throw new CoseSign1ParseError("stream_id is required on every new receipt (S8-28); the builder that can emit a legacy shape is internal");
+    throw new IssuanceError("stream_id is required on every new receipt (S8-28); the builder that can emit a legacy shape is internal");
   }
   return buildProtectedHeadersBytesPermissive(headers);
 }
@@ -581,8 +587,8 @@ function buildProtectedHeadersBytesPermissive(headers) {
   map.set(LABEL_TIMESTAMP, headers.timestamp);
   map.set(LABEL_BUNDLE_VERSION, headers.bundleVersion);
   if (headers.streamId !== void 0) {
-    if (headers.streamId.length === 0) {
-      throw new CoseSign1ParseError("stream_id must be a non-empty text string when present");
+    if (headers.streamId.trim().length === 0) {
+      throw new CoseSign1ParseError("stream_id must be a non-empty text string that is not whitespace-only when present");
     }
     map.set(LABEL_STREAM_ID, headers.streamId);
   }
@@ -2608,7 +2614,9 @@ function evalRevocationAxis(envelope, bundle, errors) {
   return true;
 }
 function defaultReplayMode(context) {
-  return context?.replayMode ?? "legacy";
+  const m = context?.replayMode;
+  if (m === void 0 || m === null) return "legacy";
+  return m === "strict" || m === "inspect" || m === "legacy" ? m : "strict";
 }
 function evalReplayAxis(envelope, preReplayPasses, context, errors) {
   const mode = defaultReplayMode(context);
@@ -2651,6 +2659,15 @@ function evalReplayAxis(envelope, preReplayPasses, context, errors) {
         "replay",
         "REPLAY_TRACKER_UNAVAILABLE",
         "no replay tracker supplied in VerificationContext under strict mode"
+      );
+      return false;
+    }
+    if (context?.replayMode === "legacy") {
+      emitError(
+        errors,
+        "replay",
+        "REPLAY_TRACKER_UNAVAILABLE",
+        "explicit replayMode legacy cannot accept a receipt that carries stream_id without a replay tracker (S8-28)"
       );
       return false;
     }
@@ -2824,12 +2841,6 @@ function verifyAttestation(attestationBytes, signerKeyId, trustAnchorBundle, con
 }
 
 // ../core/src/issuer.ts
-var IssuanceError = class extends Error {
-  constructor(message) {
-    super(message);
-    this.name = "IssuanceError";
-  }
-};
 function issueAttestationWith(build2, input) {
   if (input.secretKey.length !== 32) {
     throw new IssuanceError(`secretKey must be 32 bytes; got ${String(input.secretKey.length)}`);
@@ -3064,7 +3075,7 @@ function cosignAttestationWithSecretKeyCleanup(envelopeBytes, cosigner) {
   }
 }
 function requireStreamId(input) {
-  if (typeof input.streamId !== "string" || input.streamId.length === 0) {
+  if (typeof input.streamId !== "string" || input.streamId.trim().length === 0) {
     throw new IssuanceError("streamId is required on every new receipt (S8-28): it names the sequence this receipt belongs to; there is no default and nothing was signed");
   }
 }
@@ -3075,7 +3086,7 @@ function requireBodyStreamId(envelopeBytes) {
   } catch {
     return;
   }
-  if (typeof streamId !== "string" || streamId.length === 0) {
+  if (typeof streamId !== "string" || streamId.trim().length === 0) {
     throw new IssuanceError("the body carries no stream ID: cosign keeps the body's stream ID and cannot add one (S8-28); issue the body with a streamId; nothing was signed");
   }
 }
@@ -4674,7 +4685,8 @@ function runVerify(argv) {
         )
       );
     } else {
-      console.log(`composite: ${result.composite ? "PASS" : "FAIL"}`);
+      const notEvaluated = ["replay", "chain"].filter((a) => result.axes[a] === "not_evaluated");
+      console.log(`composite: ${result.composite ? "PASS" : "FAIL"}${notEvaluated.length > 0 ? ` (not evaluated: ${notEvaluated.join(", ")})` : ""}`);
       console.log("note: verifying is not authorizing. Only the Blackbox gate allows an action.");
       if (result.axes.replay !== true && result.axes.replay !== false) {
         console.log("REPLAY NOT EVALUATED: no replay state was checked, so this result does not show the receipt was not used before; it is not an authorization to execute an action.");

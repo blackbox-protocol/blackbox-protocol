@@ -1,16 +1,18 @@
 {
   "name": "@blackbox/repro",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "license": "Apache-2.0",
   "type": "module",
-  "description": "Black Box Protocol public reproduction kit: three pinned reference adapters, native-outcome runner, published native outcomes. Single library at a time; no grading automation.",
+  "description": "Black Box Protocol public reproduction kit: three pinned reference adapters, native-outcome runner, published native outcomes, and the self-run runner (test your own adapter against a published corpus that has a grading map; a self-run is not a Black Box Protocol result). Single library at a time.",
   "scripts": {
     "build": "tsc --noEmit",
     "kit:install": "node scripts/install-adapters.mjs",
     "reproduce": "tsx src/native-runner.ts",
     "native-outcomes": "tsx scripts/native-outcomes.ts",
-    "test": "node ../core/scripts/check-test-files.mjs package.json && tsx --test tests/repro.test.ts"
+    "referee": "tsx src/self-run.ts",
+    "self-run-parity": "tsx scripts/self-run-parity.ts",
+    "test": "node ../core/scripts/check-test-files.mjs package.json && tsx --test tests/repro.test.ts tests/self-run.test.ts"
   },
   "dependencies": {
     "@blackbox/verify": "workspace:*"
@@ -24,6 +26,8 @@
     "scripts",
     "tests",
     "configs",
+    "declarations",
+    "examples",
     "!configs/**/node_modules",
     "!configs/**/venv",
     "results",

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://blackboxprotocol.dev/schemas/adapter-declaration-1.schema.json",
+  "title": "Black Box Protocol adapter contract 1: adapter declaration",
+  "description": "What the adapter's fixed configuration exercises (docs/ADAPTER-CONTRACT.md section 3). availableChecks are self-declared and are labelled so in every self-run report.",
+  "type": "object",
+  "required": ["schema", "adapterId", "library", "adapterClass", "nativeOperation", "capabilities", "availableChecks", "reportsCallbackFaults"],
+  "properties": {
+    "schema": { "const": "bb-adapter-declaration-1" },
+    "adapterId": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "library": {
+      "type": "object",
+      "required": ["name", "version"],
+      "properties": { "name": { "type": "string", "minLength": 1, "maxLength": 200 }, "version": { "type": "string", "minLength": 1, "maxLength": 200 } }
+    },
+    "adapterClass": { "enum": ["VERIFIER", "LIMITED"] },
+    "nativeOperation": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "capabilities": { "type": "array", "items": { "enum": ["PARSE", "DIGEST", "SIGNATURE", "KEY-BINDING", "VC-PROFILE", "ISSUER-METADATA"] } },
+    "availableChecks": { "type": "array", "items": { "type": "string" }, "description": "Names from the grading map's checks; any other name refuses the run." },
+    "reportsCallbackFaults": { "type": "boolean" },
+    "faultMode": { "enum": ["A7", "A9"], "default": "A9" },
+    "rejectionRule": {
+      "oneOf": [
+        { "type": "object", "required": ["kind"], "properties": { "kind": { "const": "origin-field" } } },
+        { "type": "object", "required": ["kind", "libraryDist"], "properties": { "kind": { "const": "lf2-js" }, "libraryDist": { "type": "string" } } },
+        { "type": "object", "required": ["kind"], "properties": { "kind": { "const": "lf2-python" } } }
+      ],
+      "default": { "kind": "origin-field" }
+    },
+    "note": { "type": "string" }
+  }
+}

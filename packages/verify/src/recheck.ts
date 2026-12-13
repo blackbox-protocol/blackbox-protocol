@@ -25,7 +25,7 @@ import type { KeyId, TrustAnchorBundle } from "@blackbox/core";
 import { parseProtectedHeaders } from "../../core/src/cose.ts";
 import { resolveSigner } from "../../core/src/signer-trust.ts";
 import { checkFrozenCorpusWithWithheld, parseRootRecord, readWithheldList } from "./corpus.ts";
-import { verifyReceipt } from "./receipt-verify.ts";
+import { receiptNotEvaluated, verifyReceipt } from "./receipt-verify.ts";
 import type { Evidence } from "./types.ts";
 
 const HERE = fileURLToPath(new URL(".", import.meta.url));
@@ -42,7 +42,9 @@ export type Status = "PASS" | "FAIL" | "INCOMPLETE";
 /** The registered INCOMPLETE reasons (freeze 5 C6). */
 export const INCOMPLETE_REASONS = ["CORPUS_NOT_IN_RELEASE", "CORPUS_ARTIFACTS_WITHHELD", "COMPONENTS_NOT_ON_HOST", "WITHHELD_LINK"] as const;
 export type IncompleteReason = (typeof INCOMPLETE_REASONS)[number];
-export interface RunResult { readonly run: string; readonly status: Status; readonly detail: string; readonly reasons: readonly IncompleteReason[] }
+/** VERIFY-NOT-EVALUATED-1 (reporting only): `notEvaluated` lists the axes the core verifier returned as "not_evaluated" (replay, chain);
+ *  null when the receipt failed before the axes were known. It never changes `status`, `reasons` or the exit code. */
+export interface RunResult { readonly run: string; readonly status: Status; readonly detail: string; readonly reasons: readonly IncompleteReason[]; readonly notEvaluated: readonly string[] | null }
 export interface RecheckOptions { readonly components?: string | undefined; readonly corpora?: string | undefined; readonly trustDirs?: readonly string[] | undefined }
 
 const hex = (b: Uint8Array): string => Buffer.from(b).toString("hex");
@@ -178,7 +180,8 @@ function trustFor(dirs: readonly string[]): PublishedTrust {
 
 export function recheckRun(runDir: string, opts: RecheckOptions = {}): RunResult {
   const run = runDir;
-  const fail = (detail: string): RunResult => ({ run, status: "FAIL", detail, reasons: [] });
+  let ne: readonly string[] | null = null;
+  const fail = (detail: string): RunResult => ({ run, status: "FAIL", detail, reasons: [], notEvaluated: ne });
   try {
     const receipt = new Uint8Array(readFileSync(join(runDir, "receipt.cbor")));
     if (!existsSync(join(runDir, "evidence.json"))) return fail("evidence.json missing");
@@ -200,6 +203,7 @@ export function recheckRun(runDir: string, opts: RecheckOptions = {}): RunResult
     // 2. signature and bindings
     const readComponent = (path: string): Uint8Array | null => { if (root === null) return null; const p = join(root, path); return existsSync(p) ? new Uint8Array(readFileSync(p)) : null; };
     const v = verifyReceipt(receipt, signer.keyId, signer.bundle, evidence, h.timestamp, absent.length === 0 ? { readComponent } : {});
+    ne = receiptNotEvaluated(receipt, signer.keyId, signer.bundle, h.timestamp);
     const onlyComponents = v.signatureValid && v.reasons.length > 0 && v.reasons.every((x) => x.startsWith("component"));
     if (!v.valid && !(absent.length > 0 && onlyComponents)) return fail(`receipt: signature ${v.signatureValid}, bindings ${v.bindingsVerified}; ${v.reasons.join("; ")}`);
     // 5. run-exit.json
@@ -237,8 +241,8 @@ export function recheckRun(runDir: string, opts: RecheckOptions = {}): RunResult
     if (absent.length > 0) { reasons.add("COMPONENTS_NOT_ON_HOST"); notes.push(`adapter components not on this host: ${all.length - absent.length}/${all.length} MATCH; NOT SHOWN: ${absent.join(", ")}`); }
     const base = `issuer ${h.issuerId}:${h.keyVersion} via ${signer.via} at ${h.timestamp}; ${rootsOk.length > 0 ? rootsOk.join(", ") + " roots ok; " : ""}${tests.length} tests; receipt sha256 ${hex(sha256(receipt)).slice(0, 16)}`;
     const head = absent.length > 0 ? "signature + bindings + derived judgment ok" : `signature + bindings + derived judgment + all ${all.length} components MATCH`;
-    if (reasons.size > 0) return { run, status: "INCOMPLETE", detail: `${head}; ${notes.join("; ")}; ${base}`, reasons: [...reasons].sort() };
-    return { run, status: "PASS", detail: `${head}; ${base}`, reasons: [] };
+    if (reasons.size > 0) return { run, status: "INCOMPLETE", detail: `${head}; ${notes.join("; ")}; ${base}`, reasons: [...reasons].sort(), notEvaluated: ne };
+    return { run, status: "PASS", detail: `${head}; ${base}`, reasons: [], notEvaluated: ne };
   } catch (e) {
     return fail(`error: ${e instanceof Error ? e.message : String(e)}`);
   }
@@ -249,6 +253,24 @@ export function recheckAll(dirs: string | readonly string[] = DEFAULT_RESULTS_DI
   return list.flatMap((d) => findRunDirs(resolve(d))).map((d) => recheckRun(d, opts));
 }
 
+// ------------------------------------------------------------------------------------------------------------------ output
+/** VERIFY-NOT-EVALUATED-1: the table header. Column 3 (next to the verdict) names the axes that were not evaluated. */
+export const TABLE_HEADER = "run | status | not evaluated | reason";
+/** The not-evaluated cell: comma-separated axes, "none", or "-" when the receipt failed before the axes were known. */
+export function notEvaluatedCell(r: Pick<RunResult, "notEvaluated">): string {
+  return r.notEvaluated === null ? "-" : r.notEvaluated.length === 0 ? "none" : r.notEvaluated.join(",");
+}
+/** One table row: run | status | not evaluated | reasons: detail. */
+export function formatRow(r: RunResult): string {
+  return `${relative(process.cwd(), r.run) || r.run} | ${r.status} | ${notEvaluatedCell(r)} | ${r.reasons.length > 0 ? r.reasons.join(",") + ": " : ""}${r.detail}`;
+}
+/** The summary line: the unchanged count text, then how many receipts had each axis not evaluated (reporting only). */
+export function summaryLine(res: readonly RunResult[]): string {
+  const n = (s: Status): number => res.filter((r) => r.status === s).length;
+  const axes = [...new Set(res.flatMap((r) => r.notEvaluated ?? []))];
+  const ne = axes.length === 0 ? "none" : axes.map((a) => `${a} on ${res.filter((r) => (r.notEvaluated ?? []).includes(a)).length}`).join(", ");
+  return `${res.length} receipt(s) checked: ${n("PASS")} PASS, ${n("INCOMPLETE")} INCOMPLETE, ${n("FAIL")} FAIL; not evaluated: ${ne} (offline verification passes no replay tracker or chain context)`;
+}
 // ------------------------------------------------------------------------------------------------------------------------ chain
 export interface WithheldLinks { readonly streamId: string; readonly withheldCounters: readonly string[]; readonly statement: string }
 export interface ChainResult { readonly streamId: string; readonly status: Status; readonly detail: string; readonly receipts: number; readonly linksVerified: number; readonly withheldLinks: number; readonly reasons: readonly IncompleteReason[] }
@@ -317,8 +339,8 @@ export function exitCode(rows: readonly { status: Status; reasons: readonly stri
   return rows.some((r) => r.status === "INCOMPLETE") ? 3 : 0;
 }
 
-if (process.argv[1] !== undefined && resolve(process.argv[1]) === resolve(fileURLToPath(import.meta.url))) {
-  const args = process.argv.slice(2);
+/** The command line (also used by the bb-recheck bin, bin/bb-recheck.mjs). Prints the rows; returns the exit code. */
+export function main(args: readonly string[]): number {
   const valued = new Set(["--components", "--corpora", "--trust"]);
   const flag = (n: string): string | undefined => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : undefined; };
   const trustDirs = args.flatMap((a, i) => (a === "--trust" && args[i + 1] !== undefined ? [resolve(args[i + 1] as string)] : []));
@@ -329,15 +351,15 @@ if (process.argv[1] !== undefined && resolve(process.argv[1]) === resolve(fileUR
   const rows: { status: Status; reasons: readonly string[] }[] = [];
   if (!args.includes("--chain")) {
     const res = runDirs.map((d) => recheckRun(d, opts));
-    console.log("run | status | reason");
-    for (const r of res) console.log(`${relative(process.cwd(), r.run) || r.run} | ${r.status} | ${r.reasons.length > 0 ? r.reasons.join(",") + ": " : ""}${r.detail}`);
-    const n = (s: Status): number => res.filter((r) => r.status === s).length;
-    console.log(`${res.length} receipt(s) checked: ${n("PASS")} PASS, ${n("INCOMPLETE")} INCOMPLETE, ${n("FAIL")} FAIL`);
+    console.log(TABLE_HEADER);
+    for (const r of res) console.log(formatRow(r));
+    console.log(summaryLine(res));
     rows.push(...res);
   }
   for (const c of chains) console.log(`CHAIN ${c.streamId} | ${c.status} | ${c.reasons.length > 0 ? c.reasons.join(",") + ": " : ""}${c.detail}`);
-  if (args.includes("--chain") && chains.length === 0) console.log("CHAIN | FAIL | no chained receipts found");
-  if (args.includes("--chain") && chains.length === 0) process.exit(1);
+  if (args.includes("--chain") && chains.length === 0) { console.log("CHAIN | FAIL | no chained receipts found"); return 1; }
   rows.push(...chains);
-  process.exit(exitCode(rows));
+  return exitCode(rows);
 }
+
+if (process.argv[1] !== undefined && resolve(process.argv[1]) === resolve(fileURLToPath(import.meta.url))) process.exit(main(process.argv.slice(2)));

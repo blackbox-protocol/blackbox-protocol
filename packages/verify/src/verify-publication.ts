@@ -61,6 +61,16 @@ export function runVerifyPublication(argv: readonly string[]): VerifyPublication
   const r = verifyPublicationManifest(manifest, sig, new Uint8Array(Buffer.from(keyHex, "hex")), fingerprint);
   lines.push(`${r.ok ? "PASS" : "FAIL"} | signature and fingerprint | ${r.ok ? `key fingerprint ${r.keyFingerprint}` : r.reason} | manifest sha256 ${r.manifestSha256}`);
   if (!r.ok) fail++;
+  // v1.0.1: a manifest that names its publication key fingerprint must name the one given and the one the key hashes to.
+  // (v1.0.0 manifests do not carry the field; then this line says so and nothing is failed.)
+  let named: string | undefined;
+  try { named = (JSON.parse(Buffer.from(manifest).toString("utf8")) as { publicationKey?: { fingerprintSha256?: unknown } }).publicationKey?.fingerprintSha256 as string | undefined; } catch { named = undefined; }
+  if (named === undefined) lines.push("INFO | manifest key fingerprint | this manifest does not name its key fingerprint (v1.0.0 format); the key is checked against --fingerprint only");
+  else {
+    const okNamed = typeof named === "string" && named.toLowerCase() === fingerprint.toLowerCase() && named.toLowerCase() === r.keyFingerprint;
+    lines.push(`${okNamed ? "PASS" : "FAIL"} | manifest key fingerprint | manifest names ${String(named)}`);
+    if (!okNamed) fail++;
+  }
   if (exportDir !== undefined) {
     let m: { release?: { exportManifestSha256?: string }; results?: { run?: string; receiptSha256?: string }[] };
     try { m = JSON.parse(Buffer.from(manifest).toString("utf8")); } catch { return { code: 1, lines: [...lines, "FAIL | manifest is not JSON"] }; }

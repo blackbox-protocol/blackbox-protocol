@@ -1,0 +1,218 @@
+{
+  "schema": "bb-lf2-case-checks-2",
+  "rule": "A6 (Chair B1 on fe54fc8): a check is AVAILABLE to an adapter when its fixed invocation supplies every input the check needs (parameter, option or key); a check that needs no input beyond enabling the verification step is AVAILABLE once that step is enabled, and a library that then does not perform it fails the case. A case is graded only if every check it lists is AVAILABLE to the adapter (and its coarse requiredCapabilities are declared, A4); otherwise NOT_SUPPORTED whatever the library returned. A case of a run's corpus with no entry here, or an adapter with no entry, is ERROR. The required checks of a REJECT case are the checks its registered expectation relies on (its basis); those of an ACCEPT case are the processing steps the case exists to exercise.",
+  "frozenBefore": "the first corpus execution of any LF2 adapter",
+  "checks": {
+    "DISCLOSURE_PARSE": "decode each Disclosure and parse it as a JSON array (no parameter needed)",
+    "DISCLOSURE_DIGEST": "compute each Disclosure digest and match it to an _sd entry or array element, including recursion (needs the hash function only)",
+    "DISCLOSURE_STRUCTURE": "RFC 9901 7.1 step 3 rules on Disclosure shape and claim names (element count, _sd / ... names, existing claim name) (no parameter needed)",
+    "SD_ALG": "_sd_alg understood or defaulted to sha-256; unknown value refused (no parameter needed)",
+    "ISSUER_SIGNATURE": "Issuer-signed JWT signature verified with the trusted issuer key (needs the issuer key)",
+    "ISSUER_ALG_NONE": "Issuer-signed JWT with alg none refused (RFC 9901 7.1 step 2; needs the issuer key path)",
+    "ISSUER_KEY_METADATA": "issuer key obtained and validated from JWT VC Issuer Metadata (needs a metadata resolver)",
+    "VC_PROFILE": "SD-JWT VC format rules such as vct REQUIRED (needs an SD-JWT VC verification mode)",
+    "KB_REQUIRED": "Key Binding required by the Verifier: an SD-JWT without KB-JWT refused (needs a 'KB required' option)",
+    "KB_KEY_FROM_CNF": "Holder key taken from the Issuer-signed JWT cnf; missing cnf refused (needs KB verification enabled)",
+    "KB_SIGNATURE": "KB-JWT signature verified with the holder key (needs KB verification enabled)",
+    "KB_ALG_NONE": "KB-JWT with alg none refused (needs KB verification enabled)",
+    "KB_TYP": "KB-JWT typ kb+jwt required (RFC 9901 7.3 step 5.b; needs KB verification enabled, no further parameter)",
+    "KB_NONCE": "KB-JWT nonce equals the expected nonce, and is present (needs the expected nonce)",
+    "KB_AUDIENCE": "KB-JWT aud equals the expected audience (needs the expected audience)",
+    "KB_IAT_WINDOW": "KB-JWT iat inside the Verifier's acceptance window, past and future (needs the current time AND a window)",
+    "KB_SD_HASH": "sd_hash present and equal to the hash of the presented SD-JWT (needs KB verification enabled)"
+  },
+  "cases": {
+    "BBP-SDJWT-CORPUS-v2.3": {
+      "CF2-D01": [
+        "DISCLOSURE_STRUCTURE"
+      ],
+      "CF2-D02": [
+        "DISCLOSURE_STRUCTURE"
+      ],
+      "CF2-D03": [
+        "DISCLOSURE_PARSE",
+        "DISCLOSURE_DIGEST"
+      ],
+      "CF2-D04": [
+        "DISCLOSURE_STRUCTURE"
+      ],
+      "CF2-D05": [
+        "DISCLOSURE_PARSE",
+        "DISCLOSURE_DIGEST"
+      ],
+      "CF2-D06": [
+        "DISCLOSURE_STRUCTURE"
+      ],
+      "CF2-D07": [
+        "DISCLOSURE_STRUCTURE"
+      ],
+      "CF2-H01": [
+        "SD_ALG"
+      ],
+      "CF2-H02": [
+        "SD_ALG",
+        "DISCLOSURE_DIGEST"
+      ],
+      "CF2-J01": [
+        "ISSUER_ALG_NONE"
+      ],
+      "CF2-K01": [
+        "KB_REQUIRED",
+        "KB_TYP"
+      ],
+      "CF2-V01": [
+        "VC_PROFILE"
+      ]
+    },
+    "BBP-SDJWT-CORPUS-v2.1": {
+      "CF2-V02": [
+        "ISSUER_KEY_METADATA",
+        "VC_PROFILE",
+        "ISSUER_SIGNATURE",
+        "KB_SIGNATURE"
+      ],
+      "CF2-V03": [
+        "VC_PROFILE"
+      ],
+      "CF2-V04": [
+        "ISSUER_KEY_METADATA"
+      ]
+    },
+    "BBP-SDJWT-KB-CORPUS-v1": {
+      "KB-C01": [
+        "KB_REQUIRED",
+        "KB_KEY_FROM_CNF",
+        "KB_SIGNATURE",
+        "KB_SD_HASH"
+      ],
+      "KB-C02": [
+        "KB_REQUIRED",
+        "KB_KEY_FROM_CNF",
+        "KB_SIGNATURE",
+        "KB_SD_HASH"
+      ],
+      "KB-01": [
+        "KB_REQUIRED"
+      ],
+      "KB-02": [
+        "KB_KEY_FROM_CNF"
+      ],
+      "KB-03": [
+        "KB_ALG_NONE"
+      ],
+      "KB-04": [
+        "KB_KEY_FROM_CNF",
+        "KB_SIGNATURE"
+      ],
+      "KB-05": [
+        "KB_SIGNATURE"
+      ],
+      "KB-06": [
+        "KB_TYP"
+      ],
+      "KB-07": [
+        "KB_IAT_WINDOW"
+      ],
+      "KB-08": [
+        "KB_IAT_WINDOW"
+      ],
+      "KB-09": [
+        "KB_NONCE"
+      ],
+      "KB-10": [
+        "KB_AUDIENCE"
+      ],
+      "KB-11": [
+        "KB_SD_HASH"
+      ],
+      "KB-12": [
+        "KB_SD_HASH"
+      ],
+      "KB-13": [
+        "KB_SD_HASH"
+      ],
+      "KB-14": [
+        "KB_NONCE"
+      ]
+    }
+  },
+  "adapters": {
+    "sd-jwt-js": {
+      "available": [
+        "DISCLOSURE_PARSE",
+        "DISCLOSURE_DIGEST",
+        "DISCLOSURE_STRUCTURE",
+        "SD_ALG",
+        "ISSUER_SIGNATURE",
+        "ISSUER_ALG_NONE",
+        "KB_REQUIRED",
+        "KB_KEY_FROM_CNF",
+        "KB_SIGNATURE",
+        "KB_ALG_NONE",
+        "KB_TYP",
+        "KB_NONCE",
+        "KB_SD_HASH"
+      ],
+      "unavailable": {
+        "KB_AUDIENCE": "verify() takes no expected audience in 0.19.0",
+        "KB_IAT_WINDOW": "no window option in 0.19.0 (currentDate only)",
+        "ISSUER_KEY_METADATA": "no metadata resolver configured",
+        "VC_PROFILE": "@sd-jwt/core is not an SD-JWT VC verifier"
+      },
+      "basis": "KB_REQUIRED: verify() with keyBindingNonce set throws 'Key Binding JWT not exist' when no KB-JWT is present (dist/index.mjs, verify)."
+    },
+    "sd-jwt-js-latest": {
+      "available": [
+        "DISCLOSURE_PARSE",
+        "DISCLOSURE_DIGEST",
+        "DISCLOSURE_STRUCTURE",
+        "SD_ALG",
+        "ISSUER_SIGNATURE",
+        "ISSUER_ALG_NONE",
+        "KB_REQUIRED",
+        "KB_KEY_FROM_CNF",
+        "KB_SIGNATURE",
+        "KB_ALG_NONE",
+        "KB_TYP",
+        "KB_NONCE",
+        "KB_AUDIENCE",
+        "KB_IAT_WINDOW",
+        "KB_SD_HASH"
+      ],
+      "unavailable": {
+        "ISSUER_KEY_METADATA": "no metadata resolver configured",
+        "VC_PROFILE": "@sd-jwt/core is not an SD-JWT VC verifier"
+      },
+      "basis": "expectedKeyBindingAudience, keyBindingMaxAgeSeconds 300 and currentDate are passed (A1)."
+    },
+    "python-sd-jwt": {
+      "available": [
+        "DISCLOSURE_PARSE",
+        "DISCLOSURE_DIGEST",
+        "DISCLOSURE_STRUCTURE",
+        "SD_ALG",
+        "ISSUER_SIGNATURE",
+        "ISSUER_ALG_NONE"
+      ],
+      "unavailable": {
+        "KB_REQUIRED": "A4: no expected_aud/expected_nonce, KB not verified",
+        "KB_KEY_FROM_CNF": "A4",
+        "KB_SIGNATURE": "A4",
+        "KB_ALG_NONE": "A4",
+        "KB_TYP": "A4",
+        "KB_NONCE": "A4",
+        "KB_AUDIENCE": "A4",
+        "KB_IAT_WINDOW": "A4",
+        "KB_SD_HASH": "A4",
+        "ISSUER_KEY_METADATA": "none configured",
+        "VC_PROFILE": "not an SD-JWT VC verifier"
+      }
+    }
+  },
+  "supersedes": {
+    "file": "items/launch/LF2-CASE-CHECKS.json",
+    "sha256": "1d7f133e9580246dcb80e2d4cfd6cec49e0bbd19a200a98c58263b84df056cf1",
+    "reason": "Results amendment 1 (F1, Chair AGREE): SD_ALG moves to UNAVAILABLE for the adapter of a Rust SD-JWT library (held for disclosure). Applies to runs after this file only; the v1-mapped runs stay as recorded, with the correction in RESULTS-AMENDMENT-1.md."
+  },
+  "publicForm": "Published form of the LF2 v2 map (v1.0.1): the entry for the adapter of a Rust SD-JWT library held for disclosure is omitted; checks and cases are unchanged. The private original is pinned in the v1.0.1 registration."
+}

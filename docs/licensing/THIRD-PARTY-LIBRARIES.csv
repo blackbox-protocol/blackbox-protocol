@@ -1,5 +1,5 @@
 library,version,license,license_source,role,code_in_export,internal_only,notes
-eu.europa.ec.eudi:eudi-lib-jvm-sdjwt-kt,0.20.1,NOT RECORDED in the authorized summaries,none,Tested EU SD-JWT library (W1e RUN-1),NONE (registry entry and run evidence only),no,Licence to be recorded before public launch
+eu.europa.ec.eudi:eudi-lib-jvm-sdjwt-kt,0.20.1,Apache-2.0,Maven POM licenses section,Tested EU SD-JWT library (W1e RUN-1),NONE (registry entry and run evidence only),no,"Apache-2.0 per the artifact's own Maven POM licenses section (https://repo1.maven.org/maven2/eu/europa/ec/eudi/eudi-lib-jvm-sdjwt-kt/0.20.1/eudi-lib-jvm-sdjwt-kt-0.20.1.pom, ""The Apache License, Version 2.0""); checked online by the coordinator on 11 Dec 2026"
 @sd-jwt/core (+ decode/present/types/utils),0.19.0,Apache-2.0,EU-LIB-2/3 library inventory,Tested EU SD-JWT library (TS-RUN-1),NONE (registry entry only),no,js-base64 (BSD-3-Clause) is a transitive dependency of the run; not included
 sd-jwt (OpenWallet Foundation Python),0.10.4,Apache-2.0,EU-LIB-3b report (licence file in the wheel),Tested EU SD-JWT library (PY-RUN-1),NONE (registry entry only),no,
 a Rust SD-JWT library (held for disclosure),(version held),Apache-2.0,EU-LIB-4/5 identity and licence matrix,Tested EU SD-JWT library (RS-RUN-1),NONE (registry entry only),no,

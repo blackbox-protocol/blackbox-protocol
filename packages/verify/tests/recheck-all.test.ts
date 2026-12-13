@@ -9,7 +9,8 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { corpusFreezeRoot, formatRootRecord, parseRootRecord, readWithheldList, sha256Hex } from "../src/corpus.ts";
-import { checkChains, exitCode, INCOMPLETE_REASONS, recheckRun } from "../src/recheck.ts";
+import { checkChains, exitCode, formatRow, INCOMPLETE_REASONS, notEvaluatedCell, recheckRun, summaryLine, TABLE_HEADER } from "../src/recheck.ts";
+import { notEvaluatedAxes } from "../src/receipt-verify.ts";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO = resolve(HERE, "../../..");
@@ -175,4 +176,37 @@ test("RA-17 every published receipt with one flipped signature byte FAILS (never
   assert.ok(dirs.length >= 30, `found ${String(dirs.length)} published receipts`);
   const notFail = dirs.filter((d) => { const c = copyRun(d); flipAt(c, (b) => b.length - 1); return recheckRun(c).status !== "FAIL"; });
   assert.deepEqual(notFail, []);
+});
+
+// VERIFY-NOT-EVALUATED-1 (Owner ruling 10 Dec 2026, item 3): reporting only. The axes the core verifier did not evaluate are named next to
+// the verdict; status, reasons and exit codes are unchanged.
+test("RA-18 the recheck row names the not-evaluated axes next to the status (offline: replay and chain); status and reasons unchanged", () => {
+  // host-independent inputs only (the private staging row runs without the kit's components): RA-4's and RA-2's receipts
+  assert.equal(TABLE_HEADER, "run | status | not evaluated | reason");
+  const a = recheckRun(SDJS21, { components: tmp("ra-ne-nocomp-") });
+  assert.equal(a.status, "INCOMPLETE", a.detail); assert.deepEqual(a.reasons, ["COMPONENTS_NOT_ON_HOST"]);
+  assert.deepEqual(a.notEvaluated, ["replay", "chain"]);
+  const row = formatRow(a).split(" | ");
+  assert.equal(row[1], "INCOMPLETE"); assert.equal(row[2], "replay,chain"); assert.match(row[3] ?? "", /^COMPONENTS_NOT_ON_HOST: /);
+  const inc = recheckRun(W1E);
+  assert.equal(inc.status, "INCOMPLETE"); assert.ok(inc.reasons.includes("CORPUS_NOT_IN_RELEASE")); assert.deepEqual(inc.notEvaluated, ["replay", "chain"]);
+  const irow = formatRow(inc).split(" | ");
+  assert.equal(irow[1], "INCOMPLETE"); assert.equal(irow[2], "replay,chain"); assert.ok((irow[3] ?? "").startsWith(`${inc.reasons.join(",")}: `));
+  assert.equal(formatRow({ run: "x", status: "PASS", detail: "d", reasons: [], notEvaluated: ["replay", "chain"] }), "x | PASS | replay,chain | d");
+  const s = summaryLine([a, inc]);
+  assert.match(s, /^2 receipt\(s\) checked: 0 PASS, 2 INCOMPLETE, 0 FAIL; not evaluated: replay on 2, chain on 2 /);
+  assert.equal(exitCode([a, inc]), 3, "exit code unchanged");
+});
+test("RA-19 negative controls: a FAIL before verification shows '-', evaluated axes are never named, and an all-evaluated result shows 'none'", () => {
+  const f = recheckRun(SDJS21, { trustDirs: [tmp("ra-ne-notrust-")] });
+  assert.equal(f.status, "FAIL"); assert.equal(f.notEvaluated, null); assert.equal(notEvaluatedCell(f), "-");
+  assert.equal(formatRow(f).split(" | ")[2], "-");
+  assert.deepEqual(notEvaluatedAxes({ replay: true, chain: "not_evaluated" }), ["chain"]);
+  assert.deepEqual(notEvaluatedAxes({ replay: false, chain: true }), []);
+  assert.deepEqual(notEvaluatedAxes({ replay: "not_evaluated", chain: false }), ["replay"]);
+  assert.equal(notEvaluatedCell({ notEvaluated: [] }), "none");
+  assert.match(summaryLine([{ ...f, notEvaluated: [] }]), /; not evaluated: none /);
+  // a tampered receipt still FAILs whatever is reported (the column never changes a verdict)
+  const d = copyRun(SDJS21); flipAt(d, (b) => b.length - 1);
+  assert.equal(recheckRun(d).status, "FAIL");
 });

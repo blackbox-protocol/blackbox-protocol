@@ -155,7 +155,10 @@ export function runVerify(argv: ReadonlyArray<string>): number {
         ),
       );
     } else {
-      console.log(`composite: ${result.composite ? "PASS" : "FAIL"}`);
+      // VERIFY-NOT-EVALUATED-1 (reporting only): the axes that were not evaluated are named next to the verdict; the exit code and
+      // the --json output are unchanged.
+      const notEvaluated = (["replay", "chain"] as const).filter((a) => result.axes[a] === "not_evaluated");
+      console.log(`composite: ${result.composite ? "PASS" : "FAIL"}${notEvaluated.length > 0 ? ` (not evaluated: ${notEvaluated.join(", ")})` : ""}`);
       // ORDER GROUP 1 Stage 2 (#5): wording only; the exit code and the --json output are unchanged.
       console.log("note: verifying is not authorizing. Only the Blackbox gate allows an action.");
       // Chair final order 16a: say it plainly when the replay axis was not evaluated (no replay state given); wording only, the exit code

@@ -53,3 +53,28 @@ test("16A-CLI-3 compatibility: --json keeps exactly its keys, and its replay axi
   assert.deepEqual(Object.keys(j).sort(), ["axes", "composite", "perAxisErrors"]);
   assert.equal(j.axes.replay, "not_evaluated");
 });
+
+// VERIFY-NOT-EVALUATED-1 (Owner ruling 10 Dec 2026, item 3): reporting only. The verdict line itself names the axes that were not
+// evaluated; the exit code and the --json output are unchanged.
+const VERDICT_LINE = (out: string): string => out.split(/\r?\n/).find((l) => l.startsWith("composite: ")) ?? "";
+test("NE-CLI-1 without replay state the verdict line reads 'composite: PASS (not evaluated: replay, chain)'; exit 0 unchanged", () => {
+  const r = run(BASE);
+  assert.equal(r.code, 0);
+  assert.equal(VERDICT_LINE(r.out), "composite: PASS (not evaluated: replay, chain)");
+});
+
+test("NE-CLI-2 negative control: with --replay-state (strict) replay is evaluated and is NOT named; chain still is", () => {
+  const r = run([...BASE, "--replay-state", join(dir, "state-ne2.json")]);
+  assert.equal(r.code, 0, r.out);
+  assert.equal(VERDICT_LINE(r.out), "composite: PASS (not evaluated: chain)");
+});
+
+test("NE-CLI-3 negative control: a tampered receipt still prints composite: FAIL with exit 1 (the annotation never changes a verdict)", () => {
+  const bad = join(dir, "r-bad.cose");
+  const b = Buffer.from(issueAttestation({ issuerId: "c16a", keyVersion: 0, secretKey: sk, publicKey: pk, nonce: new Uint8Array(16).fill(9),
+    counter: 1n, timestamp: "2026-11-30T00:00:00Z", bundleVersion: 0, payload: new Uint8Array([1]), streamId: "c16a" }));
+  b[b.length - 1] = (b[b.length - 1] as number) ^ 0x01; writeFileSync(bad, b);
+  const r = run(["verify", bad, "--bundle", bundlePath, "--signer-key-id", "c16a:0"]);
+  assert.equal(r.code, 1);
+  assert.match(VERDICT_LINE(r.out), /^composite: FAIL( \(not evaluated: [a-z, ]+\))?$/);
+});

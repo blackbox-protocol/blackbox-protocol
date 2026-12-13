@@ -13,6 +13,7 @@ README.md
 SCHEMA.cddl
 SECURITY.md
 THREAT-MODEL.md
+docs/ADAPTER-CONTRACT.md
 docs/NOT-VERIFIED.md
 docs/RECHECK.md
 docs/compliance/C2PA.md
@@ -36,6 +37,8 @@ docs/licensing/third-party-licenses/noble-ed25519-2.1.0.LICENSE
 docs/licensing/third-party-licenses/noble-hashes-1.5.0.LICENSE
 docs/licensing/third-party-licenses/noble-post-quantum-0.7.1.LICENSE
 docs/licensing/third-party-licenses/zod-3.25.76.LICENSE
+docs/schemas/adapter-declaration-1.schema.json
+docs/schemas/adapter-result-1.schema.json
 items/design/BRANCH-U-AUTHORITY-INVENTORY.json
 items/launch/CORPUS-AUTHORING-RULES.md
 items/launch/RECEIPT-NEXT-VERSION-OWES.md
@@ -340,6 +343,7 @@ packages/core/tests/r-repair-core.test.ts
 packages/core/tests/r3-authorization-parity.test.ts
 packages/core/tests/r3-replay-hardening.test.ts
 packages/core/tests/r3-replay-writer.mjs
+packages/core/tests/r8-s828-negative.test.ts
 packages/core/tests/receipt-hashes.test.ts
 packages/core/tests/registry-topology-session.test.ts
 packages/core/tests/replay-adversarial.test.ts
@@ -981,6 +985,8 @@ packages/referee/corpus/wrprc-v1/inputs/RC-10.jwt
 packages/referee/corpus/wrprc-v1/inputs/RC-11.jwt
 packages/referee/corpus/wrprc-v1/inputs/RC-C01.jwt
 packages/referee/corpus/wrprc-v1/inputs/RC-C02.jwt
+packages/referee/grading/LF2-CASE-CHECKS-v2.json
+packages/referee/tools/CROSS-CHECKS.md
 packages/referee/tools/eaa1-crosscheck.py
 packages/referee/tools/haip1-crosscheck.py
 packages/referee/tools/haip2-crosscheck.py
@@ -992,6 +998,7 @@ packages/referee/tools/mdoc1-crosscheck.py
 packages/referee/tools/mdoc2-annexb-check.py
 packages/referee/tools/pid1-crosscheck.py
 packages/referee/tools/qrpa1-crosscheck.py
+packages/referee/tools/requirements-crosscheck.txt
 packages/referee/tools/rp2-crosscheck.py
 packages/referee/tools/rpa1-crosscheck.py
 packages/referee/tools/tsl1-crosscheck.py
@@ -1020,6 +1027,10 @@ packages/repro/configs/python-sd-jwt/py/requirements.lock
 packages/repro/configs/sd-jwt-js/js/package-lock.json
 packages/repro/configs/sd-jwt-js/js/package.json
 packages/repro/configs/sd-jwt-js/js/sd-jwt-js-adapter.mjs
+packages/repro/declarations/python-sd-jwt.json
+packages/repro/declarations/sd-jwt-js.json
+packages/repro/examples/sd-jwt-core-adapter.declaration.json
+packages/repro/examples/sd-jwt-core-adapter.mjs
 packages/repro/package.json
 packages/repro/results/auth0-mdl-run-2/adapter-lines.json
 packages/repro/results/auth0-mdl-run-2/controls.json
@@ -1071,11 +1082,17 @@ packages/repro/scripts/install-adapters.mjs
 packages/repro/scripts/native-outcomes.ts
 packages/repro/scripts/python-pin.d.mts
 packages/repro/scripts/python-pin.mjs
+packages/repro/scripts/self-run-parity.ts
+packages/repro/src/fault-rules.ts
 packages/repro/src/native-runner.ts
+packages/repro/src/self-run.ts
+packages/repro/tests/fixtures/mode-adapter.mjs
 packages/repro/tests/repro.test.ts
+packages/repro/tests/self-run.test.ts
 packages/repro/trust/README.md
 packages/repro/trust/published-receipts.cli-bundle.TEST.json
 packages/repro/tsconfig.json
+packages/verify/bin/bb-recheck.mjs
 packages/verify/package.json
 packages/verify/src/canonical.ts
 packages/verify/src/checker.ts

@@ -232,6 +232,24 @@ export interface ReceiptVerification {
   readonly componentPins: ComponentPinsCheck | null;
 }
 
+export type NotEvaluatedAxis = "replay" | "chain";
+
+/** The axes of a core verification result that were not evaluated, in axis order (reporting only). */
+export function notEvaluatedAxes(axes: { readonly replay: boolean | "not_evaluated"; readonly chain: boolean | "not_evaluated" }): NotEvaluatedAxis[] {
+  const out: NotEvaluatedAxis[] = [];
+  if (axes.replay === "not_evaluated") out.push("replay");
+  if (axes.chain === "not_evaluated") out.push("chain");
+  return out;
+}
+
+/**
+ * VERIFY-NOT-EVALUATED-1 (reporting only; amendment 1): the axes the core verifier returns as "not_evaluated" for this receipt, from
+ * the same signature check verifyReceipt runs. Kept apart so that verifyReceipt's result is unchanged, field for field.
+ */
+export function receiptNotEvaluated(receipt: Uint8Array, signerKeyId: Parameters<typeof verifyAttestation>[1], bundle: Parameters<typeof verifyAttestation>[2], currentTimestamp: string): NotEvaluatedAxis[] {
+  return notEvaluatedAxes(verifyAttestation(receipt, signerKeyId, bundle, { currentTimestamp }).axes);
+}
+
 function parsePayload(bytes: Uint8Array): ReceiptPayload | null {
   try {
     const o = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes)) as Record<string, unknown>;

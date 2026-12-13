@@ -1,0 +1,13 @@
+{
+  "schema": "bb-adapter-declaration-1",
+  "adapterId": "example-sd-jwt-core",
+  "library": { "name": "@sd-jwt/core", "version": "0.19.0" },
+  "adapterClass": "VERIFIER",
+  "nativeOperation": "SDJwtInstance.verify(token, {keyBindingNonce, currentDate})",
+  "capabilities": ["PARSE", "DIGEST", "SIGNATURE", "KEY-BINDING"],
+  "availableChecks": ["DISCLOSURE_PARSE", "DISCLOSURE_DIGEST", "DISCLOSURE_STRUCTURE", "SD_ALG", "ISSUER_SIGNATURE", "ISSUER_ALG_NONE", "KB_REQUIRED", "KB_KEY_FROM_CNF", "KB_SIGNATURE", "KB_ALG_NONE", "KB_TYP", "KB_NONCE", "KB_SD_HASH"],
+  "reportsCallbackFaults": true,
+  "faultMode": "A9",
+  "rejectionRule": { "kind": "origin-field" },
+  "note": "EXAMPLE declaration for examples/sd-jwt-core-adapter.mjs. availableChecks copy the registered list for @sd-jwt/core 0.19.0 (LF2 case-check map); for your own library, list only checks you can point to in its source."
+}

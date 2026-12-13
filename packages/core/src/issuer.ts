@@ -12,6 +12,7 @@ import {
   CoseSignParseError,
   EDDSA_ALG,
   ES256_ALG,
+  IssuanceError,
   isEcdsaP256Alg,
   parseCoseSign,
   parseProtectedHeaders,
@@ -38,12 +39,9 @@ import { requireVersion } from "./version-range.ts";
 /** A protected-header builder. Public issuance passes the strict cose.ts builder; only ./legacy-issuance.ts passes the permissive one. */
 export type HeaderBuilder = (headers: ProtectedHeaders) => Uint8Array;
 
-export class IssuanceError extends Error {
-  constructor(message: string) {
-    super(message);
-    this.name = "IssuanceError";
-  }
-}
+// IssuanceError is defined in cose.ts (unchanged; rule R8-ROW11-FIX-1, to avoid an import cycle) and re-exported here, so every
+// existing import of it from issuer.ts and from the package root is unchanged.
+export { IssuanceError };
 
 /**
  * Issue an attestation over a decision payload.
@@ -612,9 +610,9 @@ export function cosignAttestationWithSecretKeyCleanup(
 // ---- S8-28 step 5: PUBLIC issuance requires a stream ID (types and runtime). The implementations above take the header builder;
 // the public functions pass the strict builder after this check. The legacy path (stream ID optional) is ./legacy-issuance.ts only.
 
-/** Refuse an absent or empty stream ID: hard failure, nothing is signed. */
+/** Refuse an absent, empty or whitespace-only stream ID: hard failure, nothing is signed. R-8: the same predicate as the parser's. */
 export function requireStreamId(input: { readonly streamId?: unknown }): void {
-  if (typeof input.streamId !== "string" || input.streamId.length === 0) {
+  if (typeof input.streamId !== "string" || input.streamId.trim().length === 0) {
     throw new IssuanceError("streamId is required on every new receipt (S8-28): it names the sequence this receipt belongs to; there is no default and nothing was signed");
   }
 }
@@ -627,7 +625,7 @@ function requireBodyStreamId(envelopeBytes: Uint8Array): void {
   } catch {
     return;
   }
-  if (typeof streamId !== "string" || streamId.length === 0) {
+  if (typeof streamId !== "string" || streamId.trim().length === 0) {
     throw new IssuanceError("the body carries no stream ID: cosign keeps the body's stream ID and cannot add one (S8-28); issue the body with a streamId; nothing was signed");
   }
 }
