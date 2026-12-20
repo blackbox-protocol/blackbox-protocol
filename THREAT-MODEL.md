@@ -274,12 +274,13 @@ blackbox's CI workflows live under `.github/workflows/`. This section records th
 - `evidence.yml` — runs the full type-check / test / browser-bundle matrix across Ubuntu, Windows and macOS on every push to `main`, every pull request targeting `main`, and on manual dispatch. Installs dependencies via `pnpm install --frozen-lockfile`.
 - `codeql.yml` — runs GitHub CodeQL static analysis for JavaScript/TypeScript on every push to `main`, every pull request targeting `main`, and weekly on Monday 04:17 UTC.
 - `nightly-deep-fuzz.yml` — runs the evidence package's property-based suite, parser-fuzz suite, and differential / round-trip suite on Ubuntu nightly at 05:23 UTC and on manual dispatch.
-- `qualification.yml` — the release qualification run (Chair binding addendum section 14): manual dispatch only; on Ubuntu, macOS and Windows it installs with `pnpm install --frozen-lockfile`, runs `pnpm audit --audit-level=high`, builds every package and runs every package's test script plus the private test harness, recording each exit code so no failure hides another. The final release candidate was qualified in a hosted CI run on Linux, macOS and Windows.
+- `qualification.yml` — the release qualification run (Chair binding addendum section 14): manual dispatch only; on Ubuntu, macOS and Windows it installs with `pnpm install --frozen-lockfile`, runs `pnpm audit --audit-level=high`, builds every package and runs every package's test script plus the private test harness, recording each exit code so no failure hides another. The signed publication manifest records the qualification status, platforms and evidence applicable to this release.
+- `fresh-computer-test.yml` — manually dispatched clean-install rehearsal of the public release example, separate from release qualification. On Ubuntu, macOS and Windows it installs with `pnpm install --frozen-lockfile` and runs `pnpm audit --audit-level=high`.
 - The directory also holds `es2-disposable-windows.yml` and `site-content.yml`, which this inventory and the permissions list below do not yet describe.
 
 ### Dependency audit gate
 
-`pnpm audit --audit-level=high` runs on every workflow run that installs workspace dependencies (`evidence.yml`, `nightly-deep-fuzz.yml`, `qualification.yml`). Any advisory at severity `high` or `critical` fails the workflow run. The CodeQL workflow does not install workspace dependencies and is exempt from the `pnpm audit` step; the exemption is intentional and documented here.
+`pnpm audit --audit-level=high` runs on every workflow run that installs workspace dependencies (`evidence.yml`, `fresh-computer-test.yml`, `nightly-deep-fuzz.yml`, `qualification.yml`). Any advisory at severity `high` or `critical` fails the workflow run. The CodeQL workflow does not install workspace dependencies and is exempt from the `pnpm audit` step; the exemption is intentional and documented here.
 
 ### Dependency update coverage
 
@@ -296,6 +297,7 @@ GitHub Actions versions in the workflow files are pinned to full commit SHAs, ea
 - `pnpm/action-setup` — `b906affcce14559ad1aafd4ab0e942779e9f58b1` (v4.3.0)
 - `actions/setup-node` — `49933ea5288caeca8642d1e84afbd3f7d6820020` (v4.4.0)
 - `actions/upload-artifact` — `ea165f8d65b6e75b540449e92b4886f43607fa02` (v4.6.2)
+- `actions/setup-python` — `a26af69be951a213d495a4c3e4e4022e16d87065` (v5.6.0)
 - `github/codeql-action/init` — `dd903d2e4f5405488e5ef1422510ee31c8b32357` (v3.36.2)
 - `github/codeql-action/analyze` — `dd903d2e4f5405488e5ef1422510ee31c8b32357` (v3.36.2)
 
@@ -311,6 +313,7 @@ Every workflow declares an explicit minimum `permissions:` block at the workflow
 - `codeql.yml` — `contents: read`, `actions: read`, `security-events: write`. The `security-events: write` permission is required to upload CodeQL analysis results to the repository's code-scanning surface.
 - `nightly-deep-fuzz.yml` — `contents: read`.
 - `qualification.yml` — `contents: read`.
+- `fresh-computer-test.yml` — `contents: read`.
 
 ### Secrets posture
 

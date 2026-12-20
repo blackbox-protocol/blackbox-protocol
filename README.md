@@ -1,4 +1,4 @@
-# Black Box Protocol v1.0.1
+# Black Box Protocol v1.0.2
 
 ## Overview
 
@@ -12,14 +12,18 @@ This release focuses on digital identity interoperability, including selective-d
 - Receipt formats and independent receipt verification tools.
 - Command-line tools.
 - A local reproduction runner.
-- Three reference adapters: SD-JWT JavaScript, OWF SD-JWT Python and Auth0 mDL.
+- Three reference adapters: SD-JWT JavaScript, OWF SD-JWT Python and Auth0 mDL (the Auth0 mDL adapter ships but cannot reproduce from the public release, because its corpus artifacts are withheld — see the reproduction section below).
 - Public cross-checks, methodology documentation and cleared research results.
 
 The commercial referee engine, multi-library orchestration, complete adapter fleet, corpus generators, authoritative Gate and MCP evaluate_gate are not included.
 
+What an independent reader can check today with only the published files is: each receipt's signature, its hash bindings, the frozen inputs and their registered expectations, and the receipt recheck. The larger private system — a signed append-only transparency log with an independent witness, hash-chained decisions, a verifier that re-derives verdicts, three checker implementations on two signature libraries agreeing, replay refusal, reproducible builds, and a single command that runs green on three operating systems — is **not in this release and is not exercised by the worked example**; in particular, tampering with a transparency-log entry or a chain link is a private-system check the example does not cover.
+
 ## Release identity
 
-Release version: 1.0.1 (release name "Black Box Protocol v1.0.1"; the version of every public package: @blackbox/core, @blackbox/verify, @blackbox/repro, the CLI and @blackbox/mcp-server). v1.0.1 adds the self-run runner and adapter contract, the `bb-recheck` bin, the cross-check run instructions and a clean refusal message for the Auth0 reproduction; the research results, receipts and corpora are those of v1.0.0, unchanged.
+Release version: 1.0.2 (release name "Black Box Protocol v1.0.2"). v1.0.2 is a documentation-and-example release on top of v1.0.1. It adds the worked SD-JWT example (`clean-run/`), the signed supplement record (`packages/repro/SUPPLEMENT.md`) and the documentation corrections listed under "Corrections in v1.0.2" below. The public package versions (@blackbox/core, @blackbox/verify, @blackbox/repro, the CLI and @blackbox/mcp-server), and the research results, receipts, corpora, trust material and tools, are unchanged from v1.0.1 — byte-for-byte, apart from the additive files and the documentation edits of this release. (v1.0.1 itself added, over v1.0.0, the self-run runner and adapter contract, the `bb-recheck` bin, the cross-check run instructions and a clean refusal message for the Auth0 reproduction; the research results, receipts and corpora are those of v1.0.0, unchanged.)
+
+Publication key fingerprint (SHA-256 of the raw 32-byte Ed25519 public key): `d5b073dc259d4fedd2cea71aed73e90c70990a1e5f871ad7376c464b21110bf7`. This is the same key as v1.0.1 (no key rotation). Always compare the full value — never an abbreviation alone. Obtain the fingerprint independently from the project website and confirm it matches this value and the key before trusting a publication signature.
 
 Release commit: the commit named in the signed publication manifest.
 
@@ -61,7 +65,36 @@ Publication manifest: `publication-manifest.json` with its detached signature, p
 
 What the Owner's signature covers: exactly the bytes of `publication-manifest.json`. The publication key signs, with Ed25519, the ASCII string `BB-PUBLICATION-MANIFEST-SIG-1`, one zero byte, then those bytes. The manifest names the release commit, the SHA-256 of the export manifest (one line `<sha256>  ./<path>` per file of this repository, paths in byte order), the result receipts and the qualification evidence. To recompute the export-manifest SHA-256 from a clone, run from its root `find . -type f -not -path './.git/*' -print0 | LC_ALL=C sort -z | xargs -0 sha256sum -t | sha256sum` (on macOS use `shasum -a 256` for both `sha256sum` calls) and compare it with the value the manifest names.
 
-Release qualification: The final release candidate was qualified in a hosted CI run on Linux, macOS and Windows.
+Release qualification: The signed publication manifest records the qualification status, platforms and evidence applicable to this release.
+
+## Corrections in v1.0.2
+
+v1.0.2 corrects documentation only; no result, receipt, corpus, trust file or tool changed.
+
+| Topic | v1.0.1 wording | v1.0.2 correction |
+|---|---|---|
+| recheck on Linux | implied component-dependent receipts "reach PASS" on Linux | a bare clone is INCOMPLETE on every platform; after `kit:install` the three reference adapters' receipts reach PASS — **8 on Linux and macOS, 4 on Windows** (a Python filesystem-path artifact); every other component-dependent receipt cannot reach PASS from what this release publishes |
+| reproduction counts | "30 publicly reproducible cases, 15 Python" without scope | these are self-run **parity** counts (what the runner re-executes), distinct from the recheck PASS count (0 from files; 8 Linux+macOS / 4 Windows after `kit:install`) |
+| Auth0 mDL adapter | listed as a reference adapter | ships but cannot reproduce from the public release (its corpus artifacts are withheld) |
+| worked-example case CF2-D05 | described as "the ACCEPT control" | a positive ACCEPT **case**, not a control; the control-gate cases are the separate `CTRL-*` cases |
+| tamper demonstration | "change a single byte" of evidence | change a recorded **value** (case CF2-K01 `REJECT`→`ACCEPT`) → FAIL exit 1, reason `plan hash … does not match pin`; a whitespace-only change PASSes by design (recheck compares canonical content, not raw bytes) |
+| private-system scope | not stated in the example | the transparency log + witness, hash-chained decisions, verifier re-derivation, three checkers, replay refusal, reproducible build and one-command-three-OS run are a **private** system, not in this release and not exercised by the example (exercised in private tests, not demonstrated here) |
+| qualification pass signal | implied by CI status | decided by the independent **E07 judge** over captured outputs, not a CI badge or run conclusion |
+
+Website copy, the evidence page and earlier announcements are corrected to match; the earlier website test-count and verification-vector figures are withdrawn and recorded as superseded in the "Previous release" block below (and corrected on the website).
+
+### Previous release (v1.0.1) — superseded values
+
+This block is the single place these v1.0.1 values are recorded. They are **superseded** by
+v1.0.2 and must not be quoted elsewhere as current:
+
+- v1.0.1 export file count: **1135** → superseded by the v1.0.2 export file count recorded in the v1.0.2 signed publication manifest (`exportFileCount`).
+- v1.0.1 export manifest SHA-256: **59a1f9446b3ecbc0e80e86d47a6e01e95ccd2c391b42a5d0d86d707c9009ba25** → superseded by the v1.0.2 export manifest SHA-256 recorded in the v1.0.2 signed publication manifest (`exportManifestSha256`).
+- v1.0.1 source commit: **5b2138341a85fe665e94513e550d333e493f928e**; v1.0.1 tag commit `7a49d90a0ebf9ccf5cb03acbecec8b0bc00d2352`.
+- Earlier website test-count figure: **573 tests** → withdrawn. The public release has no single "573" figure; its own test suites report counts per package.
+- Earlier website verification-vectors figure: **231 verification vectors** → withdrawn. The public release ships no countable "verification vectors" artifact.
+
+The publication key fingerprint is unchanged (`d5b073dc259d4fedd2cea71aed73e90c70990a1e5f871ad7376c464b21110bf7`, same key, no rotation).
 
 ## Reproduce the results locally
 
@@ -76,7 +109,9 @@ npm run kit:install
 npm run reproduce -- --run sd-jwt-js-v2.3
 ```
 
-Prerequisites: Node.js 22.22.2 (`.node-version`), pnpm 9.0.0 (via corepack; on Windows, `corepack enable` needs an administrator shell when Node.js is installed under Program Files, and the `corepack pnpm` commands work without it), npm, and Python 3 (3.13 on Linux for the Python receipts' pinned venv layout; `npm run kit:install -- --python <python3.13>`). `kit:install` installs the three reference adapters from their lockfiles only (`npm ci`; `pip install --require-hashes`). Reproduction installs hash-verified packages at the versions the receipts pin; the original run's packages were not hash-pinned, recorded as debt. Of the 30 publicly reproducible cases, 15 are Python; they were reproduced in clean environments during release qualification (WSL2 Ubuntu, and GitHub-hosted Ubuntu, macOS and Windows runners). Run names: sd-jwt-js-v2.1, sd-jwt-js-v2.3, python-sd-jwt-v2.1, python-sd-jwt-v2.3, and auth0-mdl-run-2, which currently refuses on the public release because its corpus artifacts are withheld (script `packages/repro/src/native-runner.ts`).
+Prerequisites: Node.js 22.22.2 (`.node-version`), pnpm 9.0.0 (via corepack; on Windows, `corepack enable` needs an administrator shell when Node.js is installed under Program Files, and the `corepack pnpm` commands work without it), npm, and Python 3 (3.13 on Linux for the Python receipts' pinned venv layout; `npm run kit:install -- --python <python3.13>`). `kit:install` installs the three reference adapters from their lockfiles only (`npm ci`; `pip install --require-hashes`). Reproduction installs hash-verified packages at the versions the receipts pin; the original run's packages were not hash-pinned, recorded as debt. Of the 30 publicly reproducible cases, 15 are Python (this is the self-run **parity** count — how many cases the reproduction runner re-executes — not the recheck PASS count, which is 0 from the files alone and 8 on Linux and macOS / 4 on Windows after `kit:install`); they were observed in earlier clean-environment tests (WSL2 Ubuntu, and GitHub-hosted Ubuntu, macOS and Windows runners); clean-run/COUNTS.md states which figures were re-measured on these files. Run names: sd-jwt-js-v2.1, sd-jwt-js-v2.3, python-sd-jwt-v2.1, python-sd-jwt-v2.3, and auth0-mdl-run-2, which currently refuses on the public release because its corpus artifacts are withheld (script `packages/repro/src/native-runner.ts`).
+
+New-machine rehearsal notes: install **Node.js 22.22.2 from nodejs.org** (the Windows `winget` package cannot install this exact version); `git clone --branch v1.0.2 https://github.com/blackbox-protocol/blackbox-protocol`; on **Windows** pass the interpreter explicitly, `npm run kit:install -- --python python`; `pnpm`/`npm` peer-dependency and funding warnings during install are harmless and do not affect the frozen-lockfile result.
 
 The reproduction runner displays local native observations alongside recorded native observations. It does not reproduce the complete official grading process or assign aggregate scores.
 
@@ -146,7 +181,7 @@ The same command is available as the package's `bb-recheck` bin: `node packages/
 
 To check only some receipts, name a run folder or a directory (for example `src/recheck.ts ../repro/results/sd-jwt-js-v2.3`). This works for receipts outside a chain. The EU run receipts form one chain, so a single EU run folder on its own reports a chain FAIL (the earlier links are missing from what was named). For an EU run, check the whole EU results folder and read that run's row: `src/recheck.ts ../../items/launch/results` (exit 3: no FAIL; the chain row is one `WITHHELD_LINK`). Add `--chain` to print only the receipt-chain check. The command needs no private engine and no git history. The signers come from the published TEST trust material in `packages/referee/trust` (public keys and bundles only), and each corpus is found by its own identifier.
 
-**On Windows and macOS, INCOMPLETE is expected, not a failure.** Some receipts show INCOMPLETE rather than PASS because a pinned component built on Linux (for example the Python adapter's environment) is not present on the host; the receipt still verifies its signature and bindings, and INCOMPLETE always carries a registered reason. On Linux, with the reference environment installed, those component-dependent receipts reach PASS. Receipts that are INCOMPLETE for other registered reasons — a corpus not shipped in this release, or the EU receipt chain's single `WITHHELD_LINK` — stay INCOMPLETE on every platform. All of this is documented in [docs/RECHECK.md](docs/RECHECK.md); `recheck` reports exit 3 (no FAIL).
+**A bare clone is INCOMPLETE on every platform; INCOMPLETE is expected, not a failure.** Some receipts show INCOMPLETE rather than PASS because a pinned component (for example the Python adapter's environment) is not present on the host; the receipt still verifies its signature and bindings, and INCOMPLETE always carries a registered reason. With the comparison tool and the three published reference adapters installed (`npm run kit:install`), the receipts whose adapters are among those three reach PASS — **8 on Linux and macOS, 4 on Windows**. The 4-vs-8 difference is only a filesystem-path artifact of the two Python receipts: they match the Linux `lib/python3.13/site-packages` layout on macOS but not the Windows `Lib\site-packages` layout. Every other component-dependent receipt cannot be completed from what this release publishes, because its adapter is not published — this is most runs (see the reason `COMPONENTS_NOT_ON_HOST` below). Receipts that are INCOMPLETE for other registered reasons — a corpus not shipped in this release, or the EU receipt chain's single `WITHHELD_LINK` — stay INCOMPLETE on every platform. All of this is documented in [docs/RECHECK.md](docs/RECHECK.md); `recheck` reports exit 3 (no FAIL).
 
 It prints one row per receipt (`run | status | reason`) and one row per receipt chain:
 
@@ -203,7 +238,7 @@ Not counted in these totals: 5 withheld runs (see "Withheld observations"); the 
 
 NOT_SUPPORTED identifies checks unavailable within the evaluated operation. ERROR identifies executions that could not receive an ordinary outcome grade. Agreement with an expectation does not establish complete implementation correctness.
 
-Public re-execution: The public reproduction kit re-executes 30 cases across four SD-JWT runs and reproduces their recorded native outcomes. Of these, 11 contribute to the graded results, 12 are classified as NOT_SUPPORTED, and seven as ERROR. Reproduction does not independently repeat the grading process. These 11 are the only graded executions in the 24-run totals that can currently be re-executed with the public kit: the Auth0 mDL run is limited because two artifacts of its frozen corpus are withheld (see "Withheld observations"), the W1e v1 corpus is not in this release, and the other runs need adapters that are not public. The receipts of every counted run remain published and can be verified with the public verifier; receipt verification is not re-execution. The four reproducible runs were ratified by the Chair on 2 December 2026; their two corpus v2.1 runs are inconclusive (every case ERROR), and ratification accepts their dispositions, not a validation.
+Public re-execution: The public reproduction kit re-executes 30 cases across four SD-JWT runs and reproduces their recorded native outcomes. Of these, 11 contribute to the graded results, 12 are classified as NOT_SUPPORTED, and seven as ERROR. (These are self-run **parity** counts — what the reproduction runner re-executes — and are distinct from the recheck PASS count, which is 0 from the published files alone and 8 on Linux and macOS / 4 on Windows after `kit:install`.) Reproduction does not independently repeat the grading process. These 11 are the only graded executions in the 24-run totals that can currently be re-executed with the public kit: the Auth0 mDL run is limited because two artifacts of its frozen corpus are withheld (see "Withheld observations"), the W1e v1 corpus is not in this release, and the other runs need adapters that are not public. The receipts of every counted run remain published and can be checked with the public verifier; receipt verification is not re-execution. The four reproducible runs were ratified by the Chair on 2 December 2026; their two corpus v2.1 runs are inconclusive (every case ERROR), and ratification accepts their dispositions, not a validation.
 
 ## Evaluated libraries
 
@@ -234,7 +269,7 @@ Some evaluated implementations share underlying dependencies, so results are not
 
 These research receipts use TEST signing keys. They demonstrate receipt-format verification and evidence integrity checks, but do not establish authenticated publisher identity. Publicly derived demonstration keys provide no exclusive signing authority.
 
-The publication manifest provides a separate publisher signature over the released evidence. The two kinds of key are distinct: the TEST research keys sign the result receipts and carry no publisher identity, while the separate publication key signs only the publication manifest; its fingerprint is published with the release.
+The publication manifest provides a separate publisher signature over the released evidence. The two kinds of key are distinct: the TEST research keys sign the result receipts and carry no publisher identity, while the separate publication key signs only the publication manifest; its fingerprint is published with the release. Neither kind of signature establishes that the original experiment, its registered expectations or its observed outcomes were scientifically correct: a receipt signature shows the recorded bytes are intact (TEST-key integrity), and the publication signature adds publisher identity — correctness of the underlying research is a separate matter the signatures do not attest.
 
 Third-party COSE verification: the receipts are standard COSE_Sign1 structures, but their protected header carries string labels (for example `issuer_id` and `counter`). pycose (tested with 1.1.0) refuses unknown header attributes by default, so decode with `Sign1Message.decode(data, allow_unknown_attributes=True)` before verifying. This is a known limitation of the current receipt format and is recorded for the next format version.
 
@@ -347,7 +382,7 @@ Reviewer roles named in the records:
 - **Chair**: the reviewer who issues the rulings (ratifications, clearances and corrections) that the records cite.
 - **Second reviewer**: an independent second review of methods and documents, called "45" in the records.
 
-AI models served in the Chair and second-reviewer roles. Their rulings and reviews are recorded with the evidence they cite; they are not certifications.
+AI models served in the Chair and second-reviewer roles. Their rulings, reviews and ratifications are recorded dispositions over the evidence they cite, not external authority or certification.
 
 Black Box Protocol is an independently developed project. It is not affiliated with or endorsed by the European Commission, ISO, ETSI, the OpenID Foundation or the evaluated software providers.
 

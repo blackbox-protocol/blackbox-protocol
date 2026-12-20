@@ -1,6 +1,6 @@
 # Changelog
 
-> **Scope of this release (Black Box Protocol v1.0.1).** Shipped: `@blackbox/core`, the `blackbox` CLI, `@blackbox/verify`, `@blackbox/repro` and the MCP server (`@blackbox/mcp-server`) with four read-only tools: `inspect_receipt`, `verify_receipt`, `check_replay` and `check_chain`. **Not in this release:** the Gate (`@blackbox/gate`), the connectors (AI-agent, GitHub Actions and HTTP), the transparency-log package and the `evaluate_gate` tool. Sections below that describe those components document the wider codebase; they are not part of v1.0.1.
+> **Scope of this release (Black Box Protocol v1.0.2).** Shipped: `@blackbox/core`, the `blackbox` CLI, `@blackbox/verify`, `@blackbox/repro` and the MCP server (`@blackbox/mcp-server`) with four read-only tools: `inspect_receipt`, `verify_receipt`, `check_replay` and `check_chain`. **Not in this release:** the Gate (`@blackbox/gate`), the connectors (AI-agent, GitHub Actions and HTTP), the transparency-log package and the `evaluate_gate` tool. Sections below that describe those components document the wider codebase; they are not part of v1.0.2.
 
 All notable public changes to blackbox will be recorded in this file.
 
@@ -101,3 +101,18 @@ Future security advisories should use the following format:
 ### Fixed
 
 * `@blackbox/core`: `buildProtectedHeadersBytes` refuses a header without a stream ID with `IssuanceError` (before: `CoseSign1ParseError`), like every other issuance entrypoint; the message is unchanged and nothing is built. Receipt bytes, verification results and the builder's other errors are unchanged.
+
+## 1.0.2
+
+v1.0.2 is a documentation-and-example release on top of v1.0.1. No result, receipt, corpus, trust file, tool or package code changed. Member package versions (@blackbox/core, the CLI, @blackbox/verify, @blackbox/repro, @blackbox/mcp-server) track code changes, so they are unchanged in 1.0.2; only the top-level release version is 1.0.2. It adds the worked SD-JWT example (`clean-run/`) and the signed supplement record (`packages/repro/SUPPLEMENT.md`), and corrects documentation. The full list of corrected wordings is in README.md under "Corrections in v1.0.2".
+
+### Fixed (documentation)
+
+* **Linux recheck overstatement corrected.** Earlier v1.0.1 documentation implied that component-dependent receipts "reach PASS" on Linux from a bare clone. That was wrong. A bare clone is INCOMPLETE on every platform; after `kit:install` only the three reference adapters' receipts reach PASS — **8 on Linux and macOS, 4 on Windows** (the split is a Python filesystem-path artifact of two receipts). Every other component-dependent receipt cannot reach PASS from the files this release publishes.
+* **Reproduction counts scoped.** The publicly reproducible case counts are self-run **parity** counts (what the reproduction runner re-executes), distinct from the recheck PASS count, which is zero from the published files and reaches the Linux/macOS and Windows figures above only after `kit:install`.
+* **Auth0 mDL adapter** is now described as shipping but unable to reproduce from the public release, because its corpus artifacts are withheld.
+* **Worked-example case CF2-D05** is a positive ACCEPT case, not "the ACCEPT control"; the control-gate cases are the separate `CTRL-*` cases.
+* **Tamper demonstration** changes a recorded value (case CF2-K01 `REJECT`->`ACCEPT`), failing with `plan hash ... does not match pin`; a whitespace-only change passes by design (recheck compares canonical content, not raw bytes).
+* **Private-system scope stated.** The transparency log and witness, hash-chained decisions, verifier re-derivation, three checkers, replay refusal, reproducible build and one-command-three-OS run are a private system, not in this release and not exercised by the worked example.
+* **Qualification pass signal.** A qualification pass is decided by the independent E07 judge over captured outputs, not by a CI badge or run conclusion.
+* **Licence text correction.** The `LICENSE` file published in the v1.0.0 and v1.0.1 releases was not the official Apache License 2.0 text byte for byte. It added a project line at the top (the referee engine and adapter fleet are not part of the release and not covered by the licence), used "Support" in place of "Additional Liability" in the clause 9 heading and its closing sentence, omitted "reasonable and customary use in" from the clause 6 trademark sentence, and re-wrapped several paragraphs. v1.0.2 replaces it with the official Apache License 2.0 text byte for byte (11358 bytes, SHA-256 `cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30`). The intended licence was and remains Apache-2.0; the v1.0.0 and v1.0.1 tags are unchanged. The project line now appears in NOTICE and the README.

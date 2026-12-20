@@ -1,0 +1,140 @@
+# SPDX-License-Identifier: Apache-2.0
+# Fresh-computer test — clean-machine verification of the v1.0.2 SD-JWT example.
+#
+# INERT in the public release: this workflow is manual-dispatch only (no push or schedule
+# trigger), so it does not run automatically when the repository is cloned or forked. It is
+# published as a readable, runnable record of how the example is checked on fresh machines.
+# The project runs the live equivalent on its own private CI during release qualification.
+#
+# When dispatched, it runs on FRESH GitHub-hosted ubuntu (Python 3.13), windows and macOS
+# runners: clones the PUBLIC repo at tag v1.0.2 and verifies the commit, installs the
+# workspace, applies the SUPPLEMENT exactly as clean-run/EXAMPLE-README.md describes
+# (npm run kit:install, a public download), runs the documented commands exactly, and
+# compares every output and exit code to the staged expectations (clean-run/verify-clean-run.mjs),
+# including the CF2-K01 value-edit tamper (FAIL exit 1 for the named reason
+# "plan hash ... does not match pin") and the whitespace-only control (PASS by design).
+# No secrets, no tokens, no keys. Reads only public downloads. A mismatch fails the job;
+# failures are reported, never hidden.
+name: fresh-computer-test
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  clean-run:
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout this repository (example + checker)
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+
+      - name: Clone PUBLIC repo at tag v1.0.2 and verify commit
+        shell: bash
+        run: |
+          set -eo pipefail
+          git clone --branch v1.0.2 --depth 1 \
+            https://github.com/blackbox-protocol/blackbox-protocol public-clone
+          cd public-clone
+          HEAD_SHA="$(git rev-parse HEAD)"
+          echo "cloned HEAD = $HEAD_SHA"
+          EXPECTED="<v1.0.2 commit — set at publish>"
+          if [ "$EXPECTED" != "<v1.0.2 commit — set at publish>" ] && [ "$HEAD_SHA" != "$EXPECTED" ]; then
+            echo "FAIL: tag v1.0.2 did not resolve to $EXPECTED (got $HEAD_SHA)"
+            exit 1
+          fi
+          echo "cloned tag v1.0.2 at $HEAD_SHA"
+
+      - name: Set up Node from the repo's pinned .node-version
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: public-clone/.node-version
+
+      - name: Set up Python 3.13 (reference platform for the Python receipts)
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.13'
+
+      - name: Enable corepack (pnpm)
+        shell: bash
+        run: corepack enable
+
+      - name: Run the documented commands exactly and capture outputs + exit codes
+        shell: bash
+        run: |
+          set +e
+          CAP="$GITHUB_WORKSPACE/clean-run-captures"
+          mkdir -p "$CAP"
+          cd "$GITHUB_WORKSPACE/public-clone"
+
+          echo "== install workspace =="
+          corepack pnpm install --frozen-lockfile > "$CAP/install.out" 2>&1
+          echo $? > "$CAP/install.exit"
+
+          echo "== baseline full recheck (published files only, before supplement) =="
+          ( cd packages/verify && node ../../node_modules/tsx/dist/cli.mjs src/recheck.ts ) > "$CAP/baseline.out" 2>&1
+          echo $? > "$CAP/baseline.exit"
+
+          echo "== published-files-only single-folder recheck (EXAMPLE-README section 1) =="
+          ( cd packages/verify && node ../../node_modules/tsx/dist/cli.mjs src/recheck.ts ../repro/results/sd-jwt-js-v2.3 ) > "$CAP/published-only.out" 2>&1
+          echo $? > "$CAP/published-only.exit"
+
+          echo "== apply SUPPLEMENT: npm run kit:install (public download) =="
+          ( cd packages/repro && npm run kit:install ) > "$CAP/kitinstall.out" 2>&1
+          echo $? > "$CAP/kitinstall.exit"
+
+          echo "== after-supplement single-folder recheck (EXAMPLE-README section 2) =="
+          ( cd packages/verify && node ../../node_modules/tsx/dist/cli.mjs src/recheck.ts ../repro/results/sd-jwt-js-v2.3 ) > "$CAP/after-single.out" 2>&1
+          echo $? > "$CAP/after-single.exit"
+
+          echo "== after-supplement full recheck (all 34; COUNTS.md) =="
+          ( cd packages/verify && node ../../node_modules/tsx/dist/cli.mjs src/recheck.ts ) > "$CAP/after-full.out" 2>&1
+          echo $? > "$CAP/after-full.exit"
+
+          echo "== tamper: change case CF2-K01's recorded value in a COPY of evidence.json (EXAMPLE-README section 3) =="
+          mkdir -p tamper-copy
+          cp -r packages/repro/results/sd-jwt-js-v2.3 tamper-copy/sd-jwt-js-v2.3
+          node -e 'const fs=require("fs");const p="tamper-copy/sd-jwt-js-v2.3/evidence.json";let t=fs.readFileSync(p,"utf8");const i=t.indexOf("\"id\": \"CF2-K01\"");if(i<0){console.error("CF2-K01 not found");process.exit(9);}t=t.slice(0,i)+t.slice(i).replace("REJECT","ACCEPT");fs.writeFileSync(p,t);JSON.parse(t);console.log("CF2-K01 recorded value REJECT->ACCEPT; JSON still valid");' > "$CAP/tamper-edit.out" 2>&1
+          ( cd packages/verify && node ../../node_modules/tsx/dist/cli.mjs src/recheck.ts ../../tamper-copy/sd-jwt-js-v2.3 --components ../repro/configs --corpora ../referee/corpus --trust ../referee/trust --trust ../repro/trust ) > "$CAP/tamper.out" 2>&1
+          echo $? > "$CAP/tamper.exit"
+
+          echo "== whitespace control: append a space to a COPY (must PASS by design) =="
+          mkdir -p whitespace-copy
+          cp -r packages/repro/results/sd-jwt-js-v2.3 whitespace-copy/sd-jwt-js-v2.3
+          node -e 'const fs=require("fs");fs.appendFileSync("whitespace-copy/sd-jwt-js-v2.3/evidence.json"," ");console.log("appended one space to evidence.json");' > "$CAP/whitespace-edit.out" 2>&1
+          ( cd packages/verify && node ../../node_modules/tsx/dist/cli.mjs src/recheck.ts ../../whitespace-copy/sd-jwt-js-v2.3 --components ../repro/configs --corpora ../referee/corpus --trust ../referee/trust --trust ../repro/trust ) > "$CAP/whitespace.out" 2>&1
+          echo $? > "$CAP/whitespace.exit"
+
+          echo "== captured files =="
+          ls -la "$CAP"
+          exit 0
+
+      - name: dependency audit (high and critical)
+        shell: bash
+        run: |
+          cd "$GITHUB_WORKSPACE/public-clone"
+          corepack pnpm audit --audit-level=high
+
+      - name: Check captured outputs against staged expectations
+        shell: bash
+        run: |
+          set -eo pipefail
+          node "$GITHUB_WORKSPACE/clean-run/verify-clean-run.mjs" \
+            "$GITHUB_WORKSPACE/clean-run-captures" \
+            "$GITHUB_WORKSPACE/public-clone" \
+            "${{ runner.os }}" | tee "$GITHUB_WORKSPACE/clean-run-captures/CHECK-RESULT.txt"
+
+      - name: Upload captured logs as an artifact
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: clean-run-captures-${{ matrix.os }}
+          path: clean-run-captures/
+          if-no-files-found: warn

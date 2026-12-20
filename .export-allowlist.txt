@@ -1,4 +1,5 @@
 .gitattributes
+.github/workflows/fresh-computer-test.yml
 .gitignore
 .node-version
 API-STABILITY.md
@@ -13,6 +14,14 @@ README.md
 SCHEMA.cddl
 SECURITY.md
 THREAT-MODEL.md
+clean-run/COUNTS.md
+clean-run/EXAMPLE-README.md
+clean-run/LIMITS.md
+clean-run/README.md
+clean-run/RECONCILIATION.md
+clean-run/supplement/SUPPLEMENT.md
+clean-run/supplement/sd-jwt-core-0.19.0/SHA256.txt
+clean-run/verify-clean-run.mjs
 docs/ADAPTER-CONTRACT.md
 docs/NOT-VERIFIED.md
 docs/RECHECK.md
@@ -1015,6 +1024,7 @@ packages/referee/trust/referee-trust-root.TEST.json
 packages/repro/.gitignore
 packages/repro/NATIVE-OUTCOMES.json
 packages/repro/REPRODUCTION.md
+packages/repro/SUPPLEMENT.md
 packages/repro/configs/PROVENANCE.json
 packages/repro/configs/auth0-mdl/js/auth0-mdl-adapter.mjs
 packages/repro/configs/auth0-mdl/js/freeze-date.mjs

@@ -1,7 +1,7 @@
 {
   "name": "blackbox-public",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.2",
   "license": "Apache-2.0",
   "type": "module",
   "packageManager": "pnpm@9.0.0",
@@ -10,8 +10,7 @@
     "test": "pnpm -r test",
     "type-check": "pnpm -r exec tsc --noEmit",
     "api:check": "pnpm --filter @blackbox/core run api:check",
-    "referee:recheck": "node node_modules/tsx/dist/cli.mjs packages/verify/src/recheck.ts",
-    "test:private": "node tools/test-guard/run-private-harness.mjs"
+    "referee:recheck": "node node_modules/tsx/dist/cli.mjs packages/verify/src/recheck.ts"
   },
   "devDependencies": {
     "typescript": "5.9.3",

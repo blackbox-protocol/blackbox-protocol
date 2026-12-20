@@ -16,8 +16,7 @@
   "scripts": {
     "build": "tsc --noEmit",
     "type-check": "tsc --noEmit",
-    "test": "tsx --test tests/tools.test.ts tests/mcp-client.test.ts tests/package-metadata.test.ts tests/green1-redaction.test.ts tests/ultra1-client.test.ts tests/ultra1-es256.test.ts tests/green10-request-only.test.ts tests/c7-verify-wording.test.ts tests/red02-shipped-tools.test.ts tests/c16a-replay-not-evaluated.test.ts",
-    "test:held": "tsx --test tests-held/tools-held.test.ts tests-held/mcp-client-held.test.ts tests-held/ultra1-client-held.test.ts tests-held/green10-gate-authority.test.ts tests-held/green11-mcp-preview.test.ts"
+    "test": "tsx --test tests/tools.test.ts tests/mcp-client.test.ts tests/package-metadata.test.ts tests/green1-redaction.test.ts tests/ultra1-client.test.ts tests/ultra1-es256.test.ts tests/green10-request-only.test.ts tests/c7-verify-wording.test.ts tests/red02-shipped-tools.test.ts tests/c16a-replay-not-evaluated.test.ts"
   },
   "dependencies": {
     "@blackbox/core": "workspace:*",

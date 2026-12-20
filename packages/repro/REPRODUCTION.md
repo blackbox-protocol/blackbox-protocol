@@ -23,7 +23,7 @@ The Ratification column follows `items/launch/results/RESULTS-REGISTER-2.md` (a 
   - the other runs need adapters that are not public.
 - **Every published receipt can still be verified** (see "Check the receipts"). Receipt verification is not re-execution.
 - The adapter files in `configs/` are the exact bytes each published receipt pins (`configs/PROVENANCE.json`).
-- **Python share:** 15 of the 30 cases are Python (OWF SD-JWT Python: v2.1 3 cases, v2.3 12 cases). They were reproduced in clean environments during the qualification of earlier candidates: WSL2 Ubuntu, and GitHub-hosted Ubuntu, macOS and Windows runners. The final release candidate was qualified in a hosted CI run on Linux, macOS and Windows.
+- **Python share:** 15 of the 30 cases are Python (OWF SD-JWT Python: v2.1 3 cases, v2.3 12 cases). They were reproduced in clean environments during the qualification of earlier candidates: WSL2 Ubuntu, and GitHub-hosted Ubuntu, macOS and Windows runners. The signed publication manifest records the qualification status, platforms and evidence applicable to this release.
 - **Python dependencies:** reproduction installs hash-verified packages at the versions the receipts pin. The original run's packages were not hash-pinned; this is recorded as debt.
   - `configs/python-sd-jwt/py/requirements.lock` is the original, receipt-pinned lock (exact versions, no hashes). It is never edited.
   - `configs/python-sd-jwt/py/requirements-hashed.lock` lists the same versions with every file hash PyPI publishes for them. The kit installs from it with `pip --require-hashes`.

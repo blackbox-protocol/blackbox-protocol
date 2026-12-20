@@ -1,0 +1,5 @@
+# sha256 of the two files the receipts pin, in the public package @sd-jwt/core@0.19.0.
+# Fetch the package (e.g. `npm run kit:install`, or `npm pack @sd-jwt/core@0.19.0`) and
+# compare. These bytes are not bundled here; they are third-party, fetched from npm.
+307c93aec596932c60e58d1c9716a008b76d39eb00d664dc029c7b154d700dc2  dist/index.mjs
+fd7b4e5229875766e77209863f833ecaaedb7bf7bca50f5fcdb21af255da3b2d  package.json
